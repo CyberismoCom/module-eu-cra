@@ -1,0 +1,111 @@
+{
+    "name": "secdeva/cardTypes/portfolioItem",
+    "displayName": "Portfolio item",
+    "workflow": "ismsa/workflows/asset",
+    "customFields": [
+        {
+            "name": "base/fieldTypes/owner",
+            "displayName": "",
+            "isCalculated": false
+        },
+        {
+            "name": "secdeva/fieldTypes/portfolioGranularity",
+            "displayName": "",
+            "isCalculated": false
+        },
+        {
+            "name": "secdeva/fieldTypes/productCount",
+            "displayName": "",
+            "isCalculated": false
+        },
+        {
+            "name": "secdeva/fieldTypes/deliveryModel",
+            "displayName": "",
+            "isCalculated": false
+        },
+        {
+            "name": "secdeva/fieldTypes/supplyChainRole",
+            "displayName": "",
+            "isCalculated": true,
+            "enableOverride": true
+        },
+        {
+            "name": "secdeva/fieldTypes/supplyChainRoleJustification",
+            "displayName": "",
+            "isCalculated": true,
+            "enableOverride": true
+        },
+        {
+            "name": "secdeva/fieldTypes/craProductWithDigitalElements",
+            "displayName": "",
+            "isCalculated": false
+        },
+        {
+            "name": "secdeva/fieldTypes/craEuMarket",
+            "displayName": "",
+            "isCalculated": false
+        },
+        {
+            "name": "secdeva/fieldTypes/craExclusion",
+            "displayName": "",
+            "isCalculated": false
+        },
+        {
+            "name": "secdeva/fieldTypes/craScope",
+            "displayName": "",
+            "isCalculated": true
+        },
+        {
+            "name": "secdeva/fieldTypes/craScopeExplanation",
+            "displayName": "",
+            "isCalculated": true
+        },
+        {
+            "name": "secdeva/fieldTypes/craScopeJustification",
+            "displayName": "",
+            "isCalculated": false
+        },
+        {
+            "name": "secdeva/fieldTypes/craProductCategory",
+            "displayName": "",
+            "isCalculated": false
+        },
+        {
+            "name": "secdeva/fieldTypes/supportPeriodEnd",
+            "displayName": "",
+            "isCalculated": false
+        },
+        {
+            "name": "base/fieldTypes/informationClassification",
+            "displayName": "",
+            "isCalculated": false
+        },
+        {
+            "name": "base/fieldTypes/identifier",
+            "displayName": "",
+            "isCalculated": false
+        }
+    ],
+    "alwaysVisibleFields": [
+        "base/fieldTypes/owner",
+        "secdeva/fieldTypes/portfolioGranularity",
+        "secdeva/fieldTypes/productCount",
+        "secdeva/fieldTypes/deliveryModel",
+        "secdeva/fieldTypes/supplyChainRole",
+        "secdeva/fieldTypes/supplyChainRoleJustification",
+        "secdeva/fieldTypes/craProductWithDigitalElements",
+        "secdeva/fieldTypes/craEuMarket",
+        "secdeva/fieldTypes/craExclusion",
+        "secdeva/fieldTypes/craScope",
+        "secdeva/fieldTypes/craScopeExplanation",
+        "secdeva/fieldTypes/craScopeJustification",
+        "secdeva/fieldTypes/craProductCategory",
+        "secdeva/fieldTypes/supportPeriodEnd"
+    ],
+    "optionallyVisibleFields": [
+        "base/fieldTypes/informationClassification",
+        "base/fieldTypes/identifier"
+    ],
+    "description": "One product, a product family, or a group of products in the product portfolio of the organisation, with its supply chain role and its CRA scope",
+    "category": "Product portfolio"
+}

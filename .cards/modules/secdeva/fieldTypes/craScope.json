@@ -1,0 +1,23 @@
+{
+    "name": "secdeva/fieldTypes/craScope",
+    "displayName": "CRA scope",
+    "dataType": "enum",
+    "enumValues": [
+        {
+            "enumValue": "toAnalyse",
+            "enumDisplayValue": "To analyse",
+            "enumDescription": "Some answers are missing, so the scope is not known yet."
+        },
+        {
+            "enumValue": "inScope",
+            "enumDisplayValue": "In scope",
+            "enumDescription": "The CRA applies to the product."
+        },
+        {
+            "enumValue": "outOfScope",
+            "enumDisplayValue": "Out of scope",
+            "enumDescription": "The CRA does not apply to the product."
+        }
+    ],
+    "description": "Whether the CRA applies to the product. It is calculated from the supply chain role and the CRA questions."
+}

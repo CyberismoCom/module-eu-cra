@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/fieldTypes/productCount",
+    "displayName": "Number of products",
+    "dataType": "integer",
+    "description": "The number of products in a product family or a group of products. A single product counts as one."
+}

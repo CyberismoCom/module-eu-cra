@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/fieldTypes/supportPeriodEnd",
+    "displayName": "Planned end of the support period",
+    "dataType": "date",
+    "description": "The date until which the manufacturer plans to handle the vulnerabilities of the product."
+}

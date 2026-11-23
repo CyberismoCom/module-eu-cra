@@ -1,0 +1,18 @@
+{
+    "name": "secdeva/fieldTypes/craExclusion",
+    "displayName": "Excluded from the CRA",
+    "dataType": "enum",
+    "enumValues": [
+        {
+            "enumValue": "yes",
+            "enumDisplayValue": "Yes",
+            "enumDescription": "Article 2 excludes the product from the CRA."
+        },
+        {
+            "enumValue": "no",
+            "enumDisplayValue": "No",
+            "enumDescription": "Article 2 does not exclude the product."
+        }
+    ],
+    "description": "Is the product excluded from the CRA by Article 2? Examples are medical devices, motor vehicles, civil aviation equipment, marine equipment, and products only for national security or defence."
+}

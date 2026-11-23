@@ -18,9 +18,8 @@
         },
         {
             "name": "secdeva",
-            "location": "https://github.com/CyberismoCom/module-secure-development-essentials.git",
-            "private": false,
-            "version": "^1.9.0"
+            "location": "file:/Users/henryhaverinen/cyberismo/cyberismo-projects/module-secure-development-essentials/.claude/worktrees/e9-portfolio-item",
+            "private": false
         }
     ],
     "hubs": []

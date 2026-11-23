@@ -1,0 +1,18 @@
+{
+    "name": "secdeva/fieldTypes/craProductWithDigitalElements",
+    "displayName": "Product with digital elements",
+    "dataType": "enum",
+    "enumValues": [
+        {
+            "enumValue": "yes",
+            "enumDisplayValue": "Yes",
+            "enumDescription": "The product is a product with digital elements."
+        },
+        {
+            "enumValue": "no",
+            "enumDisplayValue": "No",
+            "enumDescription": "The product is not a product with digital elements, so the CRA does not apply to it."
+        }
+    ],
+    "description": "Is this a software or hardware product, or a component of one, with a direct or indirect data connection to a device or a network? See CRA Article 3(1)."
+}

@@ -1,0 +1,23 @@
+{
+    "name": "secdeva/fieldTypes/portfolioGranularity",
+    "displayName": "Granularity",
+    "dataType": "enum",
+    "enumValues": [
+        {
+            "enumValue": "product",
+            "enumDisplayValue": "Product",
+            "enumDescription": "One product."
+        },
+        {
+            "enumValue": "productFamily",
+            "enumDisplayValue": "Product family",
+            "enumDescription": "Several versions or variants of one product, analysed together."
+        },
+        {
+            "enumValue": "productGroup",
+            "enumDisplayValue": "Group of products",
+            "enumDescription": "Several products that are analysed together, for example the products of one business unit."
+        }
+    ],
+    "description": "What the portfolio item stands for: one product, a product family, or a group of products."
+}

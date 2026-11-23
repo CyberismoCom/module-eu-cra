@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/templates/portfolioItem",
+    "displayName": "Portfolio item",
+    "description": "One product, a product family, or a group of products in the product portfolio, with its supply chain role and its CRA scope",
+    "category": "Product portfolio"
+}

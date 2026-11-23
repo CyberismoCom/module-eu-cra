@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/fieldTypes/craScopeJustification",
+    "displayName": "Justification for the CRA scope",
+    "dataType": "longText",
+    "description": "The reasons for the answers, for example why the product is not a product with digital elements, or which Article 2 exclusion applies. It is required when the product is out of scope."
+}

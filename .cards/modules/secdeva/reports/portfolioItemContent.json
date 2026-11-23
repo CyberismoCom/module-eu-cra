@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/reports/portfolioItemContent",
+    "displayName": "Portfolio item content",
+    "description": "The content of a portfolio item: the questions about the product, its supply chain role, and its CRA scope",
+    "category": "Product portfolio"
+}

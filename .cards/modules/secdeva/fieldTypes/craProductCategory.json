@@ -1,0 +1,28 @@
+{
+    "name": "secdeva/fieldTypes/craProductCategory",
+    "displayName": "CRA product category",
+    "dataType": "enum",
+    "enumValues": [
+        {
+            "enumValue": "default",
+            "enumDisplayValue": "Default",
+            "enumDescription": "The product is not in Annex III or Annex IV of the CRA."
+        },
+        {
+            "enumValue": "importantClassI",
+            "enumDisplayValue": "Important, class I",
+            "enumDescription": "The product is in Annex III, class I, of the CRA."
+        },
+        {
+            "enumValue": "importantClassII",
+            "enumDisplayValue": "Important, class II",
+            "enumDescription": "The product is in Annex III, class II, of the CRA."
+        },
+        {
+            "enumValue": "critical",
+            "enumDisplayValue": "Critical",
+            "enumDescription": "The product is in Annex IV of the CRA."
+        }
+    ],
+    "description": "The category of the product under the CRA. It decides the conformity assessment."
+}

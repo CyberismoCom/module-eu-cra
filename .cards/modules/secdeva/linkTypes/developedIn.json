@@ -1,0 +1,15 @@
+{
+    "name": "secdeva/linkTypes/developedIn",
+    "displayName": "Developed in",
+    "outboundDisplayName": "is developed in",
+    "inboundDisplayName": "develops",
+    "sourceCardTypes": [
+        "secdeva/cardTypes/portfolioItem"
+    ],
+    "destinationCardTypes": [
+        "secdeva/cardTypes/project2"
+    ],
+    "enableLinkDescription": false,
+    "description": "Links a portfolio item to the development project of the product",
+    "category": "Product portfolio"
+}

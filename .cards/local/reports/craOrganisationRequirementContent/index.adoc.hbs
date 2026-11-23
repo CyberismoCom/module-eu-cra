@@ -1,0 +1,151 @@
+{{#each results}}
+{{#if (eq ../requirement "register")}}
+This register holds the obligations of the EU Cyber Resilience Act (Regulation (EU) 2024/2847) that a manufacturer sets up once for the organisation, and not for each product. They are the reporting of actively exploited vulnerabilities and severe incidents, the handling of vulnerability reports, the single point of contact, the records for the authorities, and the cooperation with the authorities. The reporting obligations of Article 14 apply from 11 September 2026. The other obligations of manufacturers apply from 11 December 2027.
+
+The obligations for each product are not in this register. Add them to the development project of the product with the templates of the EU CRA module.
+
+Each requirement is assessed from the internal controls that implement it. The planned controls are linked to the requirements automatically when they are in this home. They come from the library "Security response and compliance basics". Add that library to the home, or link your own internal controls to the requirements with the link type "implements".
+
+If the organisation does not make or import products with digital elements, mark the requirements out of scope with a justification.
+
+[cols="5,2,5"]
+|===
+| Requirement | Assessment | Explanation
+
+{{#each this.requirements}}
+|xref:{{this.key}}.adoc[{{this.title}}]
+|{{this.assessment}}
+|{{this.explanation}}
+{{/each}}
+|===
+{{/if}}
+{{#if (eq ../requirement "art-14-1")}}
+== Requirement
+
+The manufacturer notifies each actively exploited vulnerability in its products with digital elements that it becomes aware of. It sends each notification at the same time to the CSIRT designated as coordinator and to ENISA, through the single reporting platform. The deadlines are:
+
+* an early warning within 24 hours of becoming aware of the vulnerability
+* a vulnerability notification within 72 hours of becoming aware of the vulnerability
+* a final report no later than 14 days after a corrective or mitigating measure is available
+
+This obligation applies from 11 September 2026, also to products that were placed on the market before that date.
+
+This is a summary. See the regulation for the exact text.
+
+== Implementation
+
+{{#report}}
+  "name": "ismsa/reports/plannedImplementation"
+{{/report}}
+{{/if}}
+{{#if (eq ../requirement "art-14-3")}}
+== Requirement
+
+The manufacturer notifies each severe incident that has an impact on the security of its products with digital elements. It sends each notification at the same time to the CSIRT designated as coordinator and to ENISA, through the single reporting platform. The deadlines are:
+
+* an early warning within 24 hours of becoming aware of the incident
+* an incident notification within 72 hours of becoming aware of the incident
+* a final report within one month after the incident notification
+
+This obligation applies from 11 September 2026, also to products that were placed on the market before that date.
+
+This is a summary. See the regulation for the exact text.
+
+== Implementation
+
+{{#report}}
+  "name": "ismsa/reports/plannedImplementation"
+{{/report}}
+{{/if}}
+{{#if (eq ../requirement "art-14-8")}}
+== Requirement
+
+After the manufacturer becomes aware of an actively exploited vulnerability or a severe incident, it informs the impacted users, and where appropriate all users, about it. It also tells them about the risk mitigation and corrective measures that they can take. Where appropriate, the manufacturer gives this information in a structured, machine-readable format that is easy to process automatically.
+
+This is a summary. See the regulation for the exact text.
+
+== Implementation
+
+{{#report}}
+  "name": "ismsa/reports/plannedImplementation"
+{{/report}}
+{{/if}}
+{{#if (eq ../requirement "art-13-6")}}
+== Requirement
+
+When the manufacturer finds a vulnerability in a component of its product, also in an open-source component, it reports the vulnerability to the person or organisation that manufactures or maintains the component. When the manufacturer makes a fix for the vulnerability, it shares the code or the documentation of the fix with that person or organisation.
+
+This is a summary. See the regulation for the exact text.
+
+== Implementation
+
+{{#report}}
+  "name": "ismsa/reports/plannedImplementation"
+{{/report}}
+{{/if}}
+{{#if (eq ../requirement "annex-I-2-5")}}
+== Requirement
+
+The manufacturer has a policy on coordinated vulnerability disclosure, and it enforces the policy.
+
+This is a summary. See the regulation for the exact text.
+
+== Implementation
+
+{{#report}}
+  "name": "ismsa/reports/plannedImplementation"
+{{/report}}
+{{/if}}
+{{#if (eq ../requirement "annex-I-2-6")}}
+== Requirement
+
+The manufacturer makes it easy to share information about potential vulnerabilities in its products and in the third-party components of its products. For example, it gives a contact address for the reporting of vulnerabilities.
+
+This is a summary. See the regulation for the exact text.
+
+== Implementation
+
+{{#report}}
+  "name": "ismsa/reports/plannedImplementation"
+{{/report}}
+{{/if}}
+{{#if (eq ../requirement "art-13-17")}}
+== Requirement
+
+The manufacturer designates a single point of contact, so that users can communicate with it directly and rapidly, also to report vulnerabilities. The users can easily find the single point of contact.
+
+This is a summary. See the regulation for the exact text.
+
+== Implementation
+
+{{#report}}
+  "name": "ismsa/reports/plannedImplementation"
+{{/report}}
+{{/if}}
+{{#if (eq ../requirement "art-13-13")}}
+== Requirement
+
+The manufacturer keeps the technical documentation and the EU declaration of conformity available to the market surveillance authorities. It keeps them for at least ten years after the product is placed on the market, or for the support period if that is longer.
+
+This is a summary. See the regulation for the exact text.
+
+== Implementation
+
+{{#report}}
+  "name": "ismsa/reports/plannedImplementation"
+{{/report}}
+{{/if}}
+{{#if (eq ../requirement "art-13-22")}}
+== Requirement
+
+On a reasoned request of a market surveillance authority, the manufacturer gives the authority the information and documentation that show the conformity of the product. It gives them in a language that the authority can easily understand. The manufacturer also cooperates with the authority on the measures that remove the cybersecurity risks of the product.
+
+This is a summary. See the regulation for the exact text.
+
+== Implementation
+
+{{#report}}
+  "name": "ismsa/reports/plannedImplementation"
+{{/report}}
+{{/if}}
+{{/each}}

@@ -1,0 +1,12 @@
+{
+    "title": "Annex I Part II(6): Contact address for vulnerability reports",
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|g",
+    "lastUpdated": "2026-11-23T15:58:15.533Z",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "eucra_organisation_annex-I-2-6",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/adoptionStep": "step2"
+}

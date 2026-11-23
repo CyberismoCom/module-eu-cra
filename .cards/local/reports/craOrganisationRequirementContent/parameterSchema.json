@@ -1,0 +1,37 @@
+{
+  "$id": "reportMacroDefaultSchema",
+  "additionalProperties": false,
+  "description": "A report object provides supplemental information about a report",
+  "properties": {
+    "name": {
+      "description": "The name of the report",
+      "type": "string"
+    },
+    "cardKey": {
+      "description": "Used to override the default cardKey, which is the cardKey of the card, in which the report macro is used",
+      "type": "string"
+    },
+    "requirement": {
+      "description": "The requirement whose content is shown, or \"register\" for the content of the register card",
+      "type": "string",
+      "enum": [
+        "register",
+        "art-14-1",
+        "art-14-3",
+        "art-14-8",
+        "art-13-6",
+        "annex-I-2-5",
+        "annex-I-2-6",
+        "art-13-17",
+        "art-13-13",
+        "art-13-22"
+      ]
+    }
+  },
+  "required": [
+    "name",
+    "requirement"
+  ],
+  "title": "Report",
+  "type": "object"
+}

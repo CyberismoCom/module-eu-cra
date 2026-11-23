@@ -8,6 +8,13 @@
 %   the CRA requirements of the organisation. No evidence is created, so the central controls
 %   are not OK.
 % - Test home B (eucra_2lffm5ie) has only the CRA requirements of the organisation.
+%
+% The CRA question of the home (ismsa_frameworkLibrary/3, ismsa PR #45 at e174256):
+%
+% - Test home A answers "yes" to the CRA question.
+% - Test home B has no answers.
+% - Test home C (eucra_rmogranb) answers "no" and has no libraries. It is not one of the homes
+%   above, so the requirement tests do not use it.
 
 eucra_testHomeA(eucra_34n4guw9).
 eucra_testHomeB(eucra_2lffm5ie).
@@ -145,3 +152,68 @@ result(("FAIL register without the compliance score", Home)) :-
     field(Register, "base/fieldTypes/identifier", "eucra_register_cra-organisation"),
     ismsa_closestHome(Register, Home),
     not field(Register, "ismsa/fieldTypes/progress", "compliance-score").
+
+%
+% The CRA question adds the CRA programme library
+%
+
+eucra_testHomeC(eucra_rmogranb).
+
+eucra_testLibrary("the CRA programme library").
+
+result(("FAIL test home C not found", Home)) :-
+    eucra_testHomeC(Home),
+    not base_projectCardType(Home, "ismsa/cardTypes/moduleHome").
+
+result(("FAIL the library is not a choice library of the CRA question")) :-
+    eucra_testLibrary(Library),
+    not ismsa_choiceLibrary(Library, "CRA programme").
+
+result(("FAIL the CRA question does not add the library")) :-
+    eucra_testLibrary(Library),
+    not ismsa_questionAdds("cra", Library, _).
+
+result(("FAIL another question adds the library", Question)) :-
+    eucra_testLibrary(Library),
+    ismsa_questionAdds(Question, Library, _),
+    Question != "cra".
+
+result(("FAIL the library has no coverage")) :-
+    eucra_testLibrary(Library),
+    not ismsa_libraryCoverage(Library, _, _).
+
+% Home A: "yes", and the library is in the home.
+
+result(("FAIL library not required in home A", Home)) :-
+    eucra_testHomeA(Home),
+    eucra_testLibrary(Library),
+    not ismsa_libraryRequirement(Home, Library, "the CRA applies").
+
+result(("FAIL library not added in home A", Home)) :-
+    eucra_testHomeA(Home),
+    eucra_testLibrary(Library),
+    not ismsa_libraryAdded(Home, Library).
+
+% Home B: no answer, so the library is neither required nor not needed.
+
+result(("FAIL library decided in home B without an answer", Home)) :-
+    eucra_testHomeB(Home),
+    eucra_testLibrary(Library),
+    ismsa_libraryRequired(Home, Library).
+
+result(("FAIL library decided in home B without an answer", Home)) :-
+    eucra_testHomeB(Home),
+    eucra_testLibrary(Library),
+    ismsa_libraryNotNeeded(Home, Library, _).
+
+% Home C: "no", so the library is not needed.
+
+result(("FAIL library not marked as not needed in home C", Home)) :-
+    eucra_testHomeC(Home),
+    eucra_testLibrary(Library),
+    not ismsa_libraryNotNeeded(Home, Library, "The CRA does not apply.").
+
+result(("FAIL library required in home C", Home)) :-
+    eucra_testHomeC(Home),
+    eucra_testLibrary(Library),
+    ismsa_libraryRequired(Home, Library).

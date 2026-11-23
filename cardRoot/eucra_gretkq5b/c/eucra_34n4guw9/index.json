@@ -9,5 +9,6 @@
     "base/fieldTypes/informationClassification": "internal",
     "ismsa/fieldTypes/adoptionStep": "step1",
     "base/fieldTypes/identifier": "ismsa_home",
-    "lastUpdated": "2026-11-23T15:59:49.125Z"
+    "lastUpdated": "2026-11-23T15:59:49.125Z",
+    "ismsa/fieldTypes/homeCra": "yes"
 }

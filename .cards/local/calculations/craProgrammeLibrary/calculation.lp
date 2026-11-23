@@ -32,6 +32,20 @@ ismsa_libraryForNewHomes("eucra/templates/craOrganisationRequirements").
 ismsa_libraryRank("the CRA programme library", 6).
 
 %
+% The CRA question of the home
+%
+% A "yes" to the CRA question adds this library, and a "no" makes it not needed. The rules are
+% in ismsa/calculations/libraryChoice. The coverage shows in the section "Libraries" of the
+% home card.
+%
+
+ismsa_frameworkLibrary("cra", "the CRA programme library", "CRA programme").
+
+ismsa_libraryCoverage("the CRA programme library",
+    "The duties of the organisation under the CRA: the notifications of actively exploited vulnerabilities and severe incidents, the information to the users, the reports to the maintainers of components, the policy for coordinated vulnerability disclosure, the single point of contact, the records for ten years, and the cooperation with the market surveillance authorities. Each requirement links to the controls of the home that implement it.",
+    "The duties for each product, for example the risk assessment, the SBOM, the technical documentation, and the conformity assessment. Do them in the development projects of the EU CRA module. The analysis of the product portfolio is not in this library yet.").
+
+%
 % Planned implementation of the CRA requirements of the organisation
 %
 % ismsa_plannedImplementation(RequirementIdentifier, ControlIdentifier): the control implements

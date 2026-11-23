@@ -1,0 +1,14 @@
+{
+    "rank": "0|d",
+    "workflowState": "Draft",
+    "createdAt": "2026-11-23T18:58:02.937Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/moduleHome",
+    "title": "CRA test home C: the CRA does not apply",
+    "templateCardKey": "ismsa_xtkwa8qe",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/adoptionStep": "step1",
+    "base/fieldTypes/identifier": "ismsa_home",
+    "lastUpdated": "2026-11-23T18:58:02.938Z",
+    "ismsa/fieldTypes/homeCra": "no"
+}

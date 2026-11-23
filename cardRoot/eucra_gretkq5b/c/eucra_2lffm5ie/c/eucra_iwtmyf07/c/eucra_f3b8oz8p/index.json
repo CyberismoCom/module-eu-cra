@@ -1,0 +1,16 @@
+{
+    "rank": "0|b",
+    "workflowState": "In scope",
+    "createdAt": "2026-11-23T19:21:46.508Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "Analyse the product portfolio for the CRA",
+    "templateCardKey": "eucra_o8c1oerj",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/adoptionStep": "step2",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "base/fieldTypes/reviewMonth": "january",
+    "base/fieldTypes/identifier": "eucra_control_analyse-product-portfolio",
+    "lastUpdated": "2026-11-23T19:21:46.619Z",
+    "lastTransitioned": "2026-11-23T19:21:46.619Z"
+}

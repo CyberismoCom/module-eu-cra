@@ -1,0 +1,14 @@
+{
+    "rank": "0|f",
+    "workflowState": "In scope",
+    "createdAt": "2026-11-23T19:21:41.168Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "title": "Annex I Part II(5): Coordinated vulnerability disclosure policy",
+    "templateCardKey": "eucra_l7n7b7gv",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "eucra_organisation_annex-I-2-5",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/adoptionStep": "step2",
+    "lastUpdated": "2026-11-23T19:21:41.177Z"
+}

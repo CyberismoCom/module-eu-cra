@@ -26,13 +26,19 @@ This module defines additional content on top of the Cyberismo secure developmen
 
 The module adds the CRA programme library to the ISMS home of the ISMS essentials module (`ismsa/templates/moduleHome2`). The library holds the work that a manufacturer does once for the organisation, and not for each product.
 
-The first part of the library is "CRA requirements of the organisation" (`eucra/templates/craOrganisationRequirements`). It adds nine assessed compliance requirements to the compliance register of the home: the reporting obligations of Article 14, the handling of vulnerability reports, the single point of contact, the records for the authorities, and the cooperation with the authorities. The calculation `eucra/calculations/craProgrammeLibrary` registers the library and maps each requirement to the central controls of the ISMS home that implement it. Add the part with its button in the section "Libraries" of the home card.
+The library has three parts. Add each part with its button in the section "Libraries" of the home card. A "yes" to the CRA question of the home adds the library to the libraries that the home needs.
+
+The first part is "CRA requirements of the organisation" (`eucra/templates/craOrganisationRequirements`). It adds ten assessed compliance requirements to the compliance register of the home: the reporting obligations of Article 14, the handling of vulnerability reports, the single point of contact, the records for the authorities, the cooperation with the authorities, and the analysis of the product portfolio. The calculation `eucra/calculations/craProgrammeLibrary` registers the library and maps each requirement to the central controls of the ISMS home that implement it.
+
+The second part is the register "CRA product portfolio" (`eucra/templates/craProductPortfolio`) on the home card. Its items are portfolio items of the secure development essentials module (`secdeva/cardTypes/portfolioItem`): products, product families, or groups of products. The table of the register shows the delivery model, the supply chain role, the answers to the questions about the CRA scope, the calculated scope, and the product category of each item. The values can be edited in the table. For an item in the CRA scope, a button creates a development project from `secdeva/templates/project2` and links the item to it.
+
+The third part is the central control "Analyse the product portfolio for the CRA" (`eucra/templates/craPortfolioControl`) in the control register. Its evidence is the register "CRA product portfolio". The control is OK when the register has items and every item is analysed.
 
 The obligations for each product stay in the templates for the development projects.
 
 === Tests
 
-Run the tests with `cyberismo calc run tests/cra-organisation-requirements.lp`. The test passes when `results` is empty. The fixtures are under the card "Test content".
+Run the tests with `cyberismo calc run tests/cra-organisation-requirements.lp`. The test passes when `results` is empty. The fixtures are under the card "Test content": test homes A and B have all three parts, and test home C answers "no" to the CRA question.
 
 == Using the Cyberismo EU Cyber Resilience Act module
 

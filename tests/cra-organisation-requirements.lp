@@ -9,6 +9,15 @@
 %   are not OK.
 % - Test home B (eucra_2lffm5ie) has only the CRA requirements of the organisation.
 %
+% The product portfolio (package 2, 2026-11-23). Both homes have the owner a@example.com, so that
+% the controls do not fail the owner check.
+%
+% - Home A has the register "CRA product portfolio" with two analysed items (one in the CRA
+%   scope, one out of it) and the control "Analyse the product portfolio for the CRA". The
+%   register, the control, and the requirement eucra_organisation_portfolio are OK.
+% - Home B has the same register with one item that is not analysed, and the same control. The
+%   register, the control, and the requirement are not OK.
+%
 % The CRA question of the home (ismsa_frameworkLibrary/3, ismsa PR #45 at e174256):
 %
 % - Test home A answers "yes" to the CRA question.
@@ -32,6 +41,7 @@ eucra_expectRequirement("eucra_organisation_annex-I-2-6").
 eucra_expectRequirement("eucra_organisation_art-13-17").
 eucra_expectRequirement("eucra_organisation_art-13-13").
 eucra_expectRequirement("eucra_organisation_art-13-22").
+eucra_expectRequirement("eucra_organisation_portfolio").
 
 eucra_testRequirementInHome(Home, Identifier, Requirement) :-
     base_projectCardType(Requirement, "ismsa/cardTypes/assessedComplianceRequirement"),
@@ -96,6 +106,27 @@ result(("FAIL CRA requirements button target is not the compliance register", Ho
     ismsa_libraryPart(Home, _, Template, _, Target),
     not field(Target, "base/fieldTypes/identifier", "ismsa_register_compliance").
 
+% The expected assessments. In home A, the controls of the basics library have no evidence, so
+% their requirements are not OK. In home B, those controls are not in the home, so their
+% requirements are open. The portfolio requirement differs (see the top of this file).
+
+eucra_testNotOk("The requirement is in scope but the linked implementation is not acceptable").
+eucra_testOk("The requirement is in scope and the linked implementation is acceptable").
+eucra_testOpen("The requirement is in scope but a planned control is not in this home").
+
+eucra_testExpectedAssessment("A", "eucra_organisation_portfolio", ("ok", E)) :- eucra_testOk(E).
+eucra_testExpectedAssessment("B", "eucra_organisation_portfolio", ("notOk", E)) :- eucra_testNotOk(E).
+
+eucra_testExpectedAssessment("A", Identifier, ("notOk", E)) :-
+    eucra_expectRequirement(Identifier),
+    Identifier != "eucra_organisation_portfolio",
+    eucra_testNotOk(E).
+
+eucra_testExpectedAssessment("B", Identifier, ("open", E)) :-
+    eucra_expectRequirement(Identifier),
+    Identifier != "eucra_organisation_portfolio",
+    eucra_testOpen(E).
+
 %
 % Home A: every planned control is in the home and linked to its requirement
 %
@@ -114,7 +145,8 @@ result(("FAIL wrong assessment in home A", Identifier, Assessment, Explanation))
     eucra_testHomeA(Home),
     eucra_testRequirementInHome(Home, Identifier, Requirement),
     eucra_testAssessment(Requirement, Assessment, Explanation),
-    (Assessment, Explanation) != ("notOk", "The requirement is in scope but the linked implementation is not acceptable").
+    eucra_testExpectedAssessment("A", Identifier, Expected),
+    (Assessment, Explanation) != Expected.
 
 %
 % Home B: the requirements stay open while the planned controls are not in the home
@@ -124,7 +156,8 @@ result(("FAIL wrong assessment in home B", Identifier, Assessment, Explanation))
     eucra_testHomeB(Home),
     eucra_testRequirementInHome(Home, Identifier, Requirement),
     eucra_testAssessment(Requirement, Assessment, Explanation),
-    (Assessment, Explanation) != ("open", "The requirement is in scope but a planned control is not in this home").
+    eucra_testExpectedAssessment("B", Identifier, Expected),
+    (Assessment, Explanation) != Expected.
 
 % Guards against tests that pass because they match nothing
 
@@ -138,7 +171,7 @@ result(("FAIL test home not found", Home)) :-
 result(("FAIL wrong number of CRA requirements in a test home", Home, N)) :-
     eucra_testHome(Home),
     N = #count { Identifier : eucra_testRequirementInHome(Home, Identifier, _), eucra_expectRequirement(Identifier) },
-    N != 9.
+    N != 10.
 
 result(("FAIL requirement without an assessment", Identifier)) :-
     eucra_testRequirementInHome(_, Identifier, Requirement),
@@ -217,3 +250,92 @@ result(("FAIL library required in home C", Home)) :-
     eucra_testHomeC(Home),
     eucra_testLibrary(Library),
     ismsa_libraryRequired(Home, Library).
+
+%
+% The product portfolio
+%
+
+eucra_testPortfolioTemplate("eucra/templates/craProductPortfolio").
+eucra_testPortfolioTemplate("eucra/templates/craPortfolioControl").
+
+result(("FAIL portfolio part not installed", Home, Template)) :-
+    eucra_testHome(Home),
+    eucra_testPortfolioTemplate(Template),
+    not ismsa_libraryPartInstalled(Home, Template).
+
+result(("FAIL portfolio part in the wrong place", Home, Template, Target)) :-
+    eucra_testHomeA(Home),
+    ismsa_libraryPart(Home, _, Template, _, Target),
+    eucra_testPortfolioTemplate(Template),
+    eucra_testPartTarget(Template, Expected),
+    not field(Target, "base/fieldTypes/identifier", Expected).
+
+eucra_testPartTarget("eucra/templates/craProductPortfolio", "ismsa_home").
+eucra_testPartTarget("eucra/templates/craPortfolioControl", "ismsa_register_central-controls").
+
+eucra_testPortfolio(Home, Register) :-
+    eucra_testHome(Home),
+    field(Register, "base/fieldTypes/identifier", "eucra_register_cra-portfolio"),
+    ismsa_closestHome(Register, Home).
+
+eucra_testPortfolioControl(Home, Control) :-
+    eucra_testHome(Home),
+    field(Control, "base/fieldTypes/identifier", "eucra_control_analyse-product-portfolio"),
+    ismsa_closestHome(Control, Home).
+
+result(("FAIL portfolio register not found", Home)) :-
+    eucra_testHome(Home),
+    not eucra_testPortfolio(Home, _).
+
+result(("FAIL portfolio control not found", Home)) :-
+    eucra_testHome(Home),
+    not eucra_testPortfolioControl(Home, _).
+
+% The items of the register
+
+eucra_testExpectedItems(eucra_34n4guw9, 2).
+eucra_testExpectedItems(eucra_2lffm5ie, 1).
+
+result(("FAIL wrong number of items in the portfolio register", Home, N)) :-
+    eucra_testPortfolio(Home, Register),
+    eucra_testExpectedItems(Home, Expected),
+    N = #count { Item : secdeva_registerMember(Item, Register) },
+    N != Expected.
+
+% The register is the evidence of the control in the same home
+
+result(("FAIL portfolio register is not the evidence of the control", Home)) :-
+    eucra_testPortfolio(Home, Register),
+    eucra_testPortfolioControl(Home, Control),
+    not link(Register, Control, "ismsa/linkTypes/evidences").
+
+result(("FAIL evidence link across homes", Register, Control)) :-
+    eucra_testPortfolio(Home1, Register),
+    eucra_testPortfolioControl(Home2, Control),
+    Home1 != Home2,
+    link(Register, Control, "ismsa/linkTypes/evidences").
+
+% The assessments of the register and the control
+
+eucra_testExpectedPortfolio(eucra_34n4guw9, "ok", "ok", "The control is in scope and there is valid evidence").
+eucra_testExpectedPortfolio(eucra_2lffm5ie, "notOk", "notOk", "The control is in scope but the linked evidence is not ready").
+
+result(("FAIL wrong assessment of the portfolio register", Home, Assessment)) :-
+    eucra_testPortfolio(Home, Register),
+    eucra_testExpectedPortfolio(Home, Expected, _, _),
+    field(Register, "base/fieldTypes/assessment", Assessment),
+    Assessment != Expected.
+
+result(("FAIL portfolio register without an assessment", Home)) :-
+    eucra_testPortfolio(Home, Register),
+    not field(Register, "base/fieldTypes/assessment", _).
+
+result(("FAIL wrong assessment of the portfolio control", Home, Assessment, Explanation)) :-
+    eucra_testPortfolioControl(Home, Control),
+    eucra_testExpectedPortfolio(Home, _, ExpectedAssessment, ExpectedExplanation),
+    eucra_testAssessment(Control, Assessment, Explanation),
+    (Assessment, Explanation) != (ExpectedAssessment, ExpectedExplanation).
+
+result(("FAIL portfolio control without an assessment", Home)) :-
+    eucra_testPortfolioControl(Home, Control),
+    not eucra_testAssessment(Control, _, _).

@@ -37,6 +37,6 @@
             "toState": "Archived"
         }
     ],
-    "displayName": "Version",
-    "description": "Draft → Released → Archived lifecycle for release versions"
+    "displayName": "Version (deprecated)",
+    "description": "Draft → Released → Archived lifecycle for release versions. Replaced by secdeva/workflows/release and included for backward compatibility"
 }

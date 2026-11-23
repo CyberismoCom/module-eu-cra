@@ -1,0 +1,13 @@
+% The state of the library choice of the home: open until every question is answered and every
+% required library is added. The rules are in ismsa/calculations/libraryChoice.
+
+result(result).
+
+resultField(result, "complete", "yes", "shortText") :-
+    ismsa_libraryChoiceComplete({{cardKey}}).
+
+resultField(result, "requiredCount", N, "integer") :-
+    N = #count { Library : ismsa_libraryRequired({{cardKey}}, Library) }.
+
+resultField(result, "noneRequired", "yes", "shortText") :-
+    not ismsa_libraryRequired({{cardKey}}, _).

@@ -1,0 +1,147 @@
+% Run with: cyberismo calc run tests/cra-organisation-requirements.lp
+% The test passes when "results" is empty and "error" is null. Each result is one failure.
+%
+% The fixtures are in cardRoot, under "Test content". Both test homes were created on
+% 2026-11-23 from ismsa/templates/moduleHome2 of ismsa 1.10.0 (PR #45 at dbd8a10):
+%
+% - Test home A (eucra_34n4guw9) has the library "Security response and compliance basics" and
+%   the CRA requirements of the organisation. No evidence is created, so the central controls
+%   are not OK.
+% - Test home B (eucra_2lffm5ie) has only the CRA requirements of the organisation.
+
+eucra_testHomeA(eucra_34n4guw9).
+eucra_testHomeB(eucra_2lffm5ie).
+
+eucra_testTemplate("eucra/templates/craOrganisationRequirements").
+
+% The requirements of the template, with their planned controls
+
+eucra_expectRequirement("eucra_organisation_art-14-1").
+eucra_expectRequirement("eucra_organisation_art-14-3").
+eucra_expectRequirement("eucra_organisation_art-14-8").
+eucra_expectRequirement("eucra_organisation_art-13-6").
+eucra_expectRequirement("eucra_organisation_annex-I-2-5").
+eucra_expectRequirement("eucra_organisation_annex-I-2-6").
+eucra_expectRequirement("eucra_organisation_art-13-17").
+eucra_expectRequirement("eucra_organisation_art-13-13").
+eucra_expectRequirement("eucra_organisation_art-13-22").
+
+eucra_testRequirementInHome(Home, Identifier, Requirement) :-
+    base_projectCardType(Requirement, "ismsa/cardTypes/assessedComplianceRequirement"),
+    field(Requirement, "base/fieldTypes/identifier", Identifier),
+    ismsa_closestHome(Requirement, Home).
+
+eucra_testAssessment(Requirement, Assessment, Explanation) :-
+    field(Requirement, "base/fieldTypes/assessment", Assessment),
+    field(Requirement, "base/fieldTypes/assessmentExplanation", Explanation).
+
+%
+% General checks of the facts
+%
+
+result(("FAIL CRA guidance is off with eucra installed")) :-
+    not ismsa_craGuidance.
+
+result(("FAIL requirement without a planned control", Identifier)) :-
+    eucra_expectRequirement(Identifier),
+    not ismsa_plannedImplementation(Identifier, _).
+
+result(("FAIL planned implementation of an unknown requirement", Identifier)) :-
+    ismsa_plannedImplementation(Identifier, _),
+    % Strings compare in character order, so this range holds the identifiers that start with
+    % "eucra_" ("`" is the character after "_").
+    Identifier >= "eucra_", Identifier < "eucra`",
+    not eucra_expectRequirement(Identifier).
+
+result(("FAIL planned control is not a control of an ismsa library", Control)) :-
+    ismsa_plannedImplementation(Identifier, Control),
+    eucra_expectRequirement(Identifier),
+    not ismsa_libraryControl(Control, _, _).
+
+result(("FAIL requirement missing from a home with the CRA requirements", Home, Identifier)) :-
+    eucra_expectRequirement(Identifier),
+    ismsa_libraryPartInstalled(Home, Template),
+    eucra_testTemplate(Template),
+    not eucra_testRequirementInHome(Home, Identifier, _).
+
+%
+% Installation
+%
+
+result(("FAIL CRA requirements not offered in a new home", Home)) :-
+    eucra_testHomeB(Home),
+    eucra_testTemplate(Template),
+    not ismsa_libraryPart(Home, "the CRA programme library", Template, _, _).
+
+result(("FAIL CRA requirements not installed", Home)) :-
+    eucra_testHomeA(Home),
+    eucra_testTemplate(Template),
+    not ismsa_libraryPartInstalled(Home, Template).
+
+result(("FAIL CRA requirements not installed", Home)) :-
+    eucra_testHomeB(Home),
+    eucra_testTemplate(Template),
+    not ismsa_libraryPartInstalled(Home, Template).
+
+result(("FAIL CRA requirements button target is not the compliance register", Home, Target)) :-
+    eucra_testHomeA(Home),
+    eucra_testTemplate(Template),
+    ismsa_libraryPart(Home, _, Template, _, Target),
+    not field(Target, "base/fieldTypes/identifier", "ismsa_register_compliance").
+
+%
+% Home A: every planned control is in the home and linked to its requirement
+%
+
+result(("FAIL planned control not linked", Identifier, ControlIdentifier)) :-
+    eucra_testHomeA(Home),
+    eucra_testRequirementInHome(Home, Identifier, Requirement),
+    ismsa_plannedImplementation(Identifier, ControlIdentifier),
+    not eucra_testLinkedControl(Requirement, ControlIdentifier).
+
+eucra_testLinkedControl(Requirement, ControlIdentifier) :-
+    link(Control, Requirement, "ismsa/linkTypes/implements"),
+    field(Control, "base/fieldTypes/identifier", ControlIdentifier).
+
+result(("FAIL wrong assessment in home A", Identifier, Assessment, Explanation)) :-
+    eucra_testHomeA(Home),
+    eucra_testRequirementInHome(Home, Identifier, Requirement),
+    eucra_testAssessment(Requirement, Assessment, Explanation),
+    (Assessment, Explanation) != ("notOk", "The requirement is in scope but the linked implementation is not acceptable").
+
+%
+% Home B: the requirements stay open while the planned controls are not in the home
+%
+
+result(("FAIL wrong assessment in home B", Identifier, Assessment, Explanation)) :-
+    eucra_testHomeB(Home),
+    eucra_testRequirementInHome(Home, Identifier, Requirement),
+    eucra_testAssessment(Requirement, Assessment, Explanation),
+    (Assessment, Explanation) != ("open", "The requirement is in scope but a planned control is not in this home").
+
+% Guards against tests that pass because they match nothing
+
+eucra_testHome(Home) :- eucra_testHomeA(Home).
+eucra_testHome(Home) :- eucra_testHomeB(Home).
+
+result(("FAIL test home not found", Home)) :-
+    eucra_testHome(Home),
+    not base_projectCardType(Home, "ismsa/cardTypes/moduleHome").
+
+result(("FAIL wrong number of CRA requirements in a test home", Home, N)) :-
+    eucra_testHome(Home),
+    N = #count { Identifier : eucra_testRequirementInHome(Home, Identifier, _), eucra_expectRequirement(Identifier) },
+    N != 9.
+
+result(("FAIL requirement without an assessment", Identifier)) :-
+    eucra_testRequirementInHome(_, Identifier, Requirement),
+    eucra_expectRequirement(Identifier),
+    not eucra_testAssessment(Requirement, _, _).
+
+% The register of the CRA requirements shows the compliance score.
+
+result(("FAIL register without the compliance score", Home)) :-
+    eucra_testHomeA(Home),
+    field(Register, "base/fieldTypes/identifier", "eucra_register_cra-organisation"),
+    ismsa_closestHome(Register, Home),
+    not field(Register, "ismsa/fieldTypes/progress", "compliance-score").

@@ -1,0 +1,14 @@
+{
+    "rank": "0|b",
+    "workflowState": "Draft",
+    "createdAt": "2026-11-23T15:59:59.319Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/register",
+    "title": "CRA requirements of the organisation",
+    "templateCardKey": "eucra_tjugia11",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/adoptionStep": "step2",
+    "ismsa/fieldTypes/progress": "compliance-score",
+    "base/fieldTypes/identifier": "eucra_register_cra-organisation",
+    "lastUpdated": "2026-11-23T15:59:59.322Z"
+}

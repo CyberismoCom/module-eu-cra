@@ -1,0 +1,14 @@
+{
+    "rank": "0|i",
+    "workflowState": "In scope",
+    "createdAt": "2026-11-23T15:59:59.320Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "title": "Article 13(13): Keep the technical documentation for the authorities",
+    "templateCardKey": "eucra_zq106vif",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "eucra_organisation_art-13-13",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/adoptionStep": "step2",
+    "lastUpdated": "2026-11-23T15:59:59.329Z"
+}

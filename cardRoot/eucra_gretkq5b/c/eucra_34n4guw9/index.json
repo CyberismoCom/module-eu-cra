@@ -1,0 +1,13 @@
+{
+    "rank": "0|b",
+    "workflowState": "Draft",
+    "createdAt": "2026-11-23T15:59:49.122Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/moduleHome",
+    "title": "CRA test home A: basics library and CRA requirements",
+    "templateCardKey": "ismsa_xtkwa8qe",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/adoptionStep": "step1",
+    "base/fieldTypes/identifier": "ismsa_home",
+    "lastUpdated": "2026-11-23T15:59:49.125Z"
+}

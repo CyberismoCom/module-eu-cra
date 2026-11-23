@@ -1,0 +1,46 @@
+{{#each results}}
+This register holds the product portfolio of the organisation: the products, the product families, and the groups of products. For each item, it shows whether the EU Cyber Resilience Act (CRA) applies, in which supply chain role, and in which product category. It is the evidence of the control "Analyse the product portfolio for the CRA".
+
+For each item, record the delivery model and answer the questions about the CRA scope. The supply chain role and the scope are calculated. When the CRA applies, choose the product category. When it does not apply, write the justification in the item. Edit the values in the table or in the item.
+
+{{#createCards}}
+  "template": "secdeva/templates/portfolioItem",
+  "buttonLabel": "Add a product",
+  "cardKey": "{{this.registerKey}}"
+{{/createCards}}
+
+* Items in the register: *{{this.items}}*
+* In the CRA scope: *{{this.inScope}}*
+* Out of the CRA scope: *{{this.outOfScope}}*
+* To analyse: *{{this.toAnalyse}}*
+
+{{#if this.rows}}
+[cols="3,2,2,1,1,1,2,2,2"]
+|===
+| Product | Delivery model | Supply chain role | Digital elements | Excluded | EU market | CRA scope | Product category | Development project
+
+{{#each this.rows}}
+| xref:{{this.key}}.adoc[{{this.title}}]
+| {{#field}}"field": "secdeva/fieldTypes/deliveryModel", "cardKey": "{{this.key}}", "display": "inline"{{/field}}
+| {{#field}}"field": "secdeva/fieldTypes/supplyChainRole", "cardKey": "{{this.key}}", "display": "inline"{{/field}}
+| {{#field}}"field": "secdeva/fieldTypes/craProductWithDigitalElements", "cardKey": "{{this.key}}", "display": "inline"{{/field}}
+| {{#field}}"field": "secdeva/fieldTypes/craExclusion", "cardKey": "{{this.key}}", "display": "inline"{{/field}}
+| {{#field}}"field": "secdeva/fieldTypes/craEuMarket", "cardKey": "{{this.key}}", "display": "inline"{{/field}}
+| {{#field}}"field": "secdeva/fieldTypes/craScope", "cardKey": "{{this.key}}", "display": "inline"{{/field}}
+| {{#field}}"field": "secdeva/fieldTypes/craProductCategory", "cardKey": "{{this.key}}", "display": "inline"{{/field}}
+a| {{#if this.projectKey}}xref:{{this.projectKey}}.adoc[{{this.projectTitle}}]{{else}}{{#if this.createProject}}
+{{#createCards}}
+  "template": "secdeva/templates/project2",
+  "buttonLabel": "Create a development project",
+  "cardKey": "root",
+  "link": {
+    "linkType": "secdeva/linkTypes/developedIn",
+    "direction": "outbound",
+    "cardKey": "{{this.key}}"
+  }
+{{/createCards}}
+{{/if}}{{/if}}
+{{/each}}
+|===
+{{/if}}
+{{/each}}

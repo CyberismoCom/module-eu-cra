@@ -1,0 +1,58 @@
+% The portfolio items in this register, with the counts for the summary
+
+result(result).
+
+eucra_cppItem(Item) :-
+    secdeva_portfolioItem(Item),
+    ancestor(Item, {{cardKey}}).
+
+eucra_cppScope(Item, Scope) :-
+    eucra_cppItem(Item),
+    field(Item, "secdeva/fieldTypes/craScope", Scope).
+
+resultField(result, "registerKey", "{{cardKey}}", "shortText").
+
+resultField(result, "items", N, "integer") :-
+    N = #count { Item : eucra_cppItem(Item) }.
+
+resultField(result, "toAnalyse", N, "integer") :-
+    N = #count { Item : eucra_cppScope(Item, "toAnalyse") }.
+
+resultField(result, "inScope", N, "integer") :-
+    N = #count { Item : eucra_cppScope(Item, "inScope") }.
+
+resultField(result, "outOfScope", N, "integer") :-
+    N = #count { Item : eucra_cppScope(Item, "outOfScope") }.
+
+childResultCollection(result, "rows").
+
+childResult(result, Item, "rows") :-
+    eucra_cppItem(Item).
+
+resultField(Item, "title", Title, "shortText") :-
+    eucra_cppItem(Item),
+    field(Item, "title", Title).
+
+resultField(Item, "rank", Rank, "shortText") :-
+    eucra_cppItem(Item),
+    field(Item, "rank", Rank).
+
+order(2, "rows", 1, "rank", "ASC").
+
+% The development project, or a button to create one for an item in scope
+
+resultField(Item, "projectKey", Project, "shortText") :-
+    eucra_cppItem(Item),
+    link(Item, Project, "secdeva/linkTypes/developedIn").
+
+resultField(Item, "projectTitle", Title, "shortText") :-
+    eucra_cppItem(Item),
+    link(Item, Project, "secdeva/linkTypes/developedIn"),
+    field(Project, "title", Title).
+
+eucra_cppHasProject(Item) :-
+    link(Item, _, "secdeva/linkTypes/developedIn").
+
+resultField(Item, "createProject", "yes", "shortText") :-
+    eucra_cppScope(Item, "inScope"),
+    not eucra_cppHasProject(Item).

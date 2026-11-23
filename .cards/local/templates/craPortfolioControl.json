@@ -1,0 +1,6 @@
+{
+    "name": "eucra/templates/craPortfolioControl",
+    "displayName": "CRA portfolio control",
+    "description": "A library part of the ISMS home: the central control \"Analyse the product portfolio for the CRA\". Add it with the buttons in the section \"Libraries\" of the home card",
+    "category": "ISMS home libraries"
+}

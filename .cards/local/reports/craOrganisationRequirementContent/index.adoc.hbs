@@ -1,6 +1,6 @@
 {{#each results}}
 {{#if (eq ../requirement "register")}}
-This register holds the obligations of the EU Cyber Resilience Act (Regulation (EU) 2024/2847) that a manufacturer sets up once for the organisation, and not for each product. They are the reporting of actively exploited vulnerabilities and severe incidents, the handling of vulnerability reports, the single point of contact, the records for the authorities, and the cooperation with the authorities. The reporting obligations of Article 14 apply from 11 September 2026. The other obligations of manufacturers apply from 11 December 2027.
+This register holds the obligations of the EU Cyber Resilience Act (Regulation (EU) 2024/2847) that a manufacturer sets up once for the organisation, and not for each product. They are the reporting of actively exploited vulnerabilities and severe incidents, the handling of vulnerability reports, the single point of contact, the records for the authorities, and the cooperation with the authorities. The register also holds the analysis of the product portfolio, which is the basis for the obligations for each product. The reporting obligations of Article 14 apply from 11 September 2026. The other obligations of manufacturers apply from 11 December 2027.
 
 The obligations for each product are not in this register. Add them to the development project of the product with the templates of the EU CRA module.
 
@@ -139,6 +139,21 @@ This is a summary. See the regulation for the exact text.
 == Requirement
 
 On a reasoned request of a market surveillance authority, the manufacturer gives the authority the information and documentation that show the conformity of the product. It gives them in a language that the authority can easily understand. The manufacturer also cooperates with the authority on the measures that remove the cybersecurity risks of the product.
+
+This is a summary. See the regulation for the exact text.
+
+== Implementation
+
+{{#report}}
+  "name": "ismsa/reports/plannedImplementation"
+{{/report}}
+{{/if}}
+{{#if (eq ../requirement "portfolio")}}
+== Requirement
+
+The CRA applies to products with digital elements that are made available on the EU market, unless Article 2 excludes them. The obligations depend on the role of the organisation in the supply chain: manufacturer (Article 13), importer (Article 19), or distributor (Article 20). The conformity assessment depends on the product category. Annex III lists the important products (Article 7), and Annex IV lists the critical products (Article 8).
+
+So the organisation must know which of its products the CRA applies to, in which role, and in which category. The CRA does not state this as an obligation of its own. It is the basis for all the obligations for each product.
 
 This is a summary. See the regulation for the exact text.
 

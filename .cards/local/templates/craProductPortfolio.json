@@ -1,0 +1,6 @@
+{
+    "name": "eucra/templates/craProductPortfolio",
+    "displayName": "CRA product portfolio",
+    "description": "A library part of the ISMS home: the register of the product portfolio, with the CRA scope of each product. Add it with the buttons in the section \"Libraries\" of the home card",
+    "category": "ISMS home libraries"
+}

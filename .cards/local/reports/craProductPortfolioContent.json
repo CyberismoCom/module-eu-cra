@@ -1,0 +1,6 @@
+{
+    "name": "eucra/reports/craProductPortfolioContent",
+    "displayName": "CRA product portfolio content",
+    "description": "The content of the register \"CRA product portfolio\": a summary, the button to add a product, and the table of the portfolio items",
+    "category": "ISMS home libraries"
+}

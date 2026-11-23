@@ -1,0 +1,12 @@
+{
+    "title": "Articles 2, 7, and 8: Know the CRA scope, role, and category of each product",
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|k",
+    "lastUpdated": "2026-11-23T19:20:53.059Z",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "eucra_organisation_portfolio",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/adoptionStep": "step2"
+}

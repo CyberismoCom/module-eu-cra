@@ -1,0 +1,21 @@
+% The home card has two views (E10-D14): the set-up view while the home has no content, and then
+% the dashboard view. A home with the dashboard does not go back to the set-up. Its open set-up
+% steps show as a notice above the dashboard. ismsa_homeDashboardView/1 and ismsa_homeSetUpNotice/1
+% are in ismsa/calculations/homeSteps.
+
+result(result).
+
+resultField(result, "dashboard", "yes", "shortText") :-
+    ismsa_homeDashboardView({{cardKey}}).
+
+resultField(result, "notice", "yes", "shortText") :-
+    ismsa_homeSetUpNotice({{cardKey}}).
+
+% The dashboard shows the scope description and the owner when the home has them. An empty one is
+% an open set-up step, and the notice has its field.
+
+resultField(result, "scopeDescription", "yes", "shortText") :-
+    field({{cardKey}}, "ismsa/fieldTypes/homeScopeDescription", _).
+
+resultField(result, "owner", "yes", "shortText") :-
+    field({{cardKey}}, "base/fieldTypes/owner", _).

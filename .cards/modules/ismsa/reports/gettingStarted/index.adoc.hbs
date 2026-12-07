@@ -5,7 +5,7 @@ These are the steps to set up the home. After the first steps, each step is done
 *Set up the home*
 
 {{#each this.home}}
-* {{this.checkbox}} {{{this.step}}}
+* {{this.checkbox}} {{this.step}}
 {{/each}}
 
 {{#if this.anyStep}}
@@ -42,10 +42,26 @@ These are the steps to set up the home. After the first steps, each step is done
 {{/each}}
 
 {{/if}}
+{{#if this.showSuppliers}}
+*Manage the suppliers*
+
+{{#each this.suppliers}}
+* {{this.checkbox}} {{this.step}}: xref:{{this.controlKey}}.adoc[{{this.controlTitle}}] ({{this.status}})
+{{/each}}
+
+{{/if}}
 {{#if this.showOperations}}
 *Run security operations and plan business continuity*
 
 {{#each this.operations}}
+* {{this.checkbox}} {{this.step}}: xref:{{this.controlKey}}.adoc[{{this.controlTitle}}] ({{this.status}})
+{{/each}}
+
+{{/if}}
+{{#if this.showAi}}
+*Use AI safely*
+
+{{#each this.ai}}
 * {{this.checkbox}} {{this.step}}: xref:{{this.controlKey}}.adoc[{{this.controlTitle}}] ({{this.status}})
 {{/each}}
 
@@ -58,7 +74,7 @@ These are the steps to set up the home. After the first steps, each step is done
 {{/each}}
 
 {{/if}}
-Then add the compliance requirements that apply to the organisation in the compliance register.
+Then check the compliance register, and add the requirements that apply to the organisation and are not there yet.
 {{else}}
 The steps of the libraries are shown here after you add them.
 {{/if}}

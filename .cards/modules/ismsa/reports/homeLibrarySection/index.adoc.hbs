@@ -1,78 +1,117 @@
 {{#each results}}
 {{#if this.complete}}
 {{#if this.noneRequired}}
-.Libraries: the answers require no libraries
+.Libraries: you chose no libraries
 {{else}}
-.Libraries: all {{this.requiredCount}} required libraries added
+{{#if this.oneRequired}}
+.Libraries: the library that you chose is added
+{{else}}
+{{#if this.twoRequired}}
+.Libraries: both libraries that you chose are added
+{{else}}
+.Libraries: all {{this.requiredCount}} libraries that you chose are added
 {{/if}}
+{{/if}}
+{{/if}}
+[%collapsible]
+{{else}}
+{{#if this.collapsed}}
+.Libraries: the questions, and the libraries that you chose
 [%collapsible]
 {{else}}
 .Choose the libraries of the home
 [%collapsible%open]
 {{/if}}
+{{/if}}
 ====
-Libraries add the controls, registers, and processes to the home. Answer the questions, and the home shows the libraries that it needs. A "yes" adds, and a "no" removes. Click an answer to change it.
+A library adds controls, registers, and requirements to the home. The diagram shows the libraries and their state in this home. To change the libraries, click an answer below the diagram.
 
-*What must you comply with?*
+[mermaid]
+----
+%%{init: { "flowchart": { "wrappingWidth": 150 } } }%%
+flowchart TB
+    subgraph frameworks["What must you comply with?"]
+        direction LR
+{{#if this.craBox}}
+        cra["`**EU Cyber Resilience Act**
+        No CRA library in this project`"]:::{{this.stateCra}}
+{{/if}}
+{{#each this.craLibraries}}
+        cra{{@index}}["`**{{this.title}}**
+        The CRA requirements of the organisation as a checklist`"]:::{{this.state}}
+{{/each}}
+        nis2["`**NIS2 basics**
+        The NIS2 requirements as a checklist`"]:::{{this.stateNis2}}
+{{#each this.nis2Libraries}}
+        nis2Other{{@index}}["`**{{this.title}}**`"]:::{{this.state}}
+{{/each}}
+        aiUse["`**AI use basics**
+        AI policy, AI tools, and the EU AI Act`"]:::{{this.stateAiUse}}
+    end
+    subgraph work["What do you want this home to do?"]
+        direction LR
+        centralWork["`**Security response and compliance basics**
+        Roles, vulnerability reports, and notifications`"]:::{{this.stateCentralWork}}
+        fullIsms["`**Information security management basics**
+        Policy, training, targets, and reviews`"]:::{{this.stateFullIsms}}
+        assetRisks["`**Asset and risk management**
+        Asset register and risk register`"]:::{{this.stateAssetRisks}}
+        ownServices["`**Security operations basics**
+        Access, backups, and monitoring`"]:::{{this.stateOwnServices}}
+    end
+{{#each this.craLibraries}}
+    cra{{@index}} --> centralWork
+{{/each}}
+{{#if this.craBox}}
+    cra --> centralWork
+{{/if}}
+    nis2 --> centralWork
+    nis2 --> fullIsms
+    nis2 --> assetRisks
+    nis2 --> ownServices
+    aiUse --> assetRisks
+    classDef added fill:#2e7d32,stroke:#2e7d32,color:#ffffff,hyphens:none
+    classDef chosen fill:#fff3e0,stroke:#ef6c00,stroke-width:3px,color:#000000,hyphens:none
+    classDef notChosen fill:#6e6e6e,stroke:#9e9e9e,stroke-dasharray:4 3,color:#ffffff,hyphens:none
+    classDef applies fill:#eceff1,stroke:#455a64,stroke-width:2px,color:#000000,hyphens:none
+    style frameworks fill:transparent,stroke:#808080
+    style work fill:transparent,stroke:#808080
+----
 
-[cols="5,2,6"]
+Green: in the home. Orange: chosen, and not added in full. Grey: not chosen. An arrow goes from a framework to the work that it recommends. AI use basics always comes with asset and risk management.{{#if this.craBox}} No module of this project has a library for the CRA. The box of the CRA has a solid outline when the CRA applies.{{/if}}
+
+[cols="6,3"]
 |===
-| Question | Answer | A "yes" adds
+| Question | Answer
 
 | Must the products in the scope of this home meet the EU Cyber Resilience Act (CRA)?
 | {{#field}}"field": "ismsa/fieldTypes/homeCra", "display": "inline", "showLabel": false{{/field}}
-| {{#if this.craLibraries}}{{#each this.craLibraries}}{{this.title}}{{#unless @last}}, {{/unless}}{{/each}}: a checklist of the CRA requirements of the organisation, linked to the controls of the home.{{else}}No library without the EU CRA module.{{/if}} It recommends the central security work, which covers the CRA duties of the organisation. The duties for each product are in the development projects of the secure development and EU CRA modules.
 
-| Does NIS2 apply to the organisation?
+| Does NIS2 apply to the organisation, or do you want to follow NIS2 for another reason, for example because customers require it?
 | {{#field}}"field": "ismsa/fieldTypes/homeNis2", "display": "inline", "showLabel": false{{/field}}
-| NIS2 basics: a checklist of the NIS2 requirements, linked to the controls of the home.{{#each this.nis2Libraries}} It also adds {{this.title}}.{{/each}} It recommends the four kinds of work below. Check the national law for other duties.
-|===
 
-*What do you do in this home?*
+| Do the people in the scope of this home use AI tools or AI features in their work (EU AI Act)?
+| {{#field}}"field": "ismsa/fieldTypes/homeAiUse", "display": "inline", "showLabel": false{{/field}}
 
-[cols="5,2,4,4"]
-|===
-| Question | Answer | A "yes" adds | Recommendation
-
-| Do you want to do the central security work in this home, for example the security roles, the vulnerability reports, and the incident notifications?
-| {{#field}}"field": "ismsa/fieldTypes/homeCentralWork", "display": "inline", "showLabel": false{{/field}}
-| Security response and compliance basics
-| {{#if this.recCentralWork}}Yes, because {{#each this.recCentralWork}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}.{{#if this.againstCentralWork}} If another ISMS does this work, check that it covers these duties.{{/if}}{{else}}-{{/if}}
+| Do you want to do the central security work in this home, for example security roles, vulnerability reports, and incident notifications?
+| {{#field}}"field": "ismsa/fieldTypes/homeCentralWork", "display": "inline", "showLabel": false{{/field}}{{#if this.defaultCentralWork}} (recommended){{/if}}{{#if this.againstCentralWork}} +
+Recommended: yes, because {{#each this.recCentralWork}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}. If another ISMS does this work, check that it covers these duties.{{/if}}
 
 | Do you want an information security management system (ISMS) in this home, as a foundation for ISO/IEC 27001?
-| {{#field}}"field": "ismsa/fieldTypes/homeFullIsms", "display": "inline", "showLabel": false{{/field}}
-| Information security management basics, and asset and risk management. For certification, also add the ISO/IEC 27001 extension.
-| {{#if this.recFullIsms}}Yes, because {{#each this.recFullIsms}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}.{{#if this.againstFullIsms}} The NIS2 requirements show what is missing.{{/if}}{{else}}-{{/if}}
+| {{#field}}"field": "ismsa/fieldTypes/homeFullIsms", "display": "inline", "showLabel": false{{/field}}{{#if this.defaultFullIsms}} (recommended){{/if}}{{#if this.againstFullIsms}} +
+Recommended: yes, because {{#each this.recFullIsms}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}. The NIS2 requirements show what is missing.{{/if}}
 
 | Do you want to manage the risks of your assets in this home?
-| {{#field}}"field": "ismsa/fieldTypes/homeAssetRisks", "display": "inline", "showLabel": false{{/field}}
-| Asset and risk management
-| {{#if this.recAssetRisks}}Yes, because {{#each this.recAssetRisks}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}.{{#if this.againstAssetRisks}} The NIS2 requirements show what is missing.{{/if}}{{else}}-{{/if}}
+| {{#if this.assetRisksIncluded}}Yes, included in {{this.assetRisksIncluded}}{{else}}{{#field}}"field": "ismsa/fieldTypes/homeAssetRisks", "display": "inline", "showLabel": false{{/field}}{{#if this.defaultAssetRisks}} (recommended){{/if}}{{#if this.againstAssetRisks}} +
+Recommended: yes, because {{#each this.recAssetRisks}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}. The NIS2 requirements show what is missing.{{/if}}{{/if}}
 
 | Do you want to manage the security of your own IT or cloud services in this home?
-| {{#field}}"field": "ismsa/fieldTypes/homeOwnServices", "display": "inline", "showLabel": false{{/field}}
-| Security operations basics
-| {{#if this.recOwnServices}}Yes, because {{#each this.recOwnServices}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}.{{#if this.againstOwnServices}} The NIS2 requirements show what is missing.{{/if}}{{else}}-{{/if}}
+| {{#field}}"field": "ismsa/fieldTypes/homeOwnServices", "display": "inline", "showLabel": false{{/field}}{{#if this.defaultOwnServices}} (recommended){{/if}}{{#if this.againstOwnServices}} +
+Recommended: yes, because {{#each this.recOwnServices}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}. The NIS2 requirements show what is missing.{{/if}}
 |===
 
 {{#report}}
   "name": "ismsa/reports/installLibraries"
 {{/report}}
-
-*What each library covers*
-
-The libraries set up the work at a basic and proportionate level. "Basic" means that the minimum measures and their evidence are in place. It does not mean ready for certification, and it is not legal advice.
-
-[cols="3,6,6"]
-|===
-| Library | Covers | Does not cover
-
-{{#each this.coverage}}
-| {{this.title}}
-| {{this.covers}}
-| {{this.notCovered}}
-
-{{/each}}
-|===
 ====
 {{/each}}

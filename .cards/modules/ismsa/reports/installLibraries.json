@@ -1,6 +1,6 @@
 {
     "name": "ismsa/reports/installLibraries",
     "displayName": "Install libraries",
-    "description": "On the home card of an ISMS home, the buttons of all libraries that can be installed in the home, grouped by library. Each button creates its content in the right card of the home, for example the controls in the control register",
+    "description": "On the home card of an ISMS home, the libraries of the home, each with one button while it is not added in full. The button creates every missing part of the library, and of a library that it includes, in the right card of the home, for example the controls in the control register",
     "category": "Central controls"
 }

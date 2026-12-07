@@ -2,12 +2,12 @@
 
 [cols="4,2,6"]
 |===
-| Evidence | Assessment | Assessment Explanation
+| Evidence | Assessment | Assessment explanation
 
 {{#each results}}
 |xref:{{this.key}}.adoc[{{this.title}}]
 |{{this.[base/fieldTypes/assessment].displayValue}}
-|{{this.[base/fieldTypes/assessmentExplanation]}}
+|{{this.[base/fieldTypes/assessmentExplanation]}}{{#if this.superseded}}. A later review replaces this review, so it does not count.{{/if}}
 {{/each}}
 
 |===

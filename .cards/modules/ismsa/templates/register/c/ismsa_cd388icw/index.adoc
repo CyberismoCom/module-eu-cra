@@ -1,7 +1,7 @@
 == Register description
 
-#TODO add asset description and/or links#
+#TODO: Add asset description and/or links#
 
 == Related items
 
-#TODO add button for adding items and related report#
+#TODO: Add button for adding items and related report#

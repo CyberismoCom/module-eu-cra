@@ -14,4 +14,4 @@ Communication consists of the following steps
 * Intermediate reports upon request
 * Final report (or progress report) not later than one month after incident notification (handling of the incident)
 
-#TODO add link for reporting#
+#TODO: Add link for reporting#

@@ -31,4 +31,4 @@ Create a task for each larger change.
 * Check that each source has been followed since the last review.
 * Check that the compliance register, the internal controls, the process descriptions, and the templates have been updated, or that a task exists for each update.
 
-Set the date of the review in the *Last reviewed* field. Mark the review as *Passed* when the changes have been reviewed and the actions are recorded. Otherwise, mark it as *Failed*.
+Mark the review as *Passed* when the changes have been reviewed and the actions are recorded. Otherwise, mark it as *Failed*. Both transitions set the *Last reviewed* field to the current date.

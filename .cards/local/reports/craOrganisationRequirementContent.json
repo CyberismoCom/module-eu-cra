@@ -2,5 +2,5 @@
     "name": "eucra/reports/craOrganisationRequirementContent",
     "displayName": "Content of the CRA requirements of the organisation",
     "description": "The summary of each CRA requirement of the organisation and its planned implementation, and the content of their register. The parameter \"requirement\" selects the requirement",
-    "category": "CRA programme"
+    "category": "CRA basics"
 }

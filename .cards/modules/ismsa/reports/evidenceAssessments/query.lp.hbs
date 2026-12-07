@@ -4,4 +4,9 @@ result(Card) :-
     card(Card),
     link(Card, {{cardKey}}, "ismsa/linkTypes/evidences").
 
+% The assessment of the card does not read a superseded review.
+resultField(Card, "superseded", "true", "shortText") :-
+    result(Card),
+    ismsa_supersededReview({{cardKey}}, Card).
+
 orderBy("createdAt", "DESC").

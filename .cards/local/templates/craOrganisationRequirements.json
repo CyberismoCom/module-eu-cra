@@ -1,6 +1,6 @@
 {
     "name": "eucra/templates/craOrganisationRequirements",
     "displayName": "CRA requirements of the organisation",
-    "description": "A part of the CRA programme library of the ISMS home: the obligations of the EU Cyber Resilience Act that a manufacturer sets up once for the organisation, as assessed compliance requirements mapped to the central controls of the home. Add it with the buttons in the section \"Libraries\" of the home card",
+    "description": "A part of the CRA basics library of the ISMS home: the obligations of the EU Cyber Resilience Act that a manufacturer sets up once for the organisation, as assessed compliance requirements mapped to the central controls of the home. Add it with the buttons in the section \"Libraries\" of the home card",
     "category": "ISMS home libraries"
 }

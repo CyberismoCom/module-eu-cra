@@ -1,0 +1,6 @@
+{
+    "name": "eucra/calculations/craBasicsLibrary",
+    "displayName": "CRA basics library",
+    "description": "Registers the CRA basics library in the ISMS home of ismsa and maps the CRA requirements of the organisation to the central controls of the home",
+    "calculation": "calculation.lp"
+}

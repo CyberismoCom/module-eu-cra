@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/calculations/homeRegisterOrder",
+    "displayName": "Order of the registers of the ISMS home",
+    "calculation": "calculation.lp",
+    "description": "The order of the registers of an ISMS home in the tree, and the rank changes that the buttons of the libraries make to reach it"
+}

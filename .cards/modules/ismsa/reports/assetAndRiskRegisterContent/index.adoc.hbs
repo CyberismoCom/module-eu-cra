@@ -1,23 +1,50 @@
 {{#each results}}
+{{#if (eq ../register "aiTools")}}
+This register holds the AI tools and services that the organisation uses, and the AI features in other services. The active AI assets in this register are the approved AI tools of the AI policy. A tool that is not here, or that is a draft, is not approved for work.
+
+Before a new AI tool is used for work, it is added here and assessed. A person who wants a new tool can add it as a draft. Set these fields of each AI asset, and justify them on the card:
+
+* the information allowed: the highest classification of information that people can give to the tool
+* the training data use: whether the supplier uses the data of the organisation to train AI models
+* the EU AI Act risk category: a prohibited use is not allowed, and a high-risk use needs the approval of the management
+* the human oversight: how people check the results before they use them
+* the data categories: if the tool gets personal data, the processing needs an entry in the record of processing activities, and possibly a data protection impact assessment.
+
+Then the AI responsible approves the tool, and the owner activates the card. When the tool is no longer used, deactivate the card.
+
+{{#createCards}}
+  "template": "ismsa/templates/aiAsset",
+  "buttonLabel": "Add or request an AI tool"
+{{/createCards}}
+
+Record the AI features of one service as one AI asset, for example one card for the AI features of the office suite. Make a separate card only when a feature gets other information or has another risk category. An AI asset needs a risk card only when its "Risk evaluation needed" is "Yes". A high-risk use always needs one.
+
+NOTE: If an AI feature is part of a service that is already in an asset register, add the AI asset here too, and link it to the service.
+
+The control "Manage the AI tools in use" is in the control register. The yearly review of the AI tools is in this register. The control shows the review, or the button that creates it.
+
+{{#report}}
+  "name": "base/reports/childrenTable"
+{{/report}}
+{{/if}}
 {{#if (eq ../register "assets")}}
 An asset is anything that has value to the organisation and needs protection. This register holds the assets of the organisation in four subregisters:
 
 * Primary assets: the business processes, functions, and services, and the information that they use.
-* Supporting assets: the hardware, devices, software, roles, locations, and the organisational infrastructure, such as policies, procedures, and supporting ICT services.
+* Supporting assets: the hardware, devices, software, roles, locations, and the organisational infrastructure, such as policies, procedures, and supporting ICT services. The AI tools are supporting assets too. The AI use basics library adds the register "AI tools" for them.
 * Suppliers: the external providers of products, processes, or services.
 * Development projects: the projects that develop custom software or hardware.
 
 The subregisters can have more subregisters, if needed.
 
 {{#report}}
-  "name": "ismsa/reports/subregisters"
+  "name": "ismsa/reports/subregisters",
+  "directOnly": true
 {{/report}}
 
 == Control and process
 
-The control "Manage the assets of the organisation" is in the control register. The asset management process is in the process register. Create the process with the button in the control.
-
-== Assets by owner
+The control "Manage the assets of the organisation" is in the control register. The asset management process is in the process register. The control shows the process, or the button that creates it.
 
 {{#report}}
   "name": "ismsa/reports/assetsByOwner"
@@ -88,7 +115,7 @@ Record the risks of the information systems here.
 {{#if (eq ../register "informationSystems")}}
 Information systems support the primary assets. In addition to the fields that all assets have, such as the owner and the criticality, define these properties for each information system:
 
-* the access control, for example the accounts, the access from public networks, and multi-factor authentication
+* the access control, for example accounts, access from public networks, and multi-factor authentication
 * the responsibility for security updates
 * the backups
 * the level of logging and monitoring.
@@ -122,14 +149,13 @@ The main purpose of asset management is to give the primary assets enough protec
 This register holds the information security risks of the organisation. Risk management finds the most important risks, so that the organisation can treat them first. Set the acceptable risk level of the organisation in the *Acceptable risk level* field.
 
 {{#report}}
-  "name": "ismsa/reports/subregisters"
+  "name": "ismsa/reports/subregisters",
+  "directOnly": true
 {{/report}}
 
 == Control and process
 
-The control "Manage information security risks" is in the control register. The risk management process is in the process register. Create the process with the button in the control.
-
-== Overview
+The control "Manage information security risks" is in the control register. The risk management process is in the process register. The control shows the process, or the button that creates it.
 
 {{#report}}
   "name": "ismsa/reports/riskOverview"

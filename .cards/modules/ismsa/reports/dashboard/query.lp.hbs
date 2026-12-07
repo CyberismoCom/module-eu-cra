@@ -16,6 +16,13 @@ result(Card) :-
 
 orderBy("rank", "ASC").
 
+% A register that has nothing to count has no progress value. The report then shows
+% "Not measured", not 0%.
+
+resultField(Card, "hasProgress", "yes", "shortText") :-
+    result(Card),
+    field(Card, "progress", _).
+
 % With the parameter onlyWithContent, a register is shown only when it has a card under it that
 % is not a register.
 

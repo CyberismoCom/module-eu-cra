@@ -24,5 +24,17 @@ childResult(Register, Control, "controls") :-
     ismsa_ccControl(Control),
     parent(Control, Register).
 
+% The table shows the register of each control only when the controls are in more than one
+% register.
+
+ismsa_ccRegister(Register) :-
+    ismsa_ccControl(Control),
+    parent(Control, Register).
+
+resultField(result, "severalRegisters", "yes", "shortText") :-
+    ismsa_ccRegister(Register1),
+    ismsa_ccRegister(Register2),
+    Register1 < Register2.
+
 order(2, "registers", 1, "rank", "ASC").
 order(3, "controls", 1, "rank", "ASC").

@@ -51,12 +51,21 @@ Record a security event that is not an incident as a near miss.
   "buttonLabel": "Add new near miss"
 {{/createCards}}
 {{/if}}
+{{#if (eq ../register "aiActRequirements")}}
+This register holds the obligations of the EU AI Act (Regulation (EU) 2024/1689) for an organisation that uses AI systems in its work: AI literacy (Article 4), the prohibited practices (Article 5), the transparency obligations (Article 50), and the obligations of deployers of high-risk AI systems (Article 26). These obligations apply to every organisation that uses AI, also without an ISMS or NIS2.
+
+Each requirement is assessed from the internal controls that implement it. The planned controls come from the AI use basics library, and they are linked to the requirements automatically. If the organisation develops AI systems or offers them to others, it is a provider, and the obligations of providers apply too. These are not in this register.
+
+{{#report}}
+  "name": "ismsa/reports/subregisters"
+{{/report}}
+{{/if}}
 {{#if (eq ../register "nis2Requirements")}}
 This register holds the requirements of NIS2 (Directive (EU) 2022/2555) for essential and important entities: the governance of Article 20, the cybersecurity risk-management measures of Article 21, and the reporting obligations of Article 23. Check the national law that implements NIS2, because it can add requirements.
 
-Each requirement is assessed from the internal controls that implement it. The planned controls are linked to the requirements automatically, when they are in this home. Most planned controls come from the libraries of the home: security response and compliance basics, information security management, asset and risk management, and security operations. Install these libraries in the home, or link your own internal controls to the requirements with the link type "implements".
+Each requirement is assessed from the internal controls that implement it. The planned controls are linked to the requirements automatically, when they are in this home. Most planned controls come from the libraries of the home: security response and compliance basics, information security management, asset and risk management, and security operations. Add these libraries to the home, or link your own internal controls to the requirements with the link type "implements".
 
-If NIS2 does not apply to the organisation, mark the requirements out of scope with a justification, or do not install this library.
+If the organisation does not follow NIS2, mark the requirements out of scope with a justification, or do not add this library.
 
 {{#report}}
   "name": "ismsa/reports/subregisters"

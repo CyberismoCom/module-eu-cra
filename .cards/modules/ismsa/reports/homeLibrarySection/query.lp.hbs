@@ -3,17 +3,28 @@
 
 result(result).
 
+{{#if collapsed}}
+resultField(result, "collapsed", "yes", "shortText").
+{{/if}}
+
 resultField(result, "complete", "yes", "shortText") :-
     ismsa_libraryChoiceComplete({{cardKey}}).
 
 resultField(result, "requiredCount", N, "integer") :-
     N = #count { Library : ismsa_libraryRequired({{cardKey}}, Library) }.
 
+resultField(result, "oneRequired", "yes", "shortText") :-
+    1 = #count { Library : ismsa_libraryRequired({{cardKey}}, Library) }.
+
+resultField(result, "twoRequired", "yes", "shortText") :-
+    2 = #count { Library : ismsa_libraryRequired({{cardKey}}, Library) }.
+
 resultField(result, "noneRequired", "yes", "shortText") :-
     not ismsa_libraryRequired({{cardKey}}, _).
 
 % The recommendations of the frameworks for the questions about the work of the home, and the
-% answers that go against them. Each collection is named after its question.
+% answers that go against them. Each collection is named after its question. The section shows
+% the reasons of a recommendation only next to an answer that goes against it.
 
 ismsa_hlsCollection("centralWork", "recCentralWork", "againstCentralWork").
 ismsa_hlsCollection("fullIsms", "recFullIsms", "againstFullIsms").
@@ -31,6 +42,22 @@ resultField(result, Field, "yes", "shortText") :-
     ismsa_hlsCollection(Question, _, Field),
     ismsa_answerAgainstRecommendation({{cardKey}}, Question).
 
+% An answer that the user has not given is the recommended answer (E10-D17)
+
+ismsa_hlsDefaultFlag("centralWork", "defaultCentralWork").
+ismsa_hlsDefaultFlag("fullIsms", "defaultFullIsms").
+ismsa_hlsDefaultFlag("assetRisks", "defaultAssetRisks").
+ismsa_hlsDefaultFlag("ownServices", "defaultOwnServices").
+
+resultField(result, Flag, "yes", "shortText") :-
+    ismsa_hlsDefaultFlag(Question, Flag),
+    ismsa_answerIsDefault({{cardKey}}, Question).
+
+% A question that another "yes" already covers: the asset risks in the ISMS or in AI use basics
+
+resultField(result, "assetRisksIncluded", In, "shortText") :-
+    ismsa_questionIncluded({{cardKey}}, "assetRisks", In).
+
 % The libraries of other modules that the framework questions add (ismsa_frameworkLibrary/3)
 
 ismsa_hlsFramework("cra", "craLibraries").
@@ -43,24 +70,55 @@ childResult(result, ("framework", Library), Collection) :-
 resultField(("framework", Library), "title", Title, "shortText") :-
     ismsa_frameworkLibrary(_, Library, Title).
 
-% What each library covers
+% The CRA has a box also when no module gives it a library. The box then shows the answer to the
+% CRA question: "applies" for a "yes", and "notChosen" for a "no" or no answer. The arrow to the
+% central security work starts from this box.
 
-childResult(result, ("coverage", Library), "coverage") :-
+ismsa_hlsCraLibrary :-
+    ismsa_frameworkLibrary("cra", _, _).
+
+resultField(result, "craBox", "yes", "shortText") :-
+    not ismsa_hlsCraLibrary.
+
+resultField(result, "stateCra", "applies", "shortText") :-
+    not ismsa_hlsCraLibrary,
+    ismsa_homeAnswer({{cardKey}}, "cra", "yes").
+
+resultField(result, "stateCra", "notChosen", "shortText") :-
+    not ismsa_hlsCraLibrary,
+    not ismsa_homeAnswer({{cardKey}}, "cra", "yes").
+
+% The diagram of the libraries. Each library has one state in this home: "added" (all its parts
+% are in the home), "chosen" (the answers require it, and it is not added in full), or
+% "notChosen". The state is the style class of the box of the library.
+
+ismsa_hlsState(Library, "added") :-
     ismsa_choiceLibrary(Library, _),
-    ismsa_libraryCoverage(Library, _, _).
+    ismsa_libraryAdded({{cardKey}}, Library).
 
-resultField(("coverage", Library), "title", Title, "shortText") :-
-    ismsa_choiceLibrary(Library, Title),
-    ismsa_libraryCoverage(Library, _, _).
+ismsa_hlsState(Library, "chosen") :-
+    ismsa_libraryRequired({{cardKey}}, Library),
+    not ismsa_libraryAdded({{cardKey}}, Library).
 
-resultField(("coverage", Library), "covers", Covers, "shortText") :-
-    ismsa_libraryCoverage(Library, Covers, _).
+ismsa_hlsState(Library, "notChosen") :-
+    ismsa_choiceLibrary(Library, _),
+    not ismsa_libraryRequired({{cardKey}}, Library),
+    not ismsa_libraryAdded({{cardKey}}, Library).
 
-resultField(("coverage", Library), "notCovered", NotCovered, "shortText") :-
-    ismsa_libraryCoverage(Library, _, NotCovered).
+% The libraries of this module have fixed boxes in the diagram. A library of another module
+% (ismsa_frameworkLibrary/3) gets a box from its collection.
 
-resultField(("coverage", Library), "rank", Rank, "integer") :-
-    ismsa_libraryCoverage(Library, _, _),
-    ismsa_libraryRank(Library, Rank).
+ismsa_hlsBox("the security response and compliance basics library", "stateCentralWork").
+ismsa_hlsBox("the information security management basics library", "stateFullIsms").
+ismsa_hlsBox("the asset and risk management library", "stateAssetRisks").
+ismsa_hlsBox("the security operations basics library", "stateOwnServices").
+ismsa_hlsBox("the NIS2 basics library", "stateNis2").
+ismsa_hlsBox("the AI use basics library", "stateAiUse").
 
-order(2, "coverage", 1, "rank", "ASC").
+resultField(result, Field, State, "shortText") :-
+    ismsa_hlsBox(Library, Field),
+    ismsa_hlsState(Library, State).
+
+resultField(("framework", Library), "state", State, "shortText") :-
+    ismsa_frameworkLibrary(_, Library, _),
+    ismsa_hlsState(Library, State).

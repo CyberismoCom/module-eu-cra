@@ -11,8 +11,14 @@
     "cardKey": {
       "description": "Used to override the default cardKey, which is the cardKey of the card, in which the report macro is used",
       "type": "string"
+    },
+    "directOnly": {
+      "description": "Show only the registers directly under the card, and not the registers under them",
+      "type": "boolean"
     }
   },
   "additionalProperties": false,
-  "required": ["name"]
+  "required": [
+    "name"
+  ]
 }

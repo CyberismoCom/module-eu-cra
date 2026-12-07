@@ -1,0 +1,37 @@
+% The tools are the children of the card that are development tools and not
+% archived. These rules use plain field lookups, so that the report also shows
+% the tools of template cards.
+
+select("title"; "rank"; "app").
+
+secdeva_developmentToolsReportItem(Tool) :-
+    parent(Tool, {{cardKey}}),
+    field(Tool, "cardType", "secdeva/cardTypes/developmentTool"),
+    not field(Tool, "workflowState", "Archived").
+
+result(result).
+
+% In the application, the title of a tool links to the card. In static and PDF
+% output, the title is text, because an export does not have the hidden tools
+% as pages.
+field(result, "app", "void") :- localApp.
+
+childResultCollection(result, "tools").
+childResult(result, Tool, "tools") :-
+    secdeva_developmentToolsReportItem(Tool).
+order(2, "tools", 1, "rank", "ASC").
+
+% The archived tools are in a list of their own, so that the user can restore
+% them.
+secdeva_developmentToolsReportArchived(Tool) :-
+    parent(Tool, {{cardKey}}),
+    field(Tool, "cardType", "secdeva/cardTypes/developmentTool"),
+    field(Tool, "workflowState", "Archived").
+
+childResultCollection(result, "archived").
+childResult(result, Tool, "archived") :-
+    secdeva_developmentToolsReportArchived(Tool).
+order(2, "archived", 1, "rank", "ASC").
+
+resultField(result, "total", Count, "integer") :-
+    Count = #count { Tool : secdeva_developmentToolsReportItem(Tool) }.

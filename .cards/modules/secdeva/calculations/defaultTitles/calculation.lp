@@ -11,6 +11,7 @@ secdeva_defaultTitleWithDate("secdeva_test_basic-input-validation", "Review of b
 secdeva_defaultTitle("secdeva_document_business-context-analysis", "Business context analysis - "). % Legacy
 secdeva_defaultTitleWithDate("secdeva_review_use-of-cryptography", "Review of the use of cryptography - ").
 secdeva_defaultTitleWithDate("secdeva_document_use-of-cryptography", "Use of cryptography - ").
+secdeva_defaultTitle("secdeva_document_development-tools", "Development tools - ").
 secdeva_defaultTitleWithDate("secdeva_review_process-scoping", "Review of process scoping - ").
 
 secdeva_defaultTitleWithDate("secdeva_review_manage-defects", "Review of security issue management - ").

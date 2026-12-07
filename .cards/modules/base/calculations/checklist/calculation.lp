@@ -1,60 +1,17 @@
 %* Checklists
 
-A checklist is a card that has checklist items as its children. Any card can be
-a checklist, for example a review, a delivery, or a release gate. Archived
-checklist items are not part of the checklist.
+A checklist is a card that has checklist items as its children. The base
+documentation describes the rules of this calculation, under "Using the base
+module" > "Checklists".
 
-Shared predicates that other modules can use:
-
-base_checklistItem(Item, Checklist)
-    Item is a checklist item of Checklist.
-
-base_checklist(Checklist)
-    Checklist has at least one checklist item.
-
-base_checklistItemResult(Item, Result)
-    The result of the item: "open", "ok", "deviation", or "notApplicable".
-    An item without a result is "open".
-
-base_checklistItemComplete(Item)
-    The item has a result that is not "open". If the result is "deviation" or
-    "notApplicable", the item also has a comment.
-
-base_checklistComplete(Checklist)
-    All items of the checklist are complete. A complete checklist can have
-    deviations.
-
-base_checklistResult(Checklist, Result)
-    The result of the checklist:
-    - "deviation" if one or more items are deviations, also when some items
-      are not complete,
-    - else "open" if one or more items are not complete,
-    - else "notApplicable" if all items are not applicable,
-    - else "ok".
-
-base_checklistItemCount(Checklist, Result, Count)
-    The number of items of the checklist that have the result. There is a
-    fact for each result, also when the count is zero.
-
-base_checklistReview(Checklist)
-    Checklist is a review (base/cardTypes/review) with checklist items.
-
-In the navigation tree, checklist items are hidden: the checklist report shows
-them as a table, with the text of each item and a link to it. A review that is a checklist shows
-the policy check failures of its items, and its progress is the percentage of
-complete items.
-
-A review that is a checklist can pass only when its checklist is complete. It
-can pass with deviations: that is a judgement of the reviewer, and the review
-shows a notification, not a policy check failure. A policy check failure would
-make the review count as failed evidence (see the reviewAssessment calculation
-of ismsa). A review can fail at any time.
-
-These predicates are only for project cards. Template cards do not get them.
+Shared predicates: base_checklistItem/2, base_checklist/1,
+base_checklistItemResult/2, base_checklistItemComplete/1,
+base_checklistComplete/1, base_checklistResult/2, base_checklistItemCount/3,
+and base_checklistReview/1. Each one has a predicate card in the base
+documentation, under "For module authors" > "Shared predicates".
 *%
 
-base_checklistResultValue("open"; "ok"; "deviation"; "notApplicable").
-base_checklistCommentRequired("deviation"; "notApplicable").
+base_checklistResultNeedsComment("deviation"; "notApplicable").
 
 base_checklistItem(Item, Checklist) :-
     base_projectCardType(Item, "base/cardTypes/checklistItem"),
@@ -72,15 +29,15 @@ base_checklistItemResult(Item, "open") :-
     base_checklistItem(Item, _),
     not field(Item, "base/fieldTypes/checklistResult", _).
 
-base_checklistCommentMissing(Item) :-
+base_checklistItemCommentMissing(Item) :-
     base_checklistItemResult(Item, Result),
-    base_checklistCommentRequired(Result),
+    base_checklistResultNeedsComment(Result),
     not field(Item, "base/fieldTypes/comment", _).
 
 base_checklistItemComplete(Item) :-
     base_checklistItemResult(Item, Result),
     Result != "open",
-    not base_checklistCommentMissing(Item).
+    not base_checklistItemCommentMissing(Item).
 
 base_checklistComplete(Checklist) :-
     base_checklist(Checklist),
@@ -104,8 +61,7 @@ base_checklistResult(Checklist, "open") :-
     not base_checklistComplete(Checklist).
 
 base_checklistResult(Checklist, "notApplicable") :-
-    base_checklistAllNotApplicable(Checklist),
-    not base_checklistHasDeviation(Checklist).
+    base_checklistAllNotApplicable(Checklist).
 
 base_checklistResult(Checklist, "ok") :-
     base_checklistComplete(Checklist),
@@ -114,7 +70,7 @@ base_checklistResult(Checklist, "ok") :-
 
 base_checklistItemCount(Checklist, Result, Count) :-
     base_checklist(Checklist),
-    base_checklistResultValue(Result),
+    enumValue("base/fieldTypes/checklistResult", Result),
     Count = #count {
         Item : base_checklistItem(Item, Checklist),
                base_checklistItemResult(Item, Result)
@@ -129,7 +85,7 @@ policyCheckFailure(
     "A Deviation or Not applicable result needs a comment. Explain the result in the Comment field.",
     "base/fieldTypes/comment"
     ) :-
-        base_checklistCommentMissing(Item).
+        base_checklistItemCommentMissing(Item).
 
 % Checklist items are hidden in the navigation tree. The checklist report
 % shows the items as a table, and links to each item.
@@ -139,40 +95,33 @@ hiddenInTreeView(Item) :-
 
 % A review that is a checklist
 
-base_checklistReview(Checklist) :-
-    base_checklist(Checklist),
-    base_projectCardType(Checklist, "base/cardTypes/review").
+base_checklistReview(Review) :-
+    base_checklist(Review),
+    base_projectCardType(Review, "base/cardTypes/review").
 
 % The items are hidden, so the review shows the policy check failures of its
 % items. The message names the item.
 policyCheckFailure(
-    Checklist,
+    Review,
     "Checklist",
     Title,
     @concatenate("Checklist item \"", ItemTitle, "\": ", Message)
     ) :-
-        base_checklistReview(Checklist),
-        base_checklistItem(Item, Checklist),
+        base_checklistReview(Review),
+        base_checklistItem(Item, Review),
         base_policyCheckFailure(Item, _, Title, Message),
         field(Item, "title", ItemTitle).
 
 % The progress of a review is the percentage of complete items
-field(Checklist, "progress", 100 * Complete / Total) :-
-    base_checklistReview(Checklist),
-    Total = #count { Item : base_checklistItem(Item, Checklist) },
+field(Review, "progress", 100 * Complete / Total) :-
+    base_checklistReview(Review),
+    Total = #count { Item : base_checklistItem(Item, Review) },
     Complete = #count {
-        Item : base_checklistItem(Item, Checklist),
+        Item : base_checklistItem(Item, Review),
                base_checklistItemComplete(Item)
     }.
 
 % A review passes only when its checklist is complete
-
-base_checklistCommentMissingCount(Checklist, Count) :-
-    base_checklist(Checklist),
-    Count = #count {
-        Item : base_checklistItem(Item, Checklist),
-               base_checklistCommentMissing(Item)
-    }.
 
 transitionDenied(
     Review,
@@ -184,9 +133,14 @@ transitionDenied(
         base_checklistReview(Review),
         not base_checklistComplete(Review),
         base_checklistItemCount(Review, "open", Open),
-        base_checklistCommentMissingCount(Review, Missing).
+        Missing = #count {
+            Item : base_checklistItem(Item, Review),
+                   base_checklistItemCommentMissing(Item)
+        }.
 
-% A review that passed with deviations shows them as a notification
+% A review that passed with deviations shows them as a notification, not as a
+% policy check failure. A policy check failure would make the review count as
+% failed evidence (see the reviewAssessment calculation of ismsa).
 
 notification(
     Review,

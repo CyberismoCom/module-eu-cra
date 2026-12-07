@@ -34,4 +34,4 @@ Create a task for each action.
 
 == Review
 
-Set the date of the review in the *Last reviewed* field. Mark the review as *Passed* when the management has reviewed the inputs and the decisions are recorded. Otherwise, mark it as *Failed*.
+Mark the review as *Passed* when the management has reviewed the inputs and the decisions are recorded. Otherwise, mark it as *Failed*. Both transitions set the *Last reviewed* field to the current date.

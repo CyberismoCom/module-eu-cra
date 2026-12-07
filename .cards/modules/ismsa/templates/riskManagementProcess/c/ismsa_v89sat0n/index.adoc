@@ -21,12 +21,12 @@ a|
 
 * Oversees implementation of risk management approach and risk management measures
 
-|Security program lead  |Defined in #Roles and Responsibilities document#
+|Security lead  |Defined in the central security role assignments
 a|
 * Participates to security reviews
 * Creates a summary of the risk status for the top management
 
-|Business Process Owner  |Defined in #Roles and Responsibilities document#
+|Business Process Owner  |The owner of each business process in the primary assets of the asset register
 a|
 * Ensures risks and opportunities related to their processes are identified and recorded in Risk Register
 * Ensures that the risks of their processes are discussed in the security reviews
@@ -81,17 +81,17 @@ Risks are analysed using the following scales adopted from Interoperable EU Risk
 |Very High |
 - A threat event leads to disastrous business impacts.
 
-- A threat event leads to financial loss that is bigger than the 5% of the organization's annual turnover/budget.
+- A threat event leads to financial loss that is bigger than the 5% of the organisation's annual turnover/budget.
 
-- Information leaks threaten the organization's survival.
+- Information leaks threaten the organisation's survival.
 
 - Corruption that is irrecoverable or causes permanent downtime.
 
 - Unavailability that takes extreme efforts to regain, or that is permanent.
 
-- Negative impact on the reputation of the organization or its employees. Global media coverage.
+- Negative impact on the reputation of the organisation or its employees. Global media coverage.
 
-- Discontinuation of all organizational services.
+- Discontinuation of all organisational services.
 
 - The firm receives a harsh penalty.
 
@@ -102,15 +102,15 @@ Risks are analysed using the following scales adopted from Interoperable EU Risk
 |High |
 - A threat event leads to critical business impacts.
 
-- A threar event leads to financial loss that ranges  from 2% to 5% of the organization's annual turnover/budget.
+- A threat event leads to financial loss that ranges from 2% to 5% of the organisation's annual turnover/budget.
 
-- Information leaks severely undermine the interests of an organization.
+- Information leaks severely undermine the interests of an organisation.
 
 - Corruption that imposes a substantial burden on the stakeholders.
 
 - Intense unavailability that causes stakeholders significant inconvenience.
 
-- Significant decline in the organization's reputation. Repeated media criticts.
+- Significant decline in the organisation's reputation. Repeated media criticism.
 
 - Complete departmental disruption.
 
@@ -123,19 +123,19 @@ Risks are analysed using the following scales adopted from Interoperable EU Risk
 |Moderate |
 - A threat event leads to average business impacts.
 
-- A threar event leads to financial loss that ranges from 0.05% to 2% of the organization's annual turnover/budget.
+- A threat event leads to financial loss that ranges from 0.05% to 2% of the organisation's annual turnover/budget.
 
-- Information leaks undermine the interests of an organization.
+- Information leaks undermine the interests of an organisation.
 
 - Corruption that causes difficulty for the affected parties. Recovery is simple.
 
 - Limited availability causes difficulty for the concerned stakeholders.
 
-- Temporary damage to the reputation of the organization. Occasional media critics
+- Temporary damage to the reputation of the organisation. Occasional media criticism
 
 - Isolated events with minimal consumer effect.
 
-- Possible penalties for the organization.
+- Possible penalties for the organisation.
 
 - Introduces non-marginal charges.
 
@@ -144,9 +144,9 @@ Risks are analysed using the following scales adopted from Interoperable EU Risk
 |Low |
 - A threat event leads to marginal business impacts.
 
-- A threar event leads to financial loss that ranges from 0.01% to 0.05% of the organization's annual turnover/budget.
+- A threat event leads to financial loss that ranges from 0.01% to 0.05% of the organisation's annual turnover/budget.
 
-- Leaks of information are detrimental to the overall interests of the organization.
+- Leaks of information are detrimental to the overall interests of the organisation.
 
 - Eradicating the corruption would not have any negative repercussions.
 
@@ -165,7 +165,7 @@ Risks are analysed using the following scales adopted from Interoperable EU Risk
 |Very Low |
 - A threat event leads to negligible business impacts.
 
-- A threar event leads to financial loss that less than or equal to 0.01% of the organization's annual turnover/budget.
+- A threat event leads to financial loss that is less than or equal to 0.01% of the organisation's annual turnover/budget.
 
 |=========================================================
 
@@ -286,7 +286,7 @@ The risk management process is reviewed at least yearly and updated as needed by
 
 DIRECTIVE (EU) 2022/2555 on measures for a high common level of cybersecurity across
 the Union (NIS 2 Directive) – Article 21: Cybersecurity risk-management measures and related
-local transposition laws in #TODO <add locations>#
+local transposition laws in #TODO: Add locations#
 
 The most relevant references in ISO/IEC 27001:2022 are:
 
@@ -306,18 +306,6 @@ The most relevant references in ISO/IEC 27001:2022 are:
 
 * link:https://www.enisa.europa.eu/publications/2023-interoperable-eu-rm-toolbox/eu-rm-toolbox-library-04-risk-impact-levels-mappings.xlsx[https://www.enisa.europa.eu/publications/2023-interoperable-eu-rm-toolbox/eu-rm-toolbox-library-04-risk-impact-levels-mappings.xlsx]
 
-
-== Version history
-
-[cols="1,1,3"]
-|===============
-|Version {set:cellbgcolor:F4F4F4} | Date | Changes/Author
-
-| 1.0 {set:cellbgcolor:white}
-| #TODO <add date>#
-| First version created by #N.N#
-
-|===============
 
 == Reviews
 

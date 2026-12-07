@@ -1,4 +1,4 @@
-select("title").
+select("title";"rank").
 
 % The assessed compliance requirements of the home that are in scope and not OK yet. For each
 % one, the planned controls that are not in the home, and the library that brings each of them
@@ -30,6 +30,12 @@ resultField(Requirement, "explanation", Explanation, "shortText") :-
     ismsa_orOpen(Requirement, _),
     field(Requirement, "base/fieldTypes/assessmentExplanation", Explanation).
 
+resultField(Requirement, "assessment", "Not started", "shortText") :-
+    ismsa_orOpen(Requirement, "notStarted").
+
+resultField(Requirement, "assessment", "In progress", "shortText") :-
+    ismsa_orOpen(Requirement, "inProgress").
+
 resultField(Requirement, "assessment", "Not OK", "shortText") :-
     ismsa_orOpen(Requirement, "notOk").
 
@@ -50,5 +56,34 @@ resultField(("missing", Requirement, ControlIdentifier), "library", Library, "sh
 resultField(result, "any", "yes", "shortText") :-
     ismsa_orOpen(_, _).
 
-order(2, "requirements", 1, "title", "ASC").
+% An empty compliance register and a register with no open requirements show different texts.
+
+ismsa_orRequirementCardType("ismsa/cardTypes/assessedComplianceRequirement").
+ismsa_orRequirementCardType("ismsa/cardTypes/complianceRequirement").
+
+resultField(result, "anyRequirement", "yes", "shortText") :-
+    ismsa_orHome(Home),
+    ismsa_orRequirementCardType(CardType),
+    base_projectCardType(Requirement, CardType),
+    ismsa_closestHome(Requirement, Home).
+
+% Each requirement shows its register, for example the NIS2 requirements. The requirements are
+% in the order of the tree: by register, and then by their rank in the register.
+
+resultField(Requirement, "register", Title, "shortText") :-
+    ismsa_orOpen(Requirement, _),
+    parent(Requirement, Register),
+    field(Register, "title", Title).
+
+resultField(Requirement, "registerKey", Register, "shortText") :-
+    ismsa_orOpen(Requirement, _),
+    parent(Requirement, Register).
+
+resultField(Requirement, "registerRank", Rank, "shortText") :-
+    ismsa_orOpen(Requirement, _),
+    parent(Requirement, Register),
+    field(Register, "rank", Rank).
+
+order(2, "requirements", 1, "registerRank", "ASC").
+order(2, "requirements", 2, "rank", "ASC").
 order(3, "missing", 1, "controlTitle", "ASC").

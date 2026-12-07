@@ -1,5 +1,6 @@
 {{#each results}}
 {{#if this.registers}}
+{{#if this.severalRegisters}}
 
 [cols="4,3,3,2,5"]
 |===
@@ -17,6 +18,24 @@
 
 |===
 
+{{else}}
+
+[cols="5,3,2,6"]
+|===
+| Control | Owner | Assessment | Assessment explanation
+
+{{#each this.registers}}
+{{#each this.controls}}
+|xref:{{this.key}}.adoc[{{this.title}}]
+|{{this.[base/fieldTypes/owner]}}
+|{{this.[base/fieldTypes/assessment].displayValue}}
+|{{this.[base/fieldTypes/assessmentExplanation]}}
+{{/each}}
+{{/each}}
+
+|===
+
+{{/if}}
 {{else}}
 
 There are no internal controls yet.

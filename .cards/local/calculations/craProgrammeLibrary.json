@@ -1,6 +1,0 @@
-{
-    "name": "eucra/calculations/craProgrammeLibrary",
-    "displayName": "CRA programme library",
-    "description": "Registers the CRA programme library in the ISMS home of ismsa and maps the CRA requirements of the organisation to the central controls of the home",
-    "calculation": "calculation.lp"
-}

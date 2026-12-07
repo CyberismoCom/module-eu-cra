@@ -2,7 +2,8 @@
 % The test passes when "results" is empty and "error" is null. Each result is one failure.
 %
 % The fixtures are in cardRoot, under "Test content". Both test homes were created on
-% 2026-11-23 from ismsa/templates/moduleHome2 of ismsa 1.10.0 (PR #45 at dbd8a10):
+% 2026-11-23 from ismsa/templates/moduleHome2 of ismsa 1.10.0 (PR #45 at dbd8a10). Since
+% 2026-12-08 the tests run on the released ismsa 1.13.0:
 %
 % - Test home A (eucra_34n4guw9) has the library "Security response and compliance basics" and
 %   the CRA requirements of the organisation. No evidence is created, so the central controls
@@ -88,7 +89,7 @@ result(("FAIL requirement missing from a home with the CRA requirements", Home, 
 result(("FAIL CRA requirements not offered in a new home", Home)) :-
     eucra_testHomeB(Home),
     eucra_testTemplate(Template),
-    not ismsa_libraryPart(Home, "the CRA programme library", Template, _, _).
+    not ismsa_libraryPart(Home, "the CRA basics library", Template, _).
 
 result(("FAIL CRA requirements not installed", Home)) :-
     eucra_testHomeA(Home),
@@ -103,29 +104,40 @@ result(("FAIL CRA requirements not installed", Home)) :-
 result(("FAIL CRA requirements button target is not the compliance register", Home, Target)) :-
     eucra_testHomeA(Home),
     eucra_testTemplate(Template),
-    ismsa_libraryPart(Home, _, Template, _, Target),
+    ismsa_libraryPart(Home, _, Template, Target),
     not field(Target, "base/fieldTypes/identifier", "ismsa_register_compliance").
 
-% The expected assessments. In home A, the controls of the basics library have no evidence, so
-% their requirements are not OK. In home B, those controls are not in the home, so their
-% requirements are open. The portfolio requirement differs (see the top of this file).
+% The expected assessments (the values of E13-D2). In home A, the controls of the basics library
+% have no evidence, so nothing that implements their requirements has started. In home B, those
+% controls are not in the home, so their requirements have not started either, and the
+% explanation names the missing control. The portfolio requirement differs (see the top of this
+% file).
 
-eucra_testNotOk("The requirement is in scope but the linked implementation is not acceptable").
+eucra_testNotStarted("The requirement is in scope, but nothing that implements it has started yet").
 eucra_testOk("The requirement is in scope and the linked implementation is acceptable").
-eucra_testOpen("The requirement is in scope but a planned control is not in this home").
+eucra_testNotOk("The requirement is in scope but the linked implementation is not acceptable: Analyse the product portfolio for the CRA").
 
 eucra_testExpectedAssessment("A", "eucra_organisation_portfolio", ("ok", E)) :- eucra_testOk(E).
 eucra_testExpectedAssessment("B", "eucra_organisation_portfolio", ("notOk", E)) :- eucra_testNotOk(E).
 
-eucra_testExpectedAssessment("A", Identifier, ("notOk", E)) :-
+eucra_testExpectedAssessment("A", Identifier, ("notStarted", E)) :-
     eucra_expectRequirement(Identifier),
     Identifier != "eucra_organisation_portfolio",
-    eucra_testNotOk(E).
+    eucra_testNotStarted(E).
 
-eucra_testExpectedAssessment("B", Identifier, ("open", E)) :-
+% In home B, the explanation of a requirement depends on its controls. It must start with this
+% text. Strings compare in character order, so the range below holds the texts that start with it.
+
+eucra_testMissingPrefix("The requirement is in scope, but the planned implementation", "The requirement is in scope, but the planned implementatioo").
+
+eucra_testExpectedAssessment("B", Identifier, ("notStarted", E)) :-
     eucra_expectRequirement(Identifier),
     Identifier != "eucra_organisation_portfolio",
-    eucra_testOpen(E).
+    eucra_testRequirementInHome(Home, Identifier, Requirement),
+    eucra_testHomeB(Home),
+    eucra_testAssessment(Requirement, _, E),
+    eucra_testMissingPrefix(From, To),
+    E >= From, E < To.
 
 %
 % Home A: every planned control is in the home and linked to its requirement
@@ -145,8 +157,7 @@ result(("FAIL wrong assessment in home A", Identifier, Assessment, Explanation))
     eucra_testHomeA(Home),
     eucra_testRequirementInHome(Home, Identifier, Requirement),
     eucra_testAssessment(Requirement, Assessment, Explanation),
-    eucra_testExpectedAssessment("A", Identifier, Expected),
-    (Assessment, Explanation) != Expected.
+    not eucra_testExpectedAssessment("A", Identifier, (Assessment, Explanation)).
 
 %
 % Home B: the requirements stay open while the planned controls are not in the home
@@ -156,8 +167,7 @@ result(("FAIL wrong assessment in home B", Identifier, Assessment, Explanation))
     eucra_testHomeB(Home),
     eucra_testRequirementInHome(Home, Identifier, Requirement),
     eucra_testAssessment(Requirement, Assessment, Explanation),
-    eucra_testExpectedAssessment("B", Identifier, Expected),
-    (Assessment, Explanation) != Expected.
+    not eucra_testExpectedAssessment("B", Identifier, (Assessment, Explanation)).
 
 % Guards against tests that pass because they match nothing
 
@@ -187,12 +197,12 @@ result(("FAIL register without the compliance score", Home)) :-
     not field(Register, "ismsa/fieldTypes/progress", "compliance-score").
 
 %
-% The CRA question adds the CRA programme library
+% The CRA question adds the CRA basics library
 %
 
 eucra_testHomeC(eucra_rmogranb).
 
-eucra_testLibrary("the CRA programme library").
+eucra_testLibrary("the CRA basics library").
 
 result(("FAIL test home C not found", Home)) :-
     eucra_testHomeC(Home),
@@ -200,7 +210,7 @@ result(("FAIL test home C not found", Home)) :-
 
 result(("FAIL the library is not a choice library of the CRA question")) :-
     eucra_testLibrary(Library),
-    not ismsa_choiceLibrary(Library, "CRA programme").
+    not ismsa_choiceLibrary(Library, "CRA basics").
 
 result(("FAIL the CRA question does not add the library")) :-
     eucra_testLibrary(Library),
@@ -265,7 +275,7 @@ result(("FAIL portfolio part not installed", Home, Template)) :-
 
 result(("FAIL portfolio part in the wrong place", Home, Template, Target)) :-
     eucra_testHomeA(Home),
-    ismsa_libraryPart(Home, _, Template, _, Target),
+    ismsa_libraryPart(Home, _, Template, Target),
     eucra_testPortfolioTemplate(Template),
     eucra_testPartTarget(Template, Expected),
     not field(Target, "base/fieldTypes/identifier", Expected).
@@ -318,7 +328,7 @@ result(("FAIL evidence link across homes", Register, Control)) :-
 % The assessments of the register and the control
 
 eucra_testExpectedPortfolio(eucra_34n4guw9, "ok", "ok", "The control is in scope and there is valid evidence").
-eucra_testExpectedPortfolio(eucra_2lffm5ie, "notOk", "notOk", "The control is in scope but the linked evidence is not ready").
+eucra_testExpectedPortfolio(eucra_2lffm5ie, "notOk", "notOk", "The control is in scope but the linked evidence is not OK").
 
 result(("FAIL wrong assessment of the portfolio register", Home, Assessment)) :-
     eucra_testPortfolio(Home, Register),

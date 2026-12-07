@@ -1,0 +1,7 @@
+{
+    "name": "secdeva/calculations/developmentTools",
+    "displayName": "Development tools",
+    "description": "Rules for the document about development tools and its tool cards: required details, the approval of the document, and the facts that tell if a project manages its development tools",
+    "calculation": "calculation.lp",
+    "category": "Secure development"
+}

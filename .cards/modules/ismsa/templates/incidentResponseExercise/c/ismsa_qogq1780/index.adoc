@@ -27,4 +27,4 @@ Create a task for each improvement.
   "name": "base/reports/childrenTable"
 {{/report}}
 
-Set the date of the exercise in the *Last reviewed* field. Mark the review as *Passed* when the exercise has been done and the improvements are recorded. Otherwise, mark it as *Failed*.
+Mark the review as *Passed* when the exercise has been done and the improvements are recorded. Otherwise, mark it as *Failed*. Both transitions set the *Last reviewed* field to the current date.

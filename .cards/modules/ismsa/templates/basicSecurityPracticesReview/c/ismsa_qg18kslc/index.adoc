@@ -4,7 +4,7 @@
 
 == Checklist
 
-The checklist follows the basic hygiene practices that Traficom recommends for NIS2 entities (11.1 to 11.13). For each practice, record if it is in place, the evidence, and the gaps.
+The checklist follows the basic hygiene practices that Traficom recommends for NIS2 entities (11.1 to 11.13). Asset management (11.2), and incident management and business continuity (11.12), are not in the checklist, because other controls of the home cover them. For each practice, record if it is in place, the evidence, and the gaps.
 
 [cols="3,5,1,3",options="header"]
 |===
@@ -56,12 +56,17 @@ The checklist follows the basic hygiene practices that Traficom recommends for N
 | #TODO#
 
 | Encryption (11.8, NIS2 21(2)(h))
-| Data is encrypted in transit and at rest, as the cryptography rules of the information security policy say.
+| Data is encrypted in transit and at rest, as the cryptography rules say.
 | #TODO#
 | #TODO#
 
 | Secured communications (NIS2 21(2)(j))
 | Voice, video, and text communications use secured services. The emergency communications of the business continuity plan work when the normal systems are down.
+| #TODO#
+| #TODO#
+
+| Use of AI tools
+| Only the approved AI tools of the AI policy are used for work. The AI agents and integrations, for example MCP servers, have only the access that their task needs. Secrets, such as passwords and API keys, are not given in prompts.
 | #TODO#
 | #TODO#
 
@@ -84,4 +89,4 @@ The checklist follows the basic hygiene practices that Traficom recommends for N
   "name": "base/reports/childrenTable"
 {{/report}}
 
-Set the date of the review in the *Last reviewed* field. Mark the review as *Passed* when the practices are in place or each gap has a task. Otherwise, mark it as *Failed*.
+Mark the review as *Passed* when the practices are in place or each gap has a task. Otherwise, mark it as *Failed*. Both transitions set the *Last reviewed* field to the current date.

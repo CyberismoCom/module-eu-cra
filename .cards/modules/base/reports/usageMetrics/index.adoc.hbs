@@ -1,0 +1,54 @@
+{{#each results}}
+[cols="1,1",frame=none,grid=none]
+|===
+
+^.^a| {{#report}} "name": "base/reports/scoreCardWidget", "title": "Cards", "value": {{this.cards}}, "legend": "in the project" {{/report}}
+^.^a| {{#report}} "name": "base/reports/scoreCardWidget", "title": "External items", "value": {{this.externalItems}}, "legend": "from connectors" {{/report}}
+
+^.^a| {{#report}} "name": "base/reports/scoreCardWidget", "title": "Cards and external items", "value": {{this.total}}, "legend": "in total" {{/report}}
+^.^a| {{#report}} "name": "base/reports/scoreCardWidget", "title": "Cards that are not hidden", "value": {{this.visibleCards}}, "legend": "shown in the navigation tree" {{/report}}
+
+|===
+
+[cols="3,1,6",options="header"]
+|===
+|Metric |Value |What it counts
+
+|Cards
+|{{this.cards}}
+|All cards of the project. The cards of templates are not included.
+
+|External items
+|{{this.externalItems}}
+|The items that connectors bring from other systems.
+
+|Cards and external items
+|{{this.total}}
+|The sum of the two numbers above.
+
+|Cards that are not hidden
+|{{this.visibleCards}}
+|The cards that the navigation tree shows.
+
+|Hidden cards
+|{{this.hiddenCards}}
+|The cards that the navigation tree does not show. When a card is hidden, its descendants are hidden too.
+|===
+
+The modules decide which cards are hidden, and the rules can depend on where the report runs. For example, an exported site hides test content. The numbers of hidden cards can therefore differ between the app and an export.
+
+== Cards by card type
+
+[cols="5,1",options="header"]
+|===
+|Card type |Cards
+
+{{#each this.cardTypes}}
+|{{this.displayName}}
+|{{this.count}}
+
+{{/each}}
+|===
+
+The table has all cards of the project, also the hidden cards. A card type that has no cards in the project is not in the table.
+{{/each}}

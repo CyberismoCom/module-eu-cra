@@ -1,15 +1,15 @@
 {
-    "schemaVersion": 7,
+    "schemaVersion": 8,
     "cardKeyPrefix": "ismsa",
     "name": "ISMS essentials",
     "description": "",
-    "version": "1.10.0",
+    "version": "1.13.0",
     "modules": [
         {
             "name": "base",
             "location": "https://github.com/CyberismoCom/module-base.git",
             "private": false,
-            "version": "^1.6.0"
+            "version": "^1.13.0"
         }
     ],
     "hubs": []

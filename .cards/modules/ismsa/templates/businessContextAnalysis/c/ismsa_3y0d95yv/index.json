@@ -1,9 +1,10 @@
 {
-    "title": "Business Context Analysis for <add scope>",
+    "title": "Business context analysis for (scope)",
     "cardType": "base/cardTypes/controlledDocument",
     "workflowState": "",
     "rank": "0|b",
     "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/reviewPeriod": 365,
     "links": [],
     "lastUpdated": "2026-08-16T20:13:38.645Z",
     "base/fieldTypes/identifier": "ismsa_document_business-context-analysis"

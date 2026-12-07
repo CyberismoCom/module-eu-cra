@@ -1,0 +1,6 @@
+{
+    "name": "base/reports/usageMetrics",
+    "displayName": "Usage metrics",
+    "description": "Basic usage metrics of the project: the number of cards, external items, their sum, and the cards that are not hidden",
+    "category": "General"
+}

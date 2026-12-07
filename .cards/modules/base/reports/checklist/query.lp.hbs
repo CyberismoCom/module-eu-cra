@@ -18,10 +18,9 @@ base_checklistReportItemResult(Item, "open") :-
     base_checklistReportItem(Item),
     not field(Item, "base/fieldTypes/checklistResult", _).
 
-base_checklistReportDisplay("open", "Open").
-base_checklistReportDisplay("ok", "OK").
-base_checklistReportDisplay("deviation", "Deviation").
-base_checklistReportDisplay("notApplicable", "Not applicable").
+% The display name of a result value comes from the field type.
+base_checklistReportDisplay(Result, Display) :-
+    field(("base/fieldTypes/checklistResult", Result), "enumDisplayValue", Display).
 
 result(result).
 
@@ -62,7 +61,7 @@ resultField(result, Result, Count, "integer") :-
 resultField(result, "commentsMissing", Count, "integer") :-
     Count = #count {
         Item : base_checklistReportItemResult(Item, Result),
-               base_checklistCommentRequired(Result),
+               base_checklistResultNeedsComment(Result),
                not field(Item, "base/fieldTypes/comment", _)
     }.
 

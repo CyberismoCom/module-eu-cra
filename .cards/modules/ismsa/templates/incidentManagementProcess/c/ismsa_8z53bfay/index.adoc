@@ -6,14 +6,13 @@ A practised incident management process keeps a security event from growing into
 
 == Roles and responsibilities
 
-The central security roles are assigned in the central security role assignments of this home. Each role has a deputy.
+The central security roles are assigned in the central security role assignments of this home. Each role has a deputy, and the role assignments name the deputies.
 
-[cols="1,1,3"]
+[cols="1,3"]
 |===
-| Role | Deputy | Responsibilities
+| Role | Responsibilities
 
 | Incident response lead
-| #TODO: Name the deputy#
 a|
 * Receives and analyses the reported security events.
 * Records the incidents and the near misses in the incident register.
@@ -22,14 +21,12 @@ a|
 * Escalates high-severity incidents to the management.
 
 | External communications responsible
-| Incident response lead
 a|
 * Sends the notifications to the authorities, within the deadlines below.
 * Gives the public statements about the incident, if they are needed.
 * Communicates with the customers and the users about the incident, if needed.
 
 | Security lead
-| #TODO: Name the deputy#
 a|
 * Reports the high-severity incidents to the management.
 * Makes sure that the lessons learned lead to changes.
@@ -72,16 +69,14 @@ Anyone who sees a security event reports it to the incident response lead with t
 | #TODO#
 |===
 
-The incident response lead records each incident in the incident register with the template "Cybersecurity incident". Near misses can be recorded with the template "Cybersecurity near miss". The incident card has two times:
+The incident response lead records each incident in the incident register with the template "Cybersecurity incident". Near misses can be recorded with the template "Cybersecurity near miss". The description of the incident has two times:
 
 * *Detected at*: when the organisation first became aware of the event.
 * *Reportable at*: when the incident response lead decided that the incident must be reported. The reporting deadlines start from this time.
 
-Until the incident card has fields for these times, record them in the description of the incident.
-
 === Step 2: Analyse the event
 
-An event is an incident if it compromises the availability, authenticity, integrity, or confidentiality of data or of the services. An actively exploited vulnerability in a product of the organisation is also handled as an incident. A near miss is an event that could have led to an incident, but did not. Other security events are handled in the normal processes, for example in the management of vulnerabilities and updates.
+An event is an incident if it compromises the availability, authenticity, integrity, or confidentiality of data or of the services. An actively exploited vulnerability in a product of the organisation is also handled as an incident. So are problems with AI that compromise information or services, for example confidential information given to an AI tool that is not approved for it, wrong or harmful AI results that were used, and unexpected actions of an AI agent. A near miss is an event that could have led to an incident, but did not. Other security events are handled in the normal processes, for example in the management of vulnerabilities and updates.
 
 The incident response lead assesses the impact with these criteria:
 
@@ -203,3 +198,14 @@ The organisation exercises the incident response at least once a year, and revie
 * Cyber Resilience Act (Regulation (EU) 2024/2847), Article 14: reporting obligations of manufacturers
 * GDPR (Regulation (EU) 2016/679), Articles 33 and 34
 * ISO/IEC 27001:2022, clause 7.4 and Annex A 5.24 to 5.28, 6.8, and 8.15
+
+== Reviews
+
+{{#createCards}}
+    "template": "base/templates/reviewTask",
+    "buttonLabel": "Add a new review task"
+{{/createCards}}
+
+{{#report}}
+  "name": "base/reports/childrenTable"
+{{/report}}

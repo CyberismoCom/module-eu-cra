@@ -1,11 +1,11 @@
 == Description
 
-#TODO# Add description
+#TODO: Add description#
 
 == Analysis
 
-#TODO# Add analysis
+#TODO: Add analysis#
 
 == Closing comments
 
-#TODO# Add closing comments
+#TODO: Add closing comments#

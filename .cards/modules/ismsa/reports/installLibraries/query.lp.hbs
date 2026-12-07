@@ -23,22 +23,19 @@ childResult(result, ("required", Library), "required") :-
 resultField(("required", Library), "title", Title, "shortText") :-
     ismsa_ilHome(Home),
     ismsa_libraryRequired(Home, Library),
-    ismsa_choiceLibrary(Library, Title).
+    ismsa_libraryTitle(Library, Title).
+
+% A library without a rank comes last.
 
 resultField(("required", Library), "rank", Rank, "integer") :-
     ismsa_ilHome(Home),
     ismsa_libraryRequired(Home, Library),
-    ismsa_libraryRank(Library, Rank).
+    Rank = #min { R : ismsa_libraryRank(Library, R); 1000 }.
 
 resultField(("required", Library), "added", "yes", "shortText") :-
     ismsa_ilHome(Home),
     ismsa_libraryRequired(Home, Library),
     ismsa_libraryAdded(Home, Library).
-
-resultField(("required", Library), "partly", "yes", "shortText") :-
-    ismsa_ilHome(Home),
-    ismsa_libraryRequired(Home, Library),
-    ismsa_libraryPartlyAdded(Home, Library).
 
 childResult(("required", Library), ("reason", Library, Reason), "reasons") :-
     ismsa_ilHome(Home),
@@ -48,12 +45,11 @@ resultField(("reason", Library, Reason), "text", Reason, "shortText") :-
     ismsa_ilHome(Home),
     ismsa_libraryRequirement(Home, Library, Reason).
 
-% The parts that are still missing, with their buttons
+% The parts that are still missing
 
-ismsa_ilMissingPart(Library, Template, Label, Target) :-
+ismsa_ilMissingPart(Library, Template, Target) :-
     ismsa_ilHome(Home),
-    ismsa_libraryPart(Home, Library, Template, Label, Target),
-    not ismsa_libraryPartInstalled(Home, Template).
+    ismsa_libraryButtonPartToAdd(Home, Library, Template, Target, _).
 
 ismsa_ilShownLibrary(("required", Library), Library) :-
     ismsa_ilHome(Home),
@@ -61,50 +57,82 @@ ismsa_ilShownLibrary(("required", Library), Library) :-
 
 ismsa_ilShownLibrary(("other", Library), Library) :-
     ismsa_ilHome(Home),
-    ismsa_libraryInHome(Home, Library),
-    not ismsa_choiceLibrary(Library, _).
+    ismsa_libraryOfOtherModule(Home, Library).
 
-childResult(Node, ("part", Template), "parts") :-
+% Each library that is not in the home in full has one button (the action macro in the content
+% template). The button adds every missing part of the library and of the libraries that it
+% includes, in the first two runs of ismsa_libraryButtonPartToAdd/5
+% (ismsa/calculations/extensions). Each run also ranks the registers of the home
+% (ismsa/calculations/homeRegisterOrder).
+% The list under the library says where the missing parts go, with one line for each kind of
+% part and target. A chosen library can have no part to add, when the home does not have the
+% cards of its extension points. Then the template shows no button.
+
+ismsa_ilLine(Library, Kind, Text, Target) :-
+    ismsa_ilMissingPart(Library, Template, Target),
+    ismsa_ilKind(Template, Kind, Text).
+
+childResult(Node, ("part", Library, Kind, Target), "parts") :-
     ismsa_ilShownLibrary(Node, Library),
-    ismsa_ilMissingPart(Library, Template, _, _).
+    ismsa_ilLine(Library, Kind, _, Target).
 
-resultField(("part", Template), "template", Template, "shortText") :-
-    ismsa_ilMissingPart(_, Template, _, _).
+% The other libraries that the button adds, because the library includes them
 
-resultField(("part", Template), "buttonLabel", Label, "shortText") :-
-    ismsa_ilMissingPart(_, Template, Label, _).
+childResult(Node, ("also", Library, Other), "also") :-
+    ismsa_ilShownLibrary(Node, Library),
+    ismsa_ilMissingPart(Library, Template, Target),
+    ismsa_ilHome(Home),
+    ismsa_libraryPartToAdd(Home, Other, Template, Target),
+    Other != Library.
 
-resultField(("part", Template), "targetKey", Target, "shortText") :-
-    ismsa_ilMissingPart(_, Template, _, Target).
+resultField(("also", Library, Other), "title", Title, "shortText") :-
+    childResult(_, ("also", Library, Other), "also"),
+    ismsa_libraryTitle(Other, Title).
 
-resultField(("part", Template), "targetTitle", Title, "shortText") :-
-    ismsa_ilMissingPart(_, Template, _, Target),
+resultField(Node, "library", Library, "shortText") :-
+    ismsa_ilShownLibrary(Node, Library).
+
+resultField(Node, "partly", "yes", "shortText") :-
+    ismsa_ilShownLibrary(Node, Library),
+    ismsa_ilHome(Home),
+    ismsa_libraryPartlyAdded(Home, Library).
+
+resultField(("part", Library, Kind, Target), "targetKey", Target, "shortText") :-
+    ismsa_ilLine(Library, Kind, _, Target).
+
+resultField(("part", Library, Kind, {{cardKey}}), "targetTitle", "home card", "shortText") :-
+    ismsa_ilLine(Library, Kind, _, {{cardKey}}).
+
+resultField(("part", Library, Kind, Target), "targetTitle", Title, "shortText") :-
+    ismsa_ilLine(Library, Kind, _, Target),
+    Target != {{cardKey}},
     field(Target, "title", Title).
 
-% The controls come first, then the registers on the home card, then the other parts.
+% The kind of each part. The list shows the controls first, then the registers on the home card,
+% the requirements, and the other parts.
 
 ismsa_ilKind(Template, 1, "The controls go to") :-
-    ismsa_ilMissingPart(_, Template, _, Target),
+    ismsa_ilMissingPart(_, Template, Target),
     field(Target, "base/fieldTypes/identifier", "ismsa_register_central-controls").
 
 ismsa_ilKind(Template, 2, "The registers go to") :-
-    ismsa_ilMissingPart(_, Template, _, {{cardKey}}).
+    ismsa_ilMissingPart(_, Template, {{cardKey}}).
 
 ismsa_ilKind(Template, 3, "The requirements go to") :-
-    ismsa_ilMissingPart(_, Template, _, Target),
+    ismsa_ilMissingPart(_, Template, Target),
     field(Target, "base/fieldTypes/identifier", "ismsa_register_compliance").
 
 ismsa_ilKind(Template, 4, "The content goes to") :-
-    ismsa_ilMissingPart(_, Template, _, Target),
+    ismsa_ilMissingPart(_, Template, Target),
     Target != {{cardKey}},
     not field(Target, "base/fieldTypes/identifier", "ismsa_register_central-controls"),
     not field(Target, "base/fieldTypes/identifier", "ismsa_register_compliance").
 
-resultField(("part", Template), "kind", Kind, "integer") :-
-    ismsa_ilKind(Template, Kind, _).
+resultField(("part", Library, Kind, Target), "kind", Kind, "integer") :-
+    ismsa_ilLine(Library, Kind, _, Target).
 
-resultField(("part", Template), "kindText", Text, "shortText") :-
-    ismsa_ilKind(Template, _, Text).
+resultField(("part", Library, Kind, Target), "kindText", Text, "shortText") :-
+    ismsa_ilLine(Library, Kind, Text, Target).
 
 % Libraries that the home does not need, and libraries that the answers do not decide yet
 
@@ -130,7 +158,7 @@ resultField(("not", Library), "inHome", "yes", "shortText") :-
     ismsa_ilHome(Home),
     ismsa_libraryNotNeeded(Home, Library, _),
     ismsa_libraryPartInstalled(Home, Template),
-    ismsa_libraryPart(Home, Library, Template, _, _).
+    ismsa_libraryPart(Home, Library, Template, _).
 
 childResult(result, ("undecided", Library), "undecided") :-
     ismsa_ilHome(Home),
@@ -146,7 +174,8 @@ resultField(("undecided", Library), "rank", Rank, "integer") :-
     ismsa_libraryUndecided(Home, Library),
     ismsa_libraryRank(Library, Rank).
 
-% Libraries of other modules, which the questions do not cover
+% Libraries of other modules, which the questions do not cover. A library that the answers
+% require is not listed here (ismsa_libraryOfOtherModule/2 in ismsa/calculations/libraryChoice).
 
 childResult(result, ("other", Library), "others") :-
     ismsa_ilShownLibrary(("other", Library), Library).
@@ -179,4 +208,5 @@ order(2, "notNeeded", 1, "rank", "ASC").
 order(2, "undecided", 1, "rank", "ASC").
 order(2, "others", 1, "title", "ASC").
 order(3, "parts", 1, "kind", "ASC").
-order(3, "parts", 2, "buttonLabel", "ASC").
+order(3, "parts", 2, "targetTitle", "ASC").
+order(3, "also", 1, "title", "ASC").

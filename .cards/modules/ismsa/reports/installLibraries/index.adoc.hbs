@@ -1,0 +1,115 @@
+{{#each results}}
+{{#if this.anyRequired}}
+*Libraries that you chose*
+
+{{#each this.required}}
+{{#if this.added}}
+* [x] *{{this.title}}*: added. Chosen because {{#each this.reasons}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}.
+{{else}}
+* [ ] *{{this.title}}*: {{#if this.partly}}partly added{{else}}not added yet{{/if}}. Chosen because {{#each this.reasons}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}.
+{{#if this.parts}}
++
+In the app, one click on *Add {{this.title}}* adds {{#if this.partly}}what is missing{{else}}the library{{/if}}, and you stay on this page.{{#each this.also}} The click also adds {{this.title}}, which this library needs.{{/each}}
++
+{{#each this.parts}}
+** {{this.kindText}} the xref:{{this.targetKey}}.adoc[{{this.targetTitle}}].
+{{/each}}
+
++
+{{#action}}
+  "buttonLabel": {{#quoted}}Add {{{this.title}}}{{/quoted}},
+  "actions": [
+    {{#quoted}}
+    create(Target, Template, Order) :- ismsa_libraryButtonPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    create(Target, Template, Order) :- ismsa_libraryButtonPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    create(Target, Template, Order) :- ismsa_libraryButtonPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}}
+  ]
+{{/action}}
+
+{{else}}
++
+You cannot add this library, because the home does not have the register that its content goes to. If the home does not need the library, change the answer above.
+
+{{/if}}
+{{/if}}
+{{/each}}
+
+{{/if}}
+{{#if this.anyNotNeeded}}
+*Libraries that you did not choose*
+
+{{#each this.notNeeded}}
+* *{{this.title}}*: {{this.reason}}{{#if this.inHome}} Some of its content is already in the home. Remove it, or keep it if you need it.{{/if}}
+{{/each}}
+
+{{/if}}
+{{#if this.anyUndecided}}
+*Libraries that the answers do not decide yet*
+
+{{#each this.undecided}}
+* *{{this.title}}*
+{{/each}}
+
+Answer the questions above to decide these libraries.
+
+{{/if}}
+{{#if this.anyOthers}}
+*Libraries of other modules*
+
+These libraries come from other modules. The questions above do not cover them.
+
+{{#each this.others}}
+{{#if this.added}}
+* [x] *{{this.title}}*: added.
+{{else}}
+* [ ] *{{this.title}}*: {{#if this.partly}}partly added{{else}}not added yet{{/if}}.
+{{#if this.parts}}
++
+In the app, one click on *Add {{this.title}}* adds {{#if this.partly}}what is missing{{else}}the library{{/if}}, and you stay on this page.{{#each this.also}} The click also adds {{this.title}}, which this library needs.{{/each}}
++
+{{#each this.parts}}
+** {{this.kindText}} the xref:{{this.targetKey}}.adoc[{{this.targetTitle}}].
+{{/each}}
+
++
+{{#action}}
+  "buttonLabel": {{#quoted}}Add {{{this.title}}}{{/quoted}},
+  "actions": [
+    {{#quoted}}
+    create(Target, Template, Order) :- ismsa_libraryButtonPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    create(Target, Template, Order) :- ismsa_libraryButtonPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    create(Target, Template, Order) :- ismsa_libraryButtonPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}}
+  ]
+{{/action}}
+
+{{else}}
++
+You cannot add this library, because the home does not have the register that its content goes to.
+
+{{/if}}
+{{/if}}
+{{/each}}
+{{/if}}
+{{/each}}

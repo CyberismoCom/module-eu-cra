@@ -1,6 +1,6 @@
 selectAll.
 result(Card) :-
-   ancestor(Card, {{cardKey}}),
+   {{#if directOnly}}parent(Card, {{cardKey}}){{else}}ancestor(Card, {{cardKey}}){{/if}},
    field(Card, "cardType", "ismsa/cardTypes/register"),
    not hiddenInTreeView(Card).
 

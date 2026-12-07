@@ -19,3 +19,14 @@
 %     Template,                   % the template that includes the extensions
 %     ButtonLabel                 % button label for instantiating the extensions
 % ).
+
+% The control "Manage development tools" is a part of the secure development
+% library. It is in a template of its own, so that a project that was created
+% before the control existed gets a button that adds it.
+
+secdeva_installableExtension(
+    "secdeva_register_design-controls",
+    "the secure development library",
+    "secdeva/templates/secureDevelopmentTools",
+    "Add the control Manage development tools"
+).

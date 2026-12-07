@@ -1,0 +1,122 @@
+% The checklist of the home: the set-up steps, and then the steps of the controls in the home,
+% grouped. The steps and their state are in ismsa/calculations/homeSteps, which the dashboard of
+% the home card (ismsa/reports/homeDashboard) uses too.
+
+% The home is the card itself on a home card, or the closest home on any other card.
+
+ismsa_gsHome({{cardKey}}) :-
+    base_projectCardType({{cardKey}}, "ismsa/cardTypes/moduleHome").
+
+ismsa_gsHome(Home) :-
+    ismsa_closestHome({{cardKey}}, Home).
+
+ismsa_gsStatus("ok", "OK").
+ismsa_gsStatus("notStarted", "not started").
+ismsa_gsStatus("inProgress", "in progress").
+ismsa_gsStatus("notOk", "not OK").
+ismsa_gsStatus("open", "not scoped yet").
+ismsa_gsStatus("notApplicable", "out of scope").
+
+% A step is shown when its control is in the home.
+
+ismsa_gsShown(Group, Ordinal, Control) :-
+    ismsa_gsHome(Home),
+    ismsa_homeStepControl(Home, Group, Ordinal, Control).
+
+ismsa_gsDone(Group, Ordinal) :-
+    ismsa_gsHome(Home),
+    ismsa_homeStepDone(Home, Group, Ordinal).
+
+result(result).
+
+childResultCollection(result, Group) :-
+    ismsa_homeStepGroup(Group, _, _).
+
+% The key of a step is tagged with its group, so that the keys of different groups never collide.
+
+childResult(result, (Group, Ordinal), Group) :-
+    ismsa_gsShown(Group, Ordinal, _).
+
+resultField((Group, Ordinal), "ordinal", Ordinal, "integer") :-
+    ismsa_gsShown(Group, Ordinal, _).
+
+resultField((Group, Ordinal), "step", Text, "shortText") :-
+    ismsa_gsShown(Group, Ordinal, _),
+    ismsa_homeStep(Group, Ordinal, _, Text).
+
+resultField((Group, Ordinal), "checkbox", "[x]", "shortText") :-
+    ismsa_gsShown(Group, Ordinal, _),
+    ismsa_gsDone(Group, Ordinal).
+
+resultField((Group, Ordinal), "checkbox", "[ ]", "shortText") :-
+    ismsa_gsShown(Group, Ordinal, _),
+    not ismsa_gsDone(Group, Ordinal).
+
+resultField((Group, Ordinal), "controlKey", Control, "shortText") :-
+    ismsa_gsShown(Group, Ordinal, Control).
+
+resultField((Group, Ordinal), "controlTitle", Title, "shortText") :-
+    ismsa_gsShown(Group, Ordinal, Control),
+    field(Control, "title", Title).
+
+resultField((Group, Ordinal), "status", Status, "shortText") :-
+    ismsa_gsShown(Group, Ordinal, Control),
+    field(Control, "base/fieldTypes/assessment", Assessment),
+    ismsa_gsStatus(Assessment, Status).
+
+% A group heading is shown when the group has a step.
+
+ismsa_gsGroupFlag("start", "showStart").
+ismsa_gsGroupFlag("central", "showCentral").
+ismsa_gsGroupFlag("assets", "showAssets").
+ismsa_gsGroupFlag("risks", "showRisks").
+ismsa_gsGroupFlag("suppliers", "showSuppliers").
+ismsa_gsGroupFlag("operations", "showOperations").
+ismsa_gsGroupFlag("ai", "showAi").
+ismsa_gsGroupFlag("improvement", "showImprovement").
+
+resultField(result, Flag, "yes", "shortText") :-
+    ismsa_gsGroupFlag(Group, Flag),
+    ismsa_gsShown(Group, _, _).
+
+resultField(result, "anyStep", "yes", "shortText") :-
+    ismsa_gsShown(_, _, _).
+
+% The set-up steps of the home
+
+childResultCollection(result, "home").
+
+childResult(result, ("home", Ordinal), "home") :-
+    ismsa_homeSetUpStep(Ordinal, _).
+
+resultField(("home", Ordinal), "ordinal", Ordinal, "integer") :-
+    ismsa_homeSetUpStep(Ordinal, _).
+
+resultField(("home", Ordinal), "step", Text, "shortText") :-
+    ismsa_homeSetUpStep(Ordinal, Text).
+
+resultField(("home", Ordinal), "checkbox", "[x]", "shortText") :-
+    ismsa_gsHome(Home),
+    ismsa_homeSetUpStepDone(Home, Ordinal).
+
+resultField(("home", Ordinal), "checkbox", "[ ]", "shortText") :-
+    ismsa_homeSetUpStep(Ordinal, _),
+    ismsa_gsHome(Home),
+    not ismsa_homeSetUpStepDone(Home, Ordinal).
+
+% The checklist is for the homes made from ismsa/templates/moduleHome2, which have a central
+% control register.
+
+resultField(result, "inHome", "yes", "shortText") :-
+    ismsa_gsHome(Home),
+    ismsa_homeWithCentralControls(Home).
+
+order(2, "home", 1, "ordinal", "ASC").
+order(2, "start", 1, "ordinal", "ASC").
+order(2, "central", 1, "ordinal", "ASC").
+order(2, "assets", 1, "ordinal", "ASC").
+order(2, "risks", 1, "ordinal", "ASC").
+order(2, "suppliers", 1, "ordinal", "ASC").
+order(2, "operations", 1, "ordinal", "ASC").
+order(2, "ai", 1, "ordinal", "ASC").
+order(2, "improvement", 1, "ordinal", "ASC").

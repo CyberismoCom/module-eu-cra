@@ -1,0 +1,26 @@
+== Review checklist
+
+The purpose of the release review is to ensure that we have complete visibility on the state of cybersecurity management for the release, so that we can accept the release from the point of view of security. The release review can be accepted either by noting that all security work has been done and tracked to closure, or that you accept the risk related to some unfinished security work.
+
+Set the result of each item in the table. A Deviation or Not applicable result needs a comment. Put links to the evidence in the comment.
+
+{{#report}}
+  "name": "base/reports/checklist"
+{{/report}}
+
+You can add your own items to the checklist.
+
+{{#createCards}}
+  "template": "base/templates/checklistItem",
+  "buttonLabel": "Add a checklist item"
+{{/createCards}}
+
+=== Release approval and sign-off
+
+#TODO: add here a conclusion, whether the release can be done and risks from the remaining open issues can be accepted, or whether the release cannot be made before specific items have been tracked to closure.#
+
+== Identified security issues
+
+{{#report}}
+  "name": "secdeva/reports/reportSecurityIssue"
+{{/report}}

@@ -9,15 +9,15 @@
 
 See linked assets.
 
-#TODO# Add links to related assets in external asset registers or link related assets using link type: affects asset.
+#TODO: Add links to related assets in external asset registers or link related assets using link type: affects asset.#
 
 === Threat
 
-#TODO# Describe the threat
+#TODO: Describe the threat#
 
 === Potential vulnerabilities
 
-#TODO# Describe potential vulnerabilities
+#TODO: Describe potential vulnerabilities#
 
 . #Vulnerability 1#
 . #Vulnerability 2#
@@ -25,7 +25,7 @@ See linked assets.
 
 === Consequences
 
-#TODO# Describe potential consequences.
+#TODO: Describe potential consequences.#
 
 * #Consequence 1#
 * #Consequence 2#
@@ -35,11 +35,11 @@ See linked assets.
 
 === Existing controls
 
-#TODO# Describe possible existing controls. Add links if applicable.
+#TODO: Describe possible existing controls. Add links if applicable.#
 
 === Justification for initial risk level
 
-#TODO# Add justifications for the initial likelihood and the initial impact.
+#TODO: Add justifications for the initial likelihood and the initial impact.#
 
 == Risk treatment
 
@@ -62,7 +62,7 @@ See linked assets.
 
 === Justification for the residual risk
 
-#TODO# Add justifications for the residual likelihood and the residual impact.
+#TODO: Add justifications for the residual likelihood and the residual impact.#
 
 == Risk monitoring
 

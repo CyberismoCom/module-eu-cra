@@ -1,0 +1,372 @@
+%
+% Rules for calculating the Assessment and the Assessment explanation of an
+% assessed compliance requirement.
+%
+% Unlike an internal control, an assessed compliance requirement is in scope by
+% default: the compliance scoping workflow starts in the "In scope" state, so a
+% compliance score can be calculated as soon as the requirements have been created.
+% Marking a requirement out of scope is the exception, and it requires a justification.
+%
+% ismsa_assessedRequirementAssessment(Requirement, Assessment, Explanation) pairs an
+% assessment value with the explanation that belongs to it, so that the two can never
+% drift apart. The bodies of these rules are mutually exclusive, so that each
+% requirement gets exactly one assessment. The two fields are derived from this
+% predicate at the end of this section.
+%
+
+ismsa_assessedRequirement(Requirement) :-
+  base_projectCardType(Requirement, "ismsa/cardTypes/assessedComplianceRequirement").
+
+ismsa_assessedRequirementInScope(Requirement) :-
+  ismsa_assessedRequirement(Requirement),
+  field(Requirement, "workflowState", "In scope").
+
+ismsa_assessedRequirementOutOfScope(Requirement) :-
+  ismsa_assessedRequirement(Requirement),
+  field(Requirement, "workflowState", "Out of scope").
+
+%
+% Planned implementation
+%
+% ismsa_plannedImplementation(RequirementIdentifier, ControlIdentifier) declares that the
+% internal control implements the requirement (see ismsa/calculations/homeLibraries). When both
+% are in the same ISMS home, the control is linked to the requirement automatically. While a
+% planned control is not in the home of the requirement, the requirement stays open, so that a
+% partial implementation is not assessed as OK.
+%
+
+ismsa_plannedControlInHome(Requirement, ControlIdentifier, Control) :-
+  ismsa_assessedRequirement(Requirement),
+  field(Requirement, "base/fieldTypes/identifier", RequirementIdentifier),
+  ismsa_plannedImplementation(RequirementIdentifier, ControlIdentifier),
+  ismsa_closestHome(Requirement, Home),
+  field(Control, "base/fieldTypes/identifier", ControlIdentifier),
+  base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
+  ismsa_closestHome(Control, Home).
+
+link(Control, Requirement, "ismsa/linkTypes/implements") :-
+  ismsa_plannedControlInHome(Requirement, _, Control).
+
+ismsa_missingPlannedControl(Requirement, ControlIdentifier) :-
+  ismsa_assessedRequirement(Requirement),
+  field(Requirement, "base/fieldTypes/identifier", RequirementIdentifier),
+  ismsa_plannedImplementation(RequirementIdentifier, ControlIdentifier),
+  not ismsa_plannedControlInHome(Requirement, ControlIdentifier, _).
+
+ismsa_assessedRequirementMissingPlannedControl(Requirement) :-
+  ismsa_missingPlannedControl(Requirement, _).
+
+%
+% Missing implementation
+%
+% ismsa_missingImplementation(Requirement, Identifier) says that the card with the
+% identifier (base/fieldTypes/identifier) is planned to implement the requirement,
+% but is not where the requirement can use it. Requirement is the card key of an
+% assessed compliance requirement. ismsa derives the fact for the planned controls
+% above. Other modules derive it for their own mappings, for example secdeva for a
+% mapped security requirement that is not in the project. The module that derives
+% the fact decides where the card must be. ismsa decides the effect and writes the
+% explanation: while anything is missing, the requirement is not OK and not in
+% progress, so that a partial implementation is not assessed as complete.
+%
+% A missing card does not exist, so the explanation takes its name from a template
+% card with the same identifier. A missing card normally comes from a template, for
+% example a control library of ismsa. If no template card has the identifier, the
+% explanation gives the identifier.
+%
+
+ismsa_missingImplementation(Requirement, ControlIdentifier) :-
+  ismsa_missingPlannedControl(Requirement, ControlIdentifier).
+
+ismsa_assessedRequirementMissingImplementation(Requirement) :-
+  ismsa_assessedRequirement(Requirement),
+  ismsa_missingImplementation(Requirement, _).
+
+ismsa_missingImplementationCount(Requirement, Count) :-
+  ismsa_assessedRequirementMissingImplementation(Requirement),
+  Count = #count { Identifier : ismsa_missingImplementation(Requirement, Identifier) }.
+
+ismsa_missingImplementationHasTemplate(Identifier) :-
+  ismsa_missingImplementation(_, Identifier),
+  templateCard(Template),
+  field(Template, "base/fieldTypes/identifier", Identifier),
+  field(Template, "title", _).
+
+ismsa_missingImplementationName(Identifier, Name) :-
+  ismsa_missingImplementationHasTemplate(Identifier),
+  Name = #min { Title : templateCard(Template), field(Template, "base/fieldTypes/identifier", Identifier), field(Template, "title", Title) }.
+
+ismsa_missingImplementationName(Identifier, Identifier) :-
+  ismsa_missingImplementation(_, Identifier),
+  not ismsa_missingImplementationHasTemplate(Identifier).
+
+ismsa_missingImplementationFirst(Requirement, Name) :-
+  ismsa_assessedRequirementMissingImplementation(Requirement),
+  Name = #min { Missing : ismsa_missingImplementation(Requirement, Identifier), ismsa_missingImplementationName(Identifier, Missing) }.
+
+ismsa_missingImplementationText(Requirement, @concatenate("the planned implementation \"", Name, "\" is missing")) :-
+  ismsa_missingImplementationCount(Requirement, 1),
+  ismsa_missingImplementationFirst(Requirement, Name).
+
+ismsa_missingImplementationText(Requirement, @concatenate("the planned implementations \"", Name, "\" and ", Count - 1, " more are missing")) :-
+  ismsa_missingImplementationCount(Requirement, Count),
+  Count > 1,
+  ismsa_missingImplementationFirst(Requirement, Name).
+
+%
+% The cards that a requirement is assessed against: the cards that implement it and
+% the evidence that has been linked to it directly. A superseded review does not
+% count (see ismsa/calculations/supersededReview).
+%
+
+ismsa_requirementImplementation(Requirement, Card) :-
+  ismsa_assessedRequirement(Requirement),
+  link(Card, Requirement, "ismsa/linkTypes/implements").
+
+ismsa_requirementImplementation(Requirement, Card) :-
+  ismsa_assessedRequirement(Requirement),
+  link(Card, Requirement, "ismsa/linkTypes/evidences"),
+  not ismsa_supersededReview(Requirement, Card).
+
+% An implementation is complete when it has been assessed as OK. Cards and external
+% items that do not carry an assessment of their own, such as tasks and Jira issues,
+% are complete when they are closed, but not when they are closed as not applicable
+% (closedNotApplicable). Base derives closedNotApplicable for its cards in the state
+% "Closed as not applicable", and connectors generate it for external items.
+
+ismsa_requirementImplementationComplete(Requirement, Card) :-
+  ismsa_requirementImplementation(Requirement, Card),
+  field(Card, "base/fieldTypes/assessment", "ok").
+
+ismsa_requirementImplementationComplete(Requirement, Card) :-
+  ismsa_requirementImplementation(Requirement, Card),
+  not field(Card, "base/fieldTypes/assessment", _),
+  field(Card, "workflowStateCategory", "closed"),
+  not closedNotApplicable(Card).
+
+% An implementation is excluded when it has been assessed as not applicable, or when
+% it is a card or an external item without an assessment that is closed as not
+% applicable. An excluded implementation neither raises nor lowers the assessment of
+% the requirement.
+
+ismsa_requirementImplementationExcluded(Requirement, Card) :-
+  ismsa_requirementImplementation(Requirement, Card),
+  field(Card, "base/fieldTypes/assessment", "notApplicable").
+
+ismsa_requirementImplementationExcluded(Requirement, Card) :-
+  ismsa_requirementImplementation(Requirement, Card),
+  not field(Card, "base/fieldTypes/assessment", _),
+  closedNotApplicable(Card).
+
+% An implementation is failing when it has been assessed as not OK, or when it has
+% policy check failures of its own.
+
+ismsa_requirementImplementationFailing(Requirement, Card) :-
+  ismsa_requirementImplementation(Requirement, Card),
+  field(Card, "base/fieldTypes/assessment", "notOk").
+
+ismsa_requirementImplementationFailing(Requirement, Card) :-
+  ismsa_requirementImplementation(Requirement, Card),
+  base_policyCheckFailure(Card, _, _, _).
+
+% Everything else is still pending: the work has been linked but it is not ready yet.
+
+ismsa_requirementImplementationPending(Requirement, Card) :-
+  ismsa_requirementImplementation(Requirement, Card),
+  not ismsa_requirementImplementationComplete(Requirement, Card),
+  not ismsa_requirementImplementationExcluded(Requirement, Card),
+  not ismsa_requirementImplementationFailing(Requirement, Card).
+
+% A pending implementation that has not started: its assessment is "Not started",
+% or it has no assessment and its workflow state is in the category "initial".
+% The requirement has started when something pending has started or something is
+% complete.
+
+ismsa_requirementImplementationNotStarted(Requirement, Card) :-
+  ismsa_requirementImplementationPending(Requirement, Card),
+  field(Card, "base/fieldTypes/assessment", "notStarted").
+
+ismsa_requirementImplementationNotStarted(Requirement, Card) :-
+  ismsa_requirementImplementationPending(Requirement, Card),
+  not field(Card, "base/fieldTypes/assessment", _),
+  field(Card, "workflowStateCategory", "initial").
+
+ismsa_requirementImplementationStarted(Requirement) :-
+  ismsa_requirementImplementationPending(Requirement, Card),
+  not ismsa_requirementImplementationNotStarted(Requirement, Card).
+
+ismsa_requirementImplementationStarted(Requirement) :-
+  ismsa_requirementImplementationComplete(Requirement, _).
+
+% The explanation of a failing requirement names the failing implementation: the
+% first by title, and a count of the others.
+
+ismsa_requirementFailingName(Requirement, Name) :-
+  ismsa_requirementImplementationFailing(Requirement, _),
+  Name = #min { Title : ismsa_requirementImplementationFailing(Requirement, Card), field(Card, "title", Title) },
+  Name != #sup.
+
+ismsa_requirementFailingDetail(Requirement, @concatenate(": ", Name)) :-
+  ismsa_requirementFailingName(Requirement, Name),
+  #count { Card : ismsa_requirementImplementationFailing(Requirement, Card) } = 1.
+
+ismsa_requirementFailingDetail(Requirement, @concatenate(": ", Name, " and ", Others, " more")) :-
+  ismsa_requirementFailingName(Requirement, Name),
+  Count = #count { Card : ismsa_requirementImplementationFailing(Requirement, Card) },
+  Count > 1,
+  Others = Count - 1.
+
+% Not applicable, because the requirement has been marked out of scope
+
+ismsa_assessedRequirementAssessment(Requirement, "notApplicable", "The requirement has been marked out of scope") :-
+  ismsa_assessedRequirementOutOfScope(Requirement).
+
+% Not OK, because the requirement itself has failed policy checks
+
+ismsa_assessedRequirementAssessment(Requirement, "notOk", "The requirement has failed policy checks") :-
+  ismsa_assessedRequirementInScope(Requirement),
+  base_policyCheckFailure(Requirement, _, _, _).
+
+% Not OK, because something that implements the requirement is failing
+
+ismsa_assessedRequirementAssessment(Requirement, "notOk", @concatenate("The requirement is in scope but the linked implementation is not acceptable", Detail)) :-
+  ismsa_assessedRequirementInScope(Requirement),
+  not base_policyCheckFailure(Requirement, _, _, _),
+  ismsa_requirementFailingDetail(Requirement, Detail).
+
+ismsa_assessedRequirementAssessment(Requirement, "notOk", "The requirement is in scope but the linked implementation is not acceptable") :-
+  ismsa_assessedRequirementInScope(Requirement),
+  not base_policyCheckFailure(Requirement, _, _, _),
+  ismsa_requirementImplementationFailing(Requirement, _),
+  not ismsa_requirementFailingDetail(Requirement, _).
+
+% Not started, because a card that is planned to implement the requirement is
+% missing, for example a planned control that is not in the home of the
+% requirement. "Open" means that the requirement is not scoped yet, so a
+% requirement in scope is never open.
+
+ismsa_assessedRequirementAssessment(Requirement, "notStarted", @concatenate("The requirement is in scope, but ", Text)) :-
+  ismsa_assessedRequirementInScope(Requirement),
+  not base_policyCheckFailure(Requirement, _, _, _),
+  not ismsa_requirementImplementationFailing(Requirement, _),
+  ismsa_missingImplementationText(Requirement, Text).
+
+% Not started, because nothing has been linked to the requirement yet
+
+ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement is in scope, but nothing has been linked to implement it yet") :-
+  ismsa_assessedRequirementInScope(Requirement),
+  not base_policyCheckFailure(Requirement, _, _, _),
+  not ismsa_requirementImplementation(Requirement, _),
+  not ismsa_assessedRequirementMissingImplementation(Requirement).
+
+% In progress, because something has been linked and has started, but it is not
+% ready yet
+
+ismsa_assessedRequirementAssessment(Requirement, "inProgress", "The requirement is in scope, but the linked implementation is not ready yet") :-
+  ismsa_assessedRequirementInScope(Requirement),
+  not base_policyCheckFailure(Requirement, _, _, _),
+  not ismsa_requirementImplementationFailing(Requirement, _),
+  ismsa_requirementImplementationPending(Requirement, _),
+  ismsa_requirementImplementationStarted(Requirement),
+  not ismsa_assessedRequirementMissingImplementation(Requirement).
+
+% Not started, because something has been linked, but nothing of it has started
+% yet. A new project, where every linked control and security requirement is
+% "Not started", is not shown as in progress.
+
+ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement is in scope, but nothing that implements it has started yet") :-
+  ismsa_assessedRequirementInScope(Requirement),
+  not base_policyCheckFailure(Requirement, _, _, _),
+  not ismsa_requirementImplementationFailing(Requirement, _),
+  ismsa_requirementImplementationPending(Requirement, _),
+  not ismsa_requirementImplementationStarted(Requirement),
+  not ismsa_assessedRequirementMissingImplementation(Requirement).
+
+% Not started, because everything that was linked to the requirement is out of scope itself
+
+ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement is in scope, but everything that was linked to it is out of scope") :-
+  ismsa_assessedRequirementInScope(Requirement),
+  not base_policyCheckFailure(Requirement, _, _, _),
+  not ismsa_requirementImplementationFailing(Requirement, _),
+  not ismsa_requirementImplementationPending(Requirement, _),
+  not ismsa_requirementImplementationComplete(Requirement, _),
+  ismsa_requirementImplementation(Requirement, _),
+  not ismsa_assessedRequirementMissingImplementation(Requirement).
+
+% OK, because the requirement is in scope and everything that implements it is ready
+
+ismsa_assessedRequirementAssessment(Requirement, "ok", "The requirement is in scope and the linked implementation is acceptable") :-
+  ismsa_assessedRequirementInScope(Requirement),
+  not base_policyCheckFailure(Requirement, _, _, _),
+  not ismsa_requirementImplementationFailing(Requirement, _),
+  not ismsa_requirementImplementationPending(Requirement, _),
+  ismsa_requirementImplementationComplete(Requirement, _),
+  not ismsa_assessedRequirementMissingImplementation(Requirement).
+
+%
+% The calculated fields
+%
+
+fieldCalculated(Requirement, "base/fieldTypes/assessment", Assessment) :-
+  ismsa_assessedRequirementAssessment(Requirement, Assessment, _).
+
+% The calculated explanation explains the calculated assessment. Once the assessment has
+% been overridden, no calculated explanation applies: explaining an overridden assessment
+% is the author's job, and the policy check below asks for it. This matters here because
+% overriding the assessment is how a requirement that cannot be evidenced automatically
+% is attested manually. Without this condition the card would show the overridden
+% assessment next to an explanation of a different one.
+
+fieldCalculated(Requirement, "base/fieldTypes/assessmentExplanation", Explanation) :-
+  ismsa_assessedRequirementAssessment(Requirement, _, Explanation),
+  not fieldOverride(Requirement, "base/fieldTypes/assessment", _).
+
+policyCheckSuccess(Requirement, "Compliance requirement assessment", @concatenate("Requirement is acceptable: ", Explanation)) :-
+  ismsa_assessedRequirement(Requirement),
+  field(Requirement, "base/fieldTypes/assessment", "ok"),
+  field(Requirement, "base/fieldTypes/assessmentExplanation", Explanation).
+
+policyCheckSuccess(Requirement, "Compliance requirement assessment", @concatenate("Requirement is acceptable: ", Explanation)) :-
+  ismsa_assessedRequirement(Requirement),
+  field(Requirement, "base/fieldTypes/assessment", "notApplicable"),
+  field(Requirement, "base/fieldTypes/assessmentExplanation", Explanation).
+
+%
+% Justification is required if the requirement is out of scope
+%
+
+transitionDenied(
+  Requirement,
+  "Mark out of scope",
+  "To mark this requirement as out of scope, you must first provide a justification. Fill in the scoping justification field."
+) :-
+    ismsa_assessedRequirement(Requirement),
+    not field(Requirement, "base/fieldTypes/justification", _).
+
+policyCheckFailure(
+  Requirement,
+  "Compliance requirement",
+  "Justification missing",
+  "A scoping justification is mandatory for requirements that have been marked out of scope. Set this field",
+  "base/fieldTypes/justification"
+) :-
+    ismsa_assessedRequirementOutOfScope(Requirement),
+    not field(Requirement, "base/fieldTypes/justification", _).
+
+%
+% Policy check: Assessment has been overridden but the explanation has not been updated
+%
+% Overriding the assessment is how a requirement that cannot be evidenced automatically
+% is attested manually, so the explanation is what makes the attestation auditable.
+%
+
+policyCheckFailure(
+  Requirement,
+  "Compliance requirement",
+  "Assessment explanation not given for overridden assessment",
+  "The assessment field has been overridden, but the assessment explanation has not been updated. Explain the assessment by overriding the assessment explanation field.",
+  "base/fieldTypes/assessmentExplanation"
+) :-
+  ismsa_assessedRequirement(Requirement),
+  fieldOverride(Requirement, "base/fieldTypes/assessment", _),
+  not fieldOverride(Requirement, "base/fieldTypes/assessmentExplanation", _).

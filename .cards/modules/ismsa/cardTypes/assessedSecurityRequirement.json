@@ -1,0 +1,139 @@
+{
+    "name": "ismsa/cardTypes/assessedSecurityRequirement",
+    "displayName": "Security requirement (assessed)",
+    "workflow": "ismsa/workflows/securityRequirement",
+    "customFields": [
+        {
+            "name": "base/fieldTypes/owner",
+            "displayName": "",
+            "isCalculated": true,
+            "enableOverride": true
+        },
+        {
+            "name": "base/fieldTypes/identifier",
+            "displayName": "",
+            "isCalculated": false,
+            "enableOverride": false
+        },
+        {
+            "name": "base/fieldTypes/justification",
+            "displayName": "Scoping justification",
+            "isCalculated": false,
+            "enableOverride": false
+        },
+        {
+            "name": "ismsa/fieldTypes/architectureReview",
+            "displayName": "",
+            "isCalculated": false,
+            "enableOverride": false
+        },
+        {
+            "name": "ismsa/fieldTypes/testReview",
+            "displayName": "",
+            "isCalculated": false,
+            "enableOverride": false
+        },
+        {
+            "name": "ismsa/fieldTypes/securityReview",
+            "displayName": "",
+            "isCalculated": false,
+            "enableOverride": false
+        },
+        {
+            "name": "ismsa/fieldTypes/productOwnerReview",
+            "displayName": "",
+            "isCalculated": false,
+            "enableOverride": false
+        },
+        {
+            "name": "ismsa/fieldTypes/securityRequirementStage",
+            "displayName": "",
+            "isCalculated": true,
+            "enableOverride": true
+        },
+        {
+            "name": "base/fieldTypes/assessment",
+            "displayName": "",
+            "isCalculated": true,
+            "enableOverride": false
+        },
+        {
+            "name": "base/fieldTypes/assessmentExplanation",
+            "displayName": "Stage explanation",
+            "isCalculated": true,
+            "enableOverride": true
+        },
+        {
+            "name": "base/fieldTypes/informationClassification",
+            "displayName": "",
+            "isCalculated": false,
+            "enableOverride": false
+        },
+        {
+            "name": "ismsa/fieldTypes/architectureReviewer",
+            "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/architectureReviewDate",
+            "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/architectureReviewComment",
+            "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/testReviewer",
+            "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/testReviewDate",
+            "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/testReviewComment",
+            "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/securityReviewer",
+            "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/securityReviewDate",
+            "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/securityReviewComment",
+            "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/productOwnerReviewer",
+            "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/productOwnerReviewDate",
+            "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/productOwnerReviewComment",
+            "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/requirementReview",
+            "isCalculated": true,
+            "enableOverride": true
+        }
+    ],
+    "alwaysVisibleFields": [
+        "base/fieldTypes/owner",
+        "base/fieldTypes/justification",
+        "ismsa/fieldTypes/securityRequirementStage",
+        "base/fieldTypes/assessment",
+        "base/fieldTypes/assessmentExplanation"
+    ],
+    "optionallyVisibleFields": [
+        "base/fieldTypes/identifier",
+        "base/fieldTypes/informationClassification",
+        "ismsa/fieldTypes/requirementReview"
+    ],
+    "description": "A technical security requirement for a product, solution, or service, with an automatic lifecycle stage and assessment from its reviews, implementation work, and verifications"
+}

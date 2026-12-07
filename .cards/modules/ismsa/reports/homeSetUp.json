@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/reports/homeSetUp",
+    "displayName": "Set-up of the ISMS home",
+    "description": "The set-up of a new ISMS home as one checklist. Each step has its action in place: the title, the scope description, the owner, the questions about the libraries, and one button that adds the libraries that the answers require. With the parameter \"notice\", it shows only the open steps as a notice, for a home that shows the dashboard. The steps are in ismsa/calculations/homeSteps",
+    "category": "Central controls"
+}

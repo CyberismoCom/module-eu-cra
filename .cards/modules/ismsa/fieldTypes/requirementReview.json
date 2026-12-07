@@ -1,0 +1,18 @@
+{
+    "name": "ismsa/fieldTypes/requirementReview",
+    "displayName": "Requirement review",
+    "dataType": "enum",
+    "enumValues": [
+        {
+            "enumValue": "notInUse",
+            "enumDisplayValue": "Not in use",
+            "enumDescription": "The requirements are not reviewed before the implementation work and the verifications count"
+        },
+        {
+            "enumValue": "fourRoles",
+            "enumDisplayValue": "Four roles",
+            "enumDescription": "Four roles review each requirement: architecture, test, security, and the product owner. IEC 62443-4-1 asks for these reviews"
+        }
+    ],
+    "description": "How the security requirements are reviewed. Set it on a card above the requirements, for example a register. A requirement shows the value of the nearest card above it that has one, and an override on a requirement changes it for that requirement and the requirements below it. Without a value, the review is not in use"
+}

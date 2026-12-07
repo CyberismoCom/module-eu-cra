@@ -15,6 +15,11 @@ ismsa_asset(Card, "Device") :-
 ismsa_asset(Card, "Supplier") :-
     base_projectCardType(Card, "ismsa/cardTypes/assetSupplier").
 
+% AI assets are in ismsa/calculations/aiAssetControl.
+
+ismsa_asset(Card, "AI asset") :-
+    ismsa_aiAsset(Card).
+
 % Criticality and risk evaluation needed are mandatory for all assets
 % Risk evaluation needed can be a calculated field
 policyCheckFailure(Asset, "ISMS", "'Overall asset criticality' is a required field", "'Overall asset criticality' has not been defined for this asset. Set this field.", "ismsa/fieldTypes/assetCriticalityForOperations") :-
@@ -40,7 +45,7 @@ policyCheckFailure(Asset, "ISMS", "'Security updates' is a required field", "'Se
     not ismsa_disableAssetControl(Asset),
     not field(Asset, "ismsa/fieldTypes/assetUpdates", _).
 
-policyCheckFailure(Asset, "ISMS", "'Backup(s)' is a required field", "'Backup(s)' has not been defined for this asset. Set this field.", "ismsa/fieldTypes/assetBackups") :-
+policyCheckFailure(Asset, "ISMS", "'Backups' is a required field", "'Backups' has not been defined for this asset. Set this field.", "ismsa/fieldTypes/assetBackups") :-
     not ismsa_disableAssetControl(Asset),
     base_projectCardType(Asset, "ismsa/cardTypes/assetInformationSystem"),
     not field(Asset, "ismsa/fieldTypes/assetBackups", _).
@@ -50,7 +55,7 @@ policyCheckFailure(Asset, "ISMS", "'Logging and monitoring' is a required field"
     base_projectCardType(Asset, "ismsa/cardTypes/assetInformationSystem"),
     not field(Asset, "ismsa/fieldTypes/assetLoggingAndMonitoring", _).
 
-% Integrity, availability and personal data classification and location are mandatory for data assets
+% Integrity, availability, data categories and location are mandatory for data assets
 policyCheckFailure(Asset, "ISMS", "'Criticality of integrity' is a required field", "'Criticality of integrity' has not been defined for this asset. Set this field.", "ismsa/fieldTypes/assetIntegrity") :-
     not ismsa_disableAssetControl(Asset),
     base_projectCardType(Asset, "ismsa/cardTypes/assetData"),
@@ -61,9 +66,12 @@ policyCheckFailure(Asset, "ISMS", "'Criticality of availability' is a required f
     base_projectCardType(Asset, "ismsa/cardTypes/assetData"),
     not field(Asset, "ismsa/fieldTypes/assetAvailability", _).
 
-policyCheckFailure(Asset, "ISMS", "'Contains personal information' is a required field", "'Contains personal information' has not been defined for this asset. Set this field.", "ismsa/fieldTypes/assetPersonalInformation") :-
+% 'Data categories' replaces the deprecated field 'Contains personal information'. A data
+% asset that has a value in the deprecated field still passes the check.
+policyCheckFailure(Asset, "ISMS", "'Data categories' is a required field", "'Data categories' has not been defined for this asset. Set this field.", "ismsa/fieldTypes/dataCategories") :-
     not ismsa_disableAssetControl(Asset),
     base_projectCardType(Asset, "ismsa/cardTypes/assetData"),
+    not field(Asset, "ismsa/fieldTypes/dataCategories", _),
     not field(Asset, "ismsa/fieldTypes/assetPersonalInformation", _).
 
 policyCheckFailure(Asset, "ISMS", "'Location' is a required field", "'Location' has not been defined for this asset. Set this field.", "ismsa/fieldTypes/assetLocation") :-
@@ -77,7 +85,7 @@ policyCheckFailure(Asset, "ISMS", "'Access control' is a required field", "'Acce
     base_projectCardType(Asset, "ismsa/cardTypes/assetDevice"),
     not field(Asset, "ismsa/fieldTypes/assetAccessControl", _).
 
-policyCheckFailure(Asset, "ISMS", "'Backup(s)' is a required field", "'Backup(s)' has not been defined for this asset. Set this field.", "ismsa/fieldTypes/assetBackups") :-
+policyCheckFailure(Asset, "ISMS", "'Backups' is a required field", "'Backups' has not been defined for this asset. Set this field.", "ismsa/fieldTypes/assetBackups") :-
     not ismsa_disableAssetControl(Asset),
     base_projectCardType(Asset, "ismsa/cardTypes/assetDevice"),
     not field(Asset, "ismsa/fieldTypes/assetBackups", _).

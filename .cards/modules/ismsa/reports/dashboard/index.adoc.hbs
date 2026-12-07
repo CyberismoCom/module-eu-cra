@@ -5,10 +5,14 @@
 {{#each results}}
 
 ^.^a| {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
-{{#if this.[base/fieldTypes/progress]}}
-^.^a| {{#percentage}} "value":{{this.[base/fieldTypes/progress]}}, "legend": "Completed", "title": "" {{/percentage}}
+{{#if this.[progress]}}
+^.^a| {{#percentage}} "value":{{this.[progress]}}, "legend": "Completed", "title": "" {{/percentage}}
 {{else}}
+{{#if this.hasProgress}}
 ^.^a| {{#percentage}} "value":0, "legend": "Completed", "title": "" {{/percentage}}
+{{else}}
+^.^| Not measured
+{{/if}}
 {{/if}}
 ^.^a| {{#scoreCard}} "value":{{this.[ismsa/fieldTypes/failureCount]}}, "title": "Failures" {{/scoreCard}}
 

@@ -1,0 +1,6 @@
+{
+    "name": "base/templates/usageMetrics",
+    "displayName": "Usage metrics",
+    "description": "A page that shows the basic usage metrics of the project",
+    "category": "General"
+}

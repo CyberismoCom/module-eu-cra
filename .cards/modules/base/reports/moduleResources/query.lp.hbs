@@ -1,0 +1,82 @@
+% The resources of one kind in one module. The kind is the "type" parameter,
+% the name of the resource folder, for example "cardTypes". The module is the
+% "module" parameter, or the prefix of the current project.
+
+base_moduleResource(Resource) :- cardType(Resource), @resourceType(Resource) = "{{type}}".
+base_moduleResource(Resource) :- template(Resource), @resourceType(Resource) = "{{type}}".
+base_moduleResource(Resource) :- report(Resource), @resourceType(Resource) = "{{type}}".
+base_moduleResource(Resource) :- workflow(Resource), @resourceType(Resource) = "{{type}}".
+base_moduleResource(Resource) :- fieldType(Resource), @resourceType(Resource) = "{{type}}".
+base_moduleResource(Resource) :- linkType(Resource), @resourceType(Resource) = "{{type}}".
+base_moduleResource(Resource) :- skill(Resource), @resourceType(Resource) = "{{type}}".
+
+{{#if module}}
+base_selectedModule("{{module}}").
+{{else}}
+base_selectedModule(Prefix) :- project(Prefix).
+{{/if}}
+
+result(Resource) :-
+    base_moduleResource(Resource),
+    base_selectedModule(Module),
+{{#if category}}
+    field(Resource, "category", "{{category}}"),
+{{/if}}
+    @resourcePrefix(Resource) = Module.
+
+resultField(Resource, "displayName", Name, "shortText") :-
+    result(Resource), field(Resource, "displayName", Name).
+resultField(Resource, "displayName", @resourceIdentifier(Resource), "shortText") :-
+    result(Resource), not field(Resource, "displayName", _).
+resultField(Resource, "description", Description, "shortText") :-
+    result(Resource), field(Resource, "description", Description).
+resultField(Resource, "category", Category, "shortText") :-
+    result(Resource), field(Resource, "category", Category).
+
+% Card types: the workflow
+resultField(CardType, "workflow", Name, "shortText") :-
+    result(CardType), cardType(CardType),
+    field(CardType, "workflow", Workflow), field(Workflow, "displayName", Name).
+resultField(CardType, "workflow", Workflow, "shortText") :-
+    result(CardType), cardType(CardType),
+    field(CardType, "workflow", Workflow), not field(Workflow, "displayName", _).
+
+{{#if fields}}
+% Card types: the visible fields, in the order of the card type
+childResult(CardType, ("field", CardType, Field), "fields") :-
+    result(CardType), cardType(CardType), field((CardType, Field), "index", _).
+resultField(("field", CardType, Field), "displayName", Name, "shortText") :-
+    childResult(CardType, ("field", CardType, Field), "fields"),
+    field(Field, "displayName", Name).
+resultField(("field", CardType, Field), "displayName", Field, "shortText") :-
+    childResult(CardType, ("field", CardType, Field), "fields"),
+    not field(Field, "displayName", _).
+resultField(("field", CardType, Field), "index", Index, "integer") :-
+    childResult(CardType, ("field", CardType, Field), "fields"),
+    field((CardType, Field), "index", Index).
+order(2, "fields", 1, "index", "ASC").
+{{/if}}
+
+% Templates: the card types of all cards in the template
+childResult(Template, ("cardType", Template, CardType), "cardTypes") :-
+    result(Template), template(Template),
+    ancestor(Card, Template), field(Card, "cardType", CardType).
+resultField(("cardType", Template, CardType), "displayName", Name, "shortText") :-
+    childResult(Template, ("cardType", Template, CardType), "cardTypes"),
+    field(CardType, "displayName", Name).
+resultField(("cardType", Template, CardType), "displayName", CardType, "shortText") :-
+    childResult(Template, ("cardType", Template, CardType), "cardTypes"),
+    not field(CardType, "displayName", _).
+
+% Field types: the data type
+resultField(FieldType, "dataType", DataType, "shortText") :-
+    result(FieldType), fieldType(FieldType), field(FieldType, "dataType", DataType).
+
+% Link types: the names of the link in both directions
+resultField(LinkType, "outbound", Name, "shortText") :-
+    result(LinkType), linkType(LinkType), field(LinkType, "outboundDisplayName", Name).
+resultField(LinkType, "inbound", Name, "shortText") :-
+    result(LinkType), linkType(LinkType), field(LinkType, "inboundDisplayName", Name).
+
+order(2, "cardTypes", 1, "displayName", "ASC").
+orderBy("displayName", "ASC").

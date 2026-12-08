@@ -13,11 +13,44 @@ For each item, record the delivery model and answer the questions about the CRA 
 * In the CRA scope: *{{this.inScope}}*
 * Out of the CRA scope: *{{this.outOfScope}}*
 * To analyse: *{{this.toAnalyse}}*
+{{#if this.inScope}}
+* In the CRA scope with a development project: *{{this.withProject}}* of *{{this.inScope}}*
+{{/if}}
+
+{{#if this.items}}
+{{#report}}
+  "name": "base/reports/pieWidget",
+  "title": "CRA scope",
+  "legend": "The items of the register by CRA scope.",
+  "slices": [
+    {"label": "In scope", "value": {{this.inScope}}, "colour": "blue"},
+    {"label": "Out of scope", "value": {{this.outOfScope}}, "colour": "green"},
+    {"label": "To analyse", "value": {{this.toAnalyse}}, "colour": "yellow"}
+  ]
+{{/report}}
+
+{{/if}}
+{{#if this.roles}}
+{{#report}}
+  "name": "base/reports/barWidget",
+  "title": "In the CRA scope, by supply chain role",
+  "bars": [{{#each this.roles}}{"label": "{{{jsonEscape this.label}}}", "value": {{this.count}} }{{#unless @last}}, {{/unless}}{{/each}}]
+{{/report}}
+
+{{/if}}
+{{#if this.categories}}
+{{#report}}
+  "name": "base/reports/barWidget",
+  "title": "In the CRA scope, by product category",
+  "bars": [{{#each this.categories}}{"label": "{{{jsonEscape this.label}}}", "value": {{this.count}} }{{#unless @last}}, {{/unless}}{{/each}}]
+{{/report}}
+
+{{/if}}
 
 {{#if this.rows}}
-[cols="3,2,2,1,1,1,2,2,2"]
+[cols="3,2,2,1,1,1,2,2,2,1"]
 |===
-| Product | Delivery model | Supply chain role | Digital elements | Excluded | EU market | CRA scope | Product category | Development project
+| Product | Delivery model | Supply chain role | Digital elements | Excluded | EU market | CRA scope | Product category | Development project | CRA score
 
 {{#each this.rows}}
 | xref:{{this.key}}.adoc[{{this.title}}]
@@ -40,6 +73,7 @@ a| {{#if this.projectKey}}xref:{{this.projectKey}}.adoc[{{this.projectTitle}}]{{
   }
 {{/createCards}}
 {{/if}}{{/if}}
+| {{#if this.noScore}}No score yet{{else}}{{#if this.projectKey}}{{this.score}}%{{/if}}{{/if}}
 {{/each}}
 |===
 {{/if}}

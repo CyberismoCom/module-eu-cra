@@ -53,6 +53,26 @@ ismsa_libraryForNewHomes("eucra/templates/craPortfolioControl").
 ismsa_libraryRank("the CRA basics library", 6).
 
 %
+% The dashboard of the home (E9-D11 and E9-D12)
+%
+% The kick-off of the CRA work is a group of steps on the dashboard of the home, after the central
+% controls of ismsa (rank 20). The step is done when the control "Analyse the product portfolio for
+% the CRA" is OK or out of scope. The group counts in the tile "Central work", because the control
+% is in the central control register. The rules are in ismsa/calculations/homeSteps.
+%
+
+ismsa_homeStepGroup("cra", 25, "Prepare for the CRA").
+
+ismsa_homeStep("cra", 1, "eucra_control_analyse-product-portfolio", "Analyse the product portfolio for the CRA, and decide the scope of each product").
+
+ismsa_homeArea("cra", "central", 1, "Central work").
+
+% The tile "CRA requirements" shows the share of the CRA requirements of the organisation in
+% scope that are OK.
+
+ismsa_homeRequirementsTile("eucra_register_cra-organisation", 10, "CRA requirements").
+
+%
 % The CRA question of the home
 %
 % A "yes" to the CRA question adds this library, and a "no" makes it not needed. The rules are
@@ -111,3 +131,28 @@ secdeva_registerMember(Item, Register) :-
     field(Register, "base/fieldTypes/identifier", "eucra_register_cra-portfolio"),
     ancestor(Item, Register),
     secdeva_portfolioItem(Item).
+
+% The CRA compliance score of a development project (E9-D13). The portfolio shows it for each item
+% that has a project. The score is the progress of a card of the project that has the progress
+% label "compliance-score" of ismsa and one of the identifiers below. The eucra part of E6 adds
+% these cards to the projects. Until then, no project has a score, and the portfolio shows "No
+% score yet".
+%
+% eucra_craScoreCard(Identifier): the identifiers of the cards that hold the CRA score of a project
+
+eucra_craScoreCard("eucra_phase_requirements").
+
+eucra_projectScoreCard(Project, Card) :-
+    link(Item, Project, "secdeva/linkTypes/developedIn"),
+    secdeva_portfolioItem(Item),
+    ancestor(Card, Project),
+    field(Card, "base/fieldTypes/identifier", Identifier),
+    eucra_craScoreCard(Identifier),
+    field(Card, "ismsa/fieldTypes/progress", "compliance-score").
+
+% If a project has two such cards, the first card key is used.
+
+eucra_projectCraScore(Project, Value) :-
+    eucra_projectScoreCard(Project, _),
+    Card = #min { C : eucra_projectScoreCard(Project, C) },
+    field(Card, "base/fieldTypes/progress", Value).

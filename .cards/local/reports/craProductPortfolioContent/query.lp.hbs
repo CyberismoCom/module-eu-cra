@@ -1,4 +1,4 @@
-% The portfolio items in this register, with the counts for the summary
+% The portfolio items in this register, with the counts and the charts of the status (E9-D12)
 
 result(result).
 
@@ -56,3 +56,89 @@ eucra_cppHasProject(Item) :-
 resultField(Item, "createProject", "yes", "shortText") :-
     eucra_cppScope(Item, "inScope"),
     not eucra_cppHasProject(Item).
+
+% The CRA compliance score of the project (eucra_projectCraScore/2 in
+% eucra/calculations/craBasicsLibrary), or "No score yet"
+
+resultField(Item, "score", Value, "integer") :-
+    eucra_cppItem(Item),
+    link(Item, Project, "secdeva/linkTypes/developedIn"),
+    eucra_projectCraScore(Project, Value).
+
+eucra_cppHasScore(Item) :-
+    link(Item, Project, "secdeva/linkTypes/developedIn"),
+    eucra_projectCraScore(Project, _).
+
+resultField(Item, "noScore", "yes", "shortText") :-
+    eucra_cppItem(Item),
+    eucra_cppHasProject(Item),
+    not eucra_cppHasScore(Item).
+
+% The items in scope that have a development project
+
+resultField(result, "withProject", N, "integer") :-
+    N = #count { Item : eucra_cppScope(Item, "inScope"), eucra_cppHasProject(Item) }.
+
+% The items in scope by supply chain role and by product category. The labels are the display
+% values of the field types in secdeva.
+
+eucra_cppRole("manufacturer", 1, "Manufacturer").
+eucra_cppRole("importer", 2, "Importer").
+eucra_cppRole("distributor", 3, "Distributor").
+eucra_cppRole("integratedComponent", 4, "Integrated component").
+
+eucra_cppCategory("default", 1, "Default").
+eucra_cppCategory("importantClassI", 2, "Important, class I").
+eucra_cppCategory("importantClassII", 3, "Important, class II").
+eucra_cppCategory("critical", 4, "Critical").
+eucra_cppCategory("none", 5, "Not chosen yet").
+
+eucra_cppItemCategory(Item, Category) :-
+    eucra_cppScope(Item, "inScope"),
+    field(Item, "secdeva/fieldTypes/craProductCategory", Category).
+
+eucra_cppItemCategory(Item, "none") :-
+    eucra_cppScope(Item, "inScope"),
+    not field(Item, "secdeva/fieldTypes/craProductCategory", _).
+
+childResultCollection(result, "roles").
+
+eucra_cppItemRole(Item, Role) :-
+    eucra_cppScope(Item, "inScope"),
+    field(Item, "secdeva/fieldTypes/supplyChainRole", Role),
+    eucra_cppRole(Role, _, _).
+
+childResult(result, ("role", Role), "roles") :-
+    eucra_cppItemRole(_, Role).
+
+resultField(("role", Role), "rank", Rank, "integer") :-
+    eucra_cppItemRole(_, Role),
+    eucra_cppRole(Role, Rank, _).
+
+resultField(("role", Role), "label", Label, "shortText") :-
+    eucra_cppItemRole(_, Role),
+    eucra_cppRole(Role, _, Label).
+
+resultField(("role", Role), "count", N, "integer") :-
+    eucra_cppItemRole(_, Role),
+    N = #count { Item : eucra_cppItemRole(Item, Role) }.
+
+childResultCollection(result, "categories").
+
+childResult(result, ("category", Category), "categories") :-
+    eucra_cppItemCategory(_, Category).
+
+resultField(("category", Category), "rank", Rank, "integer") :-
+    eucra_cppItemCategory(_, Category),
+    eucra_cppCategory(Category, Rank, _).
+
+resultField(("category", Category), "label", Label, "shortText") :-
+    eucra_cppItemCategory(_, Category),
+    eucra_cppCategory(Category, _, Label).
+
+resultField(("category", Category), "count", N, "integer") :-
+    eucra_cppItemCategory(_, Category),
+    N = #count { Item : eucra_cppItemCategory(Item, Category) }.
+
+order(2, "roles", 1, "rank", "ASC").
+order(2, "categories", 1, "rank", "ASC").

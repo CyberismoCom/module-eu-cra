@@ -349,3 +349,95 @@ result(("FAIL wrong assessment of the portfolio control", Home, Assessment, Expl
 result(("FAIL portfolio control without an assessment", Home)) :-
     eucra_testPortfolioControl(Home, Control),
     not eucra_testAssessment(Control, _, _).
+
+%
+% The dashboard of the home (E9-D11 and E9-D12)
+%
+
+% The CRA step is in both homes, and its control is the portfolio control of the home. The control
+% is OK in home A, so the step is done. It is not OK in home B, so the step is open.
+
+result(("FAIL CRA step has the wrong control", Home)) :-
+    eucra_testPortfolioControl(Home, Control),
+    not ismsa_homeStepControl(Home, "cra", 1, Control).
+
+result(("FAIL CRA step not done in home A")) :-
+    eucra_testHomeA(Home),
+    not ismsa_homeStepDone(Home, "cra", 1).
+
+result(("FAIL CRA step not open in home B")) :-
+    eucra_testHomeB(Home),
+    not ismsa_homeStepOpen(Home, "cra", 1).
+
+% The CRA steps come after the central controls and before the assets.
+
+result(("FAIL CRA steps in the wrong place", Rank)) :-
+    ismsa_homeStepGroup("cra", Rank, _),
+    ismsa_homeStepGroup("central", Central, _),
+    Rank <= Central.
+
+result(("FAIL CRA steps in the wrong place", Rank)) :-
+    ismsa_homeStepGroup("cra", Rank, _),
+    ismsa_homeStepGroup("assets", Assets, _),
+    Rank >= Assets.
+
+% The step counts in the tile "Central work".
+
+result(("FAIL CRA step not in the central tile", Home)) :-
+    eucra_testHome(Home),
+    ismsa_homeStepKey("cra", 1, Key),
+    not ismsa_homeAreaStep(Home, "central", Key).
+
+% The tile "CRA requirements": in home A, 1 of the 10 requirements is OK, and in home B none.
+
+eucra_testExpectedTile(eucra_34n4guw9, 10).
+eucra_testExpectedTile(eucra_2lffm5ie, 0).
+
+result(("FAIL wrong CRA requirements tile", Home, Value)) :-
+    eucra_testExpectedTile(Home, Expected),
+    ismsa_homeRequirementsProgress(Home, "eucra_register_cra-organisation", Value),
+    Value != Expected.
+
+result(("FAIL CRA requirements tile missing", Home)) :-
+    eucra_testExpectedTile(Home, _),
+    not ismsa_homeRequirementsProgress(Home, "eucra_register_cra-organisation", _).
+
+result(("FAIL CRA requirements tile in home C")) :-
+    eucra_testHomeC(Home),
+    ismsa_homeRequirementsProgress(Home, "eucra_register_cra-organisation", _).
+
+%
+% The CRA compliance score of a project (E9-D13)
+%
+% No project has a CRA score card yet (the eucra part of E6), so the test adds the facts of two
+% projects here: one with a score card that shows 40, and one without. Their items are test facts
+% too, so that the items of the test homes do not change.
+
+secdeva_portfolioItem(eucra_testItemScored).
+secdeva_portfolioItem(eucra_testItemNotScored).
+link(eucra_testItemScored, eucra_testProjectScored, "secdeva/linkTypes/developedIn").
+link(eucra_testItemNotScored, eucra_testProjectNotScored, "secdeva/linkTypes/developedIn").
+ancestor(eucra_testScoreCard, eucra_testProjectScored).
+field(eucra_testScoreCard, "base/fieldTypes/identifier", "eucra_phase_requirements").
+field(eucra_testScoreCard, "ismsa/fieldTypes/progress", "compliance-score").
+field(eucra_testScoreCard, "base/fieldTypes/progress", 40).
+
+% A card with the identifier but without the label of the compliance score does not count.
+
+ancestor(eucra_testOtherCard, eucra_testProjectNotScored).
+field(eucra_testOtherCard, "base/fieldTypes/identifier", "eucra_phase_requirements").
+field(eucra_testOtherCard, "base/fieldTypes/progress", 70).
+
+result(("FAIL wrong project score", Value)) :-
+    eucra_projectCraScore(eucra_testProjectScored, Value),
+    Value != 40.
+
+result(("FAIL project score missing")) :-
+    not eucra_projectCraScore(eucra_testProjectScored, _).
+
+result(("FAIL score without a compliance score card", Value)) :-
+    eucra_projectCraScore(eucra_testProjectNotScored, Value).
+
+result(("FAIL a project has a CRA score", Project, Value)) :-
+    eucra_projectCraScore(Project, Value),
+    Project != eucra_testProjectScored.

@@ -68,16 +68,18 @@ link(Evidence, Control, "ismsa/linkTypes/evidences") :-
     ismsa_closestHome(Evidence, Home).
 
 % A central control misses evidence also when some, but not all, of its planned evidence is
-% linked. The assessment is then "In progress". The rule in ismsa/calculations/internalControl
-% covers the case of no links at all, where the assessment is "Not started".
+% counted. The assessment is then "In progress". The rule in ismsa/calculations/internalControl
+% covers the case of no counted evidence, where the assessment is "Not started". Planned
+% evidence that does not apply, for example an archived document, is not counted (see
+% ismsa_internalControlCountedEvidence).
 
 ismsa_internalControlMissingEvidence(Control) :-
     ismsa_centralEvidence(ControlIdentifier, EvidenceIdentifier, _),
     field(Control, "base/fieldTypes/identifier", ControlIdentifier),
     base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
-    link(_, Control, "ismsa/linkTypes/evidences"),
+    ismsa_internalControlHasCountedEvidence(Control),
     not field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier) :
-        link(Evidence, Control, "ismsa/linkTypes/evidences").
+        ismsa_internalControlCountedEvidence(Control, Evidence).
 
 %
 % Where planned evidence is created

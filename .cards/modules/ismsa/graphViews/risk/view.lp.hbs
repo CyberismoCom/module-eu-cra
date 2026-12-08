@@ -7,6 +7,10 @@ visible(Control) :-
     field(Control, "cardType", "ismsa/cardTypes/control"),
     link(Control, {{cardKey}}, "ismsa/linkTypes/mitigates").
 
+visible(Control) :-
+    field(Control, "cardType", "ismsa/cardTypes/internalControl"),
+    link(Control, {{cardKey}}, "ismsa/linkTypes/mitigates").
+
 visible(Requirement) :-
     field(Requirement, "cardType", "secdeva/cardTypes/requirement"),
     link(Requirement, {{cardKey}}, "ismsa/linkTypes/mitigates").

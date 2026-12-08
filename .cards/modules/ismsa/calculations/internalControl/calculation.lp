@@ -8,18 +8,28 @@
 % section.
 %
 
-ismsa_internalControlMissingEvidence(Control) :-
-  base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
-  not link(_, Control, "ismsa/linkTypes/evidences").
-
 % ismsa_internalControlCountedEvidence(Control, Evidence): the evidence that the
 % assessment of the control reads. It is all linked evidence without the superseded
-% reviews (see ismsa/calculations/supersededReview).
+% reviews (see ismsa/calculations/supersededReview) and without the evidence that has
+% the assessment "notApplicable", for example an archived document. Other calculations
+% that check the evidence of a control read this predicate, so that evidence that does
+% not apply is never a part of the assessment.
 
 ismsa_internalControlCountedEvidence(Control, Evidence) :-
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
   link(Evidence, Control, "ismsa/linkTypes/evidences"),
-  not ismsa_supersededReview(Control, Evidence).
+  not ismsa_supersededReview(Control, Evidence),
+  not field(Evidence, "base/fieldTypes/assessment", "notApplicable").
+
+ismsa_internalControlHasCountedEvidence(Control) :-
+  ismsa_internalControlCountedEvidence(Control, _).
+
+% A control without counted evidence misses its evidence. This is true also when all
+% linked evidence is "notApplicable".
+
+ismsa_internalControlMissingEvidence(Control) :-
+  base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
+  not ismsa_internalControlHasCountedEvidence(Control).
 
 ismsa_internalControlEvidenceFailure(Control) :-
   ismsa_internalControlCountedEvidence(Control, Evidence),
@@ -44,6 +54,16 @@ ismsa_internalControlAssessment(Control, "notStarted", "The control is in scope,
   field(Control, "workflowState", "In scope"),
   not link(_, Control, "ismsa/linkTypes/evidences").
 
+% Not started, because evidence has been linked, but none of it applies. For example,
+% the only linked document has been archived. The control is assessed as if it had no
+% evidence.
+
+ismsa_internalControlAssessment(Control, "notStarted", "The control is in scope, but none of its linked evidence applies") :-
+  base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
+  field(Control, "workflowState", "In scope"),
+  link(_, Control, "ismsa/linkTypes/evidences"),
+  not ismsa_internalControlHasCountedEvidence(Control).
+
 % In progress, because some, but not all, of the planned evidence has been linked. Other
 % calculations declare this case with ismsa_internalControlMissingEvidence, for example
 % ismsa/calculations/centralControls.
@@ -51,7 +71,7 @@ ismsa_internalControlAssessment(Control, "notStarted", "The control is in scope,
 ismsa_internalControlAssessment(Control, "inProgress", "The control is in scope, but some of its planned evidence is missing") :-
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
   field(Control, "workflowState", "In scope"),
-  link(_, Control, "ismsa/linkTypes/evidences"),
+  ismsa_internalControlHasCountedEvidence(Control),
   ismsa_internalControlMissingEvidence(Control).
 
 % Not OK because the internal control itself has failed policy checks
@@ -105,7 +125,7 @@ ismsa_internalControlAssessment(Control, "ok", "The control is in scope and ther
   not base_policyCheckFailure(Control, _, _, _),
   not ismsa_internalControlMissingEvidence(Control),
   not ismsa_internalControlEvidenceFailure(Control),
-  link(_, Control, "ismsa/linkTypes/evidences"),
+  ismsa_internalControlHasCountedEvidence(Control),
   field(Evidence, "base/fieldTypes/assessment", "ok"):
   ismsa_internalControlCountedEvidence(Control, Evidence).
 

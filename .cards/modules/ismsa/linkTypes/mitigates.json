@@ -4,6 +4,7 @@
     "inboundDisplayName": "is mitigated by",
     "sourceCardTypes": [
         "ismsa/cardTypes/control",
+        "ismsa/cardTypes/internalControl",
         "base/cardTypes/monthlyTask",
         "base/cardTypes/quarterlyTask",
         "base/cardTypes/annualTask",

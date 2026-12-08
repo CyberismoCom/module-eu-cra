@@ -3,7 +3,7 @@
     "cardKeyPrefix": "ismsa",
     "name": "ISMS essentials",
     "description": "",
-    "version": "1.13.0",
+    "version": "1.13.2",
     "modules": [
         {
             "name": "base",

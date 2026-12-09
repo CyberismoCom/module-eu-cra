@@ -1,0 +1,74 @@
+% The use cases are the children of the card that are cryptography use cases
+% and not archived. These rules use plain field lookups, so that the report
+% also shows the use cases of template cards.
+
+select("title"; "rank"; "app").
+
+secdeva_cryptographyReportItem(Item) :-
+    parent(Item, {{cardKey}}),
+    field(Item, "cardType", "secdeva/cardTypes/cryptographyUseCase"),
+    not field(Item, "workflowState", "Archived").
+
+result(result).
+
+% In the application, the title of a use case links to the card. In static and
+% PDF output, the title is text, because an export does not have the hidden
+% use cases as pages.
+field(result, "app", "void") :- localApp.
+
+childResultCollection(result, "useCases").
+childResult(result, Item, "useCases") :-
+    secdeva_cryptographyReportItem(Item).
+order(2, "useCases", 1, "rank", "ASC").
+
+% The policy check failures of each use case. Failure keys have their own tag,
+% so that they do not collide with other result keys.
+childResultCollection(Item, "failures") :-
+    secdeva_cryptographyReportItem(Item).
+childResult(Item, ("failure", Item, Title), "failures") :-
+    secdeva_cryptographyReportItem(Item),
+    base_policyCheckFailure(Item, _, Title, _).
+resultField(("failure", Item, Title), "title", Title, "shortText") :-
+    secdeva_cryptographyReportItem(Item),
+    base_policyCheckFailure(Item, _, Title, _).
+
+% The failures are in the order of the rows of the table. A failure without a
+% field comes last.
+secdeva_cryptographyRowRank("secdeva/fieldTypes/cryptographyUseCase", 1).
+secdeva_cryptographyRowRank("secdeva/fieldTypes/cryptographyUsagePeriod", 2).
+secdeva_cryptographyRowRank("secdeva/fieldTypes/cryptographyReferences", 3).
+secdeva_cryptographyRowRank("secdeva/fieldTypes/cryptographyAlgorithms", 4).
+secdeva_cryptographyRowRank("secdeva/fieldTypes/cryptographyKeyLength", 5).
+secdeva_cryptographyRowRank("secdeva/fieldTypes/cryptographyRoles", 6).
+secdeva_cryptographyRowRank("secdeva/fieldTypes/cryptographyKeyManagement", 7).
+secdeva_cryptographyRowRank("base/fieldTypes/checklistResult", 8).
+secdeva_cryptographyRowRank("base/fieldTypes/comment", 9).
+
+secdeva_cryptographyFailureRank(Item, Title, Rank) :-
+    secdeva_cryptographyReportItem(Item),
+    policyCheckFailure(Item, _, Title, _, Field),
+    secdeva_cryptographyRowRank(Field, Rank).
+
+resultField(("failure", Item, Title), "rank", Rank, "integer") :-
+    secdeva_cryptographyReportItem(Item),
+    base_policyCheckFailure(Item, _, Title, _),
+    Rank = #min { R : secdeva_cryptographyFailureRank(Item, Title, R); 10 }.
+order(3, "failures", 1, "rank", "ASC").
+
+% The archived use cases are in a list of their own, so that the user can
+% restore them.
+secdeva_cryptographyReportArchived(Item) :-
+    parent(Item, {{cardKey}}),
+    field(Item, "cardType", "secdeva/cardTypes/cryptographyUseCase"),
+    field(Item, "workflowState", "Archived").
+
+childResultCollection(result, "archived").
+childResult(result, Item, "archived") :-
+    secdeva_cryptographyReportArchived(Item).
+order(2, "archived", 1, "rank", "ASC").
+
+resultField(result, "total", Count, "integer") :-
+    Count = #count { Item : secdeva_cryptographyReportItem(Item) }.
+
+resultField(result, Result, Count, "integer") :-
+    base_checklistItemCount({{cardKey}}, Result, Count).

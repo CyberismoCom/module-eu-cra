@@ -1,0 +1,205 @@
+% The set-up of a home card, as one checklist with the action of each step in place (E10, set-up
+% in place, 2026-11-26). The steps and the library parts to add are in ismsa/calculations/homeSteps,
+% and the answers in ismsa/calculations/libraryChoice.
+%
+% With the parameter "notice", the report shows only the open steps, as a notice. The home card
+% uses it above the dashboard: a home with content does not go back to the set-up (2026-11-29).
+
+ismsa_hsHome({{cardKey}}) :-
+    ismsa_newHome({{cardKey}}).
+
+result(result).
+
+{{#if notice}}
+resultField(result, "notice", "yes", "shortText").
+{{/if}}
+
+resultField(result, "setUp", "yes", "shortText") :-
+    ismsa_hsHome(Home),
+    ismsa_homeSetUp(Home).
+
+resultField(result, "doneCount", N, "integer") :-
+    ismsa_hsHome(Home),
+    N = #count { S : ismsa_homeSetUpStepDone(Home, S) }.
+
+resultField(result, "stepCount", N, "integer") :-
+    ismsa_hsHome(_),
+    N = #count { S : ismsa_homeSetUpStep(S, _) }.
+
+% One flag for each step that is done
+
+ismsa_hsDoneFlag(1, "nameDone").
+ismsa_hsDoneFlag(2, "scopeDone").
+ismsa_hsDoneFlag(3, "ownerDone").
+ismsa_hsDoneFlag(4, "answersDone").
+ismsa_hsDoneFlag(5, "librariesDone").
+
+resultField(result, Flag, "yes", "shortText") :-
+    ismsa_hsHome(Home),
+    ismsa_hsDoneFlag(Step, Flag),
+    ismsa_homeSetUpStepDone(Home, Step).
+
+% The questions, with the same texts as in the section "Libraries" of the home card and in the
+% descriptions of the answer fields. The section "Libraries" also has the diagram of the libraries.
+%
+% ismsa_hsQuestion(Rank, Question, Label, Text)
+
+ismsa_hsQuestion(1, "cra", "CRA", "Must the products in the scope of this home meet the EU Cyber Resilience Act (CRA)?").
+ismsa_hsQuestion(2, "nis2", "NIS2", "Does NIS2 apply to the organisation, or do you want to follow NIS2 for another reason, for example because customers require it?").
+ismsa_hsQuestion(3, "aiUse", "AI", "Do the people in the scope of this home use AI tools or AI features in their work (EU AI Act)?").
+ismsa_hsQuestion(4, "centralWork", "central work", "Do you want to do the central security work in this home, for example security roles, vulnerability reports, and incident notifications?").
+ismsa_hsQuestion(5, "fullIsms", "ISMS", "Do you want an information security management system (ISMS) in this home, as a foundation for ISO/IEC 27001?").
+ismsa_hsQuestion(6, "assetRisks", "asset risks", "Do you want to manage the risks of your assets in this home?").
+ismsa_hsQuestion(7, "ownServices", "own services", "Do you want to manage the security of your own IT or cloud services in this home?").
+
+childResultCollection(result, "questions").
+
+childResult(result, ("question", Q), "questions") :-
+    ismsa_hsHome(_),
+    ismsa_hsQuestion(_, Q, _, _).
+
+resultField(("question", Q), "rank", N, "integer") :-
+    ismsa_hsHome(_),
+    ismsa_hsQuestion(N, Q, _, _).
+
+resultField(("question", Q), "label", Label, "shortText") :-
+    ismsa_hsHome(_),
+    ismsa_hsQuestion(_, Q, Label, _).
+
+resultField(("question", Q), "text", Text, "shortText") :-
+    ismsa_hsHome(_),
+    ismsa_hsQuestion(_, Q, _, Text).
+
+resultField(("question", Q), "field", Field, "shortText") :-
+    ismsa_hsHome(_),
+    ismsa_hsQuestion(_, Q, _, _),
+    ismsa_homeQuestion(Q, Field).
+
+resultField(("question", Q), "included", In, "shortText") :-
+    ismsa_hsHome(Home),
+    ismsa_questionIncluded(Home, Q, In).
+
+resultField(("question", Q), "recommended", "yes", "shortText") :-
+    ismsa_hsHome(Home),
+    ismsa_answerIsDefault(Home, Q).
+
+% One answer text for each question (ismsa_homeShownAnswer/3 in ismsa/calculations/homeSteps)
+
+resultField(("question", Q), "answer", Text, "shortText") :-
+    ismsa_hsHome(Home),
+    ismsa_homeShownAnswer(Home, Q, Text).
+
+% The libraries that the answers need
+
+childResultCollection(result, "libraries").
+
+childResult(result, ("library", L), "libraries") :-
+    ismsa_hsHome(Home),
+    ismsa_libraryRequired(Home, L).
+
+resultField(("library", L), "title", Title, "shortText") :-
+    ismsa_hsHome(Home),
+    ismsa_libraryRequired(Home, L),
+    ismsa_libraryTitle(L, Title).
+
+% A library without a rank comes last, as in the order of the parts that the button creates.
+
+ismsa_hsRank(L, Rank) :-
+    ismsa_hsHome(Home),
+    ismsa_libraryRequired(Home, L),
+    Rank = #min { R : ismsa_libraryRank(L, R); 1000 }.
+
+resultField(("library", L), "rank", Rank, "integer") :-
+    ismsa_hsRank(L, Rank).
+
+% The chosen libraries that are not added in full, for the notice
+
+childResultCollection(result, "missingLibraries").
+
+childResult(result, ("missing", L), "missingLibraries") :-
+    ismsa_hsHome(Home),
+    ismsa_libraryRequired(Home, L),
+    not ismsa_libraryAdded(Home, L).
+
+resultField(("missing", L), "title", Title, "shortText") :-
+    childResult(result, ("missing", L), "missingLibraries"),
+    ismsa_libraryTitle(L, Title).
+
+resultField(("missing", L), "rank", Rank, "integer") :-
+    childResult(result, ("missing", L), "missingLibraries"),
+    ismsa_hsRank(L, Rank).
+
+ismsa_hsMissingCount(N) :-
+    N = #count { L : childResult(result, ("missing", L), "missingLibraries") }.
+
+resultField(result, "oneMissing", "yes", "shortText") :-
+    ismsa_hsMissingCount(1).
+
+resultField(result, "libraryCount", N, "integer") :-
+    ismsa_hsHome(Home),
+    N = #count { L : ismsa_libraryRequired(Home, L) }.
+
+resultField(result, "oneLibrary", "yes", "shortText") :-
+    ismsa_hsHome(Home),
+    1 = #count { L : ismsa_libraryRequired(Home, L) }.
+
+resultField(result, "twoLibraries", "yes", "shortText") :-
+    ismsa_hsHome(Home),
+    2 = #count { L : ismsa_libraryRequired(Home, L) }.
+
+resultField(result, "noLibraries", "yes", "shortText") :-
+    ismsa_hsHome(Home),
+    not ismsa_libraryRequired(Home, _).
+
+% The button that adds the libraries (the action macro in the content template). It shows when
+% a part can be added. The label counts the chosen libraries that the button adds
+% (ismsa_requiredLibraryToAdd/2 in ismsa/calculations/homeSteps).
+
+ismsa_hsAddCount(N) :-
+    ismsa_hsHome(Home),
+    N = #count { L : ismsa_requiredLibraryToAdd(Home, L) }.
+
+resultField(result, "canAdd", "yes", "shortText") :-
+    ismsa_hsAddCount(N),
+    N > 0.
+
+resultField(result, "addLabel", "Add the library", "shortText") :-
+    ismsa_hsAddCount(1).
+
+resultField(result, "addLabel", @concatenate("Add the ", N, " libraries"), "shortText") :-
+    ismsa_hsAddCount(N),
+    N > 1.
+
+% The chosen libraries that the button cannot add, because the home does not have the register
+% that their content goes to (ismsa_requiredLibraryBlocked/2). The template names them in a
+% warning next to the button.
+
+childResultCollection(result, "blockedLibraries").
+
+childResult(result, ("blocked", L), "blockedLibraries") :-
+    ismsa_hsHome(Home),
+    ismsa_requiredLibraryBlocked(Home, L).
+
+resultField(("blocked", L), "title", Title, "shortText") :-
+    childResult(result, ("blocked", L), "blockedLibraries"),
+    ismsa_libraryTitle(L, Title).
+
+resultField(("blocked", L), "rank", Rank, "integer") :-
+    childResult(result, ("blocked", L), "blockedLibraries"),
+    ismsa_hsRank(L, Rank).
+
+ismsa_hsBlockedCount(N) :-
+    ismsa_hsHome(Home),
+    N = #count { L : ismsa_requiredLibraryBlocked(Home, L) }.
+
+resultField(result, "anyBlocked", "yes", "shortText") :-
+    ismsa_hsBlockedCount(N),
+    N > 0.
+
+resultField(result, "oneBlocked", "yes", "shortText") :-
+    ismsa_hsBlockedCount(1).
+
+order(2, "questions", 1, "rank", "ASC").
+order(2, "libraries", 1, "rank", "ASC").
+order(2, "missingLibraries", 1, "rank", "ASC").
+order(2, "blockedLibraries", 1, "rank", "ASC").

@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/templates/aiToolRegister",
+    "displayName": "AI use basics library: AI tools",
+    "description": "A library of the ISMS home: the register of the AI tools. Add it with its button on the home card",
+    "category": "ISMS home libraries"
+}

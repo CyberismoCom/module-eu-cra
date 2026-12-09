@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/calculations/supersededReview",
+    "displayName": "Superseded review",
+    "calculation": "calculation.lp",
+    "description": "Finds the reviews that a later review of the same kind supersedes as evidence of the same card."
+}

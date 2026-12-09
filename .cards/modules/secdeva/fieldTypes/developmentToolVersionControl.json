@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/fieldTypes/developmentToolVersionControl",
+    "displayName": "Control of the version in use",
+    "dataType": "longText",
+    "description": "How the project makes sure that the approved version is the version in use"
+}

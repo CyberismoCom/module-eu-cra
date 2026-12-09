@@ -1,0 +1,53 @@
+{{!--
+The buttons name the requirement of the report, this.card and @root.cardKey.
+They do not use actionCard/1 or cardKey inside the action. Those are the card
+that shows the report, and the report can show another card with the
+parameter cardKey.
+--}}
+{{#each results}}
+{{#if showReviews}}
+== Reviews
+
+[cols="3,4,3,2,5"]
+|===
+| Review | Result | Reviewer | Date | Comment
+
+{{#each reviews}}
+| {{this.role}}
+| {{#if ../editable}}{{#field}}"cardKey": "{{this.card}}", "field": "{{this.resultField}}", "display": "inline"{{/field}}{{else}}{{this.resultDisplay}}{{/if}}{{#if this.canApprove}} {{#action}}
+  "buttonLabel": "Approve",
+  "actions": [
+    {{#quoted}}
+    ismsa_approve(C) :- C = {{{this.card}}}, ismsa_securityRequirementReviewWaiting(C, "{{{this.resultField}}}").
+    setField(C, "{{{this.resultField}}}", "ok") :- ismsa_approve(C).
+    setField(C, "{{{this.dateField}}}", @today()) :- ismsa_approve(C).
+    {{/quoted}}
+  ]
+{{/action}}{{/if}}
+| {{#field}}"cardKey": "{{this.card}}", "field": "{{this.reviewerField}}", "display": "inline"{{/field}}
+| {{#field}}"cardKey": "{{this.card}}", "field": "{{this.dateField}}", "display": "inline"{{/field}}
+| {{#field}}"cardKey": "{{this.card}}", "field": "{{this.commentField}}", "display": "inline"{{/field}}
+{{/each}}
+|===
+{{#if editable}}
+{{#if canApprove}}
+
+To approve the requirement for a role, select the reviewer, and then select *Approve*. The button records the result "Approved" and the date of today. For another result, set the result and the date in the table, and write a comment.
+{{/if}}
+{{#if canReopen}}
+
+*Reopen reviews* starts a new review round, for example after the text of the requirement has changed. It sets the results back to "Not reviewed" and clears the reviewers and the dates. The comments stay.
+
+{{#action}}
+  "buttonLabel": "Reopen reviews",
+  "actions": [
+    {{#quoted}}
+    transition({{{@root.cardKey}}}, "Reopen reviews").
+    {{/quoted}}
+  ]
+{{/action}}
+
+{{/if}}
+{{/if}}
+{{/if}}
+{{/each}}

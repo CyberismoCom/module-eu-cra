@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/fieldTypes/developmentToolValidation",
+    "displayName": "Validation of new versions",
+    "dataType": "longText",
+    "description": "How a new version of the tool is tested before the project starts to use it"
+}

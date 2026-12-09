@@ -1,0 +1,32 @@
+== Introduction
+
+This document lists the development tools of the project in one place. Examples of development tools are compilers, build tools, static code analysis tools, and test tools. For each tool, the document tells which version is approved, how the project keeps the approved version in use, and how a new version is validated before the project starts to use it.
+
+== Development tools
+
+Document each tool in a table below. To add a tool, click "Add a tool" under the tables.
+
+For each tool:
+
+. Type the name of the tool in the Title row.
+. Fill in the rows Purpose, Approved version, Control of the version in use, and Validation of new versions. These rows are required.
+. Use the Comment row for other notes, for example where the validation results are.
+
+When the project stops using a tool, archive it: click its state in the State row and select "Archive". The tool then moves to the list "Archived tools" under the tables, where you can restore it in the same way.
+
+The document can be approved when it has at least one tool and each tool has the required details.
+
+{{#report}}
+  "name": "secdeva/reports/developmentTools"
+{{/report}}
+
+{{#createCards}}
+  "template": "secdeva/templates/developmentTool",
+  "buttonLabel": "Add a tool"
+{{/createCards}}
+
+== Reviews
+
+{{#report}}
+  "name": "secdeva/reports/reportReviewTask"
+{{/report}}

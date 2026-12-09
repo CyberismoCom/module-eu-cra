@@ -1,3 +1,7 @@
+% Shared predicates: base_task/1 and base_recurringTask/1. Each one has a
+% predicate card in the base documentation, under "For module authors" >
+% "Shared predicates".
+
 base_task(Task) :-
     base_projectCardType(Task, "base/cardTypes/task").
 
@@ -11,6 +15,13 @@ base_recurringTask(Task) :-
 
 base_recurringTask(Task) :-
     base_projectCardType(Task, "base/cardTypes/annualTask").
+
+% closedNotApplicable/1 is a predicate of Cyberismo: the card or external item
+% is closed, but its work was not done. Base derives it for its cards in the
+% state "Closed as not applicable". Connectors generate it for external items.
+closedNotApplicable(Card) :-
+    card(Card),
+    field(Card, "workflowState", "Closed as not applicable").
 
 transitionDenied(
     Task,

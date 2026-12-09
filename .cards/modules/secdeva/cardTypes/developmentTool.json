@@ -1,0 +1,36 @@
+{
+    "name": "secdeva/cardTypes/developmentTool",
+    "displayName": "Development tool",
+    "description": "One development tool in the document about the development tools of a project. The fields say what the tool is for, which version is approved, how the approved version is kept in use, and how new versions are validated.",
+    "workflow": "base/workflows/checklistItem",
+    "customFields": [
+        {
+            "name": "secdeva/fieldTypes/developmentToolPurpose",
+            "isCalculated": false
+        },
+        {
+            "name": "secdeva/fieldTypes/developmentToolVersion",
+            "isCalculated": false
+        },
+        {
+            "name": "secdeva/fieldTypes/developmentToolVersionControl",
+            "isCalculated": false
+        },
+        {
+            "name": "secdeva/fieldTypes/developmentToolValidation",
+            "isCalculated": false
+        },
+        {
+            "name": "base/fieldTypes/comment",
+            "isCalculated": false
+        }
+    ],
+    "alwaysVisibleFields": [
+        "secdeva/fieldTypes/developmentToolPurpose",
+        "secdeva/fieldTypes/developmentToolVersion",
+        "secdeva/fieldTypes/developmentToolVersionControl",
+        "secdeva/fieldTypes/developmentToolValidation",
+        "base/fieldTypes/comment"
+    ],
+    "optionallyVisibleFields": []
+}

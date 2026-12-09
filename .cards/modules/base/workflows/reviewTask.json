@@ -68,7 +68,10 @@
         {
             "name": "Review as not applicable",
             "fromState": [
-                "*"
+                "Open",
+                "In progress",
+                "Changes required",
+                "Closed as done"
             ],
             "toState": "Closed as not applicable"
         },

@@ -1,0 +1,51 @@
+% Usage metrics of the whole project. The report does not use the card key.
+
+% One synthetic result node carries the counts.
+result(result).
+
+% The cards of the project. Template cards are not counted.
+resultField(result, "cards", Count, "integer") :-
+    Count = #count { Card : projectCard(Card) }.
+
+% The items that connectors bring from other systems.
+resultField(result, "externalItems", Count, "integer") :-
+    Count = #count { Item : externalItem(Item) }.
+
+resultField(result, "total", Cards + Items, "integer") :-
+    Cards = #count { Card : projectCard(Card) },
+    Items = #count { Item : externalItem(Item) }.
+
+% hiddenInTreeView also holds for the descendants of a hidden card.
+resultField(result, "visibleCards", Count, "integer") :-
+    Count = #count { Card : projectCard(Card), not hiddenInTreeView(Card) }.
+
+resultField(result, "hiddenCards", Count, "integer") :-
+    Count = #count { Card : projectCard(Card), hiddenInTreeView(Card) }.
+
+% The number of cards of each card type that has cards in the project. Result
+% keys are serialised without a function name, so the keys have a tag.
+childResult(result, ("cardType", CardType), "cardTypes") :-
+    projectCard(Card),
+    field(Card, "cardType", CardType).
+
+resultField(("cardType", CardType), "cardType", CardType, "shortText") :-
+    childResult(result, ("cardType", CardType), "cardTypes").
+
+% A card type without a display name shows its resource name. The query sets
+% the name, so that the order of the rows follows the names that the table shows.
+resultField(("cardType", CardType), "displayName", Name, "shortText") :-
+    childResult(result, ("cardType", CardType), "cardTypes"),
+    field(CardType, "displayName", Name).
+
+resultField(("cardType", CardType), "displayName", CardType, "shortText") :-
+    childResult(result, ("cardType", CardType), "cardTypes"),
+    not field(CardType, "displayName", _).
+
+resultField(("cardType", CardType), "count", Count, "integer") :-
+    childResult(result, ("cardType", CardType), "cardTypes"),
+    Count = #count { Card : projectCard(Card), field(Card, "cardType", CardType) }.
+
+% Highest numbers first, and card types with the same number by name.
+order(2, "cardTypes", 1, "count", "DESC").
+order(2, "cardTypes", 2, "displayName", "ASC").
+order(2, "cardTypes", 3, "cardType", "ASC").

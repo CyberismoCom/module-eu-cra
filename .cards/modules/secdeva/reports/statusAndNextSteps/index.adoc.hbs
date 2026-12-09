@@ -4,7 +4,7 @@
 [mermaid]
 ----
 flowchart LR
-    subgraph Project[{{this.project.title}} {{this.project.progress}}% on Adoption {{this.project.[base/fieldTypes/adoptionStep].displayValue}}]
+    subgraph Project["{{this.project.title}} {{this.project.progress}}% on Adoption {{this.project.[base/fieldTypes/adoptionStep].displayValue}}"]
       direction LR
       F[Foundation\n{{this.foundationPhase.progress}}%] --> D[Design\n{{this.designPhase.progress}}%]
       D --> I[Implementation\n{{this.implementationPhase.progress}}%]

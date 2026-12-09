@@ -1,0 +1,47 @@
+{{#each results}}
+{{#if tools}}
+{{#each tools}}
+=== {{#if ../app}}{{#xref}}"cardKey": "{{this.key}}"{{/xref}}{{else}}{{this.title}}{{/if}}
+
+[cols="1,3"]
+|===
+| Title
+|{{#field}}"cardKey": "{{this.key}}", "field": "title", "display": "inline"{{/field}}
+| Purpose
+|{{#field}}"cardKey": "{{this.key}}", "field": "secdeva/fieldTypes/developmentToolPurpose", "display": "inline"{{/field}}
+| Approved version
+|{{#field}}"cardKey": "{{this.key}}", "field": "secdeva/fieldTypes/developmentToolVersion", "display": "inline"{{/field}}
+| Control of the version in use
+|{{#field}}"cardKey": "{{this.key}}", "field": "secdeva/fieldTypes/developmentToolVersionControl", "display": "inline"{{/field}}
+| Validation of new versions
+|{{#field}}"cardKey": "{{this.key}}", "field": "secdeva/fieldTypes/developmentToolValidation", "display": "inline"{{/field}}
+| Comment
+|{{#field}}"cardKey": "{{this.key}}", "field": "base/fieldTypes/comment", "display": "inline"{{/field}}
+| State
+|{{#field}}"cardKey": "{{this.key}}", "field": "workflowState", "display": "inline"{{/field}}
+|===
+
+{{/each}}
+
+Tools: {{this.total}}.
+{{else}}
+This document has no tools. Add one with the button below.
+{{/if}}
+
+{{#if archived}}
+=== Archived tools
+
+The project does not use these tools any more. To take a tool back into use, change its state.
+
+[cols="3,1"]
+|===
+| Tool | State
+
+{{#each archived}}
+| {{#if ../app}}{{#xref}}"cardKey": "{{this.key}}"{{/xref}}{{else}}{{this.title}}{{/if}}
+|{{#field}}"cardKey": "{{this.key}}", "field": "workflowState", "display": "inline"{{/field}}
+{{/each}}
+|===
+
+{{/if}}
+{{/each}}

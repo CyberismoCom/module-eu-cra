@@ -1,3 +1,14 @@
 {{#report}}
   "name": "ismsa/reports/statementOfApplicability"
 {{/report}}
+
+== Reviews
+
+{{#createCards}}
+    "template": "base/templates/reviewTask",
+    "buttonLabel": "Add a new review task"
+{{/createCards}}
+
+{{#report}}
+  "name": "base/reports/childrenTable"
+{{/report}}

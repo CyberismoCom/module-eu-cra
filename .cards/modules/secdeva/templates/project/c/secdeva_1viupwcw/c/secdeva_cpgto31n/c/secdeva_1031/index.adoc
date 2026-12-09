@@ -26,7 +26,7 @@ Note:  Third party included source code may be excluded from the static analysis
 
 Analyse and address the findings from the tool.
 
-Static code analysis tools must be documented using the development tools template. The documentation can be created for a certain project, or globally for common tools.
+Document the static code analysis tools and their versions. Write them in the document about the development tools if the project has one. Otherwise, write them in the comment of the check "Documentation of tools" in the review of static code analysis.
 
 Depending on their settings, static code analysis tools may generate a large number of findings, and in some cases there may be false positive findings. It is recommended to use such settings that provide a good balance between the number of false positive findings and legit findings.
 

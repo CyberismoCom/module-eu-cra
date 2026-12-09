@@ -1,9 +1,15 @@
 
 % secdeva_register(Register) means that Register is a register in a development project
 secdeva_register(Register) :- base_projectCardType(Register, "secdeva/cardTypes/register").
+secdeva_register(Register) :- base_projectCardType(Register, "secdeva/cardTypes/assetRegister").
 secdeva_register(Register) :- base_projectCardType(Register, "secdeva/cardTypes/riskRegister").
 secdeva_register(Register) :- base_projectCardType(Register, "secdeva/cardTypes/securityIssueRegister").
+secdeva_register(Register) :- base_projectCardType(Register, "secdeva/cardTypes/securityRequirementRegister").
 secdeva_register(Register) :- base_projectCardType(Register, "secdeva/cardTypes/periodicReviewRegister").
+secdeva_register(Register) :- base_projectCardType(Register, "secdeva/cardTypes/complianceControlRegister").
+secdeva_register(Register) :- base_projectCardType(Register, "secdeva/cardTypes/internalControlRegister").
+secdeva_register(Register) :- base_projectCardType(Register, "secdeva/cardTypes/solutionStructureRegister").
+secdeva_register(Register) :- base_projectCardType(Register, "secdeva/cardTypes/technologyAssessmentRegister").
 
 
 % secdeva_registerMember(Item, Register) means that Item belongs to the register Register
@@ -98,6 +104,18 @@ secdeva_registerMember(Asset, Register) :-
   field(Register, "base/fieldTypes/identifier", "secdeva_register_decisions"),
   secdeva_closestProject(Asset, Project),
   base_projectCardType(Asset, "base/cardTypes/decision").
+
+% members of the compliance control register
+%
+% Compliance requirements are installed under this register from framework modules,
+% such as the EU CRA module, so membership follows the card type rather than a fixed
+% set of identifiers.
+
+secdeva_registerMember(Requirement, Register) :-
+  secdeva_closestProject(Register, Project),
+  field(Register, "base/fieldTypes/identifier", "secdeva_register_compliance-controls"),
+  secdeva_closestProject(Requirement, Project),
+  secdeva_complianceRequirement(Requirement).
 
 % members of the periodic review register
 

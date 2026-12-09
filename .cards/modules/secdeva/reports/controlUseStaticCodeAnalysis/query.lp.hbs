@@ -1,0 +1,41 @@
+% The advice about the documentation of the tools depends on the project:
+% - "managed": the project has the control "Manage development tools", and the
+%   control is not closed as not applicable. The tools go to the document
+%   about the development tools.
+% - otherwise the tools go to the review of static code analysis. If the
+%   project does not have the control at all, and it has the register of the
+%   design controls, the report offers a button that adds the control.
+%
+% The predicates are in secdeva/calculations/developmentTools.
+
+select("title").
+
+result(result).
+
+secdeva_reportProject(Project) :-
+    secdeva_closestProject({{cardKey}}, Project).
+
+resultField(result, "managed", "true", "shortText") :-
+    secdeva_reportProject(Project),
+    secdeva_developmentToolsManaged(Project).
+
+childObject(result, Control, "toolsControl") :-
+    secdeva_reportProject(Project),
+    secdeva_developmentToolsControl(Project, Control).
+
+childResultCollection(result, "toolDocuments").
+childResult(result, Document, "toolDocuments") :-
+    secdeva_reportProject(Project),
+    secdeva_developmentToolsDocument(Document),
+    not field(Document, "workflowState", "Archived"),
+    secdeva_closestProject(Document, Project).
+
+secdeva_reportHasToolsControl :-
+    secdeva_reportProject(Project),
+    secdeva_developmentToolsControl(Project, _).
+
+childObject(result, Register, "designRegister") :-
+    not secdeva_reportHasToolsControl,
+    secdeva_reportProject(Project),
+    field(Register, "base/fieldTypes/identifier", "secdeva_register_design-controls"),
+    secdeva_closestProject(Register, Project).

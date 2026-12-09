@@ -26,7 +26,27 @@ Note:  Third party included source code may be excluded from the static analysis
 
 Analyse and address the findings from the tool.
 
-Static code analysis tools must be documented using the development tools template. The documentation can be created for a certain project, or globally for common tools.
+{{#each results}}
+{{#if this.managed}}
+Document the static code analysis tools and their versions. This project manages its development tools with the control {{#xref}}"cardKey": "{{this.toolsControl.key}}"{{/xref}}, so add the static code analysis tools to the document about the development tools.
+
+{{#each this.toolDocuments}}
+* {{#xref}}"cardKey": "{{this.key}}"{{/xref}}
+{{/each}}
+{{else}}
+Document the static code analysis tools and their versions. Write them in the comment of the check "Documentation of tools" in the review of static code analysis.
+
+{{#if this.designRegister}}
+To document all the development tools of the project in one place, add the control "Manage development tools" to the project:
+
+{{#createCards}}
+  "cardKey": "{{this.designRegister.key}}",
+  "template": "secdeva/templates/secureDevelopmentTools",
+  "buttonLabel": "Add the control Manage development tools"
+{{/createCards}}
+{{/if}}
+{{/if}}
+{{/each}}
 
 Depending on their settings, static code analysis tools may generate a large number of findings, and in some cases there may be false positive findings. It is recommended to use such settings that provide a good balance between the number of false positive findings and legit findings.
 

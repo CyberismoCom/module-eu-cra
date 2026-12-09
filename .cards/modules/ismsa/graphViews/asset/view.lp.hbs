@@ -20,6 +20,12 @@ visible(Control) :-
     visible(Risk),
     link(Control, Risk, "ismsa/linkTypes/mitigates").
 
+visible(Control) :-
+    field(Control, "cardType", "ismsa/cardTypes/internalControl"),
+    field(Risk, "cardType", "ismsa/cardTypes/risk"),
+    visible(Risk),
+    link(Control, Risk, "ismsa/linkTypes/mitigates").
+
 visible(Requirement) :-
     field(Requirement, "cardType", "secdeva/cardTypes/requirement"),
     field(Risk, "cardType", "ismsa/cardTypes/risk"),

@@ -12,7 +12,19 @@ When a security requirement mitigates a cyber risk, the testing must also attemp
 
 The scope of this review includes the security requirements of this development project. They are listed in the security requirement register {{#report}} "name": "secdeva/reports/xref", "identifier": "secdeva_register_security-requirements" {{/report}}.
 
-#TODO: Link the security requirements that you have tested to this card with 'tests' links#
+#TODO: Link the security requirements that you have tested to this card.#
+
+{{#createLinks}}
+  "buttonLabel": "Link security requirements",
+  "linkType": "secdeva/linkTypes/tests",
+  "direction": "outbound",
+  "query": {{#quoted}}
+result(X) :- secdeva_closestProject({{{@root.cardKey}}}, Project), secdeva_closestProject(X, Project), base_projectCardType(X, "secdeva/cardTypes/requirement").
+select(1, "results", "title").
+select(1, "results", "cardType").
+order(1, "results", 1, "title", "ASC").
+{{/quoted}}
+{{/createLinks}}
 
 === Documentation and reporting
 
@@ -20,35 +32,25 @@ The scope of this review includes the security requirements of this development 
 
 == Review checklist
 
-=== Test coverage
+Set the result of each item in the table. A Deviation or Not applicable result needs a comment. Put links to the evidence in the comment.
 
-All the security requirements that are in the scope of this review have been covered by testing:
+{{#report}}
+  "name": "base/reports/checklist"
+{{/report}}
 
-* [ ] OK
-* [ ] Not OK
+You can add your own items to the checklist.
 
-Review notes about test coverage:
+{{#createCards}}
+  "template": "base/templates/checklistItem",
+  "buttonLabel": "Add a checklist item"
+{{/createCards}}
 
-#TODO: Describe any notes and remarks about the review here#
-
-=== Test results
-
-Based on the test results, the security requirements have been correctly implemented. Any deviations have been recorded as security issues below:
-
-* [ ] OK
-* [ ] Not OK
-
-Review notes about the test results:
+== Review notes
 
 #TODO: Describe any notes and remarks about the review here#
 
 == Identified security issues
 
-{{#createCards}}
-  "template": "secdeva/templates/securityIssue",
-  "buttonLabel": "Create a new security issue"
-{{/createCards}}
-
 {{#report}}
-  "name": "secdeva/reports/securityIssueList"
+  "name": "secdeva/reports/reportSecurityIssue"
 {{/report}}

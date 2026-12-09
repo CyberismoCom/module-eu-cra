@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/fieldTypes/developmentToolVersion",
+    "displayName": "Approved version",
+    "dataType": "shortText",
+    "description": "The version of the tool that is approved for use"
+}

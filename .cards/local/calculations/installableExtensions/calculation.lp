@@ -1,22 +1,19 @@
+% The EU CRA library: the CRA controls of a project2. The deprecated template
+% eucra/templates/essentialRequirements is not part of the library. The CRA
+% requirements below replace it.
+
 secdeva_installableExtension(
     "secdeva_register_design-controls",
-    "Cyberismo EU CRA Essentials Module",
+    "the EU CRA library",
     "eucra/templates/design2",
     "Add new design controls"
 ).
 
 secdeva_installableExtension(
     "secdeva_register_implementation-controls",
-    "Cyberismo EU CRA Essentials Module",
+    "the EU CRA library",
     "eucra/templates/implementation2",
     "Add new implementation controls"
-).
-
-secdeva_installableExtension(
-    "secdeva_register_security-requirements",
-    "Cyberismo EU CRA Essentials Module",
-    "eucra/templates/essentialRequirements",
-    "Add new essential security requirements"
 ).
 
 % The CRA requirements of a project, with the CRA compliance score. The
@@ -24,7 +21,7 @@ secdeva_installableExtension(
 
 secdeva_installableExtension(
     "secdeva_register_compliance-controls",
-    "Cyberismo EU CRA Essentials Module",
+    "the EU CRA library",
     "eucra/templates/craRequirements",
     "Add the CRA requirements",
     "eucra_register_cra-requirements"

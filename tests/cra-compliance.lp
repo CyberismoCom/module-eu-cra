@@ -25,7 +25,9 @@ The tests cover:
 - a mapped control that is missing from the project,
 - an item without a mapping,
 - out of scope, and an item that is OK from a card that the team linked,
-- the score on the CRA requirements card.
+- the score on the CRA requirements card,
+- the create buttons for the planned evidence of the eucra activities,
+- the name and the templates of the EU CRA library.
 *%
 
 eucra_test_fail(Text) :- not eucra_test_ok(Text), eucra_test(Text).
@@ -182,3 +184,45 @@ eucra_test_ok("15 the score is the share of OK requirements in scope") :-
     InScope = 69,
     Ok >= 1,
     field(Card, "base/fieldTypes/progress", 100 * Ok / InScope).
+
+% 8. Create buttons for the planned evidence of the eucra activities
+
+eucra_test_activity("eucra_control_support-period", "eucra_document_support-period").
+eucra_test_activity("eucra_control_technical-documentation-review", "eucra_review_technical-documentation").
+eucra_test_activity("eucra_control_obligations-of-importers", "eucra_review_imported-products").
+eucra_test_activity("eucra_control_obligations-of-distributors", "eucra_review_distributed-products").
+
+eucra_test_projectActivity(Identifier, Control) :-
+    eucra_test_activity(Identifier, _),
+    field(Control, "base/fieldTypes/identifier", Identifier),
+    secdeva_activity(Control),
+    not templateCard(Control).
+
+eucra_test_activityButton(Identifier) :-
+    eucra_test_activity(Identifier, Evidence),
+    eucra_test_projectActivity(Identifier, Control),
+    secdeva_activityCreate(Control, Evidence, _, _, Phase),
+    secdeva_closestProject(Control, Project),
+    secdeva_closestProject(Phase, Project).
+
+eucra_test("16 each eucra activity of the project has a create button for its evidence").
+eucra_test_ok("16 each eucra activity of the project has a create button for its evidence") :-
+    4 = #count { Identifier : eucra_test_activityButton(Identifier) }.
+
+eucra_test_templateGivesEvidence(Evidence) :-
+    eucra_test_activity(_, Evidence),
+    secdeva_evidenceTemplate(Evidence, Template, _, _),
+    templateCard(Card),
+    ancestor(Card, Template),
+    field(Card, "base/fieldTypes/identifier", Evidence).
+
+eucra_test("17 each evidence template creates a card with the planned identifier").
+eucra_test_ok("17 each evidence template creates a card with the planned identifier") :-
+    4 = #count { Evidence : eucra_test_templateGivesEvidence(Evidence) }.
+
+% 9. The EU CRA library
+
+eucra_test("18 the EU CRA library has its name and not the deprecated template").
+eucra_test_ok("18 the EU CRA library has its name and not the deprecated template") :-
+    2 = #count { Template : secdeva_installableExtension(_, "the EU CRA library", Template, _) },
+    not secdeva_installableExtension(_, _, "eucra/templates/essentialRequirements", _).

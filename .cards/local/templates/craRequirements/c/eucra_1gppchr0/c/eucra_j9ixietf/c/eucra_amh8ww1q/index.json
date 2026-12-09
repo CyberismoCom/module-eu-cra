@@ -1,0 +1,11 @@
+{
+    "title": "Annex I (1) (1): Essential requirements: Risk-based cybersecurity",
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|c",
+    "lastUpdated": "2026-12-09T14:50:00.436Z",
+    "base/fieldTypes/identifier": "eucra_compliance-requirement_annex-I-1-1-1",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/informationClassification": "internal"
+}

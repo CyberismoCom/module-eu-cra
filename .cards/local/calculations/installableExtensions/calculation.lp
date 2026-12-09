@@ -18,3 +18,14 @@ secdeva_installableExtension(
     "eucra/templates/essentialRequirements",
     "Add new essential security requirements"
 ).
+
+% The CRA requirements of a project, with the CRA compliance score. The
+% compliance register of a project shows the button.
+
+secdeva_installableExtension(
+    "secdeva_register_compliance-controls",
+    "Cyberismo EU CRA Essentials Module",
+    "eucra/templates/craRequirements",
+    "Add the CRA requirements",
+    "eucra_register_cra-requirements"
+).

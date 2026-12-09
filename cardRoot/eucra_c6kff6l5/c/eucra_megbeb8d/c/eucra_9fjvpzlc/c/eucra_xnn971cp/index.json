@@ -1,0 +1,13 @@
+{
+    "rank": "0|f",
+    "workflowState": "None",
+    "createdAt": "2026-12-09T14:53:34.172Z",
+    "links": [],
+    "cardType": "secdeva/cardTypes/phase",
+    "title": "Verification",
+    "templateCardKey": "secdeva_a5n2f56g",
+    "base/fieldTypes/identifier": "secdeva_phase_verification",
+    "ismsa/fieldTypes/progress": "secdeva_phase-progress",
+    "base/fieldTypes/adoptionStep": "step1",
+    "lastUpdated": "2026-12-09T14:53:34.175Z"
+}

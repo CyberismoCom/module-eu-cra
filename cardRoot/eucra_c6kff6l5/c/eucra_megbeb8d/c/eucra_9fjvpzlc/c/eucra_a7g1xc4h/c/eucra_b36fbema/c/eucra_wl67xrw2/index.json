@@ -1,0 +1,15 @@
+{
+    "rank": "0|b",
+    "workflowState": "Open",
+    "createdAt": "2026-12-09T14:53:34.172Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "Manage third-party software updates",
+    "templateCardKey": "secdeva_ryzudq5d",
+    "base/fieldTypes/adoptionStep": "step1",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "base/fieldTypes/reviewMonth": "august",
+    "base/fieldTypes/identifier": "secdeva_control_software-update-management",
+    "lastUpdated": "2026-12-09T14:53:34.188Z"
+}

@@ -1,0 +1,11 @@
+{
+    "rank": "0|cn",
+    "workflowState": "None",
+    "createdAt": "2026-12-09T14:53:34.172Z",
+    "links": [],
+    "cardType": "secdeva/cardTypes/solutionStructureRegister",
+    "title": "Solution structure",
+    "templateCardKey": "secdeva_solstruct1",
+    "base/fieldTypes/identifier": "secdeva_register_solution-structure",
+    "lastUpdated": "2026-12-09T14:53:34.180Z"
+}

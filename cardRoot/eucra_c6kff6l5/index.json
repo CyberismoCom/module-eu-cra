@@ -1,0 +1,14 @@
+{
+    "rank": "0|b",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-09T14:53:21.966Z",
+    "links": [],
+    "cardType": "base/cardTypes/page",
+    "title": "Test content",
+    "templateCardKey": "base_2",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-09T14:53:23.298Z",
+    "labels": [
+        "test-content"
+    ]
+}

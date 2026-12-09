@@ -1,0 +1,16 @@
+{
+    "rank": "0|c",
+    "workflowState": "In scope",
+    "createdAt": "2026-12-09T14:53:34.172Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "Protect environments",
+    "templateCardKey": "secdeva_xzveu9b2",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "base/fieldTypes/reviewMonth": "october",
+    "base/fieldTypes/adoptionStep": "step2",
+    "base/fieldTypes/identifier": "secdeva_control_protect-environments",
+    "lastUpdated": "2026-12-09T14:53:34.562Z",
+    "lastTransitioned": "2026-12-09T14:53:34.562Z"
+}

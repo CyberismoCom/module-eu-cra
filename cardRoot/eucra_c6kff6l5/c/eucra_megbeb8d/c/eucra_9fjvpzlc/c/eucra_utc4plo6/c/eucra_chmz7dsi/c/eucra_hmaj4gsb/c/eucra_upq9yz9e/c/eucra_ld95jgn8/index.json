@@ -1,0 +1,13 @@
+{
+    "rank": "0|i",
+    "workflowState": "In scope",
+    "createdAt": "2026-12-09T14:53:37.091Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "title": "Article 19 (8): Obligations of importers",
+    "templateCardKey": "eucra_7jtbibar",
+    "base/fieldTypes/identifier": "eucra_compliance-requirement_article-19-8",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-09T14:53:37.107Z"
+}

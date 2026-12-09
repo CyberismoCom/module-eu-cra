@@ -1,0 +1,13 @@
+{
+    "rank": "0|e",
+    "workflowState": "In scope",
+    "createdAt": "2026-12-09T14:53:37.091Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "title": "Article 14 (4) Notifying about incidents",
+    "templateCardKey": "eucra_g980l4nv",
+    "base/fieldTypes/identifier": "eucra_compliance-requirement_article-14-4",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-09T14:53:37.105Z"
+}

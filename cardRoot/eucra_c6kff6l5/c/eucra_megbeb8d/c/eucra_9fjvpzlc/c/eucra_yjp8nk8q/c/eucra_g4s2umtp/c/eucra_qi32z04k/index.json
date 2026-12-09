@@ -1,0 +1,15 @@
+{
+    "rank": "0|b",
+    "workflowState": "In scope",
+    "createdAt": "2026-12-09T14:53:34.172Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "Manage high-level risks",
+    "templateCardKey": "secdeva_3ijcq55f",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "secdeva_control_high-level-risks",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "3months",
+    "base/fieldTypes/reviewMonth": "january",
+    "lastUpdated": "2026-12-09T14:53:35.624Z",
+    "lastTransitioned": "2026-12-09T14:53:35.624Z"
+}

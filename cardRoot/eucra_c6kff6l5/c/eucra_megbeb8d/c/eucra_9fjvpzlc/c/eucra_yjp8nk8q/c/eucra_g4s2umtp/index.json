@@ -1,0 +1,13 @@
+{
+    "rank": "0|b",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-09T14:53:34.172Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/register",
+    "title": "Activities",
+    "templateCardKey": "secdeva_uyuvsxoo",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/progress": "secdeva_internal-control-progress",
+    "base/fieldTypes/identifier": "secdeva_register_design-controls",
+    "lastUpdated": "2026-12-09T14:53:34.183Z"
+}

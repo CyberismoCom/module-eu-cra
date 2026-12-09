@@ -1,0 +1,13 @@
+{
+    "rank": "0|b",
+    "workflowState": "In scope",
+    "createdAt": "2026-12-09T14:53:37.091Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "title": "Article 14 (1) Notifying about vulnerabilities",
+    "templateCardKey": "eucra_y2cltt9y",
+    "base/fieldTypes/identifier": "eucra_compliance-requirement_article-14-1",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-09T14:53:37.106Z"
+}

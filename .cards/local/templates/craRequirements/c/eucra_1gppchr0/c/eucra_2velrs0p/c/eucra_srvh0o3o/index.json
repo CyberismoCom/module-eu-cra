@@ -1,0 +1,11 @@
+{
+    "title": "Article 13 (23) Ceasing operations",
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|w",
+    "lastUpdated": "2026-12-09T14:50:50.429Z",
+    "base/fieldTypes/identifier": "eucra_compliance-requirement_article-13-23",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/informationClassification": "internal"
+}

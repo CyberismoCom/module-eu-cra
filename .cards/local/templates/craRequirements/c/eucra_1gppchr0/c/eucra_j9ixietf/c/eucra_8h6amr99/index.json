@@ -1,0 +1,11 @@
+{
+    "title": "Annex I (1) (2) (b): Secure by default",
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|e",
+    "lastUpdated": "2026-12-09T14:50:02.627Z",
+    "base/fieldTypes/identifier": "eucra_compliance-requirement_annex-I-1-2-b",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/informationClassification": "internal"
+}

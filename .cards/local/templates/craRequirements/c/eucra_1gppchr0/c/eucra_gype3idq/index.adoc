@@ -1,0 +1,5 @@
+The notifications of actively exploited vulnerabilities and severe incidents in Article 14.
+
+{{#report}}
+  "name": "eucra/reports/craComplianceScore"
+{{/report}}

@@ -1,0 +1,5 @@
+The obligations of an importer (Article 19) and a distributor (Article 20). A manufacturer marks them out of scope.
+
+{{#report}}
+  "name": "eucra/reports/craComplianceScore"
+{{/report}}

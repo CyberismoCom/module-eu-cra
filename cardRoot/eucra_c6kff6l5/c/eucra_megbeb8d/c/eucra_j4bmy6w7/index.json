@@ -1,0 +1,14 @@
+{
+    "rank": "0|b",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-09T14:53:24.474Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/register",
+    "title": "Process register",
+    "templateCardKey": "ismsa_npkbwvfc",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/adoptionStep": "step1",
+    "ismsa/fieldTypes/progress": "process-progress",
+    "base/fieldTypes/identifier": "ismsa_register_processes",
+    "lastUpdated": "2026-12-09T14:53:24.477Z"
+}

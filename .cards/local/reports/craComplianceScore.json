@@ -1,0 +1,6 @@
+{
+    "name": "eucra/reports/craComplianceScore",
+    "displayName": "CRA compliance score",
+    "description": "The assessments of the CRA requirements below a card, and the requirements that need attention",
+    "category": "EU Cyber Resilience Act"
+}

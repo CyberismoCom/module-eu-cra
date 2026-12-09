@@ -1,0 +1,11 @@
+{
+    "title": "Article 13 (12) Technical documentation and EU declaration of conformity",
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|l",
+    "lastUpdated": "2026-12-09T14:50:37.773Z",
+    "base/fieldTypes/identifier": "eucra_compliance-requirement_article-13-12",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/informationClassification": "internal"
+}

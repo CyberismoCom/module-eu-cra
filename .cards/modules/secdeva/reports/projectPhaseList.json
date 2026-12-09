@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/reports/projectPhaseList",
+    "displayName": "Project phase list",
+    "category": "Secure development",
+    "description": "Lists the phase pages of a development project, with links and a short description of each phase"
+}

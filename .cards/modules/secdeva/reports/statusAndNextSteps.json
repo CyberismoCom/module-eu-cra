@@ -1,6 +1,6 @@
 {
     "name": "secdeva/reports/statusAndNextSteps",
-    "displayName": "Status and next steps",
-    "category": "Secure development",
-    "description": "Produces the contents of the Status and next steps page"
+    "displayName": "Status and next steps (deprecated)",
+    "category": "Deprecated",
+    "description": "Produces the contents of the Status & next steps page of older projects. Deprecated: new projects have the dashboard of secdeva/reports/projectDashboard on the project card."
 }

@@ -1,21 +1,21 @@
 == Introduction
 
-Internal controls are the security practices and activities your team performs throughout the development lifecycle. They define *what* you do to build securely — from code reviews and dependency checks to release verification and incident response processes.
+Internal controls are the security practices of your team, such as code reviews, dependency checks, and release verification. The phase pages and the activity pages call them activities.
 
-This register organises controls by development phase so you can see which practices apply at each stage. Use it to track adoption, identify gaps, and demonstrate to stakeholders that security is built into your process.
+Each phase page lists the activities of its phase, with their status and the next thing to do. Open an activity from its phase page. The phases are:
 
-Internal controls by development phase:
-
-* *Foundation* — Assign security responsibilities and ensure that the team has the competence to act on them.
-* *Design* — Establish the security context, model threats and risks, and derive security requirements.
-* *Implementation* — Find security defects as code is written, and document what is being built.
-* *Verification* — Conduct security testing and validate that requirements are met.
-* *Releases* — Pass the release security gate, protect release integrity, and document the release.
-* *Operations* — Track third-party vulnerabilities and updates, and keep environments protected.
+{{#report}}
+  "name": "secdeva/reports/projectPhaseList"
+{{/report}}
 
 == Process scoping
 
-Process scoping refers to deciding which internal controls are applicable for the development project.
+Process scoping means deciding which activities the development project needs.
+
+In the tables below, set the workflow state of each activity:
+
+* Select In scope if the project needs the activity.
+* Select Out of scope if it does not. Write the scoping justification first.
 
 {{#report}}
   "name": "secdeva/reports/processScoping"

@@ -1,3 +1,7 @@
+{{#report}}
+  "name": "secdeva/reports/activityStatus"
+{{/report}}
+
 Static code analysis or static application security testing (SAST) refers to automated testing techniques that identify potential security issues from the source code.
 
 == How to decide if this control is required
@@ -51,19 +55,6 @@ To document all the development tools of the project in one place, add the contr
 Depending on their settings, static code analysis tools may generate a large number of findings, and in some cases there may be false positive findings. It is recommended to use such settings that provide a good balance between the number of false positive findings and legit findings.
 
 Create a review of static code analysis to record your notes.
-
-{{#report}}
-  "name": "secdeva/reports/createReview",
-  "template": "secdeva/templates/reviewOfStaticCodeAnalysis",
-  "buttonLabel": "Create a review of static code analysis",
-  "phase": "secdeva_phase_implementation"
-{{/report}}
-
-== Assessment
-
-{{#report}}
-  "name": "secdeva/reports/internalControlAssessment"
-{{/report}}
 
 == References
 

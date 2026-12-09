@@ -1,6 +1,6 @@
 {
     "name": "secdeva/reports/threatMitigationTestCoverage",
     "displayName": "Threat mitigation test coverage (deprecated)",
-    "description": "The status of threat mitigation testing of a project",
+    "description": "The status of threat mitigation testing of a project. Deprecated: used only by the deprecated project template (secdeva/templates/project).",
     "category": "Deprecated"
 }

@@ -1,0 +1,36 @@
+{{#each results}}
+Decide whether the project needs this activity.
+
+[.actions]
+--
+{{#action}}
+  "buttonLabel": "Mark as needed",
+  "actions": [
+    {{#quoted}}
+    transition({{this.key}}, "Mark in scope").
+    {{/quoted}}
+  ]
+{{/action}}
+
+--
+
+If the project does not need it, write why: {{#field}}"cardKey": "{{this.key}}", "field": "base/fieldTypes/justification", "display": "inline"{{/field}}
+
+{{#if this.[base/fieldTypes/justification]}}
+[.actions]
+--
+{{#action}}
+  "buttonLabel": "Mark as not needed",
+  "variant": "outlined",
+  "actions": [
+    {{#quoted}}
+    transition({{this.key}}, "Mark out of scope").
+    {{/quoted}}
+  ]
+{{/action}}
+
+--
+{{else}}
+After you write the reason, a button to mark the activity as not needed appears here.
+{{/if}}
+{{/each}}

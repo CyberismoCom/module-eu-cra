@@ -56,14 +56,14 @@ order(1, "results", 1, "title", "ASC").
 
 === Existing risk mitigations
 
-#TODO:# Describe possible existing security requirements, tasks, and controls. Link the security requirements and tasks that mitigate this risk, if applicable.
+#TODO:# Describe possible existing security requirements, tasks, and controls. Link the security requirements, tasks, and internal controls that mitigate this risk, if applicable.
 
 {{#createLinks}}
   "buttonLabel": "Link existing mitigations",
   "linkType": "ismsa/linkTypes/mitigates",
   "direction": "inbound",
   "query": {{#quoted}}
-result(X) :- secdeva_closestProject({{{@root.cardKey}}}, Project), secdeva_closestProject(X, Project), base_projectCardType(X, ("secdeva/cardTypes/requirement"; "base/cardTypes/task"; "base/cardTypes/monthlyTask"; "base/cardTypes/quarterlyTask"; "base/cardTypes/annualTask")).
+result(X) :- secdeva_closestProject({{{@root.cardKey}}}, Project), secdeva_closestProject(X, Project), base_projectCardType(X, ("secdeva/cardTypes/requirement"; "base/cardTypes/task"; "base/cardTypes/monthlyTask"; "base/cardTypes/quarterlyTask"; "base/cardTypes/annualTask"; "ismsa/cardTypes/internalControl")).
 select(1, "results", "title").
 select(1, "results", "cardType").
 order(1, "results", 1, "title", "ASC").

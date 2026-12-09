@@ -1,3 +1,7 @@
+{{#report}}
+  "name": "secdeva/reports/activityStatus"
+{{/report}}
+
 .View diagram
 [%collapsible]
 ====
@@ -11,7 +15,7 @@ A threat model identifies cyber security issues of the project based on the arch
 
 == How to decide if this control is required
 
-A top-level threat model is required on the topmost project level, if the project includes custom software development and the project is responsible for the security of the architecture.
+A top-level threat model is required on the topmost project level, if the project is responsible for the security of the architecture. This also applies when the project does not write software, for example when it integrates and configures third-party products or runs a service.
 
 == How to implement
 
@@ -25,12 +29,7 @@ A top-level threat model is required on the topmost project level, if the projec
 
 === 2. Create a threat model document
 
-{{#report}}
-  "name": "secdeva/reports/createThreatModel",
-  "template": "secdeva/templates/threatModel2",
-  "buttonLabel": "Create a threat model",
-  "phase": "secdeva_phase_design"
-{{/report}}
+When the activity is in scope, create a threat model with the button at the top of this page. A project can have more than one threat model, for example one for each product or system. Give each threat model a title that names its scope. If a part of the product has its own team and schedule, make it a subproject with its own threat model.
 
 === 3. Document the target of the threat model
 
@@ -57,12 +56,6 @@ Create security requirements, and include the corrective actions in the backlog 
 Update the threat model, if the design changes.
 
 Review the threat model at least annually and record the review in a review subtask of the threat model document.
-
-== Assessment
-
-{{#report}}
-  "name": "secdeva/reports/internalControlAssessment"
-{{/report}}
 
 == References
 

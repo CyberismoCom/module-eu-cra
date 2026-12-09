@@ -1,3 +1,7 @@
+{{#report}}
+  "name": "secdeva/reports/activityStatus"
+{{/report}}
+
 A file integrity verification mechanism ensures that product users can verify that executables, scripts, and other important files that they have received as part of the product have not been altered. Common methods include cryptographic hashes and digital signatures.
 
 == How to decide if this control is required
@@ -13,19 +17,6 @@ If you need to specify the file integrity protection mechanism for the project, 
 Whenever public-key cryptography is used, it is recommended to have technical and procedural controls for protecting the private keys.
 
 Create a review of the release integrity protection and follow the instructions in the template.
-
-{{#report}}
-  "name": "secdeva/reports/createReview",
-  "template": "secdeva/templates/releaseIntegrityProtectionReview",
-  "buttonLabel": "Create a review of release integrity protection",
-  "phase": "secdeva_phase_releases"
-{{/report}}
-
-== Assessment
-
-{{#report}}
-  "name": "secdeva/reports/internalControlAssessment"
-{{/report}}
 
 == References
 

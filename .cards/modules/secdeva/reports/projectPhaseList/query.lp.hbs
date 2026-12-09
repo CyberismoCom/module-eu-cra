@@ -1,0 +1,28 @@
+selectAll.
+
+secdeva_phaseDescription("secdeva_phase_foundation", 1, "assign security responsibilities and make sure that the team has the competence to act on them").
+secdeva_phaseDescription("secdeva_phase_design", 2, "establish the security context, model threats and risks, and derive security requirements").
+secdeva_phaseDescription("secdeva_phase_implementation", 3, "find security defects as code is written, and document what is being built").
+secdeva_phaseDescription("secdeva_phase_verification", 4, "test security and validate that the requirements are met").
+secdeva_phaseDescription("secdeva_phase_releases", 5, "pass the release security gate, protect the integrity of releases, and document each release").
+secdeva_phaseDescription("secdeva_phase_operations", 6, "track third-party vulnerabilities and updates, and keep environments protected").
+
+% The phase pages of the project of the card
+
+result(Phase) :-
+  secdeva_closestProject({{cardKey}}, Project),
+  field(Phase, "base/fieldTypes/identifier", Identifier),
+  secdeva_phaseDescription(Identifier, _, _),
+  secdeva_closestProject(Phase, Project).
+
+resultField(Phase, "description", Description, "shortText") :-
+  result(Phase),
+  field(Phase, "base/fieldTypes/identifier", Identifier),
+  secdeva_phaseDescription(Identifier, _, Description).
+
+resultField(Phase, "phaseOrder", Index, "integer") :-
+  result(Phase),
+  field(Phase, "base/fieldTypes/identifier", Identifier),
+  secdeva_phaseDescription(Identifier, Index, _).
+
+order(1, "results", 1, "phaseOrder", "ASC").

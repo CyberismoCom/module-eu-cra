@@ -1,3 +1,7 @@
+{{#report}}
+  "name": "secdeva/reports/activityStatus"
+{{/report}}
+
 The attack surface of a system is the sum of the system's attack vectors. Attack vectors are routes or avenues by which attacks or other security issues may enter the system.
 
 Limiting the attack surface, or _hardening_, is an important security practice.
@@ -6,28 +10,15 @@ The attack surface needs to be documented, in a detailed technical level, so tha
 
 == How to decide if this control is required
 
-Documenting the attack surface as an attack surface specification is required in the secure development process. This control is applicable, unless attack surface is already managed on another level, such as a higher-level project or subprojects.
+Documenting the attack surface as an attack surface specification is required for every product or solution that is deployed, also when the project does not write software. For example, the specification of a reference deployment of an automation solution or of a cloud service documents its hardening. This control is applicable, unless attack surface is already managed on another level, such as a higher-level project or subprojects.
 
 == How to implement
 
 Create an attack surface specification and follow the instructions in the template.
 
-{{#report}}
-  "name": "secdeva/reports/createDocument",
-  "template": "secdeva/templates/attackSurfaceSpecification",
-  "buttonLabel": "Create an attack surface specification",
-  "phase": "secdeva_phase_implementation"
-{{/report}}
-
 Attack surface specification can be documented either manually, or by creating an approved baseline with an attack surface analysis tool. If you use an attack surface analysis tool to create a baseline, you should store the baseline along with the attack surface specification that explains your practices of documenting the attack surface.
 
 A recommended practice is to keep the attack surface specification constantly up-to-date and perform attack surface analysis at least annually.
-
-== Assessment
-
-{{#report}}
-  "name": "secdeva/reports/internalControlAssessment"
-{{/report}}
 
 == References
 

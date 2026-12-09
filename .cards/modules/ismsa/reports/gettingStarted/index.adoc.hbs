@@ -10,70 +10,14 @@ These are the steps to set up the home. After the first steps, each step is done
 
 {{#if this.anyStep}}
 
-{{#if this.showStart}}
-*Get started*
+{{#each this.groups}}
+*{{this.heading}}*
 
-{{#each this.start}}
+{{#each this.steps}}
 * {{this.checkbox}} {{this.step}}: xref:{{this.controlKey}}.adoc[{{this.controlTitle}}] ({{this.status}})
 {{/each}}
 
-{{/if}}
-{{#if this.showCentral}}
-*Set up the central controls*
-
-{{#each this.central}}
-* {{this.checkbox}} {{this.step}}: xref:{{this.controlKey}}.adoc[{{this.controlTitle}}] ({{this.status}})
 {{/each}}
-
-{{/if}}
-{{#if this.showAssets}}
-*Manage the assets that need protection*
-
-{{#each this.assets}}
-* {{this.checkbox}} {{this.step}}: xref:{{this.controlKey}}.adoc[{{this.controlTitle}}] ({{this.status}})
-{{/each}}
-
-{{/if}}
-{{#if this.showRisks}}
-*Manage the risks*
-
-{{#each this.risks}}
-* {{this.checkbox}} {{this.step}}: xref:{{this.controlKey}}.adoc[{{this.controlTitle}}] ({{this.status}})
-{{/each}}
-
-{{/if}}
-{{#if this.showSuppliers}}
-*Manage the suppliers*
-
-{{#each this.suppliers}}
-* {{this.checkbox}} {{this.step}}: xref:{{this.controlKey}}.adoc[{{this.controlTitle}}] ({{this.status}})
-{{/each}}
-
-{{/if}}
-{{#if this.showOperations}}
-*Run security operations and plan business continuity*
-
-{{#each this.operations}}
-* {{this.checkbox}} {{this.step}}: xref:{{this.controlKey}}.adoc[{{this.controlTitle}}] ({{this.status}})
-{{/each}}
-
-{{/if}}
-{{#if this.showAi}}
-*Use AI safely*
-
-{{#each this.ai}}
-* {{this.checkbox}} {{this.step}}: xref:{{this.controlKey}}.adoc[{{this.controlTitle}}] ({{this.status}})
-{{/each}}
-
-{{/if}}
-{{#if this.showImprovement}}
-*Plan continuous improvement*
-
-{{#each this.improvement}}
-* {{this.checkbox}} {{this.step}}: xref:{{this.controlKey}}.adoc[{{this.controlTitle}}] ({{this.status}})
-{{/each}}
-
-{{/if}}
 Then check the compliance register, and add the requirements that apply to the organisation and are not there yet.
 {{else}}
 The steps of the libraries are shown here after you add them.

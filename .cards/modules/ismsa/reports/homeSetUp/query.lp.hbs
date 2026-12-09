@@ -170,6 +170,26 @@ resultField(result, "addLabel", @concatenate("Add the ", N, " libraries"), "shor
     ismsa_hsAddCount(N),
     N > 1.
 
+% The same button in the set-up view. It is the last step, and a click shows the dashboard
+% (ismsa_homeDashboardView/1), so the label says that it finishes the guided set-up. The notice
+% on the dashboard keeps the label "addLabel".
+
+resultField(result, "finishLabel", "Add the library and finish the set-up", "shortText") :-
+    ismsa_hsAddCount(1).
+
+resultField(result, "finishLabel", @concatenate("Add the ", N, " libraries and finish the set-up"), "shortText") :-
+    ismsa_hsAddCount(N),
+    N > 1.
+
+% A step before the libraries is open. The text of the last step says that the open steps show
+% as a notice on the dashboard.
+
+resultField(result, "otherStepsOpen", "yes", "shortText") :-
+    ismsa_hsHome(Home),
+    ismsa_homeSetUpStep(S, _),
+    S < 5,
+    not ismsa_homeSetUpStepDone(Home, S).
+
 % The chosen libraries that the button cannot add, because the home does not have the register
 % that their content goes to (ismsa_requiredLibraryBlocked/2). The template names them in a
 % warning next to the button.

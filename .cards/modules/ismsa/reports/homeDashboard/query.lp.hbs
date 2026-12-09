@@ -12,7 +12,7 @@ resultField(result, "dashboard", "yes", "shortText") :-
     ismsa_hdHome(Home),
     ismsa_homeDashboardView(Home).
 
-% One progress tile for each area of work, and one for the NIS2 requirements
+% One progress tile for each area of work, and one for each register of requirements
 
 childResultCollection(result, "tiles").
 
@@ -36,26 +36,28 @@ resultField(("tile", Area), "cardKey", Control, "shortText") :-
     ismsa_hdHome(Home),
     ismsa_homeAreaControl(Home, Area, Control).
 
-childResult(result, ("tile", "nis2"), "tiles") :-
-    ismsa_hdHome(Home),
-    ismsa_homeNis2Progress(Home, _).
+% The requirement tiles (ismsa_homeRequirementsTile/3 in ismsa/calculations/homeSteps)
 
-resultField(("tile", "nis2"), "rank", 9, "integer") :-
+ismsa_hdRequirements(Id, Rank, Label, Value, Register) :-
     ismsa_hdHome(Home),
-    ismsa_homeNis2Progress(Home, _).
+    ismsa_homeRequirementsProgress(Home, Id, Value),
+    ismsa_homeRequirementsTile(Id, Rank, Label),
+    ismsa_homeRequirementsRegister(Home, Id, Register).
 
-resultField(("tile", "nis2"), "label", "NIS2 requirements", "shortText") :-
-    ismsa_hdHome(Home),
-    ismsa_homeNis2Progress(Home, _).
+childResult(result, ("requirements", Id), "tiles") :-
+    ismsa_hdRequirements(Id, _, _, _, _).
 
-resultField(("tile", "nis2"), "value", Value, "integer") :-
-    ismsa_hdHome(Home),
-    ismsa_homeNis2Progress(Home, Value).
+resultField(("requirements", Id), "rank", Rank, "integer") :-
+    ismsa_hdRequirements(Id, Rank, _, _, _).
 
-resultField(("tile", "nis2"), "cardKey", Register, "shortText") :-
-    ismsa_hdHome(Home),
-    ismsa_homeNis2Progress(Home, _),
-    ismsa_homeNis2Register(Home, Register).
+resultField(("requirements", Id), "label", Label, "shortText") :-
+    ismsa_hdRequirements(Id, _, Label, _, _).
+
+resultField(("requirements", Id), "value", Value, "integer") :-
+    ismsa_hdRequirements(Id, _, _, Value, _).
+
+resultField(("requirements", Id), "cardKey", Register, "shortText") :-
+    ismsa_hdRequirements(Id, _, _, _, Register).
 
 % The next five open steps. The first one is the next step.
 

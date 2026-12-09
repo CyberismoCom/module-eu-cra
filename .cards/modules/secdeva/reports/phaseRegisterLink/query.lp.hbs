@@ -1,0 +1,10 @@
+selectAll.
+
+% The phase page of the same project as the phase register
+
+result(Phase) :-
+  field({{cardKey}}, "base/fieldTypes/identifier", RegisterIdentifier),
+  secdeva_copyProgressMetric(RegisterIdentifier, PhaseIdentifier),
+  secdeva_closestProject({{cardKey}}, Project),
+  field(Phase, "base/fieldTypes/identifier", PhaseIdentifier),
+  secdeva_closestProject(Phase, Project).

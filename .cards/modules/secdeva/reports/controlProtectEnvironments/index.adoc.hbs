@@ -1,3 +1,7 @@
+{{#report}}
+  "name": "secdeva/reports/activityStatus"
+{{/report}}
+
 Development projects require different environments for implementation, testing/staging, customer demonstrations, and production. Protecting these environments is important for ensuring the confidentiality, integrity, and availability of the results of the development project and of the information that is processed.
 
 == How to decide if this control is required
@@ -21,19 +25,6 @@ Make sure that production data or customer data is not used inappropriately in d
 Ensure that any integrations to other systems are not used inappropriately in development, testing, or demonstration environments. Examples of potentially dangerous integrations include email services and integrations to important enterprise systems such as enterprise resource planning (ERP).
 
 Create a review of protecting environments and follow the instructions in the template.
-
-{{#report}}
-  "name": "secdeva/reports/createReview",
-  "template": "secdeva/templates/environmentProtectionReview",
-  "buttonLabel": "Create a review of protecting environments",
-  "phase": "secdeva_phase_operations"
-{{/report}}
-
-== Assessment
-
-{{#report}}
-  "name": "secdeva/reports/internalControlAssessment"
-{{/report}}
 
 == References
 

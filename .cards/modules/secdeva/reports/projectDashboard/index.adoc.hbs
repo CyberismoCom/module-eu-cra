@@ -1,0 +1,93 @@
+{{#each results}}
+{{#if this.dashboardView}}
+{{#if this.anyStep}}
+{{#report}}
+  "name": "base/reports/progressTilesWidget",
+  "title": "Progress",
+  "tiles": [{{#each this.phases}}{"label": "{{{jsonEscape this.title}}}", "value": {{#if this.dashboardValue}}{{this.dashboardValue}}{{else}}{{#if (eq this.dashboardValue 0)}}0{{else}}null{{/if}}{{/if}}, "cardKey": "{{this.key}}"}{{#unless @last}}, {{/unless}}{{/each}}]
+{{/report}}
+
+{{#if this.next}}
+{{#report}}
+  "name": "base/reports/stepsWidget",
+  "title": "Your next steps",
+  "legend": "{{#if this.oneLeft}}One activity is left.{{else}}{{this.remaining}} activities are left.{{/if}}",
+  "nextLabel": "next",
+  "steps": [{{#each this.next}}{"label": "{{{jsonEscape this.dashboardLabel}}}", "status": "{{this.dashboardStatus}}", "cardKey": "{{this.key}}"}{{#unless @last}}, {{/unless}}{{/each}}]
+{{/report}}
+{{else}}
+All activities of the current adoption step are done. When you are ready, raise the adoption step.
+{{/if}}
+
+.All activities
+[%collapsible]
+====
+Do the activities in this order. An activity is done when it is OK or not needed.
+
+Adoption step: {{#field}}"field": "base/fieldTypes/adoptionStep", "display": "inline", "showLabel": false{{/field}} +
+Raise the step when the activities of the current step are done.
+
+{{#each this.allSteps}}
+* {{#if this.dashboardDone}}[x]{{else}}[ ]{{/if}} {{#xref}}"cardKey": "{{this.key}}"{{/xref}}
+{{/each}}
+====
+{{else}}
+{{#if this.noLevel}}
+The project has no adoption step, so it has no activities. Set the adoption step: {{#field}}"field": "base/fieldTypes/adoptionStep", "display": "inline", "showLabel": false{{/field}}
+{{else}}
+The project has no activities at its adoption step.
+{{/if}}
+{{/if}}
+
+*Needs attention*
+
+* {{#if this.attentionCount}}*{{#if (eq this.attentionCount 1)}}One activity needs{{else}}{{this.attentionCount}} activities need{{/if}} attention.*{{else}}No activities need attention.{{/if}}
+* {{#if this.openIssues}}*{{#if (eq this.openIssues 1)}}One security issue is{{else}}{{this.openIssues}} security issues are{{/if}} open.*{{else}}No security issues are open.{{/if}}
+* {{#if this.policyFailures}}*{{#if (eq this.policyFailures 1)}}One policy check fails.{{else}}{{this.policyFailures}} policy checks fail.{{/if}}*{{else}}No policy checks fail.{{/if}}
+* {{#if this.reviewDue}}*A periodic review is due.* The last one was {{this.daysSinceReview}} days ago, and the review period is {{this.reviewPeriod}} days.{{else}}{{#if (eq this.reviewDueIn 1)}}The next periodic review is due tomorrow.{{else}}{{#if this.reviewDueIn}}The next periodic review is due in {{this.reviewDueIn}} days.{{else}}{{#if (eq this.reviewDueIn 0)}}The next periodic review is due today.{{else}}No periodic review is done yet.{{/if}}{{/if}}{{/if}}{{/if}}
+
+{{#if this.attention}}
+.Activities that need attention
+[%collapsible]
+======
+{{#each this.attention}}
+* {{#xref}}"cardKey": "{{this.key}}"{{/xref}}: {{this.[base/fieldTypes/assessmentExplanation]}}
+{{/each}}
+======
+
+{{/if}}
+.Security issues
+[%collapsible]
+======
+{{#report}}
+  "name": "secdeva/reports/securityIssuesNeedingAttention"
+{{/report}}
+======
+
+.Policy checks
+[%collapsible]
+======
+{{#report}}
+  "name": "secdeva/reports/projectPolicyChecks"
+{{/report}}
+======
+
+.Periodic reviews
+[%collapsible]
+======
+{{#report}}
+  "name": "secdeva/reports/periodicReviews"
+{{/report}}
+
+To do a review, see {{#report}}"name": "secdeva/reports/xref", "identifier": "secdeva_register_periodic-reviews"{{/report}}.
+======
+
+.Libraries
+[%collapsible]
+======
+{{#report}}
+  "name": "secdeva/reports/projectExtensions"
+{{/report}}
+======
+{{/if}}
+{{/each}}

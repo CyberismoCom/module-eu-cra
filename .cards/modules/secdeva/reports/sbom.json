@@ -1,6 +1,6 @@
 {
-    "displayName": "SBOM",
-    "description": "Generate an SBOM from technology selection documents",
-    "category": "Secure development",
+    "displayName": "SBOM (deprecated)",
+    "description": "Generate an SBOM from technology selection documents. Deprecated: used only by the deprecated project template (secdeva/templates/project).",
+    "category": "Deprecated",
     "name": "secdeva/reports/sbom"
 }

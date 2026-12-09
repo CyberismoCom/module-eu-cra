@@ -225,7 +225,7 @@ eucra_test_ok("17 each evidence template creates a card with the planned identif
 
 eucra_test("18 the EU CRA library has its name and not the deprecated template").
 eucra_test_ok("18 the EU CRA library has its name and not the deprecated template") :-
-    2 = #count { Template : secdeva_installableExtension(_, "the EU CRA library", Template, _) },
+    3 = #count { Template : secdeva_installableExtension(_, "the EU CRA library", Template, _) },
     not secdeva_installableExtension(_, _, "eucra/templates/essentialRequirements", _).
 
 % 10. The question of the guided set-up
@@ -265,3 +265,12 @@ eucra_test_ok("22 the fixture project answers yes and has the whole EU CRA libra
     secdeva_projectLibraryRequired(Project, "the EU CRA library"),
     not secdeva_projectLibraryPartToAdd(Project, "eucra/templates/design2", _),
     not secdeva_projectLibraryPartToAdd(Project, "eucra/templates/implementation2", _).
+
+% A yes also adds the CRA requirements, with the CRA compliance score.
+
+eucra_test("23 the CRA requirements are a part of the EU CRA library").
+eucra_test_ok("23 the CRA requirements are a part of the EU CRA library") :-
+    secdeva_installableExtension("secdeva_register_compliance-controls", "the EU CRA library", "eucra/templates/craRequirements", _),
+    eucra_test_project(Project),
+    secdeva_projectHasLibraryPart(Project, "the EU CRA library"),
+    secdeva_extensionAdded(Project, "eucra/templates/craRequirements").

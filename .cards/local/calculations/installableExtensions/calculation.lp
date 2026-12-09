@@ -1,6 +1,6 @@
-% The EU CRA library: the CRA controls of a project2. The deprecated template
-% eucra/templates/essentialRequirements is not part of the library. The CRA
-% requirements below replace it.
+% The EU CRA library: the CRA controls and the CRA requirements of a project2.
+% The deprecated template eucra/templates/essentialRequirements is not part of
+% the library. The CRA requirements below replace it.
 
 secdeva_installableExtension(
     "secdeva_register_design-controls",
@@ -16,8 +16,18 @@ secdeva_installableExtension(
     "Add new implementation controls"
 ).
 
-% The CRA requirements of a project, with the CRA compliance score. The
-% compliance register of a project shows the button.
+% The CRA requirements of a project, with the CRA compliance score. The fact
+% with four arguments makes the template a part of the library, so the
+% guided set-up and the library button add it. The fact with five arguments
+% gives the compliance register of a project its button
+% (secdeva/reports/installableExtensions).
+
+secdeva_installableExtension(
+    "secdeva_register_compliance-controls",
+    "the EU CRA library",
+    "eucra/templates/craRequirements",
+    "Add the CRA requirements"
+).
 
 secdeva_installableExtension(
     "secdeva_register_compliance-controls",

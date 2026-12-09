@@ -26,3 +26,14 @@ secdeva_installableExtension(
     "Add the CRA requirements",
     "eucra_register_cra-requirements"
 ).
+
+% The question of the guided set-up of a project2
+% (secdeva/calculations/projectSteps). A "yes" requires the EU CRA library.
+% The field secdeva/fieldTypes/projectCra is in secdeva/cardTypes/project2,
+% because a module cannot add a field to a card type of another module.
+% secdeva asks the question about software with the ordinal 1.
+
+secdeva_projectQuestion(2, "secdeva/fieldTypes/projectCra",
+    "Must the product meet the EU Cyber Resilience Act (CRA)?").
+secdeva_projectQuestionAdds("secdeva/fieldTypes/projectCra",
+    "the EU CRA library").

@@ -27,7 +27,8 @@ The tests cover:
 - out of scope, and an item that is OK from a card that the team linked,
 - the score on the CRA requirements card,
 - the create buttons for the planned evidence of the eucra activities,
-- the name and the templates of the EU CRA library.
+- the name and the templates of the EU CRA library,
+- the CRA question of the guided set-up and the library that a yes requires.
 *%
 
 eucra_test_fail(Text) :- not eucra_test_ok(Text), eucra_test(Text).
@@ -226,3 +227,41 @@ eucra_test("18 the EU CRA library has its name and not the deprecated template")
 eucra_test_ok("18 the EU CRA library has its name and not the deprecated template") :-
     2 = #count { Template : secdeva_installableExtension(_, "the EU CRA library", Template, _) },
     not secdeva_installableExtension(_, _, "eucra/templates/essentialRequirements", _).
+
+% 10. The question of the guided set-up
+%
+% The fixture project answers "yes". Two projects of facts only answer "yes"
+% and "no". They have no registers, so no button can add the library.
+
+field(Project, "secdeva/fieldTypes/projectCra", "yes") :- eucra_test_project(Project).
+
+base_projectCardType(eucra_test_craYes, "secdeva/cardTypes/project2").
+base_projectCardType(eucra_test_craNo, "secdeva/cardTypes/project2").
+field(eucra_test_craYes, "secdeva/fieldTypes/projectCra", "yes").
+field(eucra_test_craNo, "secdeva/fieldTypes/projectCra", "no").
+
+eucra_test("19 the set-up asks the CRA question second, and a yes adds the EU CRA library").
+eucra_test_ok("19 the set-up asks the CRA question second, and a yes adds the EU CRA library") :-
+    secdeva_projectQuestion(2, "secdeva/fieldTypes/projectCra", "Must the product meet the EU Cyber Resilience Act (CRA)?"),
+    1 = #count { Ordinal : secdeva_projectQuestion(Ordinal, "secdeva/fieldTypes/projectCra", _) },
+    secdeva_projectQuestionAdds("secdeva/fieldTypes/projectCra", "the EU CRA library"),
+    1 = #count { Library : secdeva_projectQuestionAdds("secdeva/fieldTypes/projectCra", Library) },
+    secdeva_installableExtension(_, "the EU CRA library", _, _).
+
+eucra_test("20 a yes requires the EU CRA library, and a no does not").
+eucra_test_ok("20 a yes requires the EU CRA library, and a no does not") :-
+    secdeva_projectLibraryRequired(eucra_test_craYes, "the EU CRA library"),
+    not secdeva_projectLibraryRequired(eucra_test_craNo, "the EU CRA library").
+
+eucra_test("21 a project that answers yes and has no registers misses the library").
+eucra_test_ok("21 a project that answers yes and has no registers misses the library") :-
+    secdeva_projectLibraryMissing(eucra_test_craYes),
+    not secdeva_projectLibraryMissing(eucra_test_craNo).
+
+eucra_test("22 the fixture project answers yes and has the whole EU CRA library").
+eucra_test_ok("22 the fixture project answers yes and has the whole EU CRA library") :-
+    eucra_test_project(Project),
+    secdeva_projectQuestionAnswered(Project, "secdeva/fieldTypes/projectCra"),
+    secdeva_projectLibraryRequired(Project, "the EU CRA library"),
+    not secdeva_projectLibraryPartToAdd(Project, "eucra/templates/design2", _),
+    not secdeva_projectLibraryPartToAdd(Project, "eucra/templates/implementation2", _).

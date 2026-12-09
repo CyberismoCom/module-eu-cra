@@ -14,7 +14,7 @@ For each item, record the delivery model and answer the questions about the CRA 
 * Out of the CRA scope: *{{this.outOfScope}}*
 * To analyse: *{{this.toAnalyse}}*
 {{#if this.inScope}}
-* In the CRA scope with a development project: *{{this.withProject}}* of *{{this.inScope}}*
+* In the CRA scope with a security project: *{{this.withProject}}* of *{{this.inScope}}*
 {{/if}}
 
 {{#if this.items}}
@@ -50,7 +50,7 @@ For each item, record the delivery model and answer the questions about the CRA 
 {{#if this.rows}}
 [cols="3,2,2,1,1,1,2,2,2,1"]
 |===
-| Product | Delivery model | Supply chain role | Digital elements | Excluded | EU market | CRA scope | Product category | Development project | CRA score
+| Product | Delivery model | Supply chain role | Digital elements | Excluded | EU market | CRA scope | Product category | Security project | CRA score
 
 {{#each this.rows}}
 | xref:{{this.key}}.adoc[{{this.title}}]
@@ -64,7 +64,7 @@ For each item, record the delivery model and answer the questions about the CRA 
 a| {{#if this.projectKey}}xref:{{this.projectKey}}.adoc[{{this.projectTitle}}]{{else}}{{#if this.createProject}}
 {{#createCards}}
   "template": "secdeva/templates/project2",
-  "buttonLabel": "Create a development project",
+  "buttonLabel": "Create a security project",
   "cardKey": "root",
   "link": {
     "linkType": "secdeva/linkTypes/developedIn",

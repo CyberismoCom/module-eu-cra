@@ -39,7 +39,7 @@ resultField(Item, "rank", Rank, "shortText") :-
 
 order(2, "rows", 1, "rank", "ASC").
 
-% The development project, or a button to create one for an item in scope
+% The security project, or a button to create one for an item in scope
 
 resultField(Item, "projectKey", Project, "shortText") :-
     eucra_cppItem(Item),
@@ -74,7 +74,7 @@ resultField(Item, "noScore", "yes", "shortText") :-
     eucra_cppHasProject(Item),
     not eucra_cppHasScore(Item).
 
-% The items in scope that have a development project
+% The items in scope that have a security project
 
 resultField(result, "withProject", N, "integer") :-
     N = #count { Item : eucra_cppScope(Item, "inScope"), eucra_cppHasProject(Item) }.

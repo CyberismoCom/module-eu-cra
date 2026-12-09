@@ -1,6 +1,6 @@
 {
     "name": "eucra/calculations/installableExtensions",
     "displayName": "Installable extensions",
-    "description": "Defines installable EU CRA extensions for secure development projects",
+    "description": "Defines installable EU CRA extensions for security projects",
     "calculation": "calculation.lp"
 }

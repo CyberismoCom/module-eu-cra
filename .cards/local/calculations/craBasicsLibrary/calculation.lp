@@ -84,7 +84,7 @@ ismsa_frameworkLibrary("cra", "the CRA basics library", "CRA basics").
 
 ismsa_libraryCoverage("the CRA basics library",
     "The duties of the organisation under the CRA: the notifications of actively exploited vulnerabilities and severe incidents, the information to the users, the reports to the maintainers of components, the policy for coordinated vulnerability disclosure, the single point of contact, the records for ten years, and the cooperation with the market surveillance authorities. Each requirement links to the controls of the home that implement it. The product portfolio shows the CRA scope, the supply chain role, and the product category of each product.",
-    "The duties for each product, for example the risk assessment, the SBOM, the technical documentation, and the conformity assessment. Do them in the development projects of the EU CRA module. The portfolio has a button that creates a development project for a product in the CRA scope.").
+    "The duties for each product, for example the risk assessment, the SBOM, the technical documentation, and the conformity assessment. Do them in the security projects of the EU CRA module. The portfolio has a button that creates a security project for a product in the CRA scope.").
 
 %
 % Planned implementation of the CRA requirements of the organisation
@@ -132,7 +132,7 @@ secdeva_registerMember(Item, Register) :-
     ancestor(Item, Register),
     secdeva_portfolioItem(Item).
 
-% The CRA compliance score of a development project (E9-D13). The portfolio shows it for each item
+% The CRA compliance score of a security project (E9-D13). The portfolio shows it for each item
 % that has a project. The score is the progress of a card of the project that has the progress
 % label "compliance-score" of ismsa and one of the identifiers below. The eucra part of E6 adds
 % these cards to the projects. Until then, no project has a score, and the portfolio shows "No

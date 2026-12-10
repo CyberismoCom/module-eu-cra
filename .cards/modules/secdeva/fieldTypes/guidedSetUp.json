@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/fieldTypes/guidedSetUp",
+    "displayName": "Guided set-up",
+    "description": "Hides the children of the project card in the tree while the project shows the guided set-up. New projects get it from the template. Older projects do not have it, so their tree does not change.",
+    "dataType": "boolean"
+}

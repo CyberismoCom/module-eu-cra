@@ -26,6 +26,20 @@ order(1, "results", 1, "title", "ASC").
 {{/quoted}}
 {{/createLinks}}
 
+Link assessed security requirements with "evidences" links. When this review passes, it counts as a verification of each linked assessed security requirement.
+
+{{#createLinks}}
+  "buttonLabel": "Link assessed security requirements",
+  "linkType": "ismsa/linkTypes/evidences",
+  "direction": "outbound",
+  "query": {{#quoted}}
+result(X) :- secdeva_closestProject({{{@root.cardKey}}}, Project), secdeva_closestProject(X, Project), base_projectCardType(X, "ismsa/cardTypes/assessedSecurityRequirement").
+select(1, "results", "title").
+select(1, "results", "cardType").
+order(1, "results", 1, "title", "ASC").
+{{/quoted}}
+{{/createLinks}}
+
 === Documentation and reporting
 
 #TODO: Add a link or an attachment to the detailed test plan and test results, for example to a test management system or to automated tests. If you're tracking manual testing in this tool, then describe the test plan and the test results here.#

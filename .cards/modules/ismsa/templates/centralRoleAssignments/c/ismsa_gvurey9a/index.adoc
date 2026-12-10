@@ -1,6 +1,6 @@
 == Security roles
 
-The central security roles of the organisation. Set the assignee and the deputy of each role. The roles of a single development project are assigned in that project.
+The security roles of the organisation. Set the assignee and the deputy of each role. The roles of a single security project are assigned in that project.
 
 {{#report}}
   "name": "ismsa/reports/securityRoles"

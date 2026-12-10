@@ -1,6 +1,6 @@
 {
     "name": "ismsa/cardTypes/internalControl",
-    "displayName": "Internal control",
+    "displayName": "Activity",
     "workflow": "ismsa/workflows/internalControl",
     "customFields": [
         {
@@ -15,7 +15,7 @@
         },
         {
             "name": "base/fieldTypes/justification",
-            "displayName": "Scoping justification",
+            "displayName": "Justification of the need",
             "isCalculated": false
         },
         {

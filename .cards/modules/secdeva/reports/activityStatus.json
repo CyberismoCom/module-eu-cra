@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/reports/activityStatus",
+    "displayName": "Activity status",
+    "category": "Secure development",
+    "description": "Shows the status of an activity: what needs attention in its evidence, and buttons to create the evidence that is missing"
+}

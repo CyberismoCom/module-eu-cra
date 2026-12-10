@@ -1,0 +1,11 @@
+{
+    "title": "Annex I (2) (2): Address and remediate vulnerabilities",
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|r",
+    "lastUpdated": "2026-12-09T14:50:17.379Z",
+    "base/fieldTypes/identifier": "eucra_compliance-requirement_annex-I-2-2",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/informationClassification": "internal"
+}

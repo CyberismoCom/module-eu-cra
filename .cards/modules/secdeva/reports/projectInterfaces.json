@@ -1,6 +1,6 @@
 {
     "name": "secdeva/reports/projectInterfaces",
-    "displayName": "Security testing of interfaces",
-    "description": "A summary of how security testing has been scoped for the interfaces of a development project",
-    "category": "Secure development"
+    "displayName": "Security testing of interfaces (deprecated)",
+    "description": "A summary of how security testing has been scoped for the interfaces of a development project. Deprecated: used only by the deprecated project template (secdeva/templates/project).",
+    "category": "Deprecated"
 }

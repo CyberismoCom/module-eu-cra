@@ -1,0 +1,11 @@
+{
+    "title": "Article 14 (7) Selecting the notification endpoint",
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|h",
+    "lastUpdated": "2026-12-09T14:50:59.634Z",
+    "base/fieldTypes/identifier": "eucra_compliance-requirement_article-14-7",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/informationClassification": "internal"
+}

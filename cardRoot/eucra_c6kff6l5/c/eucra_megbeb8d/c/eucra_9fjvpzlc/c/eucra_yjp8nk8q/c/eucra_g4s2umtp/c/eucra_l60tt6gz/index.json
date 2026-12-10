@@ -1,0 +1,14 @@
+{
+    "rank": "0|en",
+    "workflowState": "Needed",
+    "createdAt": "2026-12-09T14:53:34.172Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "Scope the security activities",
+    "templateCardKey": "secdeva_8mbuiznr",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/adoptionStep": "step1",
+    "base/fieldTypes/identifier": "secdeva_control_scope-secure-development-activities",
+    "lastUpdated": "2026-12-09T21:53:00.885Z",
+    "lastTransitioned": "2026-12-09T14:53:35.326Z"
+}

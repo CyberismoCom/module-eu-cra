@@ -1,6 +1,6 @@
 {
     "name": "secdeva/reports/interfaceClassification",
-    "displayName": "Classification of an interface",
-    "description": "Classifying an interface based on the dataflow model",
-    "category": "Secure development"
+    "displayName": "Classification of an interface (deprecated)",
+    "description": "Classifying an interface based on the dataflow model. Deprecated: used only by the deprecated interface template (secdeva/templates/interface).",
+    "category": "Deprecated"
 }

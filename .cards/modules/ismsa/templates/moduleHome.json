@@ -1,6 +1,6 @@
 {
     "displayName": "ISMS home (deprecated)",
-    "description": "Start page for an ISMS project. This template creates the old, deprecated structure with set-up tasks. Use the template \"ISMS home\" (ismsa/templates/moduleHome2) for new homes.",
+    "description": "Start page for an ISMS project. This template creates the old, deprecated structure with set-up tasks. Use the template \"Governance programme\" (ismsa/templates/moduleHome2) for a new governance programme.",
     "category": "Deprecated",
     "name": "ismsa/templates/moduleHome"
 }

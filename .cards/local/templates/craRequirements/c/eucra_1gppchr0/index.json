@@ -1,0 +1,11 @@
+{
+    "title": "CRA requirements",
+    "cardType": "ismsa/cardTypes/register",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|b",
+    "lastUpdated": "2026-12-09T14:49:57.015Z",
+    "base/fieldTypes/identifier": "eucra_register_cra-requirements",
+    "ismsa/fieldTypes/progress": "compliance-score",
+    "base/fieldTypes/informationClassification": "internal"
+}

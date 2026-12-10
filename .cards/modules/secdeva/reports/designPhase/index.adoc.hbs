@@ -1,53 +1,29 @@
-== Design
+The Design phase builds security into the product architecture. Its activities run throughout active development. Revisit them whenever the design changes or new components are added.
 
-The Design phase builds security into the product architecture. Its controls run throughout active development — revisit them whenever the design evolves or new components are introduced.
-
-.*What this phase covers*
+.*Why it matters*
 [%collapsible]
 ====
-[mermaid]
-----
-flowchart TB
-    S[Scoping] --> C[Security context]
-    C --> T[Threats and risks]
-    T --> R[Security requirements]
-    C --> D[Design reviews]
-    T --> D
-    C --> E[External technologies and suppliers]
-----
-
-* *Scoping* — decide which secure development activities apply to this project, based on its intended use and risk profile.
-* *Security context* — capture the intended use, misuse scenarios, essential functions and environmental assumptions, so that later work has a shared basis.
-* *Threats and risks* — model the architecture, identify design weaknesses, and track the cybersecurity risks that follow from them.
-* *Security requirements* — turn context, threats and risks into requirements that implementation and verification can be held to.
-* *Design reviews* — check the design against secure design practice and against privacy obligations.
-* *External technologies and suppliers* — assess third-party technologies, justify cryptographic choices, and ensure that suppliers and subprojects develop securely.
-
-The controls listed below are the authoritative scope of this phase. Installed extension modules may add further controls here.
+Fixing security weaknesses in design is far less costly than fixing them in production. Threat modelling and security requirements give the team a shared understanding of what needs protection and how. This reduces surprises later in verification and operations.
 ====
 
-=== Why it matters
-
-Fixing security weaknesses in design is far less costly than fixing them in production. Threat modeling and security requirements give the team a shared understanding of what needs protection and how — reducing surprises later in verification and operations.
-
-=== Controls
+== Activities
 
 {{#report}}
   "name": "secdeva/reports/phase2",
   "controls": "secdeva_register_design-controls"
 {{/report}}
 
-=== Design documentation in the registers
+== Design documentation in the registers
 
-Many design-related aspects are documented in the following registers:
+The registers of the project document much of the design:
 
-* Processes, interfaces, data stores of the threat model and other assets are in {{#report}}"name":"secdeva/reports/xref","identifier":"secdeva_register_assets"{{/report}} register
-* Cybersecurity risks are in {{#report}}"name":"secdeva/reports/xref","identifier":"secdeva_register_risks"{{/report}} register
-* Security requirements are in {{#report}}"name":"secdeva/reports/xref","identifier":"secdeva_register_security-requirements"{{/report}} register
-* Assessments of 3rd party technologies are in {{#report}}"name":"secdeva/reports/xref","identifier":"secdeva_register_technology-assessments"{{/report}} register
-* Decisions are in {{#report}}"name":"secdeva/reports/xref","identifier":"secdeva_register_decisions"{{/report}} register
+* The processes, interfaces, and data stores of the threat model, and other assets: {{#report}}"name":"secdeva/reports/xref","identifier":"secdeva_register_assets"{{/report}}
+* Cybersecurity risks: {{#report}}"name":"secdeva/reports/xref","identifier":"secdeva_register_risks"{{/report}}
+* Security requirements: {{#report}}"name":"secdeva/reports/xref","identifier":"secdeva_register_security-requirements"{{/report}}
+* Assessments of third-party technologies: {{#report}}"name":"secdeva/reports/xref","identifier":"secdeva_register_technology-assessments"{{/report}}
+* Decisions: {{#report}}"name":"secdeva/reports/xref","identifier":"secdeva_register_decisions"{{/report}}
 
-=== Architecture and design specifications
+== Architecture and design specifications
 
 You can document architecture or design in a specification here.
 
@@ -61,5 +37,3 @@ TIP: If you need to document architecture or design decisions, see {{#report}}"n
 {{#report}}
     "name": "secdeva/reports/designSpecifications"
 {{/report}}
-
-

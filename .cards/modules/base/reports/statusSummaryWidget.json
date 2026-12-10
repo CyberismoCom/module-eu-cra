@@ -1,0 +1,6 @@
+{
+    "displayName": "Status summary widget",
+    "description": "A bar split into one segment for each status, with the count of each status under it. A segment can open a card",
+    "category": "General",
+    "name": "base/reports/statusSummaryWidget"
+}

@@ -1,0 +1,11 @@
+{
+    "title": "Article 19 (3): Obligations of importers",
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|d",
+    "lastUpdated": "2026-12-09T14:51:05.321Z",
+    "base/fieldTypes/identifier": "eucra_compliance-requirement_article-19-3",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/informationClassification": "internal"
+}

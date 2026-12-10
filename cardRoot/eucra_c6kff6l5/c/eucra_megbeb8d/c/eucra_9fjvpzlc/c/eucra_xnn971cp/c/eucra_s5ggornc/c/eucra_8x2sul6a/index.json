@@ -1,0 +1,15 @@
+{
+    "rank": "0|e",
+    "workflowState": "Open",
+    "createdAt": "2026-12-09T14:53:34.172Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "Scan for known vulnerabilities",
+    "templateCardKey": "secdeva_6ivlxb6t",
+    "base/fieldTypes/adoptionStep": "step1",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "base/fieldTypes/reviewMonth": "october",
+    "base/fieldTypes/identifier": "secdeva_control_known-vulnerability-scanning",
+    "lastUpdated": "2026-12-09T14:53:34.186Z"
+}

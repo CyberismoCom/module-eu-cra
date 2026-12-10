@@ -1,0 +1,12 @@
+{
+    "rank": "0|cg",
+    "workflowState": "None",
+    "createdAt": "2026-12-09T14:53:34.172Z",
+    "links": [],
+    "cardType": "secdeva/cardTypes/securityRequirementRegister",
+    "title": "Security requirements",
+    "templateCardKey": "secdeva_0jwydi01",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "secdeva_register_security-requirements",
+    "lastUpdated": "2026-12-09T14:53:34.177Z"
+}

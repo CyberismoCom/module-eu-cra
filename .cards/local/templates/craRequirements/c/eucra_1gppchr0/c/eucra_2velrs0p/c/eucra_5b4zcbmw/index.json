@@ -1,0 +1,11 @@
+{
+    "title": "Article 13 (14) Remaining in conformity",
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|n",
+    "lastUpdated": "2026-12-09T14:50:40.044Z",
+    "base/fieldTypes/identifier": "eucra_compliance-requirement_article-13-14",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/informationClassification": "internal"
+}

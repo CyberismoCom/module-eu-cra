@@ -54,7 +54,7 @@ ismsa_centralEvidence(
 ismsa_centralEvidence(
     "ismsa_control_assign-central-security-roles",
     "ismsa_review_central-role-assignments",
-    "Central security role assignments"
+    "Security role assignments"
 ).
 
 % The evidence and the control must be in the same ISMS home. A card that is not in a home
@@ -143,7 +143,7 @@ ismsa_evidenceTarget(Control, EvidenceIdentifier, Card) :-
 
 % The facts ismsa_controlInScopeByDefault are in ismsa/calculations/homeLibraries.
 
-onTransitionExecuteTransition(Control, "Create", Control, "Mark in scope") :-
+onTransitionExecuteTransition(Control, "Create", Control, "Mark as needed") :-
     base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
     field(Control, "base/fieldTypes/identifier", Identifier),
     ismsa_controlInScopeByDefault(Identifier).

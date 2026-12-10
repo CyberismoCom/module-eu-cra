@@ -1,0 +1,7 @@
+{{#report}}
+  "name": "secdeva/reports/projectSetUp"
+{{/report}}
+
+{{#report}}
+  "name": "secdeva/reports/projectDashboard"
+{{/report}}

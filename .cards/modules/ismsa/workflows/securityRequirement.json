@@ -1,14 +1,14 @@
 {
     "name": "ismsa/workflows/securityRequirement",
     "displayName": "Security requirement",
-    "description": "In scope (default) - Out of scope lifecycle for security requirements, with a transition that reopens the reviews",
+    "description": "Needed (default) - Not needed lifecycle for security requirements, with a transition that reopens the reviews",
     "states": [
         {
-            "name": "In scope",
+            "name": "Needed",
             "category": "initial"
         },
         {
-            "name": "Out of scope",
+            "name": "Not needed",
             "category": "closed"
         }
     ],
@@ -18,28 +18,28 @@
             "fromState": [
                 ""
             ],
-            "toState": "In scope"
+            "toState": "Needed"
         },
         {
-            "name": "Mark out of scope",
+            "name": "Mark as not needed",
             "fromState": [
-                "In scope"
+                "Needed"
             ],
-            "toState": "Out of scope"
+            "toState": "Not needed"
         },
         {
-            "name": "Mark in scope",
+            "name": "Mark as needed",
             "fromState": [
-                "Out of scope"
+                "Not needed"
             ],
-            "toState": "In scope"
+            "toState": "Needed"
         },
         {
             "name": "Reopen reviews",
             "fromState": [
-                "In scope"
+                "Needed"
             ],
-            "toState": "In scope"
+            "toState": "Needed"
         }
     ]
 }

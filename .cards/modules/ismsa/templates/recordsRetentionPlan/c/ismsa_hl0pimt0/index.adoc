@@ -12,14 +12,14 @@ This plan lists the records that the organisation keeps, why it keeps them, for 
 |#TODO#
 |#TODO#
 |#TODO#
-|The incident register of the ISMS home
+|The Incidents list of the governance programme
 |#TODO#
 
-|Approved documents and reviews of the ISMS home
+|Approved documents and reviews of the governance programme
 |#TODO#
 |#TODO#
 |#TODO#
-|The ISMS home
+|The governance programme
 |#TODO#
 
 |Technical documentation of the products

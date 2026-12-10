@@ -15,3 +15,16 @@ policyCheckFailure(
         not field(Project, "base/fieldTypes/adoptionStep", _),
         not field(Project, "secdeva/fieldTypes/adoptionStepJustification", _).
 
+% A development project (project2) needs an adoption step. Without one, the
+% project has no activities that have a step. During the set-up, step 4 of
+% the checklist asks for it.
+
+policyCheckFailure(
+    Project,
+    "Secure development",
+    "Adoption step is a required field",
+    "The project has no adoption step. Set the adoption step. Step 1 has the essential activities.",
+    "base/fieldTypes/adoptionStep") :-
+        base_projectCardType(Project, "secdeva/cardTypes/project2"),
+        not field(Project, "workflowStateCategory", "initial"),
+        not field(Project, "base/fieldTypes/adoptionStep", _).

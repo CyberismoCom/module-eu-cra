@@ -1,0 +1,90 @@
+% The set-up of a project card, as one checklist. On a card that shows the
+% dashboard, the checklist is a notice above it (secdeva_projectSetUpNotice/1
+% in secdeva/calculations/projectSteps).
+
+result(result).
+
+secdeva_setUpProject({{cardKey}}) :-
+  secdeva_project2({{cardKey}}).
+
+resultField(result, "setUp", "true", "shortText") :-
+  secdeva_setUpProject(Project),
+  secdeva_projectSetUp(Project).
+
+resultField(result, "notice", "true", "shortText") :-
+  secdeva_setUpProject(Project),
+  secdeva_projectSetUpNotice(Project).
+
+resultField(result, "stepCount", N, "integer") :-
+  secdeva_setUpProject(_),
+  N = #count { S : secdeva_projectSetUpStep(S, _) }.
+
+resultField(result, "doneCount", N, "integer") :-
+  secdeva_setUpProject(Project),
+  N = #count { S : secdeva_projectSetUpStepDone(Project, S) }.
+
+secdeva_setUpStepName(1, "nameDone").
+secdeva_setUpStepName(2, "descriptionDone").
+secdeva_setUpStepName(3, "ownerDone").
+secdeva_setUpStepName(4, "levelDone").
+secdeva_setUpStepName(5, "answersDone").
+secdeva_setUpStepName(6, "finishDone").
+
+resultField(result, Name, "true", "shortText") :-
+  secdeva_setUpProject(Project),
+  secdeva_setUpStepName(S, Name),
+  secdeva_projectSetUpStepDone(Project, S).
+
+% The questions, each with its field
+
+childResult(result, Field, "questions") :-
+  secdeva_setUpProject(_),
+  secdeva_projectQuestion(_, Field, _).
+
+resultFields(Field,
+  "text", Text, "shortText",
+  "field", Field, "shortText",
+  "order", Order, "integer") :-
+  secdeva_setUpProject(_),
+  secdeva_projectQuestion(Order, Field, Text).
+
+order(2, "questions", 1, "order", "ASC").
+
+% The libraries that the button of the last step adds
+
+childResult(result, Library, "libraries") :-
+  secdeva_setUpProject(Project),
+  secdeva_projectLibraryRequired(Project, Library),
+  secdeva_projectLibraryPartOpen(Project, Library, _, _).
+
+childResult(result, Library, "libraries") :-
+  secdeva_setUpProject(Project),
+  secdeva_projectLibraryRequired(Project, Library),
+  secdeva_projectLibraryPartBlocked(Project, Library, _).
+
+resultField(Library, "name", Library, "shortText") :-
+  childResult(result, Library, "libraries").
+
+% A part of a library that the project cannot get, because its register is
+% missing
+
+resultField(Library, "blocked", "true", "shortText") :-
+  childResult(result, Library, "libraries"),
+  secdeva_setUpProject(Project),
+  secdeva_projectLibraryPartBlocked(Project, Library, _).
+
+% The button of the last step. In the notice, it shows only when it can add a
+% part.
+
+resultField(result, "showButton", "true", "shortText") :-
+  secdeva_setUpProject(Project),
+  not secdeva_projectSetUpNotice(Project).
+
+resultField(result, "showButton", "true", "shortText") :-
+  secdeva_setUpProject(Project),
+  secdeva_projectLibraryPartToAdd(Project, _, _).
+
+order(2, "libraries", 1, "name", "ASC").
+
+resultField(result, "oneLibrary", "true", "shortText") :-
+  1 = #count { Library : childResult(result, Library, "libraries") }.

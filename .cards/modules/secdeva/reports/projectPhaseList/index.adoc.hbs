@@ -1,0 +1,10 @@
+{{#each results}}
+* *{{#xref}}"cardKey": "{{this.key}}"{{/xref}}*: {{this.description}}.
+{{else}}
+* *Foundation*: assign security responsibilities and make sure that the team has the competence to act on them.
+* *Design*: establish the security context, model threats and risks, and derive security requirements.
+* *Implementation*: find security defects as code is written, and document what is being built.
+* *Verification*: test security and validate that the requirements are met.
+* *Releases*: pass the release security gate, protect the integrity of releases, and document each release.
+* *Operations*: track third-party vulnerabilities and updates, and keep environments protected.
+{{/each}}

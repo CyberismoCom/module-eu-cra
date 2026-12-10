@@ -1,0 +1,7 @@
+The requirements of the EU Cyber Resilience Act for this product. The rules assess each requirement from the controls and the security requirements that implement it. The CRA compliance score is the share of the requirements in scope that are assessed as OK.
+
+Mark a requirement out of scope only with a justification, for example the obligations of importers for a manufacturer. A requirement that no control implements yet stays "Not started" until you link your own card to it with the link type "implements".
+
+{{#report}}
+  "name": "eucra/reports/craComplianceScore"
+{{/report}}

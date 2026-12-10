@@ -10,7 +10,7 @@ ismsa_requiredFieldsExempt(Card) :-
 
 ismsa_requiredFieldsExempt(Card) :-
     card(Card),
-    field(Card, "workflowState", "Out of scope").
+    field(Card, "workflowState", "Not needed").
 
 policyCheckFailure(Card, "ISMS", "Owner is a required field", "Owner has not been defined for this card. Set the owner field.", "base/fieldTypes/owner") :-
     card(Card),

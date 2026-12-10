@@ -1,0 +1,14 @@
+{
+    "rank": "0|b",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-09T14:53:24.474Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/moduleHome",
+    "title": "CRA test home",
+    "templateCardKey": "ismsa_xtkwa8qe",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/adoptionStep": "step1",
+    "base/fieldTypes/identifier": "ismsa_home",
+    "lastUpdated": "2026-12-09T14:53:24.475Z",
+    "base/fieldTypes/owner": "test.owner@example.com"
+}

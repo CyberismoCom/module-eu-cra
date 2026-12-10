@@ -1,6 +1,6 @@
 {
     "name": "ismsa/reports/installLibraries",
-    "displayName": "Install libraries",
-    "description": "On the home card of an ISMS home, the libraries of the home, each with one button while it is not added in full. The button creates every missing part of the library, and of a library that it includes, in the right card of the home, for example the controls in the control register",
-    "category": "Central controls"
+    "displayName": "Add libraries",
+    "description": "On the start page of a governance programme, the libraries of the programme, each with one button while it is not added in full. The button creates every missing part of the library, and of a library that it includes, in the right card of the programme, for example the activities in the Activities list",
+    "category": "Governance programme"
 }

@@ -13,9 +13,9 @@ ismsa_gsHome(Home) :-
 ismsa_gsStatus("ok", "OK").
 ismsa_gsStatus("notStarted", "not started").
 ismsa_gsStatus("inProgress", "in progress").
-ismsa_gsStatus("notOk", "not OK").
-ismsa_gsStatus("open", "not scoped yet").
-ismsa_gsStatus("notApplicable", "out of scope").
+ismsa_gsStatus("notOk", "needs attention").
+ismsa_gsStatus("open", "not decided yet").
+ismsa_gsStatus("notApplicable", "not needed").
 
 % A step is shown when its control is in the home.
 
@@ -29,12 +29,29 @@ ismsa_gsDone(Group, Ordinal) :-
 
 result(result).
 
-childResultCollection(result, Group) :-
-    ismsa_homeStepGroup(Group, _, _).
+% The groups that have a step in the home, in the order of their ranks. Other modules can add
+% groups (ismsa_homeStepGroup/3 in ismsa/calculations/homeSteps), so the template lists the
+% groups and does not name them.
+
+childResultCollection(result, "groups").
+
+childResult(result, ("group", Group), "groups") :-
+    ismsa_gsShown(Group, _, _).
+
+resultField(("group", Group), "rank", Rank, "integer") :-
+    ismsa_gsShown(Group, _, _),
+    ismsa_homeStepGroup(Group, Rank, _).
+
+resultField(("group", Group), "heading", Heading, "shortText") :-
+    ismsa_gsShown(Group, _, _),
+    ismsa_homeStepGroup(Group, _, Heading).
+
+childResultCollection(("group", Group), "steps") :-
+    ismsa_gsShown(Group, _, _).
 
 % The key of a step is tagged with its group, so that the keys of different groups never collide.
 
-childResult(result, (Group, Ordinal), Group) :-
+childResult(("group", Group), (Group, Ordinal), "steps") :-
     ismsa_gsShown(Group, Ordinal, _).
 
 resultField((Group, Ordinal), "ordinal", Ordinal, "integer") :-
@@ -63,21 +80,6 @@ resultField((Group, Ordinal), "status", Status, "shortText") :-
     ismsa_gsShown(Group, Ordinal, Control),
     field(Control, "base/fieldTypes/assessment", Assessment),
     ismsa_gsStatus(Assessment, Status).
-
-% A group heading is shown when the group has a step.
-
-ismsa_gsGroupFlag("start", "showStart").
-ismsa_gsGroupFlag("central", "showCentral").
-ismsa_gsGroupFlag("assets", "showAssets").
-ismsa_gsGroupFlag("risks", "showRisks").
-ismsa_gsGroupFlag("suppliers", "showSuppliers").
-ismsa_gsGroupFlag("operations", "showOperations").
-ismsa_gsGroupFlag("ai", "showAi").
-ismsa_gsGroupFlag("improvement", "showImprovement").
-
-resultField(result, Flag, "yes", "shortText") :-
-    ismsa_gsGroupFlag(Group, Flag),
-    ismsa_gsShown(Group, _, _).
 
 resultField(result, "anyStep", "yes", "shortText") :-
     ismsa_gsShown(_, _, _).
@@ -112,11 +114,5 @@ resultField(result, "inHome", "yes", "shortText") :-
     ismsa_homeWithCentralControls(Home).
 
 order(2, "home", 1, "ordinal", "ASC").
-order(2, "start", 1, "ordinal", "ASC").
-order(2, "central", 1, "ordinal", "ASC").
-order(2, "assets", 1, "ordinal", "ASC").
-order(2, "risks", 1, "ordinal", "ASC").
-order(2, "suppliers", 1, "ordinal", "ASC").
-order(2, "operations", 1, "ordinal", "ASC").
-order(2, "ai", 1, "ordinal", "ASC").
-order(2, "improvement", 1, "ordinal", "ASC").
+order(2, "groups", 1, "rank", "ASC").
+order(3, "steps", 1, "ordinal", "ASC").

@@ -1,0 +1,5 @@
+{
+    "name": "secdeva/calculations/activityStatus",
+    "displayName": "Activity status",
+    "description": "Explains the status of each activity in a development project: its evidence, the register items that need attention, and the missing planned evidence"
+}

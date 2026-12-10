@@ -5,7 +5,7 @@ Review the business continuity and recovery plan.
 [NOTE]
 .Review instructions
 ====
-* Check that the critical operations agree with the asset register and the risk assessment.
+* Check that the critical operations agree with the Assets list and the risk assessment.
 * Check that each critical system has a backup and a recovery procedure.
 * Check that the findings of the latest recovery test have been addressed.
 ====

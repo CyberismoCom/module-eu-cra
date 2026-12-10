@@ -1,31 +1,12 @@
-== Implementation
-
 The Implementation phase catches security problems while code is being written, and documents what is actually being built so that it can be verified later.
 
-.*What this phase covers*
+.*Why it matters*
 [%collapsible]
 ====
-[mermaid]
-----
-flowchart TB
-    A[Automated analysis] --> I[Security issue management]
-    M[Manual review] --> I
-    D[Documentation] --> V[Input to verification]
-----
-
-* *Automated analysis* — detect security-relevant defects from source code at scale.
-* *Manual review* — have people examine changes for logic and design errors that tooling does not find.
-* *Security issue management* — track findings to closure or to documented risk acceptance, whatever their source.
-* *Documentation* — record what was built, including the attack surface and the guidance shipped to product users, so that verification and customers have something to work from.
-
-The controls listed below are the authoritative scope of this phase. Installed extension modules may add further controls here.
+The earlier a vulnerability is found, the cheaper it is to fix. Automated analysis and manual review form complementary detection layers: tools catch common patterns at scale, while human reviewers spot logic and design flaws. Managing security issues ensures nothing slips through unresolved, and documenting what was built gives verification something concrete to test against.
 ====
 
-=== Why it matters
-
-The earlier a vulnerability is found, the cheaper it is to fix. Automated analysis and manual review form complementary detection layers — tools catch common patterns at scale, while human reviewers spot logic and design flaws. Managing security issues ensures nothing slips through unresolved, and documenting what was built gives verification something concrete to test against.
-
-=== Controls
+== Activities
 
 {{#report}}
   "name": "secdeva/reports/phase2",

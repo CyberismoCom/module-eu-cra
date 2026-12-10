@@ -1,0 +1,11 @@
+{
+    "title": "Annex I (1) (2) (e): Confidentiality of data",
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|h",
+    "lastUpdated": "2026-12-09T14:50:06.007Z",
+    "base/fieldTypes/identifier": "eucra_compliance-requirement_annex-I-1-2-e",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/informationClassification": "internal"
+}

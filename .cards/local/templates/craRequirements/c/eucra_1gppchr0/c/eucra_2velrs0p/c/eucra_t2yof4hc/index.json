@@ -1,0 +1,11 @@
+{
+    "title": "Article 13 (13) Technical documentation availability to market surveillance",
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|m",
+    "lastUpdated": "2026-12-09T14:50:38.902Z",
+    "base/fieldTypes/identifier": "eucra_compliance-requirement_article-13-13",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/informationClassification": "internal"
+}

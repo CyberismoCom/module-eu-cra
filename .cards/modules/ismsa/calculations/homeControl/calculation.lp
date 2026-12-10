@@ -25,15 +25,21 @@ ismsa_newHome(Home) :-
     base_projectCardType(Home, "ismsa/cardTypes/moduleHome"),
     field(Home, "base/fieldTypes/identifier", "ismsa_home").
 
-transitionDenied(Home, "Content ready", "Write the scope of the home in the title") :-
+% The default title of a governance programme. A programme from an older release of the
+% template has the old default title, so both mean "not named".
+ismsa_homeDefaultTitle("Untitled governance programme").
+ismsa_homeDefaultTitle("ISMS home for (scope)").
+
+transitionDenied(Home, "Content ready", "Name the governance programme") :-
     ismsa_newHome(Home),
-    field(Home, "title", "ISMS home for (scope)").
+    field(Home, "title", Title),
+    ismsa_homeDefaultTitle(Title).
 
 transitionDenied(Home, "Content ready", "Write the scope description") :-
     ismsa_newHome(Home),
     not field(Home, "ismsa/fieldTypes/homeScopeDescription", _).
 
-transitionDenied(Home, "Content ready", "Set the owner of the home") :-
+transitionDenied(Home, "Content ready", "Set the owner of the governance programme") :-
     ismsa_newHome(Home),
     not field(Home, "base/fieldTypes/owner", _).
 

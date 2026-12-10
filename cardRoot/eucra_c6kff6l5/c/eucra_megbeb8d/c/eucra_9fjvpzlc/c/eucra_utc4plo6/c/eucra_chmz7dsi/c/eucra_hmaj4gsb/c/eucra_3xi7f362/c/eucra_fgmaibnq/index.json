@@ -1,0 +1,13 @@
+{
+    "rank": "0|b",
+    "workflowState": "Needed",
+    "createdAt": "2026-12-09T14:53:37.091Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "title": "Article 6: Requirements for products with digital elements",
+    "templateCardKey": "eucra_wngeleba",
+    "base/fieldTypes/identifier": "eucra_compliance-requirement_article-6",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-09T21:53:00.912Z"
+}

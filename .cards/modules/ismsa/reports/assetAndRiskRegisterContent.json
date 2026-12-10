@@ -1,6 +1,6 @@
 {
     "name": "ismsa/reports/assetAndRiskRegisterContent",
-    "displayName": "Content of the asset and risk registers",
-    "description": "The content of the asset register, the risk register, and their subregisters. The parameter \"register\" selects the register",
-    "category": "Central controls"
+    "displayName": "Content of the Assets and Risks lists",
+    "description": "The content of the Assets list, the Risks list, and their subregisters. The parameter \"register\" selects the register",
+    "category": "Governance programme"
 }

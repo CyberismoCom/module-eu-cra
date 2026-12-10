@@ -1,0 +1,15 @@
+{
+    "rank": "0|gi",
+    "workflowState": "Open",
+    "createdAt": "2026-12-09T14:53:34.172Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "Review privacy by design",
+    "templateCardKey": "secdeva_09qgkqs7",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/adoptionStep": "step2",
+    "base/fieldTypes/identifier": "secdeva_control_privacy-by-design-review",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "base/fieldTypes/reviewMonth": "march",
+    "lastUpdated": "2026-12-09T14:53:34.183Z"
+}

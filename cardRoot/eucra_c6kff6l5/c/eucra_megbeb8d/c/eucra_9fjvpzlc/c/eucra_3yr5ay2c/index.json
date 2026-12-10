@@ -1,0 +1,13 @@
+{
+    "rank": "0|e",
+    "workflowState": "None",
+    "createdAt": "2026-12-09T14:53:34.172Z",
+    "links": [],
+    "cardType": "secdeva/cardTypes/phase",
+    "title": "Implementation",
+    "templateCardKey": "secdeva_0czuad5t",
+    "base/fieldTypes/identifier": "secdeva_phase_implementation",
+    "ismsa/fieldTypes/progress": "secdeva_phase-progress",
+    "base/fieldTypes/adoptionStep": "step1",
+    "lastUpdated": "2026-12-09T14:53:34.173Z"
+}

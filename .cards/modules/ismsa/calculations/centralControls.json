@@ -1,6 +1,6 @@
 {
     "name": "ismsa/calculations/centralControls",
-    "displayName": "Central controls",
-    "description": "Planned evidence, default scoping, register progress, and CRA guidance for the central controls of the ISMS home",
+    "displayName": "Shared activities",
+    "description": "Planned evidence, the default choice of activities, register progress, and CRA guidance for the shared activities of the governance programme",
     "calculation": "calculation.lp"
 }

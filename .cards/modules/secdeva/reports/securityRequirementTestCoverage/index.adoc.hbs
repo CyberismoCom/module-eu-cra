@@ -46,11 +46,11 @@ So far, security requirements have not been identified in this project, so the s
 [cols="5,2,5"]
 .Security requirements
 |===
-| Security issue | Workflow State | Tested by
+| Security requirement | Assessment or state | Tested by
 
 {{#each requirements}}
 |xref:{{this.key}}.adoc[{{this.title}}]
-|{{this.workflowState}}
+|{{#if this.[base/fieldTypes/assessment]}}{{this.[base/fieldTypes/assessment].displayValue}}{{else}}{{this.workflowState}}{{/if}}
 {{#if this.tests}}
 | {{#each tests}}xref:{{this.key}}.adoc[{{this.title}}] [{{this.workflowState}}] - {{this.reviewExpiration}} {{#unless @last}},
 

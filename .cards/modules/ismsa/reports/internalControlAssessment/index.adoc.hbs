@@ -3,21 +3,21 @@
 
 {{#if (eq this.workflowState "Open")}}
 
-* [ ] Scoping: The workflow state of this control is *Open*. The control has not been scoped yet.
-* [ ] Assessment: This is checked after the control has been scoped.
+* [ ] Need: The workflow state of this activity is *Open*. It is not decided yet whether this activity is needed.
+* [ ] Assessment: This is checked after you decide whether the activity is needed.
 
-Decide whether the control is in scope. Then select *Mark in scope* or *Mark out of scope*.
+Decide whether the activity is needed. Then select *Mark as needed* or *Mark as not needed*.
 
 {{else}}
 
-{{#if (eq this.workflowState "Out of scope")}}
+{{#if (eq this.workflowState "Not needed")}}
 
-* [x] Scoping: This control is out of scope.
+* [x] Need: This activity is not needed.
 * [x] Assessment: There is no need to check evidence.
 
 {{else}}
 
-* [x] Scoping: This control is in scope.
+* [x] Need: This activity is needed.
 {{#if (eq this.[base/fieldTypes/assessment].value "ok")}}
 * [x] Assessment: *{{this.[base/fieldTypes/assessment].displayValue}}*: {{this.[base/fieldTypes/assessmentExplanation]}}
 {{else}}

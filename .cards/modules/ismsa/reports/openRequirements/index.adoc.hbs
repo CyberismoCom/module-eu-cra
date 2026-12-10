@@ -2,7 +2,7 @@
 {{#if this.any}}
 [cols="4,2,1,5"]
 |===
-| Requirement | Register | Assessment | Why it is open
+| Requirement | List | Assessment | Why it is open
 
 {{#each this.requirements}}
 | xref:{{this.key}}.adoc[{{this.title}}]
@@ -11,18 +11,18 @@
 a| {{this.explanation}}.
 {{#each this.missing}}
 
-* {{this.controlTitle}}: not in this home. It comes from {{this.library}}.
+* {{this.controlTitle}}: not in this programme. It comes from {{this.library}}.
 {{/each}}
 
 {{/each}}
 |===
 
-To close a requirement, add the library that brings its missing controls, or link your own control to the requirement with the link type "implements". If a requirement does not apply, mark it out of scope with a justification.
+To close a requirement, add the library that brings its missing activities, or link your own activity to the requirement with the link type "implements". If a requirement does not apply, mark it as not needed with a justification.
 {{else}}
 {{#if this.anyRequirement}}
-No compliance requirement of the home is open. Each requirement in scope is OK.
+No compliance requirement of the governance programme is open. Each needed requirement is OK.
 {{else}}
-The compliance register is empty. Add the requirements that apply to the organisation.
+The Compliance requirements list is empty. Add the requirements that apply to the organisation.
 {{/if}}
 {{/if}}
 {{/each}}

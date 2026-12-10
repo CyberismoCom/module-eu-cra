@@ -1,0 +1,16 @@
+{
+    "rank": "0|c",
+    "workflowState": "Needed",
+    "createdAt": "2026-12-09T14:53:32.139Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "Receive notifications of security issues",
+    "templateCardKey": "ismsa_bhxysukq",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/adoptionStep": "step1",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "base/fieldTypes/reviewMonth": "may",
+    "base/fieldTypes/identifier": "ismsa_control_receive-security-issue-notifications",
+    "lastUpdated": "2026-12-09T21:53:00.888Z",
+    "lastTransitioned": "2026-12-09T14:53:32.559Z"
+}

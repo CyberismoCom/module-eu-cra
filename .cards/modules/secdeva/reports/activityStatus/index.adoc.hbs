@@ -1,0 +1,92 @@
+{{#each results}}
+[.{{this.tone}}]
+====
+[.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* {{{this.[base/fieldTypes/assessmentExplanation]}}}
+
+{{#if this.notDone}}
+The activity is done when it has all its planned evidence, all the evidence that counts is OK, and neither the activity nor that evidence fails a policy check.
+
+{{/if}}
+{{#each this.ownFailures}}
+* [.badge.danger]*{{../notOkLabel}}* {{{this.message}}}
+{{/each}}
+
+{{#if (eq this.workflowState "Open")}}
+{{#report}}
+  "name": "secdeva/reports/activityScoping",
+  "cardKey": "{{this.key}}"
+{{/report}}
+{{/if}}
+
+{{#each this.evidence}}
+* {{#if this.[base/fieldTypes/assessment]}}[.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* {{/if}}xref:{{this.key}}.adoc[{{{this.title}}}]{{#if this.[base/fieldTypes/assessmentExplanation]}}: {{{this.[base/fieldTypes/assessmentExplanation]}}}{{/if}}
+{{#if this.nextAction}}
+** _Next:_ {{this.nextAction}}
+{{/if}}
+{{#each this.failures}}
+{{#if this.more}}
+** xref:{{this.item}}.adoc[and {{this.more}} more]
+{{else}}
+** xref:{{this.item}}.adoc[{{{this.itemTitle}}}]: {{this.failures}} failed {{#if (eq this.failures 1)}}check{{else}}checks{{/if}}
+{{/if}}
+{{/each}}
+{{/each}}
+
+{{#if (eq this.workflowState "In scope")}}
+{{#each this.missing}}
+* [.badge.neutral]*Missing* {{{this.title}}}
+{{/each}}
+
+{{#if this.create}}
+[.actions]
+--
+{{#each this.create}}
+{{#createCards}}
+  "template": "{{this.template}}",
+  "buttonLabel": "{{this.buttonLabel}}",
+  "cardKey": "{{this.parent}}",
+  "variant": "outlined"
+{{/createCards}}
+
+{{/each}}
+--
+{{/if}}
+
+{{#if this.replace}}
+.Replace evidence
+[%collapsible]
+=====
+The activity already has this evidence. Create a new card only when the existing one is out of date, for example for the review of the next year.
+
+[.actions]
+--
+{{#each this.replace}}
+{{#createCards}}
+  "template": "{{this.template}}",
+  "buttonLabel": "{{this.buttonLabel}}",
+  "cardKey": "{{this.parent}}",
+  "variant": "outlined"
+{{/createCards}}
+
+{{/each}}
+--
+=====
+{{/if}}
+{{/if}}
+
+{{#if this.earlier}}
+.Evidence that does not count
+[%collapsible]
+=====
+{{#each this.earlier}}
+* xref:{{this.key}}.adoc[{{{this.title}}}] ({{this.workflowState}})
+{{/each}}
+=====
+{{/if}}
+====
+{{else}}
+{{#report}}
+  "name": "secdeva/reports/internalControlAssessment",
+  "cardKey": "{{cardKey}}"
+{{/report}}
+{{/each}}

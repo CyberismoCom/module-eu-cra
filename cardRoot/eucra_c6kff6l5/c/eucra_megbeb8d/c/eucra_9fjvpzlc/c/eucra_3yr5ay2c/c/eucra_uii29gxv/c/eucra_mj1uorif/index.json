@@ -1,0 +1,14 @@
+{
+    "rank": "0|e",
+    "workflowState": "Open",
+    "createdAt": "2026-12-09T14:53:38.468Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "Review technical documentation",
+    "templateCardKey": "eucra_u55n3gsa",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/adoptionStep": "step2",
+    "base/fieldTypes/identifier": "eucra_control_technical-documentation-review",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "lastUpdated": "2026-12-09T14:53:38.469Z"
+}

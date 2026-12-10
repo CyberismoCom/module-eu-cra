@@ -19,10 +19,21 @@ childResult(result, Requirement, "requirements") :-
     secdeva_closestProject(Requirement, Project),
     field(Requirement, "cardType", "secdeva/cardTypes/requirement").
 
+% An assessed security requirement that is out of scope needs no tests
+
+childResult(result, Requirement, "requirements") :-
+    secdeva_closestProject({{cardKey}}, Project),
+    secdeva_closestProject(Requirement, Project),
+    field(Requirement, "cardType", "ismsa/cardTypes/assessedSecurityRequirement"),
+    not field(Requirement, "workflowState", "Out of scope").
+
+% A test review links to a security requirement with "tests", and to an
+% assessed security requirement with "evidences"
+
 childResult(Requirement, Test, "tests") :-
     childResult(_, Requirement, "requirements"),
     field(Test, "cardType", "base/cardTypes/review"),
-    link(Test, Requirement, "secdeva/linkTypes/tests").
+    link(Test, Requirement, ("secdeva/linkTypes/tests"; "ismsa/linkTypes/evidences")).
 
 field(Test, "reviewOK", "Yes") :-
     childResult(_, Test, "tests"),

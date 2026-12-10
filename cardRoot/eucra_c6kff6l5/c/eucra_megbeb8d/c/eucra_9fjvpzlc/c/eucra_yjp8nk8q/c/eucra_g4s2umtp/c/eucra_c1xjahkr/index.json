@@ -1,0 +1,15 @@
+{
+    "rank": "0|at",
+    "workflowState": "Needed",
+    "createdAt": "2026-12-09T14:53:34.172Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "Manage threat models",
+    "templateCardKey": "secdeva_jz9kgg44",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "base/fieldTypes/reviewMonth": "march",
+    "base/fieldTypes/identifier": "secdeva_control_threat-models",
+    "lastUpdated": "2026-12-09T21:53:00.882Z",
+    "lastTransitioned": "2026-12-09T14:53:34.871Z"
+}

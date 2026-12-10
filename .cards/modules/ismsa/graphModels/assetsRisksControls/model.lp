@@ -6,6 +6,7 @@ node(X, toplevelGraph) :- field(X, "cardType", "ismsa/cardTypes/risk"), visible(
 node(X, toplevelGraph) :- field(X, "cardType", "ismsa/cardTypes/control"), visible(X).
 node(X, toplevelGraph) :- field(X, "cardType", "ismsa/cardTypes/internalControl"), visible(X).
 node(X, toplevelGraph) :- field(X, "cardType", "secdeva/cardTypes/requirement"), visible(X).
+node(X, toplevelGraph) :- field(X, "cardType", "ismsa/cardTypes/assessedSecurityRequirement"), visible(X).
 node(X, toplevelGraph) :- base_recurringTask(X), visible(X).
 
 attr(node, X, label, @concatenate("<<font point-size='32'> <b>", @wrap(Title), "</b> </font> <br/> <font point-size='19'>", Type, "</font>>")) :-
@@ -23,13 +24,18 @@ attr(node, X, label, @concatenate("<<font point-size='32'> <b>", @wrap(Title), "
     field(X, "title", Title),
     visible(X).
 
-attr(node, X, label, @concatenate("<<font point-size='32'> <b>", @wrap(Title), "</b> </font> <br/><font point-size='19'>Internal control</font>>")) :-
+attr(node, X, label, @concatenate("<<font point-size='32'> <b>", @wrap(Title), "</b> </font> <br/><font point-size='19'>Activity</font>>")) :-
     field(X, "cardType", "ismsa/cardTypes/internalControl"),
     field(X, "title", Title),
     visible(X).
 
 attr(node, X, label, @concatenate("<<font point-size='32'> <b>", @wrap(Title), "</b> </font> <br/><font point-size='19'>Requirement</font>>")) :-
     field(X, "cardType", "secdeva/cardTypes/requirement"),
+    field(X, "title", Title),
+    visible(X).
+
+attr(node, X, label, @concatenate("<<font point-size='32'> <b>", @wrap(Title), "</b> </font> <br/><font point-size='19'>Requirement</font>>")) :-
+    field(X, "cardType", "ismsa/cardTypes/assessedSecurityRequirement"),
     field(X, "title", Title),
     visible(X).
 

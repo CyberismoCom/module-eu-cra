@@ -1,3 +1,11 @@
 result("secdeva/cardTypes/project2") :- cardType("secdeva/cardTypes/project2").
 
 result("secdeva/cardTypes/project") :- cardType("secdeva/cardTypes/project"), not cardType("secdeva/cardTypes/project2").
+
+% The button creates a security project from the current template, and from the
+% deprecated template only when the installed secdeva has no project2.
+resultField("secdeva/cardTypes/project2", "template", "secdeva/templates/project2", "shortText") :-
+    cardType("secdeva/cardTypes/project2").
+
+resultField("secdeva/cardTypes/project", "template", "secdeva/templates/project", "shortText") :-
+    cardType("secdeva/cardTypes/project"), not cardType("secdeva/cardTypes/project2").

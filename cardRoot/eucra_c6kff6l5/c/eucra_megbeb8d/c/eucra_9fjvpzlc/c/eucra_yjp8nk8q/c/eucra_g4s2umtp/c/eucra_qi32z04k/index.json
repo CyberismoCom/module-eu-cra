@@ -1,6 +1,6 @@
 {
     "rank": "0|b",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "createdAt": "2026-12-09T14:53:34.172Z",
     "links": [],
     "cardType": "ismsa/cardTypes/internalControl",
@@ -10,6 +10,6 @@
     "base/fieldTypes/identifier": "secdeva_control_high-level-risks",
     "ismsa/fieldTypes/internalControlReviewPeriod": "3months",
     "base/fieldTypes/reviewMonth": "january",
-    "lastUpdated": "2026-12-09T14:53:35.624Z",
+    "lastUpdated": "2026-12-09T21:53:00.885Z",
     "lastTransitioned": "2026-12-09T14:53:35.624Z"
 }

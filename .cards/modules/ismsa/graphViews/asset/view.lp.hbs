@@ -32,6 +32,12 @@ visible(Requirement) :-
     visible(Risk),
     link(Requirement, Risk, "ismsa/linkTypes/mitigates").
 
+visible(Requirement) :-
+    field(Requirement, "cardType", "ismsa/cardTypes/assessedSecurityRequirement"),
+    field(Risk, "cardType", "ismsa/cardTypes/risk"),
+    visible(Risk),
+    link(Requirement, Risk, "ismsa/linkTypes/mitigates").
+
 visible(Task) :-
     base_recurringTask(Task),
     field(Risk, "cardType", "ismsa/cardTypes/risk"),

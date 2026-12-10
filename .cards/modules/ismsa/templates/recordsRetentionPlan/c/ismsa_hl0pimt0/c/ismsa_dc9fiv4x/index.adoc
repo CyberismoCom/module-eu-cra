@@ -5,7 +5,7 @@ Review the records retention plan.
 [NOTE]
 .Review instructions
 ====
-* Check that the plan covers the regulations in the compliance register.
+* Check that the plan covers the regulations in the Compliance requirements list.
 * Check that each type of record has an owner and a retention period.
 * Check that a sample of the records exists and can be read.
 ====

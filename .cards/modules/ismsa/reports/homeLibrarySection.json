@@ -1,6 +1,6 @@
 {
     "name": "ismsa/reports/homeLibrarySection",
-    "displayName": "Libraries of the home",
-    "description": "The section \"Libraries\" of the home card of an ISMS home: which libraries the organisation needs, and the buttons to install them. The section is a report, so that it changes with the module also in existing homes",
-    "category": "Central controls"
+    "displayName": "Libraries of the governance programme",
+    "description": "The section \"Libraries\" of the start page of a governance programme: which libraries the organisation needs, and the buttons to add them. The section is a report, so that it changes with the module also in existing programmes",
+    "category": "Governance programme"
 }

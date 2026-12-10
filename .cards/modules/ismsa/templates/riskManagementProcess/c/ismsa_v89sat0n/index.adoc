@@ -1,4 +1,4 @@
-This document describes how the organisation manages the risks and opportunities in the scope of this home.
+This document describes how the organisation manages the risks and opportunities in the scope of this governance programme.
 
 == Introduction
 
@@ -21,25 +21,25 @@ a|
 
 * Oversees implementation of risk management approach and risk management measures
 
-|Security lead  |Defined in the central security role assignments
+|Security lead  |Defined in the security role assignments
 a|
 * Participates to security reviews
 * Creates a summary of the risk status for the top management
 
-|Business Process Owner  |The owner of each business process in the primary assets of the asset register
+|Business Process Owner  |The owner of each business process in the primary assets of the Assets list
 a|
-* Ensures risks and opportunities related to their processes are identified and recorded in Risk Register
+* Ensures risks and opportunities related to their processes are identified and recorded in the Risks list
 * Ensures that the risks of their processes are discussed in the security reviews
 
-|Asset Owner  |Defined per asset in Asset Register
+|Asset Owner  |Defined per asset in the Assets list
 a|
 * Ensures risks related their assets are identified
 
-|Risk Owner  |Documented per risk in Risk Register
+|Risk Owner  |Documented per risk in the Risks list
 a|
 * Approves risk treatment plans and accepts the residual risks
 
-|Control Owner |The owner of each control in the control register
+|Control Owner |The owner of each control in a risk treatment plan
 a|
 * Ensures controls are implemented according to treatment plan
 
@@ -59,7 +59,7 @@ a|
 
 == Process description
 
-Risks and treatment plans are recorded to Risk Register in accordance to following steps.
+Risks and treatment plans are recorded in the Risks list in accordance with the following steps.
 
 === STEP 1: Identify risks
 
@@ -268,7 +268,7 @@ Risk owner approves treatment plans and residual risks.
 
 === STEP 4: Monitor risks and controls
 
-The risk owners review the risk register and the treatment plans at least once a year, in the review of the risk register. The top management takes part in the review, or gets a summary of it. The review also evaluates the effectiveness of the controls that treat the risks. Arrange an extra review after a significant incident, or after another significant change that can affect information security.
+The risk owners review the Risks list and the treatment plans at least once a year, in the review of the Risks list. The top management takes part in the review, or gets a summary of it. The review also evaluates the effectiveness of the controls that treat the risks. Arrange an extra review after a significant incident, or after another significant change that can affect information security.
 
 The effectiveness of controls to mitigate risks should also be evaluated independently as part of internal and external audits. Additional security testing can be arranged as needed and when applicable.
 

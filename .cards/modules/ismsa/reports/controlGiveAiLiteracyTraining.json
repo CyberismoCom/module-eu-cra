@@ -1,6 +1,6 @@
 {
     "name": "ismsa/reports/controlGiveAiLiteracyTraining",
-    "displayName": "Control - Give AI literacy training",
-    "description": "The content of the internal control 'Give AI literacy training'",
-    "category": "ISMS home libraries"
+    "displayName": "Activity - Give AI literacy training",
+    "description": "The content of the activity 'Give AI literacy training'",
+    "category": "Governance programme libraries"
 }

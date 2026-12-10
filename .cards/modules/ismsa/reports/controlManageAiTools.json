@@ -1,6 +1,6 @@
 {
     "name": "ismsa/reports/controlManageAiTools",
-    "displayName": "Control - Manage the AI tools in use",
-    "description": "The content of the internal control 'Manage the AI tools in use'",
-    "category": "ISMS home libraries"
+    "displayName": "Activity - Manage the AI tools in use",
+    "description": "The content of the activity 'Manage the AI tools in use'",
+    "category": "Governance programme libraries"
 }

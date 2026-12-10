@@ -22,7 +22,7 @@ ismsa_wheelControl(Control, Month) :-
     ismsa_wheelHome(Home),
     ismsa_closestHome(Control, Home),
     base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
-    not field(Control, "workflowState", "Out of scope"),
+    not field(Control, "workflowState", "Not needed"),
     field(Control, "base/fieldTypes/reviewMonth", Month).
 
 result(result).

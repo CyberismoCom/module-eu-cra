@@ -1,4 +1,4 @@
-Owns the AI policy and the register "AI tools" of the organisation. Approves new AI tools, after the owner of the tool has assessed it. Follows the AI regulation. If another person follows the changes in regulation, they do it together.
+Owns the AI policy and the AI tools list of the organisation. Approves new AI tools, after the owner of the tool has assessed it. Follows the AI regulation. If another person follows the changes in regulation, they do it together.
 
 *Authority:* Can approve or refuse a new AI tool, and can stop the use of an AI tool that breaks the AI policy. A high-risk use of AI needs the approval of the management.
 

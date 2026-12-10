@@ -32,7 +32,7 @@ ismsa_installableExtension(
     "ismsa_register_central-controls",
     "the security response and compliance basics library",
     "ismsa/templates/securityResponseAndComplianceControls",
-    "Add the security response and compliance basics controls",
+    "Add the security response and compliance basics activities",
     "ismsa_control_receive-security-issue-notifications"
 ).
 
@@ -40,7 +40,7 @@ ismsa_installableExtension(
     "ismsa_register_central-controls",
     "the information security management basics library",
     "ismsa/templates/informationSecurityManagementControls",
-    "Add the information security management controls",
+    "Add the information security management activities",
     "ismsa_control_isms-scope-and-context"
 ).
 
@@ -48,7 +48,7 @@ ismsa_installableExtension(
     "ismsa_home",
     "the information security management basics library",
     "ismsa/templates/informationSecurityManagementRegisters",
-    "Add the information security management registers",
+    "Add the information security management lists",
     "ismsa_register_security-targets"
 ).
 
@@ -56,7 +56,7 @@ ismsa_installableExtension(
     "ismsa_register_central-controls",
     "the asset and risk management library",
     "ismsa/templates/assetAndRiskManagementControls",
-    "Add the asset and risk management controls",
+    "Add the asset and risk management activities",
     "ismsa_control_manage-assets"
 ).
 
@@ -64,7 +64,7 @@ ismsa_installableExtension(
     "ismsa_home",
     "the asset and risk management library",
     "ismsa/templates/assetAndRiskRegisters",
-    "Add the asset and risk registers",
+    "Add the Assets and Risks lists",
     "ismsa_register_assets"
 ).
 
@@ -72,7 +72,7 @@ ismsa_installableExtension(
     "ismsa_register_central-controls",
     "the security operations basics library",
     "ismsa/templates/securityOperations",
-    "Add the security operations controls",
+    "Add the security operations activities",
     "ismsa_control_operate-security-monitoring"
 ).
 
@@ -95,7 +95,7 @@ ismsa_installableExtension(
     "ismsa_register_central-controls",
     "the AI use basics library",
     "ismsa/templates/aiUseControls",
-    "Add the AI use controls",
+    "Add the AI use activities",
     "ismsa_control_manage-ai-tools"
 ).
 
@@ -103,7 +103,7 @@ ismsa_installableExtension(
     "ismsa_register_supporting-assets",
     "the AI use basics library",
     "ismsa/templates/aiToolRegister",
-    "Add the AI tools register",
+    "Add the AI tools list",
     "ismsa_register_ai-tools"
 ).
 
@@ -131,27 +131,27 @@ ismsa_libraryRank("the AI use basics library", 6).
 
 ismsa_libraryCoverage("the security response and compliance basics library",
     "The security roles, the channel for vulnerability reports, the notifications of vulnerabilities and incidents, the authority contacts, the records, and the changes in regulation. These are the duties of the organisation for the CRA and the reporting of NIS2.",
-    "The duties for each product under the CRA, for example risk assessment, SBOM, technical documentation, and conformity assessment. Do them in the development projects of the secure development and EU CRA modules.").
+    "The duties for each product under the CRA, for example risk assessment, SBOM, technical documentation, and conformity assessment. Do them in the security projects of the secure development and EU CRA modules.").
 
 ismsa_libraryCoverage("the information security management basics library",
     "A foundation for an ISMS: the scope and context, the security policy, the cryptography rules, the training, human resources security, the security targets, the security metrics, the security reviews, and a light management review.",
-    "Certification to ISO/IEC 27001: the Statement of Applicability, the internal audit, the full management review, the corrective actions, and the full Annex A. Add the ISO/IEC 27001 extension for these.").
+    "Certification to ISO/IEC 27001: the Statement of Applicability, the internal audit, the full management review, the corrective actions, and the full Annex A. Add the ISO/IEC 27001 library for these.").
 
 ismsa_libraryCoverage("the asset and risk management library",
-    "The asset and risk registers, their processes, the yearly reviews of the registers, and the security of the suppliers.",
-    "The controls of ISO/IEC 27001 Annex A to choose in the risk treatment, and the supplier agreements and the monitoring of supplier services (Annex A 5.20 and 5.22). These are in the ISO/IEC 27001 extension.").
+    "The Assets and Risks lists, their processes, the yearly reviews of the lists, and the security of the suppliers.",
+    "The controls of ISO/IEC 27001 Annex A to choose in the risk treatment, and the supplier agreements and the monitoring of supplier services (Annex A 5.20 and 5.22). These are in the ISO/IEC 27001 library.").
 
 ismsa_libraryCoverage("the security operations basics library",
     "Basic security practices, vulnerabilities and updates, security monitoring, incident response exercises, business continuity and recovery, and access rights reviews.",
-    "The full technical controls of ISO/IEC 27001 Annex A. These are in the ISO/IEC 27001 extension.").
+    "The full technical controls of ISO/IEC 27001 Annex A. These are in the ISO/IEC 27001 library.").
 
 ismsa_libraryCoverage("the NIS2 basics library",
-    "A checklist of the requirements of NIS2 Articles 20, 21(2), and 23, at a basic level, linked to the controls of the home. A requirement stays open until its controls are in the home.",
+    "A checklist of the requirements of NIS2 Articles 20, 21(2), and 23, at a basic level, linked to the activities of the governance programme. A requirement stays open until its activities are in the programme.",
     "The extra duties of the national law, for example the sector rules and the details of the registration. Check the national law.").
 
 ismsa_libraryCoverage("the AI use basics library",
-    "The safe use of AI tools: the AI policy, a register of the AI tools with their assessment, a yearly review, AI literacy, and a checklist of the EU AI Act obligations for an organisation that uses AI (Articles 4, 5, 26, and 50). The AI tools are in the asset register, so the library comes with asset and risk management.",
-    "AI in the products of the organisation, and the obligations of the providers of AI systems. Do them in the development projects. The AI management system of ISO/IEC 42001 is not covered.").
+    "The safe use of AI tools: the AI policy, the AI tools list with the assessment of each tool, a yearly review, AI literacy, and a checklist of the EU AI Act obligations for an organisation that uses AI (Articles 4, 5, 26, and 50). The AI tools are in the Assets list, so the library comes with asset and risk management.",
+    "AI in the products of the organisation, and the obligations of the providers of AI systems. Do them in the security projects. The AI management system of ISO/IEC 42001 is not covered.").
 
 % The compliance register of the old home template has the same identifier as in the new home.
 % A library that needs the controls of the new home is offered only in a home that has the
@@ -181,7 +181,7 @@ ismsa_libraryOfferedInHome(Template, Home) :-
 % uses these facts to tell which library is missing from a home.
 %
 
-ismsa_libraryControl("ismsa_control_assign-central-security-roles", "Assign the central security roles", "the security response and compliance basics library").
+ismsa_libraryControl("ismsa_control_assign-central-security-roles", "Assign the security roles", "the security response and compliance basics library").
 ismsa_libraryControl("ismsa_control_receive-security-issue-notifications", "Receive notifications of security issues", "the security response and compliance basics library").
 ismsa_libraryControl("ismsa_control_notify-about-vulnerabilities-and-incidents", "Notify about vulnerabilities and incidents", "the security response and compliance basics library").
 ismsa_libraryControl("ismsa_control_contact-with-authorities", "Contact with authorities", "the security response and compliance basics library").
@@ -235,11 +235,11 @@ ismsa_centralEvidence("ismsa_control_measure-security-effectiveness", "ismsa_rev
 ismsa_evidenceLocation("ismsa_review_security-metrics", "ismsa_register_security-targets").
 
 ismsa_centralEvidence("ismsa_control_manage-assets", "ismsa_document_asset-management-process", "Asset management process").
-ismsa_centralEvidence("ismsa_control_manage-assets", "ismsa_review_asset-register", "Review of the asset register").
+ismsa_centralEvidence("ismsa_control_manage-assets", "ismsa_review_asset-register", "Review of the Assets list").
 ismsa_evidenceLocation("ismsa_review_asset-register", "ismsa_register_assets").
 
 ismsa_centralEvidence("ismsa_control_manage-risks", "ismsa_document_risk-management-process", "Risk management process").
-ismsa_centralEvidence("ismsa_control_manage-risks", "ismsa_review_risk-register", "Review of the risk register").
+ismsa_centralEvidence("ismsa_control_manage-risks", "ismsa_review_risk-register", "Review of the Risks list").
 ismsa_evidenceLocation("ismsa_review_risk-register", "ismsa_register_risks").
 
 ismsa_centralEvidence("ismsa_control_manage-supplier-security", "ismsa_review_supplier-security", "Supplier security review").

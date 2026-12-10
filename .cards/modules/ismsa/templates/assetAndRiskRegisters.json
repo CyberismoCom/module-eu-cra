@@ -1,6 +1,6 @@
 {
     "name": "ismsa/templates/assetAndRiskRegisters",
-    "displayName": "Asset and risk registers",
-    "description": "A library of the ISMS home: the asset register and the risk register. Add it with its button on the home card",
-    "category": "ISMS home libraries"
+    "displayName": "Assets and Risks lists",
+    "description": "A library of the governance programme: the Assets list and the Risks list. Add it with its button on the start page of the programme",
+    "category": "Governance programme libraries"
 }

@@ -12,7 +12,7 @@
       "type": "string"
     },
     "notice": {
-      "description": "Show only the open set-up steps, as a notice. The home card uses it above the dashboard, when the home has content and a set-up step is open",
+      "description": "Show only the open set-up steps, as a notice. The start page of the programme uses it above the dashboard, when the programme has content and a set-up step is open",
       "type": "boolean"
     }
   },

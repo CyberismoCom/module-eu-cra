@@ -1,6 +1,6 @@
 {
     "name": "ismsa/reports/controlRunTrainingAndAwareness",
-    "displayName": "Control - Run security training and awareness",
-    "description": "The content of the internal control 'Run security training and awareness'",
-    "category": "ISMS home libraries"
+    "displayName": "Activity - Run security training and awareness",
+    "description": "The content of the activity 'Run security training and awareness'",
+    "category": "Governance programme libraries"
 }

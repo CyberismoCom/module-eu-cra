@@ -1,0 +1,52 @@
+{
+  "$id": "statusSummaryWidgetReportSchema",
+  "additionalProperties": false,
+  "description": "A horizontal bar split into segments, for example one segment for each status of the activities of a phase, and the count of each segment under the bar",
+  "properties": {
+    "name": {
+      "description": "The name of the report",
+      "type": "string"
+    },
+    "title": {
+      "description": "Title text above the bar, for example \"4 of 10 activities done\" (optional)",
+      "type": "string"
+    },
+    "legend": {
+      "description": "Description text under the title, above the bar (optional)",
+      "type": "string"
+    },
+    "segments": {
+      "description": "The segments, from left to right. The width of a segment is its share of the sum of all counts. A segment with the count 0 is not in the bar, but its label stays under the bar, dimmed. Up to six labels are in one row. More labels wrap into rows of the same length.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "additionalProperties": false,
+        "type": "object",
+        "properties": {
+          "label": {
+            "description": "Name of the segment, for example a status, shown under the bar",
+            "type": "string"
+          },
+          "count": {
+            "description": "Number of items in the segment",
+            "type": "integer",
+            "minimum": 0
+          },
+          "colour": {
+            "description": "Colour of the segment (optional, the default is blue). Green, yellow, red, light grey, and grey are the status colours of the app: done, in progress, needs attention, not started, and not needed.",
+            "type": "string",
+            "enum": ["blue", "green", "yellow", "red", "orange", "purple", "grey", "lightGrey"]
+          },
+          "cardKey": {
+            "description": "Key of the card that opens when the user clicks the segment or its label (optional). The link works in the app and in exported sites. In exported documents (AsciiDoc and PDF), the widget is an image, so the segment is not a link.",
+            "type": "string"
+          }
+        },
+        "required": ["label", "count"]
+      }
+    }
+  },
+  "required": ["name", "segments"],
+  "title": "Report",
+  "type": "object"
+}

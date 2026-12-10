@@ -36,7 +36,7 @@ The third part is the central control "Analyse the product portfolio for the CRA
 
 The register "CRA product portfolio" also shows the status of the portfolio: the items by CRA scope, the items in the scope by supply chain role and by product category, the items in the scope with a development project, and the CRA compliance score of each project. A project has a score when a card of the project has the progress label "compliance-score" of ismsa and an identifier in `eucra_craScoreCard/1`. Until then, the register shows "No score yet".
 
-The library also adds to the dashboard of the home card. The step "Analyse the product portfolio for the CRA" comes after the steps of the central controls, and it counts in the tile "Central work". The tile "CRA requirements" shows the share of the CRA requirements of the organisation in scope that are OK.
+The library also adds to the dashboard of the home card. The step "Analyse the product portfolio for the CRA" comes after the steps of the shared activities, and it counts in the tile "Shared work". The tile "CRA requirements" shows the share of the CRA requirements of the organisation in scope that are OK.
 
 The obligations for each product stay in the templates for the development projects.
 

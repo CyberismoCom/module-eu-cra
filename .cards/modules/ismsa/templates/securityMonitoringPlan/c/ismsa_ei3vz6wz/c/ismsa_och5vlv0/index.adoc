@@ -5,7 +5,7 @@ Review the security monitoring plan.
 [NOTE]
 .Review instructions
 ====
-* Check that the critical systems in the asset register are monitored.
+* Check that the critical systems in the Assets list are monitored.
 * Check that each alert has a handler, also outside office hours when needed.
 * Check that the log retention meets the legal and contractual requirements.
 ====

@@ -1,4 +1,4 @@
-Owns the ISMS home and the central controls. Makes sure that the ISMS meets the requirements of the standards that the organisation follows, for example ISO/IEC 27001. Reports the performance of the ISMS to the management.
+Owns the governance programme and the shared activities. Makes sure that the ISMS meets the requirements of the standards that the organisation follows, for example ISO/IEC 27001. Reports the performance of the ISMS to the management.
 
 *Authority:* Can approve exceptions to the security policies within the limits that the management sets. Can stop a change that is against the security policy until the management decides.
 

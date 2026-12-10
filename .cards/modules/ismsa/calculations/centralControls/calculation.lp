@@ -54,7 +54,7 @@ ismsa_centralEvidence(
 ismsa_centralEvidence(
     "ismsa_control_assign-central-security-roles",
     "ismsa_review_central-role-assignments",
-    "Central security role assignments"
+    "Security role assignments"
 ).
 
 % The evidence and the control must be in the same ISMS home. A card that is not in a home
@@ -68,16 +68,18 @@ link(Evidence, Control, "ismsa/linkTypes/evidences") :-
     ismsa_closestHome(Evidence, Home).
 
 % A central control misses evidence also when some, but not all, of its planned evidence is
-% linked. The assessment is then "In progress". The rule in ismsa/calculations/internalControl
-% covers the case of no links at all, where the assessment is "Not started".
+% counted. The assessment is then "In progress". The rule in ismsa/calculations/internalControl
+% covers the case of no counted evidence, where the assessment is "Not started". Planned
+% evidence that does not apply, for example an archived document, is not counted (see
+% ismsa_internalControlCountedEvidence).
 
 ismsa_internalControlMissingEvidence(Control) :-
     ismsa_centralEvidence(ControlIdentifier, EvidenceIdentifier, _),
     field(Control, "base/fieldTypes/identifier", ControlIdentifier),
     base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
-    link(_, Control, "ismsa/linkTypes/evidences"),
+    ismsa_internalControlHasCountedEvidence(Control),
     not field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier) :
-        link(Evidence, Control, "ismsa/linkTypes/evidences").
+        ismsa_internalControlCountedEvidence(Control, Evidence).
 
 %
 % Where planned evidence is created
@@ -141,7 +143,7 @@ ismsa_evidenceTarget(Control, EvidenceIdentifier, Card) :-
 
 % The facts ismsa_controlInScopeByDefault are in ismsa/calculations/homeLibraries.
 
-onTransitionExecuteTransition(Control, "Create", Control, "Mark in scope") :-
+onTransitionExecuteTransition(Control, "Create", Control, "Mark as needed") :-
     base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
     field(Control, "base/fieldTypes/identifier", Identifier),
     ismsa_controlInScopeByDefault(Identifier).

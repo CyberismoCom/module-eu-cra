@@ -3,7 +3,7 @@
 %
 % The fixtures are in cardRoot, under "Test content". Both test homes were created on
 % 2026-11-23 from ismsa/templates/moduleHome2 of ismsa 1.10.0 (PR #45 at dbd8a10). Since
-% 2026-12-08 the tests run on the released ismsa 1.13.0:
+% 2026-12-10 the tests run on the released ismsa 1.15.2:
 %
 % - Test home A (eucra_34n4guw9) has the library "Security response and compliance basics" and
 %   the CRA requirements of the organisation. No evidence is created, so the central controls
@@ -113,9 +113,9 @@ result(("FAIL CRA requirements button target is not the compliance register", Ho
 % explanation names the missing control. The portfolio requirement differs (see the top of this
 % file).
 
-eucra_testNotStarted("The requirement is in scope, but nothing that implements it has started yet").
-eucra_testOk("The requirement is in scope and the linked implementation is acceptable").
-eucra_testNotOk("The requirement is in scope but the linked implementation is not acceptable: Analyse the product portfolio for the CRA").
+eucra_testNotStarted("The requirement is needed, but nothing that implements it has started yet").
+eucra_testOk("The requirement is needed, and the linked implementation is acceptable").
+eucra_testNotOk("The requirement is needed, but the linked implementation is not acceptable: Analyse the product portfolio for the CRA").
 
 eucra_testExpectedAssessment("A", "eucra_organisation_portfolio", ("ok", E)) :- eucra_testOk(E).
 eucra_testExpectedAssessment("B", "eucra_organisation_portfolio", ("notOk", E)) :- eucra_testNotOk(E).
@@ -128,7 +128,7 @@ eucra_testExpectedAssessment("A", Identifier, ("notStarted", E)) :-
 % In home B, the explanation of a requirement depends on its controls. It must start with this
 % text. Strings compare in character order, so the range below holds the texts that start with it.
 
-eucra_testMissingPrefix("The requirement is in scope, but the planned implementation", "The requirement is in scope, but the planned implementatioo").
+eucra_testMissingPrefix("The requirement is needed, but the planned implementation", "The requirement is needed, but the planned implementatioo").
 
 eucra_testExpectedAssessment("B", Identifier, ("notStarted", E)) :-
     eucra_expectRequirement(Identifier),
@@ -327,8 +327,8 @@ result(("FAIL evidence link across homes", Register, Control)) :-
 
 % The assessments of the register and the control
 
-eucra_testExpectedPortfolio(eucra_34n4guw9, "ok", "ok", "The control is in scope and there is valid evidence").
-eucra_testExpectedPortfolio(eucra_2lffm5ie, "notOk", "notOk", "The control is in scope but the linked evidence is not OK").
+eucra_testExpectedPortfolio(eucra_34n4guw9, "ok", "ok", "The activity is needed, and there is valid evidence").
+eucra_testExpectedPortfolio(eucra_2lffm5ie, "notOk", "notOk", "The activity is needed, but the linked evidence needs attention").
 
 result(("FAIL wrong assessment of the portfolio register", Home, Assessment)) :-
     eucra_testPortfolio(Home, Register),
@@ -381,12 +381,20 @@ result(("FAIL CRA steps in the wrong place", Rank)) :-
     ismsa_homeStepGroup("assets", Assets, _),
     Rank >= Assets.
 
-% The step counts in the tile "Central work".
+% The step counts in the tile "Shared work".
 
 result(("FAIL CRA step not in the central tile", Home)) :-
     eucra_testHome(Home),
     ismsa_homeStepKey("cra", 1, Key),
     not ismsa_homeAreaStep(Home, "central", Key).
+
+% The CRA group uses the same label for the area "central" as ismsa, so the dashboard shows one tile.
+
+result(("FAIL two labels for the central tile", Label)) :-
+    eucra_testHome(_),
+    ismsa_homeArea(_, "central", _, Label),
+    ismsa_homeArea(_, "central", _, Other),
+    Label != Other.
 
 % The tile "CRA requirements": in home A, 1 of the 10 requirements is OK, and in home B none.
 

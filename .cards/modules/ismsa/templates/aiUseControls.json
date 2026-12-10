@@ -1,6 +1,6 @@
 {
     "name": "ismsa/templates/aiUseControls",
-    "displayName": "AI use basics library: controls",
-    "description": "A library of the ISMS home: the internal controls for the safe use of AI. Add it with its button on the home card",
-    "category": "ISMS home libraries"
+    "displayName": "AI use basics library: activities",
+    "description": "A library of the governance programme: the activities for the safe use of AI. Add it with its button on the start page of the programme",
+    "category": "Governance programme libraries"
 }

@@ -1,5 +1,5 @@
 {
-    "schemaVersion": 8,
+    "schemaVersion": 9,
     "cardKeyPrefix": "eucra",
     "name": "EU Cyber Resilience Act Essentials",
     "description": "Essentials templates and internal controls for the team-level work that is required for EU CRA compliance",
@@ -9,12 +9,13 @@
             "name": "base",
             "location": "https://github.com/CyberismoCom/module-base.git",
             "private": false,
-            "version": "^1.13.0"
+            "version": "^1.14.0"
         },
         {
             "name": "ismsa",
-            "location": "file:/Users/henryhaverinen/cyberismo/cyberismo-projects/module-isms-essentials/.claude/worktrees/e9-home-hooks",
-            "private": false
+            "location": "https://github.com/CyberismoCom/module-isms-essentials.git",
+            "private": false,
+            "version": "^1.15.2"
         },
         {
             "name": "secdeva",

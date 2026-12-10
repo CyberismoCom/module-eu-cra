@@ -1,6 +1,6 @@
 {
     "name": "ismsa/templates/internalControl",
-    "displayName": "Internal control",
+    "displayName": "Activity",
     "description": "A cybersecurity safeguard",
     "category": "Cybersecurity management"
 }

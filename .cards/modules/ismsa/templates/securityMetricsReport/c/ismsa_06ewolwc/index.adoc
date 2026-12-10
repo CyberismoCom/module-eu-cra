@@ -6,7 +6,7 @@ Measure three to five metrics that show whether the most important security meas
 |===
 | Metric | Target | Result | Previous result | Comment
 
-| Share of the internal controls of the home with the assessment "OK"
+| Share of the activities of the governance programme with the assessment "OK"
 | #TODO#
 | #TODO#
 | #TODO#

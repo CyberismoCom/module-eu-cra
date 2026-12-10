@@ -8,18 +8,28 @@
 % section.
 %
 
-ismsa_internalControlMissingEvidence(Control) :-
-  base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
-  not link(_, Control, "ismsa/linkTypes/evidences").
-
 % ismsa_internalControlCountedEvidence(Control, Evidence): the evidence that the
 % assessment of the control reads. It is all linked evidence without the superseded
-% reviews (see ismsa/calculations/supersededReview).
+% reviews (see ismsa/calculations/supersededReview) and without the evidence that has
+% the assessment "notApplicable", for example an archived document. Other calculations
+% that check the evidence of a control read this predicate, so that evidence that does
+% not apply is never a part of the assessment.
 
 ismsa_internalControlCountedEvidence(Control, Evidence) :-
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
   link(Evidence, Control, "ismsa/linkTypes/evidences"),
-  not ismsa_supersededReview(Control, Evidence).
+  not ismsa_supersededReview(Control, Evidence),
+  not field(Evidence, "base/fieldTypes/assessment", "notApplicable").
+
+ismsa_internalControlHasCountedEvidence(Control) :-
+  ismsa_internalControlCountedEvidence(Control, _).
+
+% A control without counted evidence misses its evidence. This is true also when all
+% linked evidence is "notApplicable".
+
+ismsa_internalControlMissingEvidence(Control) :-
+  base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
+  not ismsa_internalControlHasCountedEvidence(Control).
 
 ismsa_internalControlEvidenceFailure(Control) :-
   ismsa_internalControlCountedEvidence(Control, Evidence),
@@ -27,38 +37,48 @@ ismsa_internalControlEvidenceFailure(Control) :-
 
 % Open
 
-ismsa_internalControlAssessment(Control, "open", "The control has not been scoped yet") :-
+ismsa_internalControlAssessment(Control, "open", "It is not decided yet whether the activity is needed") :-
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
   field(Control, "workflowState", "Open").
 
 % Not applicable
 
-ismsa_internalControlAssessment(Control, "notApplicable", "The control has been marked out of scope") :-
+ismsa_internalControlAssessment(Control, "notApplicable", "The activity has been marked as not needed") :-
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
-  field(Control, "workflowState", "Out of scope").
+  field(Control, "workflowState", "Not needed").
 
 % Not started, because no evidence has been linked yet
 
-ismsa_internalControlAssessment(Control, "notStarted", "The control is in scope, but no evidence has been linked yet") :-
+ismsa_internalControlAssessment(Control, "notStarted", "The activity is needed, but no evidence has been linked yet") :-
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
-  field(Control, "workflowState", "In scope"),
+  field(Control, "workflowState", "Needed"),
   not link(_, Control, "ismsa/linkTypes/evidences").
+
+% Not started, because evidence has been linked, but none of it applies. For example,
+% the only linked document has been archived. The control is assessed as if it had no
+% evidence.
+
+ismsa_internalControlAssessment(Control, "notStarted", "The activity is needed, but none of its linked evidence applies") :-
+  base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
+  field(Control, "workflowState", "Needed"),
+  link(_, Control, "ismsa/linkTypes/evidences"),
+  not ismsa_internalControlHasCountedEvidence(Control).
 
 % In progress, because some, but not all, of the planned evidence has been linked. Other
 % calculations declare this case with ismsa_internalControlMissingEvidence, for example
 % ismsa/calculations/centralControls.
 
-ismsa_internalControlAssessment(Control, "inProgress", "The control is in scope, but some of its planned evidence is missing") :-
+ismsa_internalControlAssessment(Control, "inProgress", "The activity is needed, but some of its planned evidence is missing") :-
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
-  field(Control, "workflowState", "In scope"),
-  link(_, Control, "ismsa/linkTypes/evidences"),
+  field(Control, "workflowState", "Needed"),
+  ismsa_internalControlHasCountedEvidence(Control),
   ismsa_internalControlMissingEvidence(Control).
 
 % Not OK because the internal control itself has failed policy checks
 
-ismsa_internalControlAssessment(Control, "notOk", "The control has failed policy checks") :-
+ismsa_internalControlAssessment(Control, "notOk", "The activity has failed policy checks") :-
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
-  field(Control, "workflowState", "In scope"),
+  field(Control, "workflowState", "Needed"),
   base_policyCheckFailure(Control, _, _, _),
   not ismsa_internalControlMissingEvidence(Control).
 
@@ -68,18 +88,18 @@ ismsa_internalControlEvidenceNotOk(Control) :-
 
 % Not OK because counted evidence has been assessed as Not OK
 
-ismsa_internalControlAssessment(Control, "notOk", "The control is in scope but the linked evidence is not OK") :-
+ismsa_internalControlAssessment(Control, "notOk", "The activity is needed, but the linked evidence needs attention") :-
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
-  field(Control, "workflowState", "In scope"),
+  field(Control, "workflowState", "Needed"),
   not base_policyCheckFailure(Control, _, _, _),
   not ismsa_internalControlMissingEvidence(Control),
   ismsa_internalControlEvidenceNotOk(Control).
 
 % In progress, because there is evidence that is not ready yet, and none of it is Not OK
 
-ismsa_internalControlAssessment(Control, "inProgress", "The control is in scope, but the linked evidence is not ready yet") :-
+ismsa_internalControlAssessment(Control, "inProgress", "The activity is needed, but the linked evidence is not ready yet") :-
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
-  field(Control, "workflowState", "In scope"),
+  field(Control, "workflowState", "Needed"),
   not base_policyCheckFailure(Control, _, _, _),
   not ismsa_internalControlMissingEvidence(Control),
   not ismsa_internalControlEvidenceNotOk(Control),
@@ -88,9 +108,9 @@ ismsa_internalControlAssessment(Control, "inProgress", "The control is in scope,
 
 % Not OK because there is evidence and all evidence is ready, but there are policy check failures
 
-ismsa_internalControlAssessment(Control, "notOk", "The control is in scope but the linked evidence has failed policy checks") :-
+ismsa_internalControlAssessment(Control, "notOk", "The activity is needed, but the linked evidence has failed policy checks") :-
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
-  field(Control, "workflowState", "In scope"),
+  field(Control, "workflowState", "Needed"),
   not base_policyCheckFailure(Control, _, _, _),
   not ismsa_internalControlMissingEvidence(Control),
   ismsa_internalControlEvidenceFailure(Control),
@@ -99,13 +119,13 @@ ismsa_internalControlAssessment(Control, "notOk", "The control is in scope but t
 
 % OK because there is evidence and all counted evidence is ok
 
-ismsa_internalControlAssessment(Control, "ok", "The control is in scope and there is valid evidence") :-
+ismsa_internalControlAssessment(Control, "ok", "The activity is needed, and there is valid evidence") :-
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
-  field(Control, "workflowState", "In scope"),
+  field(Control, "workflowState", "Needed"),
   not base_policyCheckFailure(Control, _, _, _),
   not ismsa_internalControlMissingEvidence(Control),
   not ismsa_internalControlEvidenceFailure(Control),
-  link(_, Control, "ismsa/linkTypes/evidences"),
+  ismsa_internalControlHasCountedEvidence(Control),
   field(Evidence, "base/fieldTypes/assessment", "ok"):
   ismsa_internalControlCountedEvidence(Control, Evidence).
 
@@ -125,12 +145,12 @@ fieldCalculated(Control, "base/fieldTypes/assessmentExplanation", Explanation) :
   ismsa_internalControlAssessment(Control, _, Explanation),
   not fieldOverride(Control, "base/fieldTypes/assessment", _).
 
-policyCheckSuccess(Control, "Internal control assessment", @concatenate("Control is acceptable: ", Explanation)) :-
+policyCheckSuccess(Control, "Activity assessment", @concatenate("Activity is acceptable: ", Explanation)) :-
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
   field(Control, "base/fieldTypes/assessment", "ok"),
   field(Control, "base/fieldTypes/assessmentExplanation", Explanation).
 
-policyCheckSuccess(Control, "Internal control assessment", @concatenate("Control is acceptable: ", Explanation)) :-
+policyCheckSuccess(Control, "Activity assessment", @concatenate("Activity is acceptable: ", Explanation)) :-
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
   field(Control, "base/fieldTypes/assessment", "notApplicable"),
   field(Control, "base/fieldTypes/assessmentExplanation", Explanation).
@@ -141,21 +161,21 @@ policyCheckSuccess(Control, "Internal control assessment", @concatenate("Control
 
 transitionDenied(
   Control,
-  "Mark out of scope",
-  "To mark this control as out of scope, you must first provide a justification. Fill in the scoping justification field."
+  "Mark as not needed",
+  "To mark this activity as not needed, you must first provide a justification. Fill in the field 'Justification of the need'."
 ) :-
     base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
     not field(Control, "base/fieldTypes/justification", _).
 
 policyCheckFailure(
   Control,
-  "Internal control",
+  "Activity",
   "Justification missing",
-  "A scoping justification is mandatory for controls that have been marked out of scope. Set this field",
+  "A justification of the need is mandatory for activities that have been marked as not needed. Set this field",
   "base/fieldTypes/justification"
 ) :-
     base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
-    field(Control, "workflowState", "Out of scope"),
+    field(Control, "workflowState", "Not needed"),
     not field(Control, "base/fieldTypes/justification", _).
 
 %
@@ -164,7 +184,7 @@ policyCheckFailure(
 
 policyCheckFailure(
   Control,
-  "Internal control",
+  "Activity",
   "Assessment explanation not given for overridden assessment",
   "The assessment field has been overridden, but the assessment explanation has not been updated. Explain the assessment by overriding the assessment explanation field.",
   "base/fieldTypes/assessmentExplanation"
@@ -179,12 +199,12 @@ policyCheckFailure(
 
 policyCheckFailure(
   Control,
-  "Internal control",
+  "Activity",
   "All linked reviews have expired",
-  "All linked review evidence for this control has expired. Complete a new review."
+  "All linked review evidence for this activity has expired. Complete a new review."
 ) :-
     base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
-    field(Control, "workflowState", "In scope"),
+    field(Control, "workflowState", "Needed"),
     ismsa_internalControlCountedEvidence(Control, SomeReview),
     base_projectCardType(SomeReview, "base/cardTypes/review"),
     field(SomeReview, "base/fieldTypes/lastReviewed", SomeLastReviewed),

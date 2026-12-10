@@ -1,6 +1,6 @@
 {
     "rank": "0|c",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "createdAt": "2026-11-23T19:21:41.168Z",
     "links": [],
     "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
@@ -10,5 +10,5 @@
     "base/fieldTypes/identifier": "eucra_organisation_art-14-3",
     "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
     "base/fieldTypes/adoptionStep": "step2",
-    "lastUpdated": "2026-11-23T19:21:41.174Z"
+    "lastUpdated": "2026-12-10T13:12:13.667Z"
 }

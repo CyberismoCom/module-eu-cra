@@ -55,17 +55,17 @@ ismsa_libraryRank("the CRA basics library", 6).
 %
 % The dashboard of the home (E9-D11 and E9-D12)
 %
-% The kick-off of the CRA work is a group of steps on the dashboard of the home, after the central
-% controls of ismsa (rank 20). The step is done when the control "Analyse the product portfolio for
-% the CRA" is OK or out of scope. The group counts in the tile "Central work", because the control
-% is in the central control register. The rules are in ismsa/calculations/homeSteps.
+% The kick-off of the CRA work is a group of steps on the dashboard of the home, after the shared
+% activities of ismsa (rank 20). The step is done when the control "Analyse the product portfolio for
+% the CRA" is OK or out of scope. The group counts in the tile "Shared work" of ismsa, because the
+% control is in the central control register. The label must be the same as the label of ismsa. The rules are in ismsa/calculations/homeSteps.
 %
 
 ismsa_homeStepGroup("cra", 25, "Prepare for the CRA").
 
 ismsa_homeStep("cra", 1, "eucra_control_analyse-product-portfolio", "Analyse the product portfolio for the CRA, and decide the scope of each product").
 
-ismsa_homeArea("cra", "central", 1, "Central work").
+ismsa_homeArea("cra", "central", 1, "Shared work").
 
 % The tile "CRA requirements" shows the share of the CRA requirements of the organisation in
 % scope that are OK.

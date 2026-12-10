@@ -36,7 +36,7 @@ resultField(Requirement, "assessment", "Not started", "shortText") :-
 resultField(Requirement, "assessment", "In progress", "shortText") :-
     ismsa_orOpen(Requirement, "inProgress").
 
-resultField(Requirement, "assessment", "Not OK", "shortText") :-
+resultField(Requirement, "assessment", "Needs attention", "shortText") :-
     ismsa_orOpen(Requirement, "notOk").
 
 resultField(Requirement, "assessment", "Open", "shortText") :-

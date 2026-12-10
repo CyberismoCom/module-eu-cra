@@ -1,0 +1,249 @@
+{{!--
+  The widget is 630 pixels wide with its padding, so that it fits the content
+  column of the app at 1280 pixels. "width": "container" does not work, because
+  the app shows the chart in an inline-block element that takes the width of
+  the chart.
+
+  The bar shows the segments with a count above 0, in the order given. The
+  labels under the bar show all segments, also the ones with the count 0, so
+  that the same statuses are always in the same place. A label with the count
+  0 is dimmed. Up to six labels are in one row, and more labels wrap into rows
+  of the same length. A long label breaks into two lines after a number of
+  characters, because the widget cannot measure text.
+
+  All text has the colour "currentColor", so it has the text colour of the app
+  in the light and the dark theme, and the contrast of the text does not
+  depend on the colours of the segments. Green, yellow, and red are the
+  colours of the status indicators in the navigation tree of the app. Light
+  grey is the tree colour in the light theme. In the dark theme, it is dimmer
+  than the tree colour, the same as an open step of the steps widget, so that
+  "not started" does not look brighter than the other segments.
+
+  A narrow segment has a smaller gap, so that its end never comes before its
+  start. Screen readers read the dot of each label, with its label and count,
+  so that a segment with the count 0 is read too. The bar is hidden from
+  screen readers, so that no segment is read twice.
+
+  "measured" is true in a browser (the app and exported sites) and false in
+  exported documents. There, Vega has no canvas and estimates text much wider
+  than it is, so the "limit" of text would cut most labels.
+
+  "width" and "height" are numbers, and signals of the same name compute the
+  real size. Vega computes a signal with "update" only when the chart runs,
+  and the app draws the chart once before that. A size that is only a signal
+  is then undefined, and the browser reports a "NaN" height. The numbers are
+  the size of the first drawing.
+--}}
+{{#vega}}
+  "spec": {
+    "$schema": "https://vega.github.io/schema/vega/v5.json",
+    "description": "{{#if title}}{{{jsonEscape title}}}{{else}}Status summary{{/if}}",
+    "background": "transparent",
+    "padding": 5,
+    "autosize": "pad",
+    "width": 620,
+    "height": 80,
+{{#if title}}
+    "title": {
+      "text": "{{{jsonEscape title}}}",{{#if legend}}
+      "subtitle": "{{{jsonEscape legend}}}",
+      "subtitleFontSize": 14,
+      "subtitleColor": "currentColor",{{/if}}
+      "fontSize": 22,
+      "fontWeight": "bold",
+      "color": "currentColor",
+      "anchor": "start",
+      "offset": 14,
+      "limit": {"signal": "measured ? width : 0"}
+    },
+{{else}}{{#if legend}}
+    "title": {
+      "text": "{{{jsonEscape legend}}}",
+      "fontSize": 14,
+      "fontWeight": "normal",
+      "color": "currentColor",
+      "anchor": "start",
+      "offset": 14,
+      "limit": {"signal": "measured ? width : 0"}
+    },
+{{/if}}{{/if}}
+    "signals": [
+      {"name": "measured", "init": "isFinite(containerSize()[0])"},
+      {"name": "count", "value": {{segments.length}} },
+      {"name": "barHeight", "value": 12},
+      {"name": "radius", "value": 6},
+      {"name": "labelTop", "value": 26},
+      {"name": "rowHeight", "value": 54},
+      {"name": "rowGap", "value": 10},
+      {"name": "maxColumns", "value": 6},
+      {"name": "maxColumnWidth", "value": 140},
+      {"name": "rows", "update": "ceil(count / maxColumns)"},
+      {"name": "columns", "update": "ceil(count / rows)"},
+      {"name": "columnWidth", "update": "min(maxColumnWidth, floor(width / columns))"},
+      {"name": "textWidth", "update": "columnWidth - 10"},
+      {"name": "total", "update": "length(data('totals')) ? data('totals')[0].total : 0"},
+      {"name": "height", "update": "labelTop + rows * (rowHeight + rowGap) - rowGap"}
+    ],
+    "data": [
+      {
+        "name": "segments",
+        "values": [
+          {{#each segments}}
+          {"order": {{@index}}, "label": "{{{jsonEscape this.label}}}", "count": {{this.count}}{{#if this.colour}}, "colour": "{{this.colour}}"{{/if}}{{#if this.cardKey}}, "cardKey": "{{{jsonEscape this.cardKey}}}"{{/if}} }{{#unless @last}},{{/unless}}
+          {{/each}}
+        ],
+        "transform": [
+          {
+            "type": "formula", "as": "fillColour",
+            "expr": "{blue:'light-dark(#2a78d6,#3987e5)',green:'#51bc51',yellow:'#f3c896',red:'#d32f2f',orange:'light-dark(#eb6834,#d95926)',purple:'light-dark(#4a3aa7,#9085e9)',grey:'#9fa6ad',lightGrey:'light-dark(#cdd7e1,#454b54)'}[datum.colour ? datum.colour : 'blue']"
+          },
+          {"type": "formula", "as": "link", "expr": "datum.cardKey ? datum.cardKey : null"},
+          {"type": "formula", "as": "ariaText", "expr": "datum.label + ': ' + datum.count"}
+        ]
+      },
+      {
+        "name": "totals",
+        "source": "segments",
+        "transform": [
+          {"type": "aggregate", "fields": ["count"], "ops": ["sum"], "as": ["total"]}
+        ]
+      },
+      {
+        "name": "bar",
+        "source": "segments",
+        "transform": [
+          {"type": "filter", "expr": "datum.count > 0"},
+          {
+            "type": "window",
+            "sort": {"field": "order"},
+            "ops": ["sum", "row_number"],
+            "fields": ["count", null],
+            "as": ["end", "position"],
+            "frame": [null, 0]
+          },
+          {"type": "formula", "as": "first", "expr": "datum.position == 1"},
+          {"type": "formula", "as": "last", "expr": "datum.end == total"},
+          {"type": "formula", "as": "inset", "expr": "min(1, datum.count / total * width / 4)"},
+          {"type": "formula", "as": "x", "expr": "(datum.end - datum.count) / total * width + (datum.first ? 0 : datum.inset)"},
+          {"type": "formula", "as": "x2", "expr": "datum.end / total * width - (datum.last ? 0 : datum.inset)"}
+        ]
+      },
+      {
+        "name": "labels",
+        "source": "segments",
+        "transform": [
+          {"type": "formula", "as": "x", "expr": "(datum.order % columns) * columnWidth"},
+          {"type": "formula", "as": "y", "expr": "labelTop + floor(datum.order / columns) * (rowHeight + rowGap)"},
+          {"type": "formula", "as": "opacity", "expr": "datum.count > 0 ? 1 : 0.65"},
+          {"type": "formula", "as": "middle", "expr": "floor(length(datum.label) / 2)"},
+          {"type": "formula", "as": "before", "expr": "lastindexof(datum.label, ' ', datum.middle)"},
+          {"type": "formula", "as": "after", "expr": "indexof(datum.label, ' ', datum.middle)"},
+          {
+            "type": "formula", "as": "cut",
+            "expr": "length(datum.label) * 7.2 <= textWidth ? -1 : (datum.before < 0 ? datum.after : (datum.after < 0 ? datum.before : (datum.middle - datum.before <= datum.after - datum.middle ? datum.before : datum.after)))"
+          },
+          {
+            "type": "formula", "as": "labelLines",
+            "expr": "datum.cut < 0 ? [datum.label] : [substring(datum.label, 0, datum.cut), substring(datum.label, datum.cut + 1)]"
+          }
+        ]
+      }
+    ],
+    "marks": [
+      {
+        "type": "rect",
+        "aria": false,
+        "encode": {
+          "enter": {
+            "x": {"value": 0},
+            "y": {"value": 0},
+            "width": {"signal": "width"},
+            "height": {"signal": "barHeight"},
+            "cornerRadius": {"signal": "radius"},
+            "fill": {"value": "currentColor"},
+            "fillOpacity": {"value": 0.1}
+          }
+        }
+      },
+      {
+        "type": "rect",
+        "from": {"data": "bar"},
+        "aria": false,
+        "encode": {
+          "enter": {
+            "x": {"field": "x"},
+            "x2": {"field": "x2"},
+            "y": {"value": 0},
+            "height": {"signal": "barHeight"},
+            "cornerRadiusTopLeft": {"signal": "datum.first ? radius : 0"},
+            "cornerRadiusBottomLeft": {"signal": "datum.first ? radius : 0"},
+            "cornerRadiusTopRight": {"signal": "datum.last ? radius : 0"},
+            "cornerRadiusBottomRight": {"signal": "datum.last ? radius : 0"},
+            "fill": {"field": "fillColour"},
+            "href": {"field": "link"},
+            "tooltip": {"field": "ariaText"},
+            "cursor": {"signal": "datum.link ? 'pointer' : 'default'"}
+          }
+        }
+      },
+      {
+        "type": "symbol",
+        "from": {"data": "labels"},
+        "encode": {
+          "enter": {
+            "description": {"field": "ariaText"},
+            "x": {"signal": "datum.x + 5"},
+            "y": {"signal": "datum.y + 11"},
+            "shape": {"value": "circle"},
+            "size": {"value": 100},
+            "fill": {"field": "fillColour"},
+            "href": {"field": "link"},
+            "tooltip": {"field": "ariaText"},
+            "cursor": {"signal": "datum.link ? 'pointer' : 'default'"}
+          }
+        }
+      },
+      {
+        "type": "text",
+        "from": {"data": "labels"},
+        "aria": false,
+        "encode": {
+          "enter": {
+            "x": {"signal": "datum.x + 16"},
+            "y": {"signal": "datum.y + 11"},
+            "baseline": {"value": "middle"},
+            "text": {"signal": "toString(datum.count)"},
+            "fontSize": {"value": 18},
+            "fontWeight": {"value": "bold"},
+            "fill": {"value": "currentColor"},
+            "opacity": {"field": "opacity"},
+            "href": {"field": "link"},
+            "tooltip": {"field": "ariaText"},
+            "cursor": {"signal": "datum.link ? 'pointer' : 'default'"}
+          }
+        }
+      },
+      {
+        "type": "text",
+        "from": {"data": "labels"},
+        "aria": false,
+        "encode": {
+          "enter": {
+            "x": {"field": "x"},
+            "y": {"signal": "datum.y + 25"},
+            "baseline": {"value": "top"},
+            "text": {"field": "labelLines"},
+            "fontSize": {"value": 13},
+            "lineHeight": {"value": 15},
+            "limit": {"signal": "measured ? textWidth : 0"},
+            "fill": {"value": "currentColor"},
+            "opacity": {"field": "opacity"},
+            "href": {"field": "link"},
+            "tooltip": {"field": "ariaText"},
+            "cursor": {"signal": "datum.link ? 'pointer' : 'default'"}
+          }
+        }
+      }
+    ]
+  }
+{{/vega}}

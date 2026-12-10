@@ -1,4 +1,4 @@
-This document describes how the organisation manages security incidents in the scope of this home.
+This document describes how the organisation manages security incidents in the scope of this governance programme.
 
 == Introduction
 
@@ -6,7 +6,7 @@ A practised incident management process keeps a security event from growing into
 
 == Roles and responsibilities
 
-The central security roles are assigned in the central security role assignments of this home. Each role has a deputy, and the role assignments name the deputies.
+The security roles are assigned in the security role assignments of this programme. Each role has a deputy, and the role assignments name the deputies.
 
 [cols="1,3"]
 |===
@@ -15,7 +15,7 @@ The central security roles are assigned in the central security role assignments
 | Incident response lead
 a|
 * Receives and analyses the reported security events.
-* Records the incidents and the near misses in the incident register.
+* Records the incidents and the near misses in the Incidents list.
 * Decides if an incident is reportable, and records the time of the decision.
 * Organises the incident response.
 * Escalates high-severity incidents to the management.
@@ -69,7 +69,7 @@ Anyone who sees a security event reports it to the incident response lead with t
 | #TODO#
 |===
 
-The incident response lead records each incident in the incident register with the template "Cybersecurity incident". Near misses can be recorded with the template "Cybersecurity near miss". The description of the incident has two times:
+The incident response lead records each incident in the Incidents list with the template "Cybersecurity incident". Near misses can be recorded with the template "Cybersecurity near miss". The description of the incident has two times:
 
 * *Detected at*: when the organisation first became aware of the event.
 * *Reportable at*: when the incident response lead decided that the incident must be reported. The reporting deadlines start from this time.
@@ -128,7 +128,7 @@ Record the completed steps in the task "Incident response" of the incident. If y
 
 === Step 3.2: Report and communicate
 
-The external communications responsible sends the notifications to the authorities. If they are not available, the incident response lead sends them. The contact details are in the authority contacts of this home.
+The external communications responsible sends the notifications to the authorities. If they are not available, the incident response lead sends them. The contact details are in the authority contacts of this programme.
 
 [cols="2,2,1,1,2"]
 |===
@@ -175,7 +175,7 @@ Record the completed steps in the task "Incident communication" of the incident.
 
 === Step 4: Complete the post-incident actions
 
-When the incident is resolved, store the evidence in the incident register, if possible, and set its retention time by the records retention plan. If the evidence is stored elsewhere, link it to the incident.
+When the incident is resolved, store the evidence in the Incidents list, if possible, and set its retention time by the records retention plan. If the evidence is stored elsewhere, link it to the incident.
 
 After high-severity and medium-severity incidents, the incident response lead organises a lessons learned session.
 

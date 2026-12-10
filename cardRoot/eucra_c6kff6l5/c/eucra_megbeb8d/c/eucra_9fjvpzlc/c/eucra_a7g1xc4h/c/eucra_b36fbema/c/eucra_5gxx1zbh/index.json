@@ -1,6 +1,6 @@
 {
     "rank": "0|c",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "createdAt": "2026-12-09T14:53:34.172Z",
     "links": [],
     "cardType": "ismsa/cardTypes/internalControl",
@@ -11,6 +11,6 @@
     "base/fieldTypes/reviewMonth": "october",
     "base/fieldTypes/adoptionStep": "step2",
     "base/fieldTypes/identifier": "secdeva_control_protect-environments",
-    "lastUpdated": "2026-12-09T14:53:34.562Z",
+    "lastUpdated": "2026-12-09T21:53:00.886Z",
     "lastTransitioned": "2026-12-09T14:53:34.562Z"
 }

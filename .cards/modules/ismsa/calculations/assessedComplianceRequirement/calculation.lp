@@ -3,7 +3,7 @@
 % assessed compliance requirement.
 %
 % Unlike an internal control, an assessed compliance requirement is in scope by
-% default: the compliance scoping workflow starts in the "In scope" state, so a
+% default: the compliance scoping workflow starts in the "Needed" state, so a
 % compliance score can be calculated as soon as the requirements have been created.
 % Marking a requirement out of scope is the exception, and it requires a justification.
 %
@@ -19,11 +19,11 @@ ismsa_assessedRequirement(Requirement) :-
 
 ismsa_assessedRequirementInScope(Requirement) :-
   ismsa_assessedRequirement(Requirement),
-  field(Requirement, "workflowState", "In scope").
+  field(Requirement, "workflowState", "Needed").
 
 ismsa_assessedRequirementOutOfScope(Requirement) :-
   ismsa_assessedRequirement(Requirement),
-  field(Requirement, "workflowState", "Out of scope").
+  field(Requirement, "workflowState", "Not needed").
 
 %
 % Planned implementation
@@ -177,14 +177,18 @@ ismsa_requirementImplementationPending(Requirement, Card) :-
   not ismsa_requirementImplementationExcluded(Requirement, Card),
   not ismsa_requirementImplementationFailing(Requirement, Card).
 
-% A pending implementation that has not started: its assessment is "Not started",
-% or it has no assessment and its workflow state is in the category "initial".
-% The requirement has started when something pending has started or something is
-% complete.
+% A pending implementation that has not started: its assessment is "Not started"
+% or "Open" (an internal control that is not scoped yet), or it has no assessment
+% and its workflow state is in the category "initial". The requirement has
+% started when something pending has started or something is complete.
 
 ismsa_requirementImplementationNotStarted(Requirement, Card) :-
   ismsa_requirementImplementationPending(Requirement, Card),
   field(Card, "base/fieldTypes/assessment", "notStarted").
+
+ismsa_requirementImplementationNotStarted(Requirement, Card) :-
+  ismsa_requirementImplementationPending(Requirement, Card),
+  field(Card, "base/fieldTypes/assessment", "open").
 
 ismsa_requirementImplementationNotStarted(Requirement, Card) :-
   ismsa_requirementImplementationPending(Requirement, Card),
@@ -218,7 +222,7 @@ ismsa_requirementFailingDetail(Requirement, @concatenate(": ", Name, " and ", Ot
 
 % Not applicable, because the requirement has been marked out of scope
 
-ismsa_assessedRequirementAssessment(Requirement, "notApplicable", "The requirement has been marked out of scope") :-
+ismsa_assessedRequirementAssessment(Requirement, "notApplicable", "The requirement has been marked as not needed") :-
   ismsa_assessedRequirementOutOfScope(Requirement).
 
 % Not OK, because the requirement itself has failed policy checks
@@ -229,12 +233,12 @@ ismsa_assessedRequirementAssessment(Requirement, "notOk", "The requirement has f
 
 % Not OK, because something that implements the requirement is failing
 
-ismsa_assessedRequirementAssessment(Requirement, "notOk", @concatenate("The requirement is in scope but the linked implementation is not acceptable", Detail)) :-
+ismsa_assessedRequirementAssessment(Requirement, "notOk", @concatenate("The requirement is needed, but the linked implementation is not acceptable", Detail)) :-
   ismsa_assessedRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   ismsa_requirementFailingDetail(Requirement, Detail).
 
-ismsa_assessedRequirementAssessment(Requirement, "notOk", "The requirement is in scope but the linked implementation is not acceptable") :-
+ismsa_assessedRequirementAssessment(Requirement, "notOk", "The requirement is needed, but the linked implementation is not acceptable") :-
   ismsa_assessedRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   ismsa_requirementImplementationFailing(Requirement, _),
@@ -245,7 +249,7 @@ ismsa_assessedRequirementAssessment(Requirement, "notOk", "The requirement is in
 % requirement. "Open" means that the requirement is not scoped yet, so a
 % requirement in scope is never open.
 
-ismsa_assessedRequirementAssessment(Requirement, "notStarted", @concatenate("The requirement is in scope, but ", Text)) :-
+ismsa_assessedRequirementAssessment(Requirement, "notStarted", @concatenate("The requirement is needed, but ", Text)) :-
   ismsa_assessedRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   not ismsa_requirementImplementationFailing(Requirement, _),
@@ -253,7 +257,7 @@ ismsa_assessedRequirementAssessment(Requirement, "notStarted", @concatenate("The
 
 % Not started, because nothing has been linked to the requirement yet
 
-ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement is in scope, but nothing has been linked to implement it yet") :-
+ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement is needed, but nothing has been linked to implement it yet") :-
   ismsa_assessedRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   not ismsa_requirementImplementation(Requirement, _),
@@ -262,7 +266,7 @@ ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement 
 % In progress, because something has been linked and has started, but it is not
 % ready yet
 
-ismsa_assessedRequirementAssessment(Requirement, "inProgress", "The requirement is in scope, but the linked implementation is not ready yet") :-
+ismsa_assessedRequirementAssessment(Requirement, "inProgress", "The requirement is needed, but the linked implementation is not ready yet") :-
   ismsa_assessedRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   not ismsa_requirementImplementationFailing(Requirement, _),
@@ -274,7 +278,7 @@ ismsa_assessedRequirementAssessment(Requirement, "inProgress", "The requirement 
 % yet. A new project, where every linked control and security requirement is
 % "Not started", is not shown as in progress.
 
-ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement is in scope, but nothing that implements it has started yet") :-
+ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement is needed, but nothing that implements it has started yet") :-
   ismsa_assessedRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   not ismsa_requirementImplementationFailing(Requirement, _),
@@ -284,7 +288,7 @@ ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement 
 
 % Not started, because everything that was linked to the requirement is out of scope itself
 
-ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement is in scope, but everything that was linked to it is out of scope") :-
+ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement is needed, but everything that was linked to it is not needed") :-
   ismsa_assessedRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   not ismsa_requirementImplementationFailing(Requirement, _),
@@ -295,7 +299,7 @@ ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement 
 
 % OK, because the requirement is in scope and everything that implements it is ready
 
-ismsa_assessedRequirementAssessment(Requirement, "ok", "The requirement is in scope and the linked implementation is acceptable") :-
+ismsa_assessedRequirementAssessment(Requirement, "ok", "The requirement is needed, and the linked implementation is acceptable") :-
   ismsa_assessedRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   not ismsa_requirementImplementationFailing(Requirement, _),
@@ -337,8 +341,8 @@ policyCheckSuccess(Requirement, "Compliance requirement assessment", @concatenat
 
 transitionDenied(
   Requirement,
-  "Mark out of scope",
-  "To mark this requirement as out of scope, you must first provide a justification. Fill in the scoping justification field."
+  "Mark as not needed",
+  "To mark this requirement as not needed, you must first provide a justification. Fill in the field 'Justification of the need'."
 ) :-
     ismsa_assessedRequirement(Requirement),
     not field(Requirement, "base/fieldTypes/justification", _).
@@ -347,7 +351,7 @@ policyCheckFailure(
   Requirement,
   "Compliance requirement",
   "Justification missing",
-  "A scoping justification is mandatory for requirements that have been marked out of scope. Set this field",
+  "A justification of the need is mandatory for requirements that have been marked as not needed. Set this field",
   "base/fieldTypes/justification"
 ) :-
     ismsa_assessedRequirementOutOfScope(Requirement),

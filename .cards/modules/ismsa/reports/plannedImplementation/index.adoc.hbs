@@ -1,22 +1,22 @@
 {{#each results}}
 {{#if this.planned}}
-These internal controls are planned to implement this requirement. A planned control is linked to the requirement automatically when it is in this home.
+These activities are planned to implement this requirement. A planned activity is linked to the requirement automatically when it is in this governance programme.
 
 [cols="4,4,2"]
 |===
-| Planned control | Status in this home | Assessment
+| Planned activity | Status in this programme | Assessment
 
 {{#each this.planned}}
 |{{#if this.controlKey}}xref:{{this.controlKey}}.adoc[{{this.controlTitle}}]{{else}}{{this.controlTitle}}{{/if}}
-|{{#if this.controlKey}}In this home{{else}}Not in this home. It comes from {{this.library}}{{/if}}
+|{{#if this.controlKey}}In this programme{{else}}Not in this programme. It comes from {{this.library}}{{/if}}
 |{{this.assessment}}
 {{/each}}
 |===
 
 {{#if this.missing}}
-NOTE: The requirement cannot be assessed as OK until all the planned controls are in this home. If a planned control does not apply, add its library and mark the control out of scope with a justification.
+NOTE: The requirement cannot be assessed as OK until all the planned activities are in this programme. If a planned activity does not apply, add its library and mark the activity as not needed with a justification.
 {{/if}}
 {{else}}
-No internal control of the ISMS home libraries is planned for this requirement. Link your own internal control to this requirement with the link type "implements".
+No activity of the governance programme libraries is planned for this requirement. Link your own activity to this requirement with the link type "implements".
 {{/if}}
 {{/each}}

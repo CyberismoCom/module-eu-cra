@@ -44,7 +44,7 @@ Rules and procedures give the practical details, for example the cryptography ru
 
 == Responsibilities
 
-The management approves this policy and gives the resources for information security. The central security roles are listed in the central security role assignments. Each employee and contractor follows this policy and reports deviations from it.
+The management approves this policy and gives the resources for information security. The security roles are listed in the security role assignments. Each employee and contractor follows this policy and reports deviations from it.
 
 == Communication and acknowledgement
 

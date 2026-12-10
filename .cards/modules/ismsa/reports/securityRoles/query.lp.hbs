@@ -56,15 +56,16 @@ resultField(("needed", RoleIdentifier), "targetKey", "{{cardKey}}", "shortText")
 %
 % ismsa_srGroup(Group, Rank, Name, Duties, CardType, Field)
 
-ismsa_srGroup("assets", 2, "Asset owners", "Keep their assets in the asset register up to date, and evaluate them.", "ismsa/cardTypes/asset", "base/fieldTypes/owner").
-ismsa_srGroup("assets", 2, "Asset owners", "Keep their assets in the asset register up to date, and evaluate them.", "ismsa/cardTypes/assetData", "base/fieldTypes/owner").
-ismsa_srGroup("assets", 2, "Asset owners", "Keep their assets in the asset register up to date, and evaluate them.", "ismsa/cardTypes/assetDevice", "base/fieldTypes/owner").
-ismsa_srGroup("assets", 2, "Asset owners", "Keep their assets in the asset register up to date, and evaluate them.", "ismsa/cardTypes/assetInformationSystem", "base/fieldTypes/owner").
-ismsa_srGroup("assets", 2, "Asset owners", "Keep their assets in the asset register up to date, and evaluate them.", "ismsa/cardTypes/assetSupplier", "base/fieldTypes/owner").
+ismsa_srGroup("assets", 2, "Asset owners", "Keep their assets in the Assets list up to date, and evaluate them.", "ismsa/cardTypes/asset", "base/fieldTypes/owner").
+ismsa_srGroup("assets", 2, "Asset owners", "Keep their assets in the Assets list up to date, and evaluate them.", "ismsa/cardTypes/assetData", "base/fieldTypes/owner").
+ismsa_srGroup("assets", 2, "Asset owners", "Keep their assets in the Assets list up to date, and evaluate them.", "ismsa/cardTypes/assetDevice", "base/fieldTypes/owner").
+ismsa_srGroup("assets", 2, "Asset owners", "Keep their assets in the Assets list up to date, and evaluate them.", "ismsa/cardTypes/assetInformationSystem", "base/fieldTypes/owner").
+ismsa_srGroup("assets", 2, "Asset owners", "Keep their assets in the Assets list up to date, and evaluate them.", "ismsa/cardTypes/assetSupplier", "base/fieldTypes/owner").
 ismsa_srGroup("risks", 3, "Risk owners", "Decide the treatment of their risks, and accept the residual risks within the limits that the management sets.", "ismsa/cardTypes/risk", "base/fieldTypes/owner").
-ismsa_srGroup("controls", 4, "Control owners", "Run their controls, keep the evidence up to date, and review the controls in their review month.", "ismsa/cardTypes/internalControl", "base/fieldTypes/owner").
-ismsa_srGroup("documents", 5, "Document owners", "Keep their documents up to date, and ask for the reviews.", "base/cardTypes/controlledDocument", "base/fieldTypes/owner").
-ismsa_srGroup("approvers", 6, "Document approvers", "Approve the documents.", "base/cardTypes/controlledDocument", "base/fieldTypes/approver").
+ismsa_srGroup("controlCards", 4, "Control owners", "Carry out their controls, and check that they work.", "ismsa/cardTypes/control", "base/fieldTypes/owner").
+ismsa_srGroup("controls", 5, "Activity owners", "Run their activities, keep the evidence up to date, and review the activities in their review month.", "ismsa/cardTypes/internalControl", "base/fieldTypes/owner").
+ismsa_srGroup("documents", 6, "Document owners", "Keep their documents up to date, and ask for the reviews.", "base/cardTypes/controlledDocument", "base/fieldTypes/owner").
+ismsa_srGroup("approvers", 7, "Document approvers", "Approve the documents.", "base/cardTypes/controlledDocument", "base/fieldTypes/approver").
 
 ismsa_srPerson(Group, Person) :-
     ismsa_srHome(Home),

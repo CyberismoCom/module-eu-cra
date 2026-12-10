@@ -1,11 +1,11 @@
 == Scope
 
-This review covers the AI tools in the register "AI tools" of the home, and the AI features of the other services in use.
+This review covers the AI tools in the AI tools list of the governance programme, and the AI features of the other services in use.
 
 == Review
 
-* Check that each AI tool in use is in the register as an AI asset, and that the tools that are no longer used are deactivated.
-* Find the AI tools that are not in the register. Do not only ask the teams. Check the admin consoles of the main services for AI features that are turned on and for connected AI apps, for example in the identity provider and the office suite. Check the browser extensions, the invoices, and the expense claims. Add the missing tools to the register, or stop their use.
+* Check that each AI tool in use is in the list as an AI asset, and that the tools that are no longer used are deactivated.
+* Find the AI tools that are not in the list. Do not only ask the teams. Check the admin consoles of the main services for AI features that are turned on and for connected AI apps, for example in the identity provider and the office suite. Check the browser extensions, the invoices, and the expense claims. Add the missing tools to the list, or stop their use.
 * Check that each AI asset is assessed: the information allowed, the training data use, the EU AI Act risk category, and the human oversight.
 * Check that each AI asset that needs a risk evaluation has its risks, and that each high-risk use has one.
 * Check that each AI asset has its data categories. Check that the processing of personal data is in the record of processing activities, and that the need for a data protection impact assessment is checked (GDPR Article 35).
@@ -28,4 +28,4 @@ This review covers the AI tools in the register "AI tools" of the home, and the 
   "name": "base/reports/childrenTable"
 {{/report}}
 
-Mark the review as *Passed* when the register is up to date and the actions are recorded. Otherwise, mark it as *Failed*. Both transitions set the *Last reviewed* field to the current date.
+Mark the review as *Passed* when the list is up to date and the actions are recorded. Otherwise, mark it as *Failed*. Both transitions set the *Last reviewed* field to the current date.

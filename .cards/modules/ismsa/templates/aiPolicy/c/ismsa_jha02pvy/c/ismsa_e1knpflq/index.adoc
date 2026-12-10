@@ -6,7 +6,7 @@ Review the AI policy.
 .Review instructions
 ====
 * Check that the management has approved the policy.
-* Check that the policy agrees with the AI tools in the register "AI tools", and with the information security policy if the organisation has one.
+* Check that the policy agrees with the AI tools in the AI tools list, and with the information security policy if the organisation has one.
 * Check that the roles that own the policy, approve new AI tools, and approve exceptions are named.
 * Check that the policy meets the requirements of the customer contracts and of the EU AI Act.
 * Check that the processing of personal data with AI is in the record of processing activities, and that the need for a data protection impact assessment is checked.

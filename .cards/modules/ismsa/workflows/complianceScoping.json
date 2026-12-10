@@ -1,13 +1,13 @@
 {
     "name": "ismsa/workflows/complianceScoping",
-    "displayName": "Compliance scoping",
+    "displayName": "Choice of compliance requirements",
     "states": [
         {
-            "name": "In scope",
+            "name": "Needed",
             "category": "initial"
         },
         {
-            "name": "Out of scope",
+            "name": "Not needed",
             "category": "closed"
         }
     ],
@@ -17,22 +17,22 @@
             "fromState": [
                 ""
             ],
-            "toState": "In scope"
+            "toState": "Needed"
         },
         {
-            "name": "Mark out of scope",
-            "toState": "Out of scope",
+            "name": "Mark as not needed",
+            "toState": "Not needed",
             "fromState": [
-                "In scope"
+                "Needed"
             ]
         },
         {
-            "name": "Mark in scope",
-            "toState": "In scope",
+            "name": "Mark as needed",
+            "toState": "Needed",
             "fromState": [
-                "Out of scope"
+                "Not needed"
             ]
         }
     ],
-    "description": "In scope (default) - Out of scope lifecycle for scoping compliance requirements"
+    "description": "Needed (default) - Not needed lifecycle for the choice of compliance requirements"
 }

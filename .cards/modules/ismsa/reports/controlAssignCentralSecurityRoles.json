@@ -1,6 +1,6 @@
 {
     "name": "ismsa/reports/controlAssignCentralSecurityRoles",
-    "displayName": "Control - Assign the central security roles",
-    "description": "The content of the internal control 'Assign the central security roles'",
-    "category": "Central controls"
+    "displayName": "Activity - Assign the security roles",
+    "description": "The content of the activity 'Assign the security roles'",
+    "category": "Shared activities"
 }

@@ -12,7 +12,7 @@
 In the app, one click on *Add {{this.title}}* adds {{#if this.partly}}what is missing{{else}}the library{{/if}}, and you stay on this page.{{#each this.also}} The click also adds {{this.title}}, which this library needs.{{/each}}
 +
 {{#each this.parts}}
-** {{this.kindText}} the xref:{{this.targetKey}}.adoc[{{this.targetTitle}}].
+** {{this.kindText}} {{this.targetIntro}} xref:{{this.targetKey}}.adoc[{{this.targetTitle}}].
 {{/each}}
 
 +
@@ -39,7 +39,7 @@ In the app, one click on *Add {{this.title}}* adds {{#if this.partly}}what is mi
 
 {{else}}
 +
-You cannot add this library, because the home does not have the register that its content goes to. If the home does not need the library, change the answer above.
+You cannot add this library, because the governance programme does not have the list that its content goes to. If the programme does not need the library, change the answer above.
 
 {{/if}}
 {{/if}}
@@ -50,7 +50,7 @@ You cannot add this library, because the home does not have the register that it
 *Libraries that you did not choose*
 
 {{#each this.notNeeded}}
-* *{{this.title}}*: {{this.reason}}{{#if this.inHome}} Some of its content is already in the home. Remove it, or keep it if you need it.{{/if}}
+* *{{this.title}}*: {{this.reason}}{{#if this.inHome}} Some of its content is already in the governance programme. Remove it, or keep it if you need it.{{/if}}
 {{/each}}
 
 {{/if}}
@@ -79,7 +79,7 @@ These libraries come from other modules. The questions above do not cover them.
 In the app, one click on *Add {{this.title}}* adds {{#if this.partly}}what is missing{{else}}the library{{/if}}, and you stay on this page.{{#each this.also}} The click also adds {{this.title}}, which this library needs.{{/each}}
 +
 {{#each this.parts}}
-** {{this.kindText}} the xref:{{this.targetKey}}.adoc[{{this.targetTitle}}].
+** {{this.kindText}} {{this.targetIntro}} xref:{{this.targetKey}}.adoc[{{this.targetTitle}}].
 {{/each}}
 
 +
@@ -106,7 +106,7 @@ In the app, one click on *Add {{this.title}}* adds {{#if this.partly}}what is mi
 
 {{else}}
 +
-You cannot add this library, because the home does not have the register that its content goes to.
+You cannot add this library, because the governance programme does not have the list that its content goes to.
 
 {{/if}}
 {{/if}}

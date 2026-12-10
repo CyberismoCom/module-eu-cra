@@ -5,7 +5,7 @@ Review the authority contacts.
 [NOTE]
 .Review instructions
 ====
-* Check that the list covers the regulations in the compliance register.
+* Check that the list covers the regulations in the Compliance requirements list.
 * Check that the contact details and the reporting channels are up to date.
 * Check that the people who contact authorities know where the list is.
 ====

@@ -1,6 +1,6 @@
 {
     "rank": "0|b",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "createdAt": "2026-12-09T14:53:34.172Z",
     "links": [],
     "cardType": "ismsa/cardTypes/internalControl",
@@ -11,6 +11,6 @@
     "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
     "base/fieldTypes/reviewMonth": "january",
     "base/fieldTypes/identifier": "secdeva_control_assign-people-to-project-roles",
-    "lastUpdated": "2026-12-09T14:53:34.721Z",
+    "lastUpdated": "2026-12-09T21:53:00.887Z",
     "lastTransitioned": "2026-12-09T14:53:34.721Z"
 }

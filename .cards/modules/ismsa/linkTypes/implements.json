@@ -22,5 +22,5 @@
     ],
     "enableLinkDescription": false,
     "displayName": "Implements",
-    "description": "Links a task, a control, or a document to the control or requirement that it implements"
+    "description": "Links a task, an activity, or a document to the control or requirement that it implements"
 }

@@ -1,6 +1,6 @@
 {
     "name": "ismsa/calculations/homeSteps",
-    "displayName": "Steps of the ISMS home",
+    "displayName": "Steps of the governance programme",
     "calculation": "calculation.lp",
-    "description": "The set-up steps and the control steps of an ISMS home, the areas of work, whether the home is set up, and the view of the home card. The checklist and the dashboard of the home card use these facts"
+    "description": "The set-up steps and the activity steps of a governance programme, the areas of work, whether the programme is set up, and the view of the start page of the programme. The checklist and the dashboard of the start page use these facts"
 }

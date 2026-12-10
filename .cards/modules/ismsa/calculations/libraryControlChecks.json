@@ -1,6 +1,6 @@
 {
     "name": "ismsa/calculations/libraryControlChecks",
-    "displayName": "Checks of the library controls",
+    "displayName": "Checks of the library activities",
     "calculation": "calculation.lp",
-    "description": "Policy checks that make the asset and risk management controls check the content of their registers"
+    "description": "Policy checks that make the asset and risk management activities check the content of their lists"
 }

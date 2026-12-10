@@ -16,7 +16,7 @@ This plan defines how the organisation detects security events in the services a
 
 == Alerts
 
-#TODO: Describe how alerts are raised, who handles them, and when an alert becomes a security event or an incident in the incident register.#
+#TODO: Describe how alerts are raised, who handles them, and when an alert becomes a security event or an incident in the Incidents list.#
 
 == Protection of logs
 

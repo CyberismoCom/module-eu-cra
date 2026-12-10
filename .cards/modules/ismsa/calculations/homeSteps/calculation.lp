@@ -18,16 +18,16 @@
 % ismsa_homeSetUpStep(Ordinal, Text)
 %
 
-ismsa_homeSetUpStep(1, "Write the scope of the home in the title").
+ismsa_homeSetUpStep(1, "Name the governance programme").
 ismsa_homeSetUpStep(2, "Describe the scope").
-ismsa_homeSetUpStep(3, "Set the owner of the home").
+ismsa_homeSetUpStep(3, "Set the owner of the governance programme").
 ismsa_homeSetUpStep(4, "Answer the questions about the libraries").
 ismsa_homeSetUpStep(5, "Add the libraries that you chose").
 
 ismsa_homeSetUpStepDone(Home, 1) :-
     ismsa_newHome(Home),
     field(Home, "title", Title),
-    Title != "ISMS home for (scope)".
+    not ismsa_homeDefaultTitle(Title).
 
 ismsa_homeSetUpStepDone(Home, 2) :-
     ismsa_newHome(Home),
@@ -184,7 +184,7 @@ ismsa_homeStep("improvement", 4, "ismsa_control_plan-and-review-isms", "Set the 
 % groups must not have the same rank. The ordinal of a step must be below 100.
 
 ismsa_homeStepGroup("start", 10, "Get started").
-ismsa_homeStepGroup("central", 20, "Set up the central controls").
+ismsa_homeStepGroup("central", 20, "Set up the shared activities").
 ismsa_homeStepGroup("assets", 30, "Manage the assets that need protection").
 ismsa_homeStepGroup("risks", 40, "Manage the risks").
 ismsa_homeStepGroup("suppliers", 50, "Manage the suppliers").
@@ -249,7 +249,7 @@ ismsa_homeNextStep(Home, Index, Group, Ordinal) :-
 % ismsa_homeArea(Group, Area, Rank, Label)
 %
 
-ismsa_homeArea("central", "central", 1, "Central work").
+ismsa_homeArea("central", "central", 1, "Shared work").
 ismsa_homeArea("start", "management", 2, "Management").
 ismsa_homeArea("improvement", "management", 2, "Management").
 ismsa_homeArea("assets", "assetsRisks", 3, "Assets and risks").

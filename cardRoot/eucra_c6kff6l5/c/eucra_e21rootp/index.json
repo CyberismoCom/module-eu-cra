@@ -1,0 +1,14 @@
+{
+    "rank": "0|t",
+    "createdAt": "2026-12-11T12:00:00.000Z",
+    "lastUpdated": "2026-12-11T12:00:00.000Z",
+    "links": [],
+    "base/fieldTypes/informationClassification": "internal",
+    "workflowState": "Draft",
+    "cardType": "secdeva/cardTypes/project2",
+    "title": "Programme test: project at the root of the workspace",
+    "templateCardKey": "secdeva_hfh3g4u2",
+    "base/fieldTypes/adoptionStep": "step1",
+    "base/fieldTypes/identifier": "secdeva_project",
+    "secdeva/fieldTypes/governanceProgramme": "here"
+}

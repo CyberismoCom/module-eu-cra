@@ -20,7 +20,35 @@ resultField(result, "total", N, "integer") :-
     N = #count { Requirement : eucra_csRequirement(Requirement) }.
 
 resultField(result, "inScope", N, "integer") :-
-    N = #count { Requirement : eucra_csRequirement(Requirement), ismsa_assessedRequirementInScope(Requirement) }.
+    N = #count { Requirement : eucra_csRequirement(Requirement), ismsa_assessedRequirementInScope(Requirement), not ismsa_assessedRequirementExternal(Requirement) }.
+
+% The two scores of ismsa/calculations/complianceProgress. The total exists only
+% when no requirement has a part that a governance programme in another
+% workspace assesses.
+
+ismsa_scoreScope({{cardKey}}).
+
+resultField(result, "scoreProject", Percent, "integer") :-
+    ismsa_scoreProject({{cardKey}}, Percent).
+
+resultField(result, "scoreTotal", Percent, "integer") :-
+    ismsa_scoreTotal({{cardKey}}, Percent).
+
+resultField(result, "externalCount", Count, "integer") :-
+    ismsa_scoreExternalCount({{cardKey}}, Count),
+    Count > 0.
+
+% The requirements with a part that the programme in another workspace assesses
+
+childResult(result, Requirement, "external") :-
+    eucra_csRequirement(Requirement),
+    ismsa_assessedRequirementExternalPart(Requirement).
+
+resultField(Requirement, "externalWhole", "yes", "shortText") :-
+    childResult(result, Requirement, "external"),
+    ismsa_assessedRequirementExternal(Requirement).
+
+order(2, "external", 1, "title", "ASC").
 
 resultField(result, @concatenate("count_", Assessment), N, "integer") :-
     field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", _),

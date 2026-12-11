@@ -27,7 +27,12 @@ The tests cover:
 - out of scope, and an item that is OK from a card that the team linked,
 - the score on the CRA requirements card,
 - the create buttons for the planned evidence of the eucra activities,
-- the name and the templates of the EU CRA library.
+- the name and the templates of the EU CRA library,
+- the automatic link to the only governance programme of the workspace.
+
+For the last item, "Test content" also has a project at the root of the
+workspace, outside "CRA test home", and a project inside it. The workspace has
+exactly one governance programme.
 *%
 
 eucra_test_fail(Text) :- not eucra_test_ok(Text), eucra_test(Text).
@@ -226,3 +231,42 @@ eucra_test("18 the EU CRA library has its name and not the deprecated template")
 eucra_test_ok("18 the EU CRA library has its name and not the deprecated template") :-
     2 = #count { Template : secdeva_installableExtension(_, "the EU CRA library", Template, _) },
     not secdeva_installableExtension(_, _, "eucra/templates/essentialRequirements", _).
+
+
+% 10. The automatic link to the only governance programme (secdeva/calculations/projectProgramme)
+
+eucra_test_programmeProject(Title, Project) :-
+    Title = ("Programme test: project at the root of the workspace"; "Programme test: project inside a project at the root"),
+    base_projectCardType(Project, "secdeva/cardTypes/project2"),
+    field(Project, "title", Title).
+
+eucra_test_home(Home) :-
+    base_projectCardType(Home, "ismsa/cardTypes/moduleHome"),
+    field(Home, "title", "CRA test home").
+
+eucra_test("E21-1 the project at the root is governed by the only programme").
+eucra_test_ok("E21-1 the project at the root is governed by the only programme") :-
+    eucra_test_programmeProject("Programme test: project at the root of the workspace", Project),
+    eucra_test_home(Home),
+    link(Project, Home, "ismsa/linkTypes/governedBy"),
+    ismsa_programmeOf(Project, Home).
+
+eucra_test("E21-2 a project inside another project gets no link, and finds the programme through the project above it").
+eucra_test_ok("E21-2 a project inside another project gets no link, and finds the programme through the project above it") :-
+    eucra_test_programmeProject("Programme test: project inside a project at the root", Project),
+    eucra_test_home(Home),
+    not link(Project, _, "ismsa/linkTypes/governedBy"),
+    ismsa_programmeOf(Project, Home).
+
+eucra_test("E21-3 a project inside the programme gets no link").
+eucra_test_ok("E21-3 a project inside the programme gets no link") :-
+    eucra_test_project(Project),
+    eucra_test_home(Home),
+    not link(Project, _, "ismsa/linkTypes/governedBy"),
+    ismsa_programmeOf(Project, Home).
+
+eucra_test("E21-4 the linked project has no policy failure and no notification about the programme").
+eucra_test_ok("E21-4 the linked project has no policy failure and no notification about the programme") :-
+    eucra_test_programmeProject("Programme test: project at the root of the workspace", Project),
+    not base_policyCheckFailure(Project, "Governance programme", _, _),
+    not notification(Project, "Governance programme", _, _).

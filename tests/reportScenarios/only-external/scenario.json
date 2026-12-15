@@ -1,0 +1,19 @@
+{
+    "description": "A project with a programme in another workspace. Its only requirement, Article 14 (3), is implemented only by shared activities, so the programme assesses all of it and the project has no score of its own.",
+    "report": {
+        "name": "eucra/reports/craComplianceScore",
+        "cardKey": "eucra_rsextp01"
+    },
+    "expect": [
+        "*Score of the project work:* none. The governance programme in another workspace assesses all the requirements below this card.",
+        "assesses all or a part of 1 requirement.",
+        "Every CRA requirement that the project assesses is OK or not applicable.",
+        ".Assessed in the governance programme",
+        "| All of it"
+    ],
+    "reject": [
+        "* %",
+        "1 requirements",
+        "Every CRA requirement in scope is OK"
+    ]
+}

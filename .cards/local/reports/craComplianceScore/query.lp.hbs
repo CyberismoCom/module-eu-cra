@@ -31,12 +31,20 @@ ismsa_scoreScope({{cardKey}}).
 resultField(result, "scoreProject", Percent, "integer") :-
     ismsa_scoreProject({{cardKey}}, Percent).
 
+% A score of 0 is false in the template, so the template tests this field.
+
+resultField(result, "hasScoreProject", "yes", "shortText") :-
+    ismsa_scoreProject({{cardKey}}, _).
+
 resultField(result, "scoreTotal", Percent, "integer") :-
     ismsa_scoreTotal({{cardKey}}, Percent).
 
 resultField(result, "externalCount", Count, "integer") :-
     ismsa_scoreExternalCount({{cardKey}}, Count),
     Count > 0.
+
+resultField(result, "externalOne", "yes", "shortText") :-
+    ismsa_scoreExternalCount({{cardKey}}, 1).
 
 % The requirements with a part that the programme in another workspace assesses
 

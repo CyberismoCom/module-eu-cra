@@ -1,0 +1,15 @@
+{
+    "description": "The CRA test project inside its programme: nothing is external, so the report shows the total score.",
+    "report": {
+        "name": "eucra/reports/craComplianceScore",
+        "cardKey": "eucra_hmaj4gsb"
+    },
+    "expect": [
+        "*Total score:* "
+    ],
+    "reject": [
+        "not available",
+        "Score of the project work",
+        "Assessed in the governance programme"
+    ]
+}

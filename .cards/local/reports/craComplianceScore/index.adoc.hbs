@@ -1,9 +1,13 @@
 {{#each results}}
 {{#if this.total}}
 {{#if this.externalCount}}
+{{#if this.hasScoreProject}}
 *Score of the project work:* {{this.scoreProject}}%
+{{else}}
+*Score of the project work:* none. The governance programme in another workspace assesses all the requirements below this card.
+{{/if}}
 
-*Total score:* not available. The governance programme in another workspace assesses a part of {{this.externalCount}} requirements.
+*Total score:* not available. The governance programme in another workspace assesses all or a part of {{#if this.externalOne}}1 requirement{{else}}{{this.externalCount}} requirements{{/if}}.
 {{else}}
 *Total score:* {{this.scoreTotal}}%
 {{/if}}
@@ -33,7 +37,11 @@
 {{/each}}
 |===
 {{else}}
+{{#if this.externalCount}}
+Every CRA requirement that the project assesses is OK or not applicable.
+{{else}}
 Every CRA requirement in scope is OK or not applicable.
+{{/if}}
 {{/if}}
 
 {{#if this.external}}

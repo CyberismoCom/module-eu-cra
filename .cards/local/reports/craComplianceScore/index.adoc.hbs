@@ -1,13 +1,13 @@
 {{#each results}}
 {{#if this.total}}
-{{#if this.externalCount}}
-{{#if this.hasScoreProject}}
-*Score of the project work:* {{this.scoreProject}}%
+{{#if this.externalPartCount}}
+{{#if this.hasScoreProjectWork}}
+*Score of the project work:* {{this.scoreProjectWork}}%
 {{else}}
 *Score of the project work:* none. The governance programme in another workspace assesses all the requirements below this card.
 {{/if}}
 
-*Total score:* not available. The governance programme in another workspace assesses all or a part of {{#if this.externalOne}}1 requirement{{else}}{{this.externalCount}} requirements{{/if}}.
+*Total score:* not available. The governance programme in another workspace assesses all or a part of {{#if this.externalPartOne}}1 requirement{{else}}{{this.externalPartCount}} requirements{{/if}}.
 {{else}}
 {{#if this.hasScoreTotal}}
 *Total score:* {{this.scoreTotal}}%
@@ -41,7 +41,7 @@
 {{/each}}
 |===
 {{else}}
-{{#if this.externalCount}}
+{{#if this.externalPartCount}}
 Every CRA requirement that the project assesses is OK or not applicable.
 {{else}}
 Every CRA requirement in scope is OK or not applicable.
@@ -56,7 +56,7 @@ Every CRA requirement in scope is OK or not applicable.
 
 {{#each this.external}}
 | xref:{{this.key}}.adoc[{{this.title}}]
-| {{#if this.externalWhole}}All of it{{else}}The shared activities{{/if}}
+| {{#if this.whollyExternal}}All of it{{else}}The shared activities{{/if}}
 {{/each}}
 |===
 {{/if}}

@@ -20,16 +20,16 @@ resultField(result, "total", N, "integer") :-
     N = #count { Requirement : eucra_csRequirement(Requirement) }.
 
 resultField(result, "inScope", N, "integer") :-
-    N = #count { Requirement : eucra_csRequirement(Requirement), ismsa_assessedRequirementInScope(Requirement), not ismsa_assessedRequirementExternal(Requirement) }.
+    N = #count { Requirement : eucra_csRequirement(Requirement), ismsa_assessedRequirementInScope(Requirement), not ismsa_assessedRequirementWhollyExternal(Requirement) }.
 
 % The two scores of ismsa/calculations/complianceProgress. The total exists only
 % when no requirement has a part that a governance programme in another
 % workspace assesses.
 
-ismsa_scoreScope({{cardKey}}).
+ismsa_scoredCard({{cardKey}}).
 
-resultField(result, "scoreProject", Percent, "integer") :-
-    ismsa_scoreProject({{cardKey}}, Percent).
+resultField(result, "scoreProjectWork", Percent, "integer") :-
+    ismsa_scoreProjectWork({{cardKey}}, Percent).
 
 resultField(result, "scoreTotal", Percent, "integer") :-
     ismsa_scoreTotal({{cardKey}}, Percent).
@@ -37,28 +37,28 @@ resultField(result, "scoreTotal", Percent, "integer") :-
 % A score of 0 is false in the template, so the template tests these fields. A
 % score does not exist when no requirement is left to count.
 
-resultField(result, "hasScoreProject", "yes", "shortText") :-
-    ismsa_scoreProject({{cardKey}}, _).
+resultField(result, "hasScoreProjectWork", "yes", "shortText") :-
+    ismsa_scoreProjectWork({{cardKey}}, _).
 
 resultField(result, "hasScoreTotal", "yes", "shortText") :-
     ismsa_scoreTotal({{cardKey}}, _).
 
-resultField(result, "externalCount", Count, "integer") :-
-    ismsa_scoreExternalCount({{cardKey}}, Count),
+resultField(result, "externalPartCount", Count, "integer") :-
+    ismsa_scoreExternalPartCount({{cardKey}}, Count),
     Count > 0.
 
-resultField(result, "externalOne", "yes", "shortText") :-
-    ismsa_scoreExternalCount({{cardKey}}, 1).
+resultField(result, "externalPartOne", "yes", "shortText") :-
+    ismsa_scoreExternalPartCount({{cardKey}}, 1).
 
 % The requirements with a part that the programme in another workspace assesses
 
 childResult(result, Requirement, "external") :-
     eucra_csRequirement(Requirement),
-    ismsa_assessedRequirementExternalPart(Requirement).
+    ismsa_assessedRequirementExternalImplementation(Requirement).
 
-resultField(Requirement, "externalWhole", "yes", "shortText") :-
+resultField(Requirement, "whollyExternal", "yes", "shortText") :-
     childResult(result, Requirement, "external"),
-    ismsa_assessedRequirementExternal(Requirement).
+    ismsa_assessedRequirementWhollyExternal(Requirement).
 
 order(2, "external", 1, "title", "ASC").
 
@@ -67,7 +67,7 @@ order(2, "external", 1, "title", "ASC").
 
 resultField(result, @concatenate("count_", Assessment), N, "integer") :-
     field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", _),
-    N = #count { Requirement : eucra_csAssessment(Requirement, Assessment), not ismsa_assessedRequirementExternal(Requirement) }.
+    N = #count { Requirement : eucra_csAssessment(Requirement, Assessment), not ismsa_assessedRequirementWhollyExternal(Requirement) }.
 
 resultField(result, @concatenate("label_", Assessment), Label, "shortText") :-
     field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", Label).

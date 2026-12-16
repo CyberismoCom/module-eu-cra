@@ -1,0 +1,14 @@
+{
+    "description": "A NIS2 requirement in a project outside the governance programme. The project is linked to the programme, which has one of the planned controls. The report finds the control in the programme, and shows only the other control as missing.",
+    "report": {
+        "name": "ismsa/reports/plannedImplementation",
+        "cardKey": "eucra_rsnis01"
+    },
+    "expect": [
+        "[Receive notifications of security issues]\n|In this programme",
+        "|Manage vulnerabilities and updates\n|Not in this programme."
+    ],
+    "reject": [
+        "|Receive notifications of security issues\n|Not in this programme."
+    ]
+}

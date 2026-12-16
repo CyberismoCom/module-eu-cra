@@ -31,13 +31,17 @@ ismsa_scoreScope({{cardKey}}).
 resultField(result, "scoreProject", Percent, "integer") :-
     ismsa_scoreProject({{cardKey}}, Percent).
 
-% A score of 0 is false in the template, so the template tests this field.
+resultField(result, "scoreTotal", Percent, "integer") :-
+    ismsa_scoreTotal({{cardKey}}, Percent).
+
+% A score of 0 is false in the template, so the template tests these fields. A
+% score does not exist when no requirement is left to count.
 
 resultField(result, "hasScoreProject", "yes", "shortText") :-
     ismsa_scoreProject({{cardKey}}, _).
 
-resultField(result, "scoreTotal", Percent, "integer") :-
-    ismsa_scoreTotal({{cardKey}}, Percent).
+resultField(result, "hasScoreTotal", "yes", "shortText") :-
+    ismsa_scoreTotal({{cardKey}}, _).
 
 resultField(result, "externalCount", Count, "integer") :-
     ismsa_scoreExternalCount({{cardKey}}, Count),
@@ -58,9 +62,12 @@ resultField(Requirement, "externalWhole", "yes", "shortText") :-
 
 order(2, "external", 1, "title", "ASC").
 
+% The counts of the widget leave out the requirements that the programme in
+% another workspace assesses as a whole, as the scores do.
+
 resultField(result, @concatenate("count_", Assessment), N, "integer") :-
     field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", _),
-    N = #count { Requirement : eucra_csAssessment(Requirement, Assessment) }.
+    N = #count { Requirement : eucra_csAssessment(Requirement, Assessment), not ismsa_assessedRequirementExternal(Requirement) }.
 
 resultField(result, @concatenate("label_", Assessment), Label, "shortText") :-
     field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", Label).

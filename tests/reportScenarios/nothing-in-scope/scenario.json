@@ -1,0 +1,14 @@
+{
+    "description": "A project whose only CRA requirement is not needed. Nothing is in scope and nothing is external, so the project has no total score.",
+    "report": {
+        "name": "eucra/reports/craComplianceScore",
+        "cardKey": "eucra_rsnsc01"
+    },
+    "expect": [
+        "*Total score:* none. No CRA requirement below this card is in scope."
+    ],
+    "reject": [
+        "*Total score:* %",
+        "not available"
+    ]
+}

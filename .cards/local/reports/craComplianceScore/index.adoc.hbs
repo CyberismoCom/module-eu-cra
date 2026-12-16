@@ -9,7 +9,11 @@
 
 *Total score:* not available. The governance programme in another workspace assesses all or a part of {{#if this.externalOne}}1 requirement{{else}}{{this.externalCount}} requirements{{/if}}.
 {{else}}
+{{#if this.hasScoreTotal}}
 *Total score:* {{this.scoreTotal}}%
+{{else}}
+*Total score:* none. No CRA requirement below this card is in scope.
+{{/if}}
 {{/if}}
 
 {{#report}}

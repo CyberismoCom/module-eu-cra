@@ -12,7 +12,7 @@
             "type": "string"
         },
         "controls": {
-            "description": "The identifier of a card whose children are internal controls for this phase",
+            "description": "The identifier of a card whose children are the activities of this phase",
             "type": "string"
         }
     },

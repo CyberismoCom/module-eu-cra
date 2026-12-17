@@ -1,6 +1,6 @@
 {
     "name": "secdeva/cardTypes/complianceControlRegister",
-    "displayName": "Compliance control register",
+    "displayName": "Compliance requirement register",
     "workflow": "secdeva/workflows/void",
     "customFields": [
         {
@@ -44,6 +44,6 @@
     "optionallyVisibleFields": [
         "base/fieldTypes/identifier"
     ],
-    "description": "A register for tracking the compliance controls of a development project.",
+    "description": "A register for tracking the compliance requirements of a security project.",
     "category": "Secure development"
 }

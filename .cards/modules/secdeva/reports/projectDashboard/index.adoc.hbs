@@ -1,5 +1,9 @@
 {{#each results}}
 {{#if this.dashboardView}}
+{{#report}}
+  "name": "secdeva/reports/projectUpdate"
+{{/report}}
+
 {{#if this.anyStep}}
 {{#report}}
   "name": "base/reports/progressTilesWidget",

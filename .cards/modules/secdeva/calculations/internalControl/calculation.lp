@@ -1,4 +1,4 @@
-editingContentDenied(InternalControl, "Internal controls are read-only") :-
+editingContentDenied(InternalControl, "Activities are read-only") :-
   base_projectCardType(InternalControl, "ismsa/cardTypes/internalControl"),
   ancestor(InternalControl, DevelopmentProject),
   base_projectCardType(DevelopmentProject, "secdeva/cardTypes/project2").
@@ -19,7 +19,7 @@ secdeva_controlInScopeByDefault("secdeva_control_attack-surface-analysis").
 secdeva_controlInScopeByDefault("secdeva_control_vulnerability-management").
 secdeva_controlInScopeByDefault("secdeva_control_protect-environments").
 
-onTransitionExecuteTransition(Control, "Create", Control, "Mark in scope") :-
+onTransitionExecuteTransition(Control, "Create", Control, "Mark as needed") :-
   field(Control, "base/fieldTypes/identifier", Identifier),
   secdeva_controlInScopeByDefault(Identifier).
   

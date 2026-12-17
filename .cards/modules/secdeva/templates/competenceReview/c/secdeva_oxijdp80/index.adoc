@@ -1,6 +1,6 @@
 == Introduction
 
-This document records a review of the competencies in a development project.
+This document records a review of the competencies in a security project.
 
 == Review checklist
 

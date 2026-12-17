@@ -24,11 +24,17 @@ secdeva_projectSetUpStep(4, "Choose the adoption step").
 secdeva_projectSetUpStep(5, "Answer the questions about the work").
 secdeva_projectSetUpStep(6, "Add the libraries and finish the set-up").
 
+% The default titles of a new project. A project made from an older version of
+% the template has the old default title. Both count as "not named".
+
+secdeva_projectDefaultTitle("Untitled security project").
+secdeva_projectDefaultTitle("Untitled development project").
+secdeva_projectDefaultTitle("").
+
 secdeva_projectSetUpStepDone(Project, 1) :-
   secdeva_project2(Project),
   field(Project, "title", Title),
-  Title != "Untitled development project",
-  Title != "".
+  not secdeva_projectDefaultTitle(Title).
 
 secdeva_projectSetUpStepDone(Project, 2) :-
   secdeva_project2(Project),
@@ -99,6 +105,17 @@ secdeva_projectQuestion(1, "secdeva/fieldTypes/projectWritesSoftware",
   "Does the team write or change software for this product?").
 secdeva_projectQuestionAdds("secdeva/fieldTypes/projectWritesSoftware",
   "the secure development library").
+
+% A module cannot add a field to secdeva/cardTypes/project2, so the card type
+% has fields for the questions of other modules too. secdeva asks no question
+% about these fields:
+%
+% - secdeva/fieldTypes/projectCra: "Must the product meet the EU CRA?" The
+%   eu-cra module adds the question and its library "the EU CRA library".
+%
+% The field has no default from ismsa/fieldTypes/homeCra of the ISMS home. The
+% answer of the home is about all products of the governance programme, and
+% a field value that the logic derives cannot be edited by the user.
 
 % A project made before the split has the library and no answer, so a part of
 % the library counts as the answer.

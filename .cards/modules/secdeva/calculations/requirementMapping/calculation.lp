@@ -42,9 +42,10 @@ link(Implementation, Requirement, "ismsa/linkTypes/implements") :-
   secdeva_closestProject(Implementation, Project),
   secdeva_closestProject(Requirement, Project).
 
-% A central control is not in the project, but in the ISMS home that contains
-% the project. If the project has no card with the identifier, the control of
-% the closest home implements the requirement.
+% A central control is not in the project, but in the governance programme of
+% the project: the programme that contains the project, or the programme that
+% the project is linked to (ismsa_programmeOf). If the project has no card with
+% the identifier, the control of that programme implements the requirement.
 
 secdeva_implementationInProject(Project, ImplementationIdentifier) :-
   secdeva_implements(ImplementationIdentifier, _, _),
@@ -56,7 +57,7 @@ link(Implementation, Requirement, "ismsa/linkTypes/implements") :-
   field(Requirement, "base/fieldTypes/identifier", RequirementIdentifier),
   secdeva_closestProject(Requirement, Project),
   not secdeva_implementationInProject(Project, ImplementationIdentifier),
-  ismsa_closestHome(Requirement, Home),
+  ismsa_programmeOf(Requirement, Home),
   field(Implementation, "base/fieldTypes/identifier", ImplementationIdentifier),
   ismsa_closestHome(Implementation, Home),
   not secdeva_closestProject(Implementation, _).
@@ -78,4 +79,23 @@ ismsa_missingImplementation(Requirement, ImplementationIdentifier) :-
   field(Requirement, "base/fieldTypes/identifier", RequirementIdentifier),
   base_projectCardType(Requirement, "ismsa/cardTypes/assessedComplianceRequirement"),
   secdeva_closestProject(Requirement, _),
+  not secdeva_implementationLinked(Requirement, ImplementationIdentifier),
+  not ismsa_externalImplementation(Requirement, ImplementationIdentifier).
+
+% A governance programme in another workspace assesses the programme
+% implementations (ismsa_programmeImplementation) of the requirements of the
+% project. They are external, not missing. A card of the project with the same
+% identifier still wins. ismsa_programmeExternal(Requirement) holds when a
+% project above the requirement declares the programme in another workspace,
+% and the requirement has no programme in this workspace. ismsa uses the same
+% predicate for its planned controls, so the two mappings agree. A legacy
+% project (secdeva/cardTypes/project) inside a project2 that is linked to a
+% programme here keeps its requirements out.
+
+ismsa_externalImplementation(Requirement, ImplementationIdentifier) :-
+  secdeva_implements(ImplementationIdentifier, RequirementIdentifier, _),
+  ismsa_programmeImplementation(ImplementationIdentifier),
+  field(Requirement, "base/fieldTypes/identifier", RequirementIdentifier),
+  base_projectCardType(Requirement, "ismsa/cardTypes/assessedComplianceRequirement"),
+  ismsa_programmeExternal(Requirement),
   not secdeva_implementationLinked(Requirement, ImplementationIdentifier).

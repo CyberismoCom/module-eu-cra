@@ -2,5 +2,5 @@
     "name": "secdeva/templates/requirementManagementReview",
     "displayName": "Review of security requirement management",
     "category": "Secure development reviews",
-    "description": "A review of security requirement management in a development project"
+    "description": "A review of security requirement management in a security project"
 }

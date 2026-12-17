@@ -1,14 +1,14 @@
 %
 % Activity status
 %
-% These rules explain why an activity (an internal control) of a development project
+% These rules explain why an activity (an ismsa internal control card) of a security project
 % has its assessment. The phase pages and the activity reports use them to show what
 % needs attention, without a visit to each evidence card.
 %
-% Only activities of a development project (secdeva/cardTypes/project2) are covered.
+% Only activities of a security project (secdeva/cardTypes/project2) are covered.
 %
 
-% secdeva_activity(Control) means that Control is an activity in a development project
+% secdeva_activity(Control) means that Control is an activity in a security project
 
 secdeva_activity(Control) :-
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
@@ -145,7 +145,7 @@ secdeva_evidenceTemplate("secdeva_review_privacy-by-design", "secdeva/templates/
 secdeva_evidenceTemplate("secdeva_review_product-documentation", "secdeva/templates/productDocumentationReview", "Create a product documentation review", "secdeva_phase_implementation").
 secdeva_evidenceTemplate("secdeva_review_security-design", "secdeva/templates/securityDesignReview", "Create a security design review", "secdeva_phase_design").
 secdeva_evidenceTemplate("secdeva_test_known-vulnerability", "secdeva/templates/knownVulnerabilityScan", "Create a review of known vulnerability scanning", "secdeva_phase_verification").
-secdeva_evidenceTemplate("secdeva_review_process-scoping", "secdeva/templates/scopingReview", "Create a review of process scoping", "secdeva_phase_design").
+secdeva_evidenceTemplate("secdeva_review_process-scoping", "secdeva/templates/scopingReview", "Create a review of the choice of activities", "secdeva_phase_design").
 secdeva_evidenceTemplate("secdeva_test_error-handling", "secdeva/templates/errorHandlingTest", "Create a review of error handling testing", "secdeva_phase_verification").
 secdeva_evidenceTemplate("secdeva_test_basic-input-validation", "secdeva/templates/basicInputValidationTest", "Create a review of basic input validation testing", "secdeva_phase_verification").
 secdeva_evidenceTemplate("secdeva_review_risk-mitigation-testing", "secdeva/templates/riskMitigationTestingReview", "Create a review of risk mitigation testing", "secdeva_phase_verification").
@@ -207,7 +207,7 @@ secdeva_evidenceNextAction(Document, "Open the threat model and fix its policy c
   field(Document, "workflowState", "Approved"),
   base_policyCheckFailure(Document, _, _, _).
 
-secdeva_evidenceNextAction(Register, "Add items to the register.") :-
+secdeva_evidenceNextAction(Register, "Add items to the list.") :-
   secdeva_register(Register),
   not secdeva_registerMember(_, Register).
 
@@ -243,8 +243,8 @@ secdeva_assessmentOrder("notApplicable", 6).
 % register is under its phase, with the title "Activities". When a user opens
 % an activity, the tree then keeps its phase selected. In a project that was
 % created from an earlier version of the template, the phase registers are
-% under the internal controls register. The internal controls register stays:
-% users scope the activities on it. A phase register that contains a
+% under the Activities register. The Activities register stays:
+% users decide on it which activities are needed. A phase register that contains a
 % subproject stays, so that the tree shows the subproject.
 %
 % The tree also does not show the evidence of the activities: reviews and

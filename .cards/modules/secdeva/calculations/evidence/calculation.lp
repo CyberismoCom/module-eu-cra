@@ -23,7 +23,7 @@ link(Evidence, Task, "ismsa/linkTypes/evidences") :-
 secdeva_evidence("secdeva_control_management-plan", "secdeva_document_management-plan", "Management plan").
 secdeva_evidence("secdeva_control_threat-models", "secdeva_document_threat-model", "Threat model").
 secdeva_evidence("secdeva_control_high-level-risks", "secdeva_review_risk-management", "Review of risk management").
-secdeva_evidence("secdeva_control_high-level-risks", "secdeva_register_risks", "Risk register").
+secdeva_evidence("secdeva_control_high-level-risks", "secdeva_register_risks", "Risks").
 secdeva_legacyEvidence("secdeva_control_assign-people-to-project-roles", "secdeva_document_project-role-assignments", "Project role assignments").
 secdeva_evidence("secdeva_control_assign-people-to-project-roles", "secdeva_review_project-role-assignments", "Project role assignments").
 secdeva_evidence("secdeva_control_ensure-competence", "secdeva_review_competence", "Competence review").
@@ -41,7 +41,7 @@ secdeva_evidence("secdeva_control_threat-mitigation-testing", "secdeva_test_thre
 secdeva_evidence("secdeva_control_risk-mitigation-testing", "secdeva_review_risk-mitigation-testing", "Review of \nrisk mitigation testing").
 secdeva_legacyEvidence("secdeva_control_security-requirements", "secdeva_document_security-requirement-specification", "Security requirements specification").
 secdeva_evidence("secdeva_control_security-requirements", "secdeva_review_requirement-management", "Review of \nsecurity requirement management").
-secdeva_evidence("secdeva_control_security-requirements", "secdeva_register_security-requirements", "Security requirement register").
+secdeva_evidence("secdeva_control_security-requirements", "secdeva_register_security-requirements", "Security requirements").
 secdeva_legacyEvidence("secdeva_control_security-requirement-testing", "secdeva_test_security-requirements", "Review of \nsecurity requirement testing").
 secdeva_evidence("secdeva_control_security-requirement-testing", "secdeva_review_security-requirement-testing", "Review of \nsecurity requirement testing").
 secdeva_evidence("secdeva_control_3rd-party-technologies", "secdeva_register_technology-assessments", "Technology assessments").
@@ -58,7 +58,7 @@ secdeva_evidence("secdeva_control_error-handling-testing", "secdeva_test_error-h
 secdeva_evidence("secdeva_control_manage-defects", "secdeva_review_manage-defects", "Review of \nsecurity issue management").
 secdeva_legacyEvidence("secdeva_control_configuration-management-plan", "secdeva_document_configuration-management-plan", "Configuration management plan").
 
-secdeva_evidence("secdeva_control_scope-secure-development-activities", "secdeva_review_process-scoping", "Review of process scoping").
+secdeva_evidence("secdeva_control_scope-secure-development-activities", "secdeva_review_process-scoping", "Review of the choice of activities").
 
 secdeva_evidence("secdeva_control_security-design-review", "secdeva_review_security-design", "Security design review").
 secdeva_evidence("secdeva_control_privacy-by-design-review", "secdeva_review_privacy-by-design", "Privacy by design review").

@@ -2,5 +2,5 @@
     "name": "secdeva/templates/competenceReview",
     "displayName": "Competence review",
     "category": "Secure development",
-    "description": "A review of staff competencies in a development project"
+    "description": "A review of staff competencies in a security project"
 }

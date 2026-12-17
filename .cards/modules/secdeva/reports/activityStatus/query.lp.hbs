@@ -8,10 +8,10 @@ resultField({{cardKey}}, "tone", Tone, "shortText") :-
   field({{cardKey}}, "base/fieldTypes/assessment", Assessment),
   secdeva_assessmentTone(Assessment, Tone).
 
-% An activity that is in scope and not done yet gets a line on how to finish it
+% An activity that is needed and not done yet gets a line on how to finish it
 
 resultField({{cardKey}}, "notDone", "true", "shortText") :-
-  field({{cardKey}}, "workflowState", "In scope"),
+  field({{cardKey}}, "workflowState", "Needed"),
   field({{cardKey}}, "base/fieldTypes/assessment", Assessment),
   not secdeva_projectStepDoneValue(Assessment).
 

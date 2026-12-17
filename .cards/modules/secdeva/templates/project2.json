@@ -1,6 +1,6 @@
 {
     "name": "secdeva/templates/project2",
-    "displayName": "Development project",
-    "description": "Home page for a software or hardware development project",
+    "displayName": "Security project",
+    "description": "Start page of a security project for the development of software or hardware",
     "category": "Start"
 }

@@ -1,6 +1,6 @@
 {
     "name": "secdeva/reports/controlTestRiskMitigations",
-    "displayName": "Control - Test risk mitigations",
-    "description": "The content of the internal control 'Test risk mitigations'",
+    "displayName": "Activity - Test risk mitigations",
+    "description": "The content of the activity 'Test risk mitigations'",
     "category": "Secure development"
 }

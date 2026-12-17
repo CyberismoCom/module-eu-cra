@@ -1,6 +1,6 @@
 {
     "name": "secdeva/reports/controlManage3rdPartyVulnerabilities",
-    "displayName": "Control - Manage third-party vulnerabilities",
-    "description": "The content of the internal control 'Manage third-party vulnerabilities'",
+    "displayName": "Activity - Manage third-party vulnerabilities",
+    "description": "The content of the activity 'Manage third-party vulnerabilities'",
     "category": "Secure development"
 }

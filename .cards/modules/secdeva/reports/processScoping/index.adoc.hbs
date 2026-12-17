@@ -7,11 +7,11 @@ The following tables do not include activities on higher adoption steps. To incl
 
 
 {{#if open}}
-=== Activities that have not been scoped
+=== Activities that are not decided yet
 
 [cols="3,4,2"]
 |===
-| Activity | Scoping justification | Workflow state
+| Activity | Justification of the need | Workflow state
 
 {{#each open}}
 | {{#xref}}"cardKey": "{{this.key}}"{{/xref}}
@@ -24,11 +24,11 @@ The following tables do not include activities on higher adoption steps. To incl
 {{/if}}
 
 {{#if inScope}}
-=== Activities that are in scope
+=== Activities that are needed
 
 [cols="3,4,2"]
 |===
-| Activity | Scoping justification | Workflow state
+| Activity | Justification of the need | Workflow state
 
 {{#each inScope}}
 | {{#xref}}"cardKey": "{{this.key}}"{{/xref}}
@@ -41,11 +41,11 @@ The following tables do not include activities on higher adoption steps. To incl
 {{/if}}
 
 {{#if outOfScope}}
-=== Activities that are out of scope
+=== Activities that are not needed
 
 [cols="3,4,2"]
 |===
-| Activity | Scoping justification | Workflow state
+| Activity | Justification of the need | Workflow state
 
 {{#each outOfScope}}
 | {{#xref}}"cardKey": "{{this.key}}"{{/xref}}

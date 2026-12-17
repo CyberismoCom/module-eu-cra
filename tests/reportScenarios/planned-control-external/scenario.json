@@ -1,0 +1,15 @@
+{
+    "description": "A NIS2 requirement in a project whose governance programme is in another workspace. The programme there has the planned controls, so the report shows them in that programme and does not say that the requirement cannot be OK.",
+    "report": {
+        "name": "ismsa/reports/plannedImplementation",
+        "cardKey": "eucra_rsnis02"
+    },
+    "expect": [
+        "|Contact with authorities\n|In the governance programme in another workspace",
+        "|Notify about vulnerabilities and incidents\n|In the governance programme in another workspace"
+    ],
+    "reject": [
+        "Not in this programme.",
+        "cannot be assessed as OK"
+    ]
+}

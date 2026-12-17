@@ -45,6 +45,6 @@
     "optionallyVisibleFields": [
         "base/fieldTypes/identifier"
     ],
-    "description": "A register for managing the security requirements of a development project.",
+    "description": "A register for managing the security requirements of a security project.",
     "category": "Secure development"
 }

@@ -1,3 +1,3 @@
-Check the status of internal controls in {{#report}}"name":"secdeva/reports/xref","identifier":"secdeva_status-and-next-steps"{{/report}}. Your goal is to have no internal controls that would require attention.
+Check the status of the activities in {{#report}}"name":"secdeva/reports/xref","identifier":"secdeva_status-and-next-steps"{{/report}}. Your goal is to have no activities that need attention.
 
 This can be marked as OK if the missing actions are planned.

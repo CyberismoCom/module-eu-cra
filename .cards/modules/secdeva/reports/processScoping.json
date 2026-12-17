@@ -1,6 +1,6 @@
 {
     "name": "secdeva/reports/processScoping",
-    "displayName": "Process scoping",
-    "description": "A summary of how internal controls have been scoped",
+    "displayName": "Choice of activities",
+    "description": "A summary of the choice of activities: which activities are needed and which are not",
     "category": "Secure development"
 }

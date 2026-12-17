@@ -161,13 +161,13 @@ order(3, "items", 1, "order", "ASC").
 order(3, "items", 2, "title", "ASC").
 
 % The planned evidence that is missing, with a button to create it. Only an
-% activity that is in scope has missing evidence.
+% activity that is needed has missing evidence.
 
 childResultCollection(Card, "missing") :- secdeva_phaseActivity(Card, _, "active", _).
 
 childResult(Card, ("missing", Card, Identifier), "missing") :-
     secdeva_phaseActivity(Card, _, "active", _),
-    field(Card, "workflowState", "In scope"),
+    field(Card, "workflowState", "Needed"),
     secdeva_activityMissingEvidence(Card, Identifier, _).
 
 resultField(("missing", Card, Identifier), "title", Title, "shortText") :-

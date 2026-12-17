@@ -41,6 +41,6 @@
     "optionallyVisibleFields": [
         "base/fieldTypes/informationClassification"
     ],
-    "description": "A release of the products of a development project",
+    "description": "A release of the products of a security project",
     "category": "Secure development"
 }

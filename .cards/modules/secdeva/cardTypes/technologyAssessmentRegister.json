@@ -39,6 +39,6 @@
     "optionallyVisibleFields": [
         "base/fieldTypes/identifier"
     ],
-    "description": "A register of the assessments of the technologies used in a development project.",
+    "description": "A register of the assessments of the technologies used in a security project.",
     "category": "Secure development"
 }

@@ -1,5 +1,21 @@
 {{#each results}}
 {{#if this.total}}
+{{#if this.externalPartCount}}
+{{#if this.hasScoreProjectWork}}
+*Score of the project work:* {{this.scoreProjectWork}}%
+{{else}}
+*Score of the project work:* none. The governance programme in another workspace assesses all the requirements below this card.
+{{/if}}
+
+*Total score:* not available. The governance programme in another workspace assesses all or a part of {{#if this.externalPartOne}}1 requirement{{else}}{{this.externalPartCount}} requirements{{/if}}.
+{{else}}
+{{#if this.hasScoreTotal}}
+*Total score:* {{this.scoreTotal}}%
+{{else}}
+*Total score:* none. No CRA requirement below this card is in scope.
+{{/if}}
+{{/if}}
+
 {{#report}}
   "name": "base/reports/statusSummaryWidget",
   "title": "{{this.count_ok}} of {{this.inScope}} CRA requirements in scope are OK",
@@ -25,7 +41,24 @@
 {{/each}}
 |===
 {{else}}
+{{#if this.externalPartCount}}
+Every CRA requirement that the project assesses is OK or not applicable.
+{{else}}
 Every CRA requirement in scope is OK or not applicable.
+{{/if}}
+{{/if}}
+
+{{#if this.external}}
+[cols="3,4"]
+.Assessed in the governance programme
+|===
+| Requirement | Part
+
+{{#each this.external}}
+| xref:{{this.key}}.adoc[{{this.title}}]
+| {{#if this.whollyExternal}}All of it{{else}}The shared activities{{/if}}
+{{/each}}
+|===
 {{/if}}
 {{else}}
 There are no CRA requirements below this card.

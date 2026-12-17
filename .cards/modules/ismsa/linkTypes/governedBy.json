@@ -1,0 +1,16 @@
+{
+    "name": "ismsa/linkTypes/governedBy",
+    "displayName": "Governed by",
+    "outboundDisplayName": "governed by",
+    "inboundDisplayName": "governs",
+    "sourceCardTypes": [
+        "secdeva/cardTypes/project",
+        "secdeva/cardTypes/project2"
+    ],
+    "destinationCardTypes": [
+        "ismsa/cardTypes/moduleHome"
+    ],
+    "enableLinkDescription": false,
+    "category": "Cybersecurity management",
+    "description": "Links a security project to the governance programme that does the central work for it. The compliance scores of the project use the shared activities of that programme."
+}

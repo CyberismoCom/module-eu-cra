@@ -20,6 +20,10 @@
     { "label": "{{this.label_notApplicable}}", "count": {{this.count_notApplicable}}, "colour": "grey" }
   ]
 {{/report}}
+
+{{#if this.programmeCount}}
+The score includes the work of the governance programme, such as its shared activities. {{#if this.programmeOne}}1 requirement in scope depends{{else}}{{this.programmeCount}} requirements in scope depend{{/if}} on it. The project team cannot complete that work alone. The column "Open work" says who must act.
+{{/if}}
 {{else}}
 *Score of the project work:* none. The governance programme in another workspace assesses all the requirements below this card.
 {{/if}}
@@ -45,6 +49,10 @@
     { "label": "{{this.label_notApplicable}}", "count": {{this.count_notApplicable}}, "colour": "grey" }
   ]
 {{/report}}
+
+{{#if this.programmeCount}}
+The score includes the work of the governance programme, such as its shared activities. {{#if this.programmeOne}}1 requirement in scope depends{{else}}{{this.programmeCount}} requirements in scope depend{{/if}} on it. The project team cannot complete that work alone. The column "Open work" says who must act.
+{{/if}}
 {{else}}
 *Total score:* none. No CRA requirement below this card is in scope.
 {{/if}}
@@ -60,6 +68,20 @@
 {{/if}}
 
 {{#if this.attention}}
+{{#if this.programmeCount}}
+[cols="3,2,2,4"]
+.Requirements that need attention
+|===
+| Requirement | Assessment | Open work | Explanation
+
+{{#each this.attention}}
+| xref:{{this.key}}.adoc[{{this.title}}]
+| {{this.[base/fieldTypes/assessment].displayValue}}
+| {{this.openWork}}
+| {{this.[base/fieldTypes/assessmentExplanation]}}
+{{/each}}
+|===
+{{else}}
 [cols="3,1,4"]
 .Requirements that need attention
 |===
@@ -71,6 +93,7 @@
 | {{this.[base/fieldTypes/assessmentExplanation]}}
 {{/each}}
 |===
+{{/if}}
 {{else}}
 {{#if this.externalPartCount}}
 Every CRA requirement that the project assesses is OK or not applicable.

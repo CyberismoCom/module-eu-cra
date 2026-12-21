@@ -16,6 +16,8 @@
         "none.",
         "*Total score:* 0%",
         "| OK | CRA compliance score]",
-        "*Score of the project work:*"
+        "*Score of the project work:*",
+        "Open work",
+        "The score includes the work of the governance programme"
     ]
 }

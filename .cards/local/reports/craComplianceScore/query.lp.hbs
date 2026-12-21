@@ -88,6 +88,90 @@ resultField(Requirement, "attentionRank", Rank, "integer") :-
     eucra_csAssessment(Requirement, Assessment),
     eucra_csAttentionRank(Assessment, Rank).
 
+% The work of the governance programme in this workspace. An implementation is
+% programme work when it is a planned control in the home of the programme, or
+% when its identifier is a programme implementation (ismsa_programmeImplementation),
+% for example a shared activity. All other work belongs to the project. A
+% programme in another workspace is not here: its work is external (see above).
+
+eucra_csProgrammeWork(Requirement, Card) :-
+    eucra_csRequirement(Requirement),
+    ismsa_plannedControlInHome(Requirement, _, Card).
+
+eucra_csProgrammeWork(Requirement, Card) :-
+    eucra_csRequirement(Requirement),
+    ismsa_requirementImplementation(Requirement, Card),
+    field(Card, "base/fieldTypes/identifier", Identifier),
+    ismsa_programmeImplementation(Identifier).
+
+% The requirements in scope that depend on the programme
+
+eucra_csDependsOnProgramme(Requirement) :-
+    eucra_csProgrammeWork(Requirement, _),
+    ismsa_assessedRequirementInScope(Requirement).
+
+eucra_csDependsOnProgramme(Requirement) :-
+    eucra_csRequirement(Requirement),
+    ismsa_missingPlannedControl(Requirement, _),
+    ismsa_assessedRequirementInScope(Requirement).
+
+resultField(result, "programmeCount", N, "integer") :-
+    N = #count { Requirement : eucra_csDependsOnProgramme(Requirement) },
+    N > 0.
+
+resultField(result, "programmeOne", "yes", "shortText") :-
+    1 = #count { Requirement : eucra_csDependsOnProgramme(Requirement) }.
+
+% Who must do the open work of a requirement that needs attention: the
+% programme, the project, or both. Open work is an included implementation that
+% is not complete, or a missing one. A requirement with nothing linked waits for
+% the project.
+
+eucra_csOpenProgramme(Requirement) :-
+    childResult(result, Requirement, "attention"),
+    eucra_csProgrammeWork(Requirement, Card),
+    ismsa_requirementImplementationIncluded(Requirement, Card),
+    not ismsa_requirementImplementationComplete(Requirement, Card).
+
+eucra_csOpenProgramme(Requirement) :-
+    childResult(result, Requirement, "attention"),
+    ismsa_missingPlannedControl(Requirement, _).
+
+eucra_csOpenProgramme(Requirement) :-
+    childResult(result, Requirement, "attention"),
+    ismsa_missingImplementation(Requirement, Identifier),
+    ismsa_programmeImplementation(Identifier).
+
+eucra_csOpenProject(Requirement) :-
+    childResult(result, Requirement, "attention"),
+    ismsa_requirementImplementationIncluded(Requirement, Card),
+    not eucra_csProgrammeWork(Requirement, Card),
+    not ismsa_requirementImplementationComplete(Requirement, Card).
+
+eucra_csOpenProject(Requirement) :-
+    childResult(result, Requirement, "attention"),
+    ismsa_missingImplementation(Requirement, Identifier),
+    not ismsa_programmeImplementation(Identifier).
+
+eucra_csOpenProject(Requirement) :-
+    childResult(result, Requirement, "attention"),
+    not eucra_csOpenProgramme(Requirement).
+
+eucra_csOpenWork(Requirement, "Both") :-
+    eucra_csOpenProgramme(Requirement),
+    eucra_csOpenProject(Requirement).
+
+eucra_csOpenWork(Requirement, "Governance programme") :-
+    eucra_csOpenProgramme(Requirement),
+    not eucra_csOpenProject(Requirement).
+
+eucra_csOpenWork(Requirement, "Project") :-
+    eucra_csOpenProject(Requirement),
+    not eucra_csOpenProgramme(Requirement).
+
+resultField(Requirement, "openWork", Who, "shortText") :-
+    eucra_csOpenWork(Requirement, Who).
+
 order(2, "attention", 1, "attentionRank", "ASC").
 order(2, "attention", 2, "title", "ASC").
 

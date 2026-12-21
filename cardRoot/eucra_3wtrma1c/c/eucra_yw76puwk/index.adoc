@@ -1,5 +1,12 @@
 The changes in each version, newest first.
 
+== Unreleased
+
+*New*
+
+* The register "CRA requirements" (`eucra/templates/craRequirements`) has Article 13 (10), the option to handle vulnerabilities only in the latest version of a software product. A new card is "Not needed", and its justification says when to mark it as needed. Existing projects do not get the card. Add it by hand if you need it.
+* The calculation `eucra/calculations/craScopeDefaults`: the CRA requirements that are marked as not needed when they are created (`eucra_requirementNotNeededByDefault/1`).
+
 == 1.4.0
 
 Needs Cyberismo 1.7.0 (schema version 10), base 1.17.0, ISMS essentials 1.16.0, and secure development essentials 1.18.0 or later. Existing content needs no migration.

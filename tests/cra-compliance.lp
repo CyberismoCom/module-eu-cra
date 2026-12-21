@@ -10,9 +10,10 @@ The fixtures are under "Test content" > "CRA test home" > "CRA test project":
 a development project (project2) inside an ISMS home with the security response
 and compliance controls. The project has the template "CRA requirements" under
 its compliance register, and the eucra activities of design2 and
-implementation2. It does not have the secure development library. Two
+implementation2. It does not have the secure development library. Three
 requirements have changes:
 - Article 19 (1) is out of scope, with a justification.
+- Article 13 (10) is "Not needed", as the rule on creation leaves it.
 - Article 13 (11) has no mapping. The team linked a closed task to it with
   "implements".
 
@@ -29,7 +30,8 @@ The tests cover:
 - the create buttons for the planned evidence of the eucra activities,
 - the name and the templates of the EU CRA library,
 - the CRA question of the guided set-up and the library that a yes requires,
-- the automatic link to the only governance programme of the workspace.
+- the automatic link to the only governance programme of the workspace,
+- the requirements that are not needed by default (Article 13 (10)).
 
 For the last item, "Test content" also has a project at the root of the
 workspace, outside "CRA test home", and a project inside it. The workspace has
@@ -100,9 +102,9 @@ eucra_test_ok("2 every mapped implementation is in a template") :-
 % 2. The template keeps the identifiers of the old template and leaves out the
 % items that do not oblige the manufacturer.
 
-eucra_test("3 the template has 70 requirements").
-eucra_test_ok("3 the template has 70 requirements") :-
-    70 = #count { Card : eucra_test_templateCard(_, Card),
+eucra_test("3 the template has 71 requirements").
+eucra_test_ok("3 the template has 71 requirements") :-
+    71 = #count { Card : eucra_test_templateCard(_, Card),
                          field(Card, "cardType", "ismsa/cardTypes/assessedComplianceRequirement") }.
 
 eucra_test("4 each requirement of the template is in the old template").
@@ -173,7 +175,7 @@ eucra_test_ok("13 Article 13 (11) is OK from the closed task") :-
 
 eucra_test("14 each requirement of the project has one assessment").
 eucra_test_ok("14 each requirement of the project has one assessment") :-
-    70 = #count { Card : eucra_test_requirement(_, Card), field(Card, "base/fieldTypes/assessment", _) },
+    71 = #count { Card : eucra_test_requirement(_, Card), field(Card, "base/fieldTypes/assessment", _) },
     not eucra_test_twoAssessments.
 eucra_test_twoAssessments :-
     eucra_test_requirement(_, Card),
@@ -317,3 +319,24 @@ eucra_test_ok("E21-4 the linked project has no policy failure and no notificatio
     eucra_test_programmeProject("Programme test: project at the root of the workspace", Project),
     not base_policyCheckFailure(Project, "Governance programme", _, _),
     not notification(Project, "Governance programme", _, _).
+
+% The requirements that are not needed by default
+
+eucra_test("24 Article 13 (10) is in the template with a justification").
+eucra_test_ok("24 Article 13 (10) is in the template with a justification") :-
+    eucra_test_templateCard(_, Card),
+    field(Card, "base/fieldTypes/identifier", "eucra_compliance-requirement_article-13-10"),
+    field(Card, "base/fieldTypes/justification", _).
+
+eucra_test("25 a new Article 13 (10) card is marked as not needed, and a new Article 13 (9) card is not").
+eucra_test_ok("25 a new Article 13 (10) card is marked as not needed, and a new Article 13 (9) card is not") :-
+    eucra_test_templateCard(_, Card),
+    field(Card, "base/fieldTypes/identifier", "eucra_compliance-requirement_article-13-10"),
+    onTransitionExecuteTransition(Card, "Create", Card, "Mark as not needed"),
+    eucra_test_templateCard(_, Other),
+    field(Other, "base/fieldTypes/identifier", "eucra_compliance-requirement_article-13-9"),
+    not onTransitionExecuteTransition(Other, "Create", Other, "Mark as not needed").
+
+eucra_test("26 Article 13 (10) is not applicable in the project").
+eucra_test_ok("26 Article 13 (10) is not applicable in the project") :-
+    eucra_test_assessment("eucra_compliance-requirement_article-13-10", "notApplicable").

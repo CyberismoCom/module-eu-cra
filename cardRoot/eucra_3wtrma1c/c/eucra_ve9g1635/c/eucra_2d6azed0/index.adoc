@@ -13,7 +13,7 @@ The register has six group pages:
 * Documentation
 * Conformity and CE marking
 
-Under the group pages are 70 CRA requirements. Each requirement is an assessed compliance requirement of the ISMS essentials module (`ismsa/cardTypes/assessedComplianceRequirement`), with the legal text of the CRA.
+Under the group pages are 71 CRA requirements. Each requirement is an assessed compliance requirement of the ISMS essentials module (`ismsa/cardTypes/assessedComplianceRequirement`), with the legal text of the CRA.
 
 The calculation `eucra/calculations/craMapping` says which activity implements which requirement, and which part of it. The secure development essentials module turns the mapping into "implements" links between the cards of the project. Some requirements are met by the organisation, for example the notifications of Article 14. The mapping names a central control of the ISMS essentials module for them. When the project does not have a card with that identifier, the control in the governance programme of the project implements the requirement.
 
@@ -26,7 +26,9 @@ These requirements do not have a mapping yet:
 
 Until then, link your own cards to them.
 
-These items of the CRA are not in the register, because they do not oblige the manufacturer, or because they are voluntary or permissive: Articles 13 (10), 13 (24), 13 (25), 14 (9), 14 (10), 15 (1), 15 (2), 21, 22, and 31 (5).
+Article 13 (10) is an option of the manufacturer: it may handle vulnerabilities only in the version of a software product that it placed on the market last, if the users of earlier versions get that version free of charge. The requirement is in the register, but it is "Not needed" when it is created. If your team uses the option, mark the requirement as needed.
+
+These items of the CRA are not in the register, because they do not oblige the manufacturer, or because they are voluntary: Articles 13 (24), 13 (25), 14 (9), 14 (10), 15 (1), 15 (2), 21, 22, and 31 (5).
 
 == What the rules check
 

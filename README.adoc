@@ -18,14 +18,12 @@ See the Creative Commons Attribution-ShareAlike 4.0 International Public License
 
 See separate file CONTRIBUTING.
 
-The module needs Cyberismo 1.6.0 or later.
+== Install
 
-To test the module, run the assertion tests from the project root: `cyberismo calc run tests/cra-compliance.lp`. The tests pass when the "results" array is empty. The fixtures are under the page _Test content_. Then check the text of the reports: `node tests/run-report-scenarios.mjs`. Each case in `tests/reportScenarios` adds its own cards to a temporary copy of the module, renders a report, and checks its text.
+To use the EU CRA module in your Cyberismo project, go to the project folder and run:
 
-== About the Cyberismo EU Cyber Resilience Act module
+    cyberismo module install https://github.com/CyberismoCom/module-eu-cra.git
 
-This module defines additional content on top of the Cyberismo secure development essentials module. The goal of this module is to help product manufacturers comply with the EU Cyber Resilience Act.
+The base module, the ISMS essentials module, and the secure development essentials module come with it.
 
-== Using the Cyberismo EU Cyber Resilience Act module
-
-See https://docs.cyberismo.com[Cyberismo documentation].
+The documentation of the EU CRA module is in the card root of this repository, under the card "EU Cyber Resilience Act module". It also says how to run the tests. Open this repository as a project in the Cyberismo app to read it. For more about Cyberismo, see the https://docs.cyberismo.com[Cyberismo documentation].

@@ -1,0 +1,6 @@
+The reports whose names start with "Control" are the content of the activity pages. The activity cards of the templates show them, so that the text of an activity changes when the module is updated.
+
+{{#report}}
+  "name": "base/reports/moduleResources",
+  "type": "reports"
+{{/report}}

@@ -1,0 +1,51 @@
+== What it is for
+
+The four activities of the EU CRA library cover the CRA obligations that the activities of the secure development essentials module do not cover.
+
+[cols="3,2,1,3"]
+|===
+| Activity | Phase | Adoption step | Planned evidence
+
+| Determine the support period
+| Design
+| 1
+| Support period document (`eucra/templates/supportPeriod`)
+
+| Review technical documentation
+| Implementation
+| 2
+| Technical documentation review (`eucra/templates/technicalDocumentationReview`)
+
+| Fulfill the importer obligations
+| Implementation
+| 2
+| Review of imported products (`eucra/templates/reviewOfImportedProducts`)
+
+| Fulfill the distributor obligations
+| Implementation
+| 2
+| Review of distributed products (`eucra/templates/reviewOfDistributedProducts`)
+|===
+
+== How the cards work together
+
+Each activity is an assessed internal control of the ISMS essentials module. The activity has one planned evidence card. The secure development essentials module calculates the assessment of the activity from its planned evidence, as it does for its own activities.
+
+When the evidence is missing, the activity page and the phase page have a button that creates it:
+
+* "Create a support period document" creates the document in the phase Design. The support period document is a controlled document with a review task.
+* "Create a technical documentation review", "Create a review of imported products", and "Create a review of distributed products" create the review in the phase Implementation.
+
+The title of a new support period document ends with the name of the project. The title of a new review has the date and the name of the project.
+
+The CRA requirements use these activities. For example, "Determine the support period" implements Articles 13 (8), 13 (9), and 13 (19). The top of each CRA requirement lists the activities that implement it. See xref:eucra_2d6azed0.adoc[CRA requirements and the compliance score].
+
+== What the rules check
+
+* An activity is needed or not needed for the project. Decide this in the activity, as for the other activities. An activity that is not needed must have a justification.
+* "Fulfill the importer obligations" is needed when the project places products of a manufacturer from outside the EU on the EU market. "Fulfill the distributor obligations" is needed when the project makes products of a manufacturer from inside the EU available on the market.
+* "Review technical documentation" is needed for a product with digital elements that is placed on the EU market, when the project creates and reviews the technical documentation. Usually the topmost project manages the technical documentation.
+
+== What you see
+
+Each activity page starts with the status of the activity and its planned evidence, with the buttons that set the scope of the activity. Then the page says how to decide if the activity is needed, how to implement it, and which articles of the CRA it refers to.

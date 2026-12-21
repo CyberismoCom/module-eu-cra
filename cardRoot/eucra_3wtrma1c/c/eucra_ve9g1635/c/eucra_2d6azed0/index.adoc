@@ -1,0 +1,56 @@
+== What it is for
+
+The register "CRA requirements" shows how far a product is from meeting the CRA. By default, the rules assess each requirement from the cards that implement it. If a requirement cannot be evidenced automatically, you can override its assessment, but you must also override "Assessment explanation" to explain the manual assessment. The CRA compliance score is the share of the requirements in scope that are OK.
+
+== How the cards work together
+
+The register has six group pages:
+
+* Essential requirements
+* Obligations of manufacturers
+* Reporting obligations
+* Importers and distributors
+* Documentation
+* Conformity and CE marking
+
+Under the group pages are 70 CRA requirements. Each requirement is an assessed compliance requirement of the ISMS essentials module (`ismsa/cardTypes/assessedComplianceRequirement`), with the legal text of the CRA.
+
+The calculation `eucra/calculations/craMapping` says which activity implements which requirement, and which part of it. The secure development essentials module turns the mapping into "implements" links between the cards of the project. Some requirements are met by the organisation, for example the notifications of Article 14. The mapping names a central control of the ISMS essentials module for them. When the project does not have a card with that identifier, the control in the governance programme of the project implements the requirement.
+
+You can also link your own cards to a requirement with the link type "implements".
+
+These requirements do not have a mapping yet:
+
+* Annex I Part I (2) (a) to (m). These will map to the essential security requirements of the secure development essentials module.
+* Articles 13 (11), 13 (15), 13 (16), 13 (21), 13 (23), 28, 29, and 30. These need new activities.
+
+Until then, link your own cards to them.
+
+These items of the CRA are not in the register, because they do not oblige the manufacturer, or because they are voluntary or permissive: Articles 13 (10), 13 (24), 13 (25), 14 (9), 14 (10), 15 (1), 15 (2), 21, 22, and 31 (5).
+
+== What the rules check
+
+The rules of the ISMS essentials module assess each requirement:
+
+* A requirement that is not needed is out of scope. It does not count in the score.
+* When the mapping names a card that the project does not have, the requirement is "Not started". The explanation names the missing card.
+* Otherwise the assessment follows the assessments of the cards that implement the requirement.
+
+The field "Assessment explanation" of each requirement says why the requirement has its assessment.
+
+== What you see
+
+* The top of each requirement lists the planned cards that implement it with their assessments, the planned cards that are missing, and the cards that the team linked itself.
+* The register and each group page show the CRA compliance score as a gauge, and a bar with the number of requirements for each assessment value: "Needs attention", "In progress", "Not started", "OK", and "Not needed".
+* The register shows a tile with the score of each group. Each tile opens its group page.
+* The table "Requirements that need attention" lists the requirements that are not OK, with their explanations.
+* The navigation tree shows the score next to the register.
+
+When the governance programme of the project is in the same workspace, the score includes the work of the programme, such as its shared activities. The table "Requirements that need attention" then has the column "Open work", with the value "Project", "Governance programme", or "Both".
+
+When the governance programme is in another workspace, the rules cannot read its work. The register then shows the score of the project work, and says that the total score is not available. The table "Assessed in the governance programme" lists the requirements that the programme assesses, and the part that it assesses: "All of it" or "The shared activities".
+
+== Known limits
+
+* While a new project shows its guided set-up, the navigation tree hides the cards of the project. The score is empty until the set-up is finished.
+* The table "Requirements that need attention" sorts the requirements by title, so "Article 13 (12)" comes before "Article 13 (2)".

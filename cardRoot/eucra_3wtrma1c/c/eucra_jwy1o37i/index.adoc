@@ -1,0 +1,7 @@
+The pages under this page list the resources of the EU CRA module. Reports make the tables from the resources, so the tables change when a resource changes.
+
+The module has templates, reports, and calculations. It has no card types, workflows, field types, link types, or dynamic skills of its own. It uses those of the base module, the ISMS essentials module, and the secure development essentials module.
+
+{{#report}}
+  "name": "base/reports/childrenList"
+{{/report}}

@@ -1,0 +1,49 @@
+The EU CRA module offers no extension points of its own, and it has no shared predicates. It gives facts to the extension points of the secure development essentials module and the ISMS essentials module. The documentation of the secure development essentials module describes those extension points.
+
+== The EU CRA library
+
+The calculation `eucra/calculations/installableExtensions` makes the library with three `secdeva_installableExtension` facts with four arguments. Each fact has the library name "the EU CRA library":
+
+* `secdeva_register_design-controls`: `eucra/templates/design2`.
+* `secdeva_register_implementation-controls`: `eucra/templates/implementation2`.
+* `secdeva_register_compliance-controls`: `eucra/templates/craRequirements`.
+
+A fact with five arguments gives the list "Compliance requirements" its button "Add the CRA requirements". The fifth argument is `eucra_register_cra-requirements`.
+
+The question of the set-up has these facts:
+
+----
+secdeva_projectQuestion(2, "secdeva/fieldTypes/projectCra",
+    "Must the product meet the EU Cyber Resilience Act (CRA)?").
+secdeva_projectQuestionAdds("secdeva/fieldTypes/projectCra",
+    "the EU CRA library").
+----
+
+The field "Must meet the EU CRA" (`secdeva/fieldTypes/projectCra`) is in the secure development essentials module, because a module cannot add a field to a card type of another module.
+
+The calculation `eucra/calculations/legacyInstallableExtensions` registers the deprecated templates in the deprecated project (`secdeva/cardTypes/project`), with facts with five arguments.
+
+== Activities and evidence
+
+The calculation `eucra/calculations/evidence` gives these facts:
+
+* `secdeva_evidence`: the planned evidence of each activity.
+* `secdeva_evidenceTemplate`: the template, the button label, and the phase of the create button of each planned evidence.
+
+The calculation `eucra/calculations/defaultTitles` gives `secdeva_defaultTitle` and `secdeva_defaultTitleWithDate` facts. It also sets the title of a new security advisory.
+
+The calculation `eucra/calculations/taskPrecedence` gives `secdeva_implementationTask` and `secdeva_prerequisiteTask` facts for the deprecated templates.
+
+== Requirement mapping
+
+The calculation `eucra/calculations/craMapping` gives the `secdeva_implements` facts of the CRA requirements. The first argument is the identifier of an activity, and the second is the identifier of a CRA requirement. The third argument says which part of the requirement the activity implements.
+
+Another module can give more `secdeva_implements` facts for the identifiers of the CRA requirements. See xref:eucra_imc8tdyk.adoc[Well-known identifiers].
+
+== Policy checks
+
+The calculation `eucra/calculations/economicOperatorObligations` reads the fields of the product cards of the secure development essentials module. The predicate `eucra_roleNeedsVendor` lists the roles that need a known vendor. It is not a shared predicate.
+
+== CRA guidance in the ISMS essentials module
+
+The ISMS essentials module declares `ismsa_craGuidance` when one of the templates `eucra/templates/design2`, `eucra/templates/implementation2`, `eucra/templates/securityAdvisory`, or `eucra/templates/supportPeriod` exists. Its central controls then show their CRA guidance. Keep these templates, or declare the fact `ismsa_craGuidance` in this module.

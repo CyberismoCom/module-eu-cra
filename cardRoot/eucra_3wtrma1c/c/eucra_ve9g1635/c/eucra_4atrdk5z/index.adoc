@@ -1,0 +1,23 @@
+== What it is for
+
+The secure development essentials module records the products of a project in its solution structure. It derives the planned supply chain role of each product from its delivery model. The EU CRA module checks what that role obliges you to do under the CRA.
+
+== How the cards work together
+
+The rules read these fields of a product card (`secdeva/cardTypes/product`):
+
+* "Planned supply chain role" (`secdeva/fieldTypes/supplyChainRole`). A value that you set by hand counts too.
+* "Delivery model" (`secdeva/fieldTypes/deliveryModel`).
+* "Vendor" (`secdeva/fieldTypes/productVendor`).
+* "Owner" (`base/fieldTypes/owner`).
+
+== What the rules check
+
+The calculation `eucra/calculations/economicOperatorObligations` has two policy checks in the category "EU Cyber Resilience Act":
+
+* "A distributor or importer needs a known vendor" fails when a product has the role "Importer" or "Distributor" and has no vendor. Both roles must check the conformity marking of the product and must be able to reach the manufacturer.
+* "Placing a product under our own name makes us its manufacturer" fails when a product has the delivery model "We deliver it under our own name, or substantially modified" and has no owner. In this case you have the obligations of the manufacturer, and someone must be accountable for them.
+
+== What you see
+
+A failed policy check shows on the product card, and the navigation tree shows an error on the card. Record the vendor or the owner to fix it.

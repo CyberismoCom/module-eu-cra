@@ -1,0 +1,33 @@
+== Run the tests
+
+The project has schema version 10, so the tests need Cyberismo 1.7.0 or later. Go to the root of the repository.
+
+. Run `cyberismo validate`.
+. Run the assertion tests in the folder `tests`:
++
+----
+cyberismo calc run tests/cra-compliance.lp
+cyberismo calc run tests/module-documentation.lp
+----
++
+The tests pass when the "results" array is empty. Each result is one failed assertion. The tests are:
++
+* `tests/cra-compliance.lp`: the CRA requirements, the mapping, the links in a project and to the ISMS home, the CRA compliance score, the create buttons of the planned evidence, the EU CRA library, and the question of the set-up. The file says where its fixtures are.
+* `tests/module-documentation.lp`: the owner and the classification of the documentation cards.
+. Run the tests of the report texts:
++
+----
+node tests/run-report-scenarios.mjs
+----
++
+Each case in `tests/reportScenarios` adds its own cards to a temporary copy of the module, renders a report, and checks its text.
+
+The shell test `tests/module-documentation-links.sh` checks that the content of the documentation cards refers only to documentation cards, and not to the test content. It passes when it prints "PASS".
+
+----
+tests/module-documentation-links.sh
+----
+
+== Test content
+
+The test content is under the top-level card "Test content", which has the label `test-content`. It has an ISMS home with a security project, and the projects of the governance programme tests. Exported sites and documents leave out the test content, so this documentation does not link to it. Open the module as a project in the app to see the test content.

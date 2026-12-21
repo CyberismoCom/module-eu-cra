@@ -9,11 +9,6 @@
             "isCalculated": false
         },
         {
-            "name": "secdeva/fieldTypes/portfolioGranularity",
-            "displayName": "",
-            "isCalculated": false
-        },
-        {
             "name": "secdeva/fieldTypes/productCount",
             "displayName": "",
             "isCalculated": false
@@ -104,7 +99,6 @@
     ],
     "optionallyVisibleFields": [
         "base/fieldTypes/owner",
-        "secdeva/fieldTypes/portfolioGranularity",
         "secdeva/fieldTypes/productCount",
         "secdeva/fieldTypes/productOrigin",
         "secdeva/fieldTypes/deliveryModel",
@@ -118,6 +112,6 @@
         "base/fieldTypes/informationClassification",
         "base/fieldTypes/identifier"
     ],
-    "description": "One product, a product family, or a group of products in the product portfolio of the organisation, with its supply chain role and its CRA scope",
+    "description": "One product, or several products that have the same answers, in the product portfolio of the organisation, with its supply chain role and its CRA scope",
     "category": "Product portfolio"
 }

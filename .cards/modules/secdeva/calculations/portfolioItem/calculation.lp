@@ -1,8 +1,8 @@
 %
 % Portfolio items
 %
-% A portfolio item (secdeva/cardTypes/portfolioItem) stands for one product, a product family,
-% or a group of products in the product portfolio of the organisation. It is a lightweight
+% A portfolio item (secdeva/cardTypes/portfolioItem) stands for one product, or for several
+% products that have the same answers, in the product portfolio of the organisation. It is a lightweight
 % card, not a security project. When the product needs development work, the item links
 % to its security project with secdeva/linkTypes/developedIn.
 %
@@ -138,11 +138,9 @@ policyCheckFailure(
 
 policyCheckFailure(
     Item, "Product portfolio", "Number of products not given",
-    "This item stands for a product family or a group of products. Record how many products it has.",
+    "Record how many products this item covers. The number is 1 for a single product.",
     "secdeva/fieldTypes/productCount") :-
         secdeva_portfolioItem(Item),
-        field(Item, "secdeva/fieldTypes/portfolioGranularity", Granularity),
-        Granularity != "product",
         not field(Item, "secdeva/fieldTypes/productCount", _).
 
 %
@@ -151,7 +149,7 @@ policyCheckFailure(
 % The product management records the portfolio early. Later, the products of the solution
 % structure link to their portfolio item with secdeva/linkTypes/inPortfolioItem. A product
 % and its item have the same rules for the supply chain role, so different roles mean that
-% the answers of one of them are out of date. A product family can have products with
+% the answers of one of them are out of date. An item can still cover products with
 % different roles, so this is a notification and not a policy check.
 %
 

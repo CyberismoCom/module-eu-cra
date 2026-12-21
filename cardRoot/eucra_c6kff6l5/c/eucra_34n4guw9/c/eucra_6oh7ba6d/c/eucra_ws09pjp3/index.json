@@ -6,7 +6,6 @@
     "cardType": "secdeva/cardTypes/portfolioItem",
     "title": "Test product in scope",
     "templateCardKey": "secdeva_crnodec8",
-    "secdeva/fieldTypes/portfolioGranularity": "product",
     "secdeva/fieldTypes/productCount": 1,
     "lastUpdated": "2026-11-23T19:25:09.303Z",
     "secdeva/fieldTypes/deliveryModel": "weDevelopAndDeliver",

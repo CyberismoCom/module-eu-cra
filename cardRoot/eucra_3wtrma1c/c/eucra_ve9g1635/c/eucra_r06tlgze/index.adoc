@@ -7,7 +7,7 @@ The CRA basics library has the CRA work that a manufacturer does once for the or
 The library has three parts:
 
 * The register "CRA requirements of the organisation" (`eucra/templates/craOrganisationRequirements`), in the list "Compliance requirements" of the programme. It has ten assessed compliance requirements: the reporting obligations of Article 14, the handling of vulnerability reports, the single point of contact, the records and the cooperation with the authorities, and the analysis of the product portfolio.
-* The register "CRA product portfolio" (`eucra/templates/craProductPortfolio`), under the card of the programme. Its items are portfolio items of the secure development essentials module (`secdeva/cardTypes/portfolioItem`): products, product families, or groups of products.
+* The register "CRA product portfolio" (`eucra/templates/craProductPortfolio`), under the card of the programme. Its items are portfolio items of the secure development essentials module (`secdeva/cardTypes/portfolioItem`). An item covers one product, or several products that have the same answers.
 * The activity "Analyse the product portfolio for the CRA" (`eucra/templates/craPortfolioControl`), in the list "Activities" of the programme. Its evidence is the register "CRA product portfolio".
 
 The set-up of a governance programme asks whether the CRA applies. A "yes" adds the library. The section "Libraries" of the programme has a button that adds the parts that are missing.

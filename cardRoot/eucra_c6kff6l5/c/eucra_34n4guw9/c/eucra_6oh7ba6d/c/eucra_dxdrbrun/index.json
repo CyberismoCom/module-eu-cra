@@ -6,7 +6,6 @@
     "cardType": "secdeva/cardTypes/portfolioItem",
     "title": "Test service out of scope",
     "templateCardKey": "secdeva_crnodec8",
-    "secdeva/fieldTypes/portfolioGranularity": "product",
     "secdeva/fieldTypes/productCount": 1,
     "lastUpdated": "2026-11-23T19:21:52.822Z",
     "secdeva/fieldTypes/deliveryModel": "weOperateAsService",

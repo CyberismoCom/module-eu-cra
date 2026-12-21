@@ -11,10 +11,12 @@
 // with:
 //
 // - scenario.json: {"report": {"name": ..., "cardKey": ...}, "expect": [...],
-//   "reject": [...]}. The rendered report must contain each "expect" text and no
-//   "reject" text.
+//   "reject": [...], "remove": [...]}. The rendered report must contain each
+//   "expect" text and no "reject" text. "remove" (optional) lists card folders,
+//   relative to "Test content", that the runner removes from the copy.
 // - cards (optional): card folders that the runner adds under "Test content"
-//   in a temporary copy of the module.
+//   in a temporary copy of the module. A card folder that is already there
+//   replaces the card.
 //
 // usage: node tests/run-report-scenarios.mjs [case ...]
 // Requires the cyberismo CLI. Exits with 1 if a test fails.
@@ -30,10 +32,16 @@ const casesFolder = join(moduleRoot, 'tests', 'reportScenarios');
 const testContent = join('cardRoot', 'eucra_c6kff6l5', 'c');
 
 const wanted = process.argv.slice(2);
-const cases = readdirSync(casesFolder, { withFileTypes: true })
+const allCases = readdirSync(casesFolder, { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
-  .map((entry) => entry.name)
-  .filter((name) => wanted.length === 0 || wanted.includes(name));
+  .map((entry) => entry.name);
+const unknown = wanted.filter((name) => !allCases.includes(name));
+if (unknown.length > 0) {
+  console.error(`Unknown test case: ${unknown.join(', ')}`);
+  console.error(`Known test cases: ${allCases.join(', ')}`);
+  process.exit(1);
+}
+const cases = allCases.filter((name) => wanted.length === 0 || wanted.includes(name));
 
 let failed = 0;
 for (const name of cases) {
@@ -48,6 +56,9 @@ for (const name of cases) {
     });
     if (existsSync(join(folder, 'cards'))) {
       cpSync(join(folder, 'cards'), join(copy, testContent), { recursive: true });
+    }
+    for (const card of scenario.remove ?? []) {
+      rmSync(join(copy, testContent, card), { recursive: true });
     }
     const parameters = join(copy, 'report-parameters.json');
     writeFileSync(parameters, JSON.stringify({ name: scenario.report.name, parameters: scenario.report }));

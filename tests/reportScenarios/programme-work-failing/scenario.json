@@ -1,0 +1,13 @@
+{
+    "description": "The register of the CRA test project inside its programme. Both programme activities of Article 14 (3) are marked as not needed, and one of them has no justification, so it fails a policy check. The failing activity is excluded, but it is still open work of the programme. So the column \"Open work\" says \"Governance programme\", not \"Project\".",
+    "report": {
+        "name": "eucra/reports/craComplianceScore",
+        "cardKey": "eucra_hmaj4gsb"
+    },
+    "expect": [
+        "[Article 14 (3) Notifying about incidents]\n| Needs attention\n| Governance programme\n"
+    ],
+    "reject": [
+        "[Article 14 (3) Notifying about incidents]\n| Needs attention\n| Project\n"
+    ]
+}

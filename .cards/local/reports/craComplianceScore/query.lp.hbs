@@ -115,6 +115,12 @@ eucra_csDependsOnProgramme(Requirement) :-
     ismsa_missingPlannedControl(Requirement, _),
     ismsa_assessedRequirementInScope(Requirement).
 
+eucra_csDependsOnProgramme(Requirement) :-
+    eucra_csRequirement(Requirement),
+    ismsa_missingImplementation(Requirement, Identifier),
+    ismsa_programmeImplementation(Identifier),
+    ismsa_assessedRequirementInScope(Requirement).
+
 resultField(result, "programmeCount", N, "integer") :-
     N = #count { Requirement : eucra_csDependsOnProgramme(Requirement) },
     N > 0.
@@ -124,14 +130,20 @@ resultField(result, "programmeOne", "yes", "shortText") :-
 
 % Who must do the open work of a requirement that needs attention: the
 % programme, the project, or both. Open work is an included implementation that
-% is not complete, or a missing one. A requirement with nothing linked waits for
-% the project.
+% is not complete, a failing implementation, or a missing one. A failing
+% implementation can be complete or excluded, for example when it has a policy
+% check failure. A requirement with nothing linked waits for the project.
 
 eucra_csOpenProgramme(Requirement) :-
     childResult(result, Requirement, "attention"),
     eucra_csProgrammeWork(Requirement, Card),
     ismsa_requirementImplementationIncluded(Requirement, Card),
     not ismsa_requirementImplementationComplete(Requirement, Card).
+
+eucra_csOpenProgramme(Requirement) :-
+    childResult(result, Requirement, "attention"),
+    eucra_csProgrammeWork(Requirement, Card),
+    ismsa_requirementImplementationFailing(Requirement, Card).
 
 eucra_csOpenProgramme(Requirement) :-
     childResult(result, Requirement, "attention"),
@@ -147,6 +159,11 @@ eucra_csOpenProject(Requirement) :-
     ismsa_requirementImplementationIncluded(Requirement, Card),
     not eucra_csProgrammeWork(Requirement, Card),
     not ismsa_requirementImplementationComplete(Requirement, Card).
+
+eucra_csOpenProject(Requirement) :-
+    childResult(result, Requirement, "attention"),
+    ismsa_requirementImplementationFailing(Requirement, Card),
+    not eucra_csProgrammeWork(Requirement, Card).
 
 eucra_csOpenProject(Requirement) :-
     childResult(result, Requirement, "attention"),

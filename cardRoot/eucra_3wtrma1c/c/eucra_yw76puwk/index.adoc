@@ -1,6 +1,6 @@
 The changes in each version, newest first.
 
-== Unreleased
+== 1.4.0
 
 Needs Cyberismo 1.7.0 (schema version 10), base 1.17.0, ISMS essentials 1.16.0, and secure development essentials 1.18.0 or later. Existing content needs no migration.
 

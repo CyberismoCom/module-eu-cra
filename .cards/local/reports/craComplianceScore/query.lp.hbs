@@ -90,3 +90,34 @@ resultField(Requirement, "attentionRank", Rank, "integer") :-
 
 order(2, "attention", 1, "attentionRank", "ASC").
 order(2, "attention", 2, "title", "ASC").
+
+% The groups of requirements: the child cards of this card that have CRA
+% requirements below them, for example the six group pages under the register
+% "CRA requirements". The report shows a tile with the score of each group only
+% when the card has two groups or more. The score of a group is the score of the
+% project work, as the progress in the tree.
+
+eucra_csGroup(Group) :-
+    parent(Group, {{cardKey}}),
+    eucra_csRequirement(Requirement),
+    ancestor(Requirement, Group).
+
+eucra_csManyGroups :-
+    2 <= #count { Group : eucra_csGroup(Group) }.
+
+ismsa_scoredCard(Group) :-
+    eucra_csGroup(Group).
+
+childResult(result, Group, "groups") :-
+    eucra_csGroup(Group),
+    eucra_csManyGroups.
+
+resultField(Group, "groupScore", Percent, "integer") :-
+    childResult(result, Group, "groups"),
+    ismsa_scoreProjectWork(Group, Percent).
+
+resultField(Group, "hasGroupScore", "yes", "shortText") :-
+    childResult(result, Group, "groups"),
+    ismsa_scoreProjectWork(Group, _).
+
+order(2, "groups", 1, "rank", "ASC").

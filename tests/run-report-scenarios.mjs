@@ -62,6 +62,16 @@ for (const name of cases) {
       failed++;
       continue;
     }
+    // A widget renders as an SVG image in base64. Add the text of each image
+    // after it, as "[widget: ...]", so that a case can check the titles and the
+    // values of the widgets.
+    output = output.replace(/data:image\/svg\+xml;base64,([A-Za-z0-9+/=]+)/g, (image, data) => {
+      const svg = Buffer.from(data, 'base64').toString('utf8');
+      const texts = [...svg.matchAll(/<text[^>]*>([\s\S]*?)<\/text>/g)]
+        .map((match) => match[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())
+        .filter(Boolean);
+      return `${image} [widget: ${texts.join(' | ')}]`;
+    });
     const problems = [
       ...(scenario.expect ?? []).filter((text) => !output.includes(text)).map((text) => `missing: ${text}`),
       ...(scenario.reject ?? []).filter((text) => output.includes(text)).map((text) => `unexpected: ${text}`),

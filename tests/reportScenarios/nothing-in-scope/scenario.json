@@ -9,6 +9,8 @@
     ],
     "reject": [
         "*Total score:* %",
-        "not available"
+        "not available",
+        "CRA compliance score]",
+        "Score of each group"
     ]
 }

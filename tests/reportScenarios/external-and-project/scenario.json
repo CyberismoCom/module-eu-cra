@@ -5,14 +5,17 @@
         "cardKey": "eucra_rsextp01"
     },
     "expect": [
-        "*Score of the project work:* 0%",
         "assesses all or a part of 2 requirements.",
         "| All of it",
         "| The shared activities",
-        ".Requirements that need attention"
+        ".Requirements that need attention",
+        "[widget: 0% | OK | Score of the project work]",
+        "CRA requirements that the project assesses are OK]"
     ],
     "reject": [
         "none.",
-        "*Total score:* 0%"
+        "*Total score:* 0%",
+        "| OK | CRA compliance score]",
+        "*Score of the project work:*"
     ]
 }

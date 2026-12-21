@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/reports/projectUpdate",
+    "displayName": "Project update",
+    "category": "Secure development",
+    "description": "Shows a button that updates a security project that was created from an earlier version of the template: it keeps the text of the project card on a new page, puts the set-up and the dashboard on the project card, moves the phase registers under their phases, updates the default titles, and sets the empty settings. Then it names the page and the old pages to tidy, and the skill secdeva/skills/projectUpdate. Used on the phase pages and the project dashboard, and shown only in projects that need an update."
+}

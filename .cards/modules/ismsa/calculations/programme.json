@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/calculations/programme",
+    "displayName": "Programme of a card",
+    "description": "The governance programme of a card (in the tree or through the link 'governed by'), the implementations that belong to the programme, and the implementations that a programme in another workspace assesses",
+    "calculation": "calculation.lp"
+}

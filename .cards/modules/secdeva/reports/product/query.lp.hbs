@@ -30,9 +30,14 @@ field((A, B, Label), "secdeva/fieldTypes/relatedTitle", Title) :-
 field((A, B, Label), "secdeva/fieldTypes/relatedTitle", Title) :-
     secdeva_csafRelationship(A, B, _, Label), A = {{cardKey}}, field(B, "title", Title).
 
+% The portfolio items that cover this product.
+childResult(result, Item, "portfolioItems") :-
+    link({{cardKey}}, Item, "secdeva/linkTypes/inPortfolioItem").
+
 childResult(result, Element, "implements") :-
     link(Element, {{cardKey}}, "secdeva/linkTypes/implementedBy").
 
 order(2, "components", 1, "secdeva/fieldTypes/relationshipLabel", "ASC").
 order(2, "usedBy", 1, "secdeva/fieldTypes/relationshipLabel", "ASC").
 order(2, "implements", 1, "title", "ASC").
+order(2, "portfolioItems", 1, "title", "ASC").

@@ -1,0 +1,39 @@
+selectAll.
+
+% A development project that was created from an earlier version of the
+% template (secdeva/calculations/projectUpdate)
+
+secdeva_puProject(Project) :-
+  secdeva_closestProject({{cardKey}}, Project),
+  not secdeva_outerProject({{cardKey}}, Project),
+  secdeva_projectNeedsUpdate(Project).
+
+result(Project) :- secdeva_puProject(Project).
+
+resultField(Project, "button", "true", "shortText") :-
+  secdeva_puProject(Project),
+  secdeva_projectButtonUpdate(Project).
+
+resultField(Project, "projectCard", "true", "shortText") :-
+  secdeva_puProject(Project),
+  secdeva_projectCardOutdated(Project).
+
+resultField(Project, "registers", "true", "shortText") :-
+  secdeva_puProject(Project),
+  secdeva_phaseRegisterToMove(Project, _, _).
+
+resultField(Project, "titles", "true", "shortText") :-
+  secdeva_puProject(Project),
+  secdeva_titleToUpdate(Project, _, _).
+
+resultField(Project, "settings", "true", "shortText") :-
+  secdeva_puProject(Project),
+  secdeva_fieldToSet(Project, _, _, _).
+
+resultField(Project, "oldPages", "true", "shortText") :-
+  secdeva_puProject(Project),
+  secdeva_removedTemplateCard(Project, _).
+
+childResult(Project, Page, "earlierDescription") :-
+  secdeva_puProject(Project),
+  secdeva_earlierDescriptionPage(Project, Page).

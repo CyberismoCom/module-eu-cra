@@ -1,0 +1,120 @@
+{{#each results}}
+{{#if this.total}}
+{{#if this.externalPartCount}}
+{{#if this.hasScoreProjectWork}}
+{{#report}}
+  "name": "base/reports/percentageWidget",
+  "title": "Score of the project work",
+  "value": {{this.scoreProjectWork}},
+  "legend": "OK"
+{{/report}}
+
+{{#report}}
+  "name": "base/reports/statusSummaryWidget",
+  "title": "{{this.count_ok}} of {{this.inScope}} CRA requirements that the project assesses are OK",
+  "segments": [
+    { "label": "{{this.label_notOk}}", "count": {{this.count_notOk}}, "colour": "red" },
+    { "label": "{{this.label_inProgress}}", "count": {{this.count_inProgress}}, "colour": "yellow" },
+    { "label": "{{this.label_notStarted}}", "count": {{this.count_notStarted}}, "colour": "lightGrey" },
+    { "label": "{{this.label_ok}}", "count": {{this.count_ok}}, "colour": "green" },
+    { "label": "{{this.label_notApplicable}}", "count": {{this.count_notApplicable}}, "colour": "grey" }
+  ]
+{{/report}}
+
+{{#if this.programmeCount}}
+The score includes the work of the governance programme, such as its shared activities. {{#if this.programmeOne}}1 requirement in scope depends{{else}}{{this.programmeCount}} requirements in scope depend{{/if}} on it. The project team cannot complete that work alone. The column "Open work" says who must act.
+{{/if}}
+{{else}}
+*Score of the project work:* none. The governance programme in another workspace assesses all the requirements below this card.
+{{/if}}
+
+*Total score:* not available. The governance programme in another workspace assesses all or a part of {{#if this.externalPartOne}}1 requirement{{else}}{{this.externalPartCount}} requirements{{/if}}.
+{{else}}
+{{#if this.hasScoreTotal}}
+{{#report}}
+  "name": "base/reports/percentageWidget",
+  "title": "CRA compliance score",
+  "value": {{this.scoreTotal}},
+  "legend": "OK"
+{{/report}}
+
+{{#report}}
+  "name": "base/reports/statusSummaryWidget",
+  "title": "{{this.count_ok}} of {{this.inScope}} CRA requirements in scope are OK",
+  "segments": [
+    { "label": "{{this.label_notOk}}", "count": {{this.count_notOk}}, "colour": "red" },
+    { "label": "{{this.label_inProgress}}", "count": {{this.count_inProgress}}, "colour": "yellow" },
+    { "label": "{{this.label_notStarted}}", "count": {{this.count_notStarted}}, "colour": "lightGrey" },
+    { "label": "{{this.label_ok}}", "count": {{this.count_ok}}, "colour": "green" },
+    { "label": "{{this.label_notApplicable}}", "count": {{this.count_notApplicable}}, "colour": "grey" }
+  ]
+{{/report}}
+
+{{#if this.programmeCount}}
+The score includes the work of the governance programme, such as its shared activities. {{#if this.programmeOne}}1 requirement in scope depends{{else}}{{this.programmeCount}} requirements in scope depend{{/if}} on it. The project team cannot complete that work alone. The column "Open work" says who must act.
+{{/if}}
+{{else}}
+*Total score:* none. No CRA requirement below this card is in scope.
+{{/if}}
+{{/if}}
+
+{{#if this.groups}}
+{{#report}}
+  "name": "base/reports/progressTilesWidget",
+  "title": "Score of each group",
+  {{#if this.externalPartCount}}"legend": "The scores leave out what the governance programme in another workspace assesses.",{{/if}}
+  "tiles": [{{#each this.groups}}{"label": "{{{jsonEscape this.title}}}", "value": {{#if this.hasGroupScore}}{{this.groupScore}}{{else}}null{{/if}}, {{#unless this.hasGroupScore}}"text": "No score", {{/unless}}"cardKey": "{{this.key}}"}{{#unless @last}}, {{/unless}}{{/each}}]
+{{/report}}
+{{/if}}
+
+{{#if this.attention}}
+{{#if this.programmeCount}}
+[cols="3,2,2,4"]
+.Requirements that need attention
+|===
+| Requirement | Assessment | Open work | Explanation
+
+{{#each this.attention}}
+| xref:{{this.key}}.adoc[{{this.title}}]
+| {{this.[base/fieldTypes/assessment].displayValue}}
+| {{this.openWork}}
+| {{this.[base/fieldTypes/assessmentExplanation]}}
+{{/each}}
+|===
+{{else}}
+[cols="3,1,4"]
+.Requirements that need attention
+|===
+| Requirement | Assessment | Explanation
+
+{{#each this.attention}}
+| xref:{{this.key}}.adoc[{{this.title}}]
+| {{this.[base/fieldTypes/assessment].displayValue}}
+| {{this.[base/fieldTypes/assessmentExplanation]}}
+{{/each}}
+|===
+{{/if}}
+{{else}}
+{{#if this.externalPartCount}}
+Every CRA requirement that the project assesses is OK or not applicable.
+{{else}}
+Every CRA requirement in scope is OK or not applicable.
+{{/if}}
+{{/if}}
+
+{{#if this.external}}
+[cols="3,4"]
+.Assessed in the governance programme
+|===
+| Requirement | Part
+
+{{#each this.external}}
+| xref:{{this.key}}.adoc[{{this.title}}]
+| {{#if this.whollyExternal}}All of it{{else}}The shared activities{{/if}}
+{{/each}}
+|===
+{{/if}}
+{{else}}
+There are no CRA requirements below this card.
+{{/if}}
+{{/each}}

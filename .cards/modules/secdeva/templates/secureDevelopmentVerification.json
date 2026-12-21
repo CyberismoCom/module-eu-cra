@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/templates/secureDevelopmentVerification",
+    "displayName": "Secure development library - Verification",
+    "description": "Verification activities for teams that write or change software",
+    "category": "Secure development library"
+}

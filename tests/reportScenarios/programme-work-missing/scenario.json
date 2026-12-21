@@ -1,0 +1,15 @@
+{
+    "description": "The register of the CRA test project inside its programme, with the two programme activities removed. The requirements that these activities implement depend on the programme, because their programme implementations are missing. So the report still counts them in the note about the programme.",
+    "report": {
+        "name": "eucra/reports/craComplianceScore",
+        "cardKey": "eucra_hmaj4gsb"
+    },
+    "remove": [
+        "eucra_megbeb8d/c/eucra_4nvbfhb2/c/eucra_c2nddrwh",
+        "eucra_megbeb8d/c/eucra_4nvbfhb2/c/eucra_ac967qsj"
+    ],
+    "expect": [
+        "16 requirements in scope depend on it.",
+        "[Article 14 (3) Notifying about incidents]\n| Not started\n| Governance programme\n"
+    ]
+}

@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/fieldTypes/version",
+    "displayName": "Version",
+    "dataType": "shortText",
+    "description": "The version of the release, for example 1.4.0. A CI/CD pipeline finds the release by its version with the report base/reports/gateCheck and the gate type secdeva_gate_release. Not related to the deprecated card type secdeva/cardTypes/version"
+}

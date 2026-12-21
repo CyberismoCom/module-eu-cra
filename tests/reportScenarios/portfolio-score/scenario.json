@@ -1,0 +1,14 @@
+{
+    "description": "The register \"CRA product portfolio\" with an item in the CRA scope that is developed in the CRA test project. The table shows the CRA score of the register \"CRA requirements\" of the project.",
+    "report": {
+        "name": "eucra/reports/craProductPortfolioContent",
+        "cardKey": "eucra_6oh7ba6d"
+    },
+    "expect": [
+        "In the CRA scope with a security project: *1* of *1*",
+        "[CRA test project]\n| 1%"
+    ],
+    "reject": [
+        "No score yet"
+    ]
+}

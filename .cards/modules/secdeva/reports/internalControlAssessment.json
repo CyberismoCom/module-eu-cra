@@ -1,6 +1,6 @@
 {
     "name": "secdeva/reports/internalControlAssessment",
-    "displayName": "Internal control assessment",
+    "displayName": "Activity assessment",
     "category": "Secure development",
-    "description": "Shows an automatic assessment of an internal control"
+    "description": "Shows an automatic assessment of an activity"
 }

@@ -1,0 +1,14 @@
+{
+    "rank": "0|b",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-09T14:53:34.172Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/register",
+    "title": "Activities",
+    "templateCardKey": "secdeva_4who01zn",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/adoptionStep": "step1",
+    "ismsa/fieldTypes/progress": "secdeva_internal-control-progress",
+    "base/fieldTypes/identifier": "secdeva_register_implementation-controls",
+    "lastUpdated": "2026-12-09T14:53:34.189Z"
+}

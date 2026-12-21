@@ -43,7 +43,7 @@ Review notes about the overall status of risk treatment:
 
 *Identify risks related to information systems or products*
 
-If the development project is developing an information system, then consider the following types of risks:
+If the security project is developing an information system, then consider the following types of risks:
 
 * Leaks from/corruption of/destruction of important databases or data storage
 * Loss of IPR
@@ -56,7 +56,7 @@ If the development project is developing an information system, then consider th
 
 *Identify risks related to products*
 
-If the development project is developing a product, the cybersecurity risk assessment should comprise:
+If the project is developing a product, the cybersecurity risk assessment should comprise:
 
 General:
 

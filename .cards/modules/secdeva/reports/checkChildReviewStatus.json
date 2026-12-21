@@ -1,6 +1,6 @@
 {
     "displayName": "Check review evidence (deprecated)",
-    "description": "The status of review report evidence of an internal control",
+    "description": "The status of review report evidence of an internal control. Deprecated: used only by the deprecated project template (secdeva/templates/project), and by deprecated templates of eucra.",
     "category": "Deprecated",
     "name": "secdeva/reports/checkChildReviewStatus"
 }

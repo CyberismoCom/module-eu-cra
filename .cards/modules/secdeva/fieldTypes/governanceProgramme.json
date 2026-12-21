@@ -1,0 +1,18 @@
+{
+    "name": "secdeva/fieldTypes/governanceProgramme",
+    "displayName": "Governance programme",
+    "dataType": "enum",
+    "enumValues": [
+        {
+            "enumValue": "here",
+            "enumDisplayValue": "In this workspace",
+            "enumDescription": "The governance programme is in this workspace. The project is inside it, or linked to it with 'governed by'."
+        },
+        {
+            "enumValue": "elsewhere",
+            "enumDisplayValue": "In another workspace",
+            "enumDescription": "The governance programme is in another workspace. It assesses the shared activities, and the compliance scores of the project leave them out."
+        }
+    ],
+    "description": "Where is the governance programme that does the central work for this project? A programme found in this workspace takes precedence over this answer. Otherwise, this answer decides how the compliance scores count the requirements that shared activities implement. Leave the field empty until somebody knows. An empty field in a project inside another project takes the answer 'In another workspace' from the closest project above it. With no answer and no programme found in this workspace, the shared activities that the project needs count as missing."
+}

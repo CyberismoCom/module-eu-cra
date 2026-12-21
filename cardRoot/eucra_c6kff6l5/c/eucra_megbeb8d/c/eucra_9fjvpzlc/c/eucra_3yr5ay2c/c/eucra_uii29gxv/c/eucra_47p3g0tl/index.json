@@ -1,0 +1,14 @@
+{
+    "rank": "0|g",
+    "workflowState": "Open",
+    "createdAt": "2026-12-09T14:53:38.467Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "Fulfill the importer obligations",
+    "templateCardKey": "eucra_gk05ojs3",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/adoptionStep": "step2",
+    "base/fieldTypes/identifier": "eucra_control_obligations-of-importers",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "lastUpdated": "2026-12-09T14:53:38.469Z"
+}

@@ -1,6 +1,6 @@
 {
-    "displayName": "Secure development project summary",
-    "description": "Key performance indicators of a development project",
-    "category": "Secure development",
-    "name": "secdeva/reports/projectSummary"
+    "name": "secdeva/reports/projectSummary",
+    "displayName": "Secure development project summary (deprecated)",
+    "category": "Deprecated",
+    "description": "Key performance indicators of a development project. Deprecated: no template uses it, but projects that were created from older templates can still use it. New projects show their status in secdeva/reports/projectDashboard."
 }

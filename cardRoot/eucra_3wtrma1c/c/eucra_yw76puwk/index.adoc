@@ -1,0 +1,70 @@
+The changes in each version, newest first.
+
+== Next version
+
+Needs the version of the secure development essentials module that has the card type "Portfolio item". Existing content needs no migration.
+
+*New*
+
+* The CRA basics library for the governance programme: the CRA requirements of the organisation (`eucra/templates/craOrganisationRequirements`), the product portfolio (`eucra/templates/craProductPortfolio`), and the activity "Analyse the product portfolio for the CRA" (`eucra/templates/craPortfolioControl`). See xref:eucra_r06tlgze.adoc[The CRA basics library].
+* The set-up of a governance programme asks whether the CRA applies. A "yes" adds the CRA basics library.
+* The dashboard of the governance programme has a step for the product portfolio and the tile "CRA requirements".
+* The product portfolio shows the CRA score of each security project.
+
+== 1.4.0
+
+Needs Cyberismo 1.7.0 (schema version 10), base 1.17.0, ISMS essentials 1.16.0, and secure development essentials 1.18.0 or later. Existing content needs no migration.
+
+*New*
+
+* The template "CRA requirements" (`eucra/templates/craRequirements`): a register with six group pages and 70 CRA requirements of the card type `ismsa/cardTypes/assessedComplianceRequirement`. The rules assess each requirement from the cards that implement it. The requirements have the identifiers of the old template `eucra/templates/compliance`.
+* The calculation `eucra/calculations/craMapping`: `secdeva_implements` facts that say which activity implements which CRA requirement. The requirements that the organisation meets map to the central controls of the ISMS essentials module.
+* The report `eucra/reports/craComplianceScore`: the CRA compliance score as a gauge, the number of requirements for each assessment value, a tile for each group, and the requirements that need attention. When the governance programme is in another workspace, the report shows the score of the project work and the requirements that the programme assesses.
+* The report `eucra/reports/craRequirementImplementation`, at the top of each CRA requirement: the planned cards that implement the requirement, the planned cards that are missing, and the cards that the team linked.
+* The set-up of a security project asks "Must the product meet the EU Cyber Resilience Act (CRA)?". A "yes" adds the EU CRA library.
+* The documentation of the module, in the card root.
+
+*Changed*
+
+* The library is named "the EU CRA library". It has the CRA requirements, and it no longer has the deprecated template `eucra/templates/essentialRequirements`.
+* The activity pages start with the status of the activity, as the activities of the secure development essentials module do. The planned evidence of the four activities has create buttons on the activity and phase pages.
+* The README has only the copyright, the licence, how to contribute, and how to install. The rest moved to the documentation.
+
+*Deprecated*
+
+* The template "EU CRA - Compliance (deprecated)" (`eucra/templates/compliance`). Use "CRA requirements". Existing projects keep working.
+
+*Removed*
+
+* The folder `templates/project`, a project template without its resource file. No project could use it.
+
+== 1.3.0
+
+* The calculation `eucra/calculations/economicOperatorObligations`: two policy checks for the obligations that follow from the economic operator role of a product.
+
+== 1.2.2
+
+* The deprecated template `eucra/templates/compliance` no longer counts as an extension of a security project of the card type `secdeva/cardTypes/project2`.
+
+== 1.2.1
+
+* Updated the dependencies.
+
+== 1.2.0
+
+* The text of the activities moved from the template cards to reports, so that the text changes when the module is updated. These are the reports "Control - ..." (for example `eucra/reports/controlDetermineTheSupportPeriod`).
+
+== 1.1.1
+
+* Faster rules.
+* The addresses of the modules use https.
+
+== 1.1.0
+
+* New templates for the security project of the card type `secdeva/cardTypes/project2`: "EU CRA - Design" (`eucra/templates/design2`) and "EU CRA - Implementation" (`eucra/templates/implementation2`). The old templates for the phases are deprecated.
+* Seven templates moved to the secure development essentials module and are deprecated here: "Attack surface analysis", "Attack surface specification", "Penetration test", "Privacy by design review", "Product documentation review", "Release integrity protection review", and "Secure design review".
+* Better reviews of imported and distributed products, and a better support period document. The support period document is at adoption step 1.
+
+== 1.0.0
+
+The first version: the templates for the phases of a development project, the compliance requirements of the CRA, the essential security requirements of Annex I, and the reviews and documents of the CRA.

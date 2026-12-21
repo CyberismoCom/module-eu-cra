@@ -1,0 +1,224 @@
+selectAll.
+
+result(result).
+
+% The CRA requirements below this card: the assessed compliance requirements
+% that eucra/calculations/craMapping maps. The score is the share of the
+% requirements in scope that are OK, as the progress label "compliance-score"
+% calculates it (ismsa/calculations/complianceProgress).
+
+eucra_csRequirement(Requirement) :-
+    ismsa_assessedRequirement(Requirement),
+    ancestor(Requirement, {{cardKey}}),
+    not hiddenInTreeView(Requirement).
+
+eucra_csAssessment(Requirement, Assessment) :-
+    eucra_csRequirement(Requirement),
+    field(Requirement, "base/fieldTypes/assessment", Assessment).
+
+resultField(result, "total", N, "integer") :-
+    N = #count { Requirement : eucra_csRequirement(Requirement) }.
+
+resultField(result, "inScope", N, "integer") :-
+    N = #count { Requirement : eucra_csRequirement(Requirement), ismsa_assessedRequirementInScope(Requirement), not ismsa_assessedRequirementWhollyExternal(Requirement) }.
+
+% The two scores of ismsa/calculations/complianceProgress. The total exists only
+% when no requirement has a part that a governance programme in another
+% workspace assesses.
+
+ismsa_scoredCard({{cardKey}}).
+
+resultField(result, "scoreProjectWork", Percent, "integer") :-
+    ismsa_scoreProjectWork({{cardKey}}, Percent).
+
+resultField(result, "scoreTotal", Percent, "integer") :-
+    ismsa_scoreTotal({{cardKey}}, Percent).
+
+% A score of 0 is false in the template, so the template tests these fields. A
+% score does not exist when no requirement is left to count.
+
+resultField(result, "hasScoreProjectWork", "yes", "shortText") :-
+    ismsa_scoreProjectWork({{cardKey}}, _).
+
+resultField(result, "hasScoreTotal", "yes", "shortText") :-
+    ismsa_scoreTotal({{cardKey}}, _).
+
+resultField(result, "externalPartCount", Count, "integer") :-
+    ismsa_scoreExternalPartCount({{cardKey}}, Count),
+    Count > 0.
+
+resultField(result, "externalPartOne", "yes", "shortText") :-
+    ismsa_scoreExternalPartCount({{cardKey}}, 1).
+
+% The requirements with a part that the programme in another workspace assesses
+
+childResult(result, Requirement, "external") :-
+    eucra_csRequirement(Requirement),
+    ismsa_assessedRequirementExternalImplementation(Requirement).
+
+resultField(Requirement, "whollyExternal", "yes", "shortText") :-
+    childResult(result, Requirement, "external"),
+    ismsa_assessedRequirementWhollyExternal(Requirement).
+
+order(2, "external", 1, "title", "ASC").
+
+% The counts of the widget leave out the requirements that the programme in
+% another workspace assesses as a whole, as the scores do.
+
+resultField(result, @concatenate("count_", Assessment), N, "integer") :-
+    field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", _),
+    N = #count { Requirement : eucra_csAssessment(Requirement, Assessment), not ismsa_assessedRequirementWhollyExternal(Requirement) }.
+
+resultField(result, @concatenate("label_", Assessment), Label, "shortText") :-
+    field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", Label).
+
+% The requirements that need attention: not OK first, then in progress, then
+% not started. Each row has the explanation of its assessment.
+
+eucra_csAttentionRank("notOk", 1).
+eucra_csAttentionRank("inProgress", 2).
+eucra_csAttentionRank("notStarted", 3).
+
+childResult(result, Requirement, "attention") :-
+    eucra_csAssessment(Requirement, Assessment),
+    eucra_csAttentionRank(Assessment, _).
+
+resultField(Requirement, "attentionRank", Rank, "integer") :-
+    childResult(result, Requirement, "attention"),
+    eucra_csAssessment(Requirement, Assessment),
+    eucra_csAttentionRank(Assessment, Rank).
+
+% The work of the governance programme in this workspace. An implementation is
+% programme work when it is a planned control in the home of the programme, or
+% when its identifier is a programme implementation (ismsa_programmeImplementation),
+% for example a shared activity. All other work belongs to the project. A
+% programme in another workspace is not here: its work is external (see above).
+
+eucra_csProgrammeWork(Requirement, Card) :-
+    eucra_csRequirement(Requirement),
+    ismsa_plannedControlInHome(Requirement, _, Card).
+
+eucra_csProgrammeWork(Requirement, Card) :-
+    eucra_csRequirement(Requirement),
+    ismsa_requirementImplementation(Requirement, Card),
+    field(Card, "base/fieldTypes/identifier", Identifier),
+    ismsa_programmeImplementation(Identifier).
+
+% The requirements in scope that depend on the programme
+
+eucra_csDependsOnProgramme(Requirement) :-
+    eucra_csProgrammeWork(Requirement, _),
+    ismsa_assessedRequirementInScope(Requirement).
+
+eucra_csDependsOnProgramme(Requirement) :-
+    eucra_csRequirement(Requirement),
+    ismsa_missingPlannedControl(Requirement, _),
+    ismsa_assessedRequirementInScope(Requirement).
+
+eucra_csDependsOnProgramme(Requirement) :-
+    eucra_csRequirement(Requirement),
+    ismsa_missingImplementation(Requirement, Identifier),
+    ismsa_programmeImplementation(Identifier),
+    ismsa_assessedRequirementInScope(Requirement).
+
+resultField(result, "programmeCount", N, "integer") :-
+    N = #count { Requirement : eucra_csDependsOnProgramme(Requirement) },
+    N > 0.
+
+resultField(result, "programmeOne", "yes", "shortText") :-
+    1 = #count { Requirement : eucra_csDependsOnProgramme(Requirement) }.
+
+% Who must do the open work of a requirement that needs attention: the
+% programme, the project, or both. Open work is an included implementation that
+% is not complete, a failing implementation, or a missing one. A failing
+% implementation can be complete or excluded, for example when it has a policy
+% check failure. A requirement with nothing linked waits for the project.
+
+eucra_csOpenProgramme(Requirement) :-
+    childResult(result, Requirement, "attention"),
+    eucra_csProgrammeWork(Requirement, Card),
+    ismsa_requirementImplementationIncluded(Requirement, Card),
+    not ismsa_requirementImplementationComplete(Requirement, Card).
+
+eucra_csOpenProgramme(Requirement) :-
+    childResult(result, Requirement, "attention"),
+    eucra_csProgrammeWork(Requirement, Card),
+    ismsa_requirementImplementationFailing(Requirement, Card).
+
+eucra_csOpenProgramme(Requirement) :-
+    childResult(result, Requirement, "attention"),
+    ismsa_missingPlannedControl(Requirement, _).
+
+eucra_csOpenProgramme(Requirement) :-
+    childResult(result, Requirement, "attention"),
+    ismsa_missingImplementation(Requirement, Identifier),
+    ismsa_programmeImplementation(Identifier).
+
+eucra_csOpenProject(Requirement) :-
+    childResult(result, Requirement, "attention"),
+    ismsa_requirementImplementationIncluded(Requirement, Card),
+    not eucra_csProgrammeWork(Requirement, Card),
+    not ismsa_requirementImplementationComplete(Requirement, Card).
+
+eucra_csOpenProject(Requirement) :-
+    childResult(result, Requirement, "attention"),
+    ismsa_requirementImplementationFailing(Requirement, Card),
+    not eucra_csProgrammeWork(Requirement, Card).
+
+eucra_csOpenProject(Requirement) :-
+    childResult(result, Requirement, "attention"),
+    ismsa_missingImplementation(Requirement, Identifier),
+    not ismsa_programmeImplementation(Identifier).
+
+eucra_csOpenProject(Requirement) :-
+    childResult(result, Requirement, "attention"),
+    not eucra_csOpenProgramme(Requirement).
+
+eucra_csOpenWork(Requirement, "Both") :-
+    eucra_csOpenProgramme(Requirement),
+    eucra_csOpenProject(Requirement).
+
+eucra_csOpenWork(Requirement, "Governance programme") :-
+    eucra_csOpenProgramme(Requirement),
+    not eucra_csOpenProject(Requirement).
+
+eucra_csOpenWork(Requirement, "Project") :-
+    eucra_csOpenProject(Requirement),
+    not eucra_csOpenProgramme(Requirement).
+
+resultField(Requirement, "openWork", Who, "shortText") :-
+    eucra_csOpenWork(Requirement, Who).
+
+order(2, "attention", 1, "attentionRank", "ASC").
+order(2, "attention", 2, "title", "ASC").
+
+% The groups of requirements: the child cards of this card that have CRA
+% requirements below them, for example the six group pages under the register
+% "CRA requirements". The report shows a tile with the score of each group only
+% when the card has two groups or more. The score of a group is the score of the
+% project work, as the progress in the tree.
+
+eucra_csGroup(Group) :-
+    parent(Group, {{cardKey}}),
+    eucra_csRequirement(Requirement),
+    ancestor(Requirement, Group).
+
+eucra_csManyGroups :-
+    2 <= #count { Group : eucra_csGroup(Group) }.
+
+ismsa_scoredCard(Group) :-
+    eucra_csGroup(Group).
+
+childResult(result, Group, "groups") :-
+    eucra_csGroup(Group),
+    eucra_csManyGroups.
+
+resultField(Group, "groupScore", Percent, "integer") :-
+    childResult(result, Group, "groups"),
+    ismsa_scoreProjectWork(Group, Percent).
+
+resultField(Group, "hasGroupScore", "yes", "shortText") :-
+    childResult(result, Group, "groups"),
+    ismsa_scoreProjectWork(Group, _).
+
+order(2, "groups", 1, "rank", "ASC").

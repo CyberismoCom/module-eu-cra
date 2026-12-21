@@ -1,6 +1,6 @@
 {
-    "displayName": "Related risks by owner",
-    "description": "A table showing related risks by owner",
-    "category": "Secure development",
+    "displayName": "Related risks by owner (deprecated)",
+    "description": "A table showing related risks by owner. Deprecated: used only by the deprecated project template (secdeva/templates/project).",
+    "category": "Deprecated",
     "name": "secdeva/reports/relatedRisks"
 }

@@ -1,0 +1,5 @@
+{
+    "name": "base/calculations/gate",
+    "displayName": "Gate",
+    "description": "Declares the gate predicates that the gate check report reads: base_gateInstance(Gate, Type, Instance), base_gateType(Type, Name), base_gateRequiredScope(Gate, Card), and base_gateAdvisoryScope(Gate, Card). Modules add the facts"
+}

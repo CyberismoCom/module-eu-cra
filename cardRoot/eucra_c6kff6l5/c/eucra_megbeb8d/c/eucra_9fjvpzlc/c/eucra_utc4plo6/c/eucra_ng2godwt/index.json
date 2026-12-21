@@ -1,0 +1,13 @@
+{
+    "rank": "0|dn",
+    "workflowState": "None",
+    "createdAt": "2026-12-09T14:53:34.172Z",
+    "links": [],
+    "cardType": "secdeva/cardTypes/periodicReviewRegister",
+    "title": "Periodic reviews",
+    "templateCardKey": "secdeva_ggfocfp9",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "secdeva_register_periodic-reviews",
+    "base/fieldTypes/reviewPeriod": 90,
+    "lastUpdated": "2026-12-09T14:53:34.178Z"
+}

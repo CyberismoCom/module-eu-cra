@@ -1,10 +1,14 @@
+{{#report}}
+  "name": "secdeva/reports/activityStatus"
+{{/report}}
+
 Static code analysis or static application security testing (SAST) refers to automated testing techniques that identify potential security issues from the source code.
 
-== How to decide if this control is required
+== How to decide if this activity is needed
 
 Static code analysis is required for all programming languages where tools are available.
 
-This control applies to full variability programming languages only, such as C, C++, Java or JavaScript. The control is not applicable to limited variability languages such as function blocks, ladder logic or other application-specific languages that only combine a predefined set of library functionality.
+This activity applies to full variability programming languages only, such as C, C++, Java or JavaScript. The activity is not needed for limited variability languages such as function blocks, ladder logic or other application-specific languages that only combine a predefined set of library functionality.
 
 == How to implement
 
@@ -28,7 +32,7 @@ Analyse and address the findings from the tool.
 
 {{#each results}}
 {{#if this.managed}}
-Document the static code analysis tools and their versions. This project manages its development tools with the control {{#xref}}"cardKey": "{{this.toolsControl.key}}"{{/xref}}, so add the static code analysis tools to the document about the development tools.
+Document the static code analysis tools and their versions. This project manages its development tools with the activity {{#xref}}"cardKey": "{{this.toolsControl.key}}"{{/xref}}, so add the static code analysis tools to the document about the development tools.
 
 {{#each this.toolDocuments}}
 * {{#xref}}"cardKey": "{{this.key}}"{{/xref}}
@@ -37,12 +41,12 @@ Document the static code analysis tools and their versions. This project manages
 Document the static code analysis tools and their versions. Write them in the comment of the check "Documentation of tools" in the review of static code analysis.
 
 {{#if this.designRegister}}
-To document all the development tools of the project in one place, add the control "Manage development tools" to the project:
+To document all the development tools of the project in one place, add the activity "Manage development tools" to the project:
 
 {{#createCards}}
   "cardKey": "{{this.designRegister.key}}",
   "template": "secdeva/templates/secureDevelopmentTools",
-  "buttonLabel": "Add the control Manage development tools"
+  "buttonLabel": "Add the activity Manage development tools"
 {{/createCards}}
 {{/if}}
 {{/if}}
@@ -51,19 +55,6 @@ To document all the development tools of the project in one place, add the contr
 Depending on their settings, static code analysis tools may generate a large number of findings, and in some cases there may be false positive findings. It is recommended to use such settings that provide a good balance between the number of false positive findings and legit findings.
 
 Create a review of static code analysis to record your notes.
-
-{{#report}}
-  "name": "secdeva/reports/createReview",
-  "template": "secdeva/templates/reviewOfStaticCodeAnalysis",
-  "buttonLabel": "Create a review of static code analysis",
-  "phase": "secdeva_phase_implementation"
-{{/report}}
-
-== Assessment
-
-{{#report}}
-  "name": "secdeva/reports/internalControlAssessment"
-{{/report}}
 
 == References
 

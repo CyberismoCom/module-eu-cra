@@ -1,0 +1,33 @@
+== What it is for
+
+The EU CRA library has what a security project needs for the CRA, in addition to the activities of the secure development essentials module. Add the library to the project of each product that must meet the CRA.
+
+== How the cards work together
+
+The library has three parts:
+
+* Design: the activity "Determine the support period" (`eucra/templates/design2`), in the register "Activities" of the phase Design.
+* Implementation: the activities "Review technical documentation", "Fulfill the distributor obligations", and "Fulfill the importer obligations" (`eucra/templates/implementation2`), in the register "Activities" of the phase Implementation.
+* The register "CRA requirements" (`eucra/templates/craRequirements`), in the list "Compliance requirements" of the project.
+
+The set-up of a security project asks "Must the product meet the EU Cyber Resilience Act (CRA)?". A "yes" adds the library. In a project that is already set up, one button in the section "Libraries" of the project card adds all the parts that the project does not have. A second click creates nothing.
+
+The list "Compliance requirements" of a project that does not have the register "CRA requirements" also has the button "Add the CRA requirements".
+
+See xref:eucra_tu43c9qa.adoc[CRA activities] and xref:eucra_2d6azed0.adoc[CRA requirements and the compliance score].
+
+== What the rules check
+
+The library is in the project when each part has a card in the project that was created from the template of the part. When a part is missing, the section "Libraries" says so, and its button adds the missing parts.
+
+== What you see
+
+The activities of the library show on the phase pages like the other activities of the project. The register "CRA requirements" shows the CRA compliance score.
+
+== Other templates
+
+The template "Security advisory" (`eucra/templates/securityAdvisory`) is not a part of the library. It is a controlled document for a public advisory about a vulnerability or an incident, with a review. The default title of a new advisory has the date and the name of the project.
+
+== CRA guidance in the ISMS home
+
+The ISMS essentials module finds the EU CRA module from its templates. When the module is installed, the central controls of the ISMS home show their CRA guidance, for example in the controls for the notifications of security issues.

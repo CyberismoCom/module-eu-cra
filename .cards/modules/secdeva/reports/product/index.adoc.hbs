@@ -122,6 +122,45 @@ order(1, "results", 1, "title", "ASC").
 {{/createLinks}}
 
 
+== Product portfolio
+
+[TIP]
+====
+If the product portfolio of the organisation has an item for this product, link the product to it. The portfolio item has the CRA scope of the product.
+====
+
+{{#if portfolioItems}}
+
+[cols="5,2,2"]
+|===
+| Portfolio item | Supply chain role | CRA scope
+
+{{#each portfolioItems}}
+| xref:{{this.key}}.adoc[{{this.title}}]
+| {{this.[secdeva/fieldTypes/supplyChainRole].displayValue}}
+| {{this.[secdeva/fieldTypes/craScope].displayValue}}
+{{/each}}
+
+|===
+
+{{else}}
+
+This product is not linked to a portfolio item.
+
+{{/if}}
+
+{{#createLinks}}
+  "buttonLabel": "Link to a portfolio item",
+  "linkType": "secdeva/linkTypes/inPortfolioItem",
+  "direction": "outbound",
+  "query": {{#quoted}}
+result(X) :- base_projectCardType(X, "secdeva/cardTypes/portfolioItem").
+select(1, "results", "title").
+select(1, "results", "cardType").
+order(1, "results", 1, "title", "ASC").
+{{/quoted}}
+{{/createLinks}}
+
 == Where this product appears in the threat model
 
 [TIP]

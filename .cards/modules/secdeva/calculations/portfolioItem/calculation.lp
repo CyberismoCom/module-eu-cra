@@ -3,8 +3,8 @@
 %
 % A portfolio item (secdeva/cardTypes/portfolioItem) stands for one product, a product family,
 % or a group of products in the product portfolio of the organisation. It is a lightweight
-% card, not a development project. When the product needs development work, the item links
-% to its development project with secdeva/linkTypes/developedIn.
+% card, not a security project. When the product needs development work, the item links
+% to its security project with secdeva/linkTypes/developedIn.
 %
 % The item has the CRA scoping questions directly (E9-D9, 2026-11-23). The register that holds
 % the items, and the control that uses them, come from other modules, for example eucra.
@@ -16,24 +16,15 @@ secdeva_portfolioItem(Item) :-
 %
 % The supply chain role
 %
-% A portfolio item has no origin field. Its delivery model alone decides the role, with the
-% same reasons as for a product (see secdeva/calculations/product). The rules there turn
-% secdeva_derivedRole/3 into the calculated fields.
+% A portfolio item has the origin and the delivery model of a product, and the role rules of
+% secdeva/calculations/product apply to it, with its required fields and its policy checks in
+% the category "Product portfolio". An own product with the delivery model "We deliver it"
+% gets the same role as a product in the solution structure.
 %
 
-secdeva_portfolioRoleForDelivery("weDevelopAndDeliver", "manufacturer",
-    "We develop this product ourselves and place it on the market, which makes us its manufacturer.").
-
-secdeva_portfolioRoleForDelivery(Delivery, Role, Reason) :-
-    secdeva_roleForDelivery(Delivery, Role, Reason).
-
-secdeva_portfolioRoleForDelivery(Delivery, "none", Reason) :-
-    secdeva_notPlacedOnMarketReason(Delivery, Reason).
-
-secdeva_derivedRole(Item, Role, Reason) :-
-    secdeva_portfolioItem(Item),
-    field(Item, "secdeva/fieldTypes/deliveryModel", Delivery),
-    secdeva_portfolioRoleForDelivery(Delivery, Role, Reason).
+secdeva_roleSubject(Item) :- secdeva_portfolioItem(Item).
+secdeva_roleCategory(Item, "Product portfolio") :- secdeva_portfolioItem(Item).
+secdeva_roleChecked(Item) :- secdeva_portfolioItem(Item).
 
 %
 % The CRA scope
@@ -62,6 +53,17 @@ secdeva_craOutOfScopeReason(Item, 5, "The product is a built-in component of ano
     secdeva_portfolioItem(Item),
     field(Item, "secdeva/fieldTypes/supplyChainRole", "integratedComponent").
 
+% A scope question without an answer
+
+secdeva_craQuestion("secdeva/fieldTypes/craProductWithDigitalElements").
+secdeva_craQuestion("secdeva/fieldTypes/craExclusion").
+secdeva_craQuestion("secdeva/fieldTypes/craEuMarket").
+
+secdeva_craQuestionOpen(Item) :-
+    secdeva_portfolioItem(Item),
+    secdeva_craQuestion(Question),
+    not field(Item, Question, _).
+
 % The roles that bring obligations under the CRA
 
 secdeva_craInScopeExplanation("manufacturer", "The CRA applies, and we are the manufacturer of the product.").
@@ -88,7 +90,7 @@ secdeva_craScopeDecided(Item) :-
 secdeva_craScopeDecided(Item) :-
     secdeva_craScope(Item, "inScope", _).
 
-secdeva_craScope(Item, "toAnalyse", "Answer the questions about the CRA scope, and record the delivery model.") :-
+secdeva_craScope(Item, "toAnalyse", "Answer the questions about the CRA scope, and record the origin and the delivery model.") :-
     secdeva_portfolioItem(Item),
     not secdeva_craScopeDecided(Item).
 
@@ -106,19 +108,12 @@ fieldCalculated(Item, "secdeva/fieldTypes/craScopeExplanation", Explanation) :-
 %
 
 policyCheckFailure(
-    Item, "Product portfolio", "Delivery model is a required field",
-    "Record what we do with this product. The supply chain role is derived from it.",
-    "secdeva/fieldTypes/deliveryModel") :-
-        secdeva_portfolioItem(Item),
-        not field(Item, "secdeva/fieldTypes/deliveryModel", _).
-
-policyCheckFailure(
     Item, "Product portfolio", "The CRA scope is not analysed",
     "Answer the questions about the CRA scope: product with digital elements, exclusion by Article 2, and the EU market.",
     "secdeva/fieldTypes/craProductWithDigitalElements") :-
         secdeva_portfolioItem(Item),
         field(Item, "secdeva/fieldTypes/deliveryModel", _),
-        secdeva_craScope(Item, "toAnalyse", _).
+        secdeva_craQuestionOpen(Item).
 
 policyCheckFailure(
     Item, "Product portfolio", "Justification not given for a product out of the CRA scope",
@@ -135,6 +130,13 @@ policyCheckFailure(
         not field(Item, "secdeva/fieldTypes/craProductCategory", _).
 
 policyCheckFailure(
+    Item, "Product portfolio", "Support period status not given",
+    "The CRA applies to this product. Record whether its support period is decided. The answer can also be that the work is in progress or not started.",
+    "secdeva/fieldTypes/supportPeriodStatus") :-
+        secdeva_craScope(Item, "inScope", _),
+        not field(Item, "secdeva/fieldTypes/supportPeriodStatus", _).
+
+policyCheckFailure(
     Item, "Product portfolio", "Number of products not given",
     "This item stands for a product family or a group of products. Record how many products it has.",
     "secdeva/fieldTypes/productCount") :-
@@ -143,10 +145,41 @@ policyCheckFailure(
         Granularity != "product",
         not field(Item, "secdeva/fieldTypes/productCount", _).
 
-policyCheckFailure(
-    Item, "Product portfolio", "Justification not given for an overridden supply chain role",
-    "The supply chain role has been set by hand, so the derived justification no longer describes it. Explain the role by overriding the supply chain role justification field.",
-    "secdeva/fieldTypes/supplyChainRoleJustification") :-
-        secdeva_portfolioItem(Item),
-        fieldOverride(Item, "secdeva/fieldTypes/supplyChainRole", _),
-        not fieldOverride(Item, "secdeva/fieldTypes/supplyChainRoleJustification", _).
+%
+% Products in the solution structure
+%
+% The product management records the portfolio early. Later, the products of the solution
+% structure link to their portfolio item with secdeva/linkTypes/inPortfolioItem. A product
+% and its item have the same rules for the supply chain role, so different roles mean that
+% the answers of one of them are out of date. A product family can have products with
+% different roles, so this is a notification and not a policy check.
+%
+
+secdeva_portfolioRoleMismatch(Product, Item, ProductRole, ItemRole) :-
+    link(Product, Item, "secdeva/linkTypes/inPortfolioItem"),
+    secdeva_portfolioItem(Item),
+    field(Product, "secdeva/fieldTypes/supplyChainRole", ProductRole),
+    field(Item, "secdeva/fieldTypes/supplyChainRole", ItemRole),
+    ProductRole != ItemRole.
+
+notification(
+    Product, "Product portfolio", "Supply chain role different from the portfolio item",
+    @concatenate(
+        "The supply chain role of this product is \"", ProductDisplay,
+        "\", but the role of its portfolio item \"", ItemTitle, "\" is \"", ItemDisplay,
+        "\". Check the origin and the delivery model of both.")) :-
+        secdeva_portfolioRoleMismatch(Product, Item, ProductRole, ItemRole),
+        field(Item, "title", ItemTitle),
+        field(("secdeva/fieldTypes/supplyChainRole", ProductRole), "enumDisplayValue", ProductDisplay),
+        field(("secdeva/fieldTypes/supplyChainRole", ItemRole), "enumDisplayValue", ItemDisplay).
+
+notification(
+    Item, "Product portfolio", "Supply chain role different from a product",
+    @concatenate(
+        "The supply chain role of this item is \"", ItemDisplay,
+        "\", but the role of its product \"", ProductTitle, "\" is \"", ProductDisplay,
+        "\". Check the origin and the delivery model of both.")) :-
+        secdeva_portfolioRoleMismatch(Product, Item, ProductRole, ItemRole),
+        field(Product, "title", ProductTitle),
+        field(("secdeva/fieldTypes/supplyChainRole", ProductRole), "enumDisplayValue", ProductDisplay),
+        field(("secdeva/fieldTypes/supplyChainRole", ItemRole), "enumDisplayValue", ItemDisplay).

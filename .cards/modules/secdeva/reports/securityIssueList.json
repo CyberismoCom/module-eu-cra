@@ -1,6 +1,6 @@
 {
     "displayName": "List of threats (deprecated)",
-    "description": "A list of descendant threat cards",
+    "description": "A list of descendant threat cards. Deprecated: used only by the deprecated threat model templates, and by deprecated templates of eucra.",
     "category": "Deprecated",
     "name": "secdeva/reports/securityIssueList"
 }

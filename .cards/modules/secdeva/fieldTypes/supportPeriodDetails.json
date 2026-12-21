@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/fieldTypes/supportPeriodDetails",
+    "displayName": "Support period details",
+    "dataType": "longText",
+    "description": "More about the support period, for example its length, how the end date is set for each product instance, and where the decision is recorded."
+}

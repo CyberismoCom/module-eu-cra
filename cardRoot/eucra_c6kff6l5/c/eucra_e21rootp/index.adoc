@@ -1,0 +1,1 @@
+A security project outside the governance programme. The workspace has exactly one governance programme, "CRA test home". The project gets an automatic "governed by" link to it, and the scores use its shared activities.

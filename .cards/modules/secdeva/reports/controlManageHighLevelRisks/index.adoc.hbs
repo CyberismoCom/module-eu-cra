@@ -1,3 +1,7 @@
+{{#report}}
+  "name": "secdeva/reports/activityStatus"
+{{/report}}
+
 .View diagram
 [%collapsible]
 ====
@@ -9,30 +13,17 @@
 
 Cybersecurity risk management evaluates potential risks and their impact on the development organisation or customer organisations as a whole.
 
-The scope of this high-level risk management is broad, as it considers the organisation's overall risks that are related to this development project or the results of this development project.
+The scope of this high-level risk management is broad, as it considers the organisation's overall risks that are related to this security project or its results.
 
-== How to decide if this control is required
+== How to decide if this activity is needed
 
-This task is always required.
+This activity is always needed.
 
 == How to implement
 
 1. Identify and report risks in the risk register {{#report}}"name": "secdeva/reports/xref", "identifier":"secdeva_register_risks"{{/report}}.
 
 2. Conduct a review of risk management to ensure that all relevant risks have been identified.
-
-{{#report}}
-  "name": "secdeva/reports/createReview",
-  "template": "secdeva/templates/riskManagementReview",
-  "buttonLabel": "Create a review of risk management",
-  "phase": "secdeva_phase_design"
-{{/report}}
-
-== Assessment
-
-{{#report}}
-  "name": "secdeva/reports/internalControlAssessment"
-{{/report}}
 
 == References
 

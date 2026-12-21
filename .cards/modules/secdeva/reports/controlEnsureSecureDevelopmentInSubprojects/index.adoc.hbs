@@ -1,3 +1,7 @@
+{{#report}}
+  "name": "secdeva/reports/activityStatus"
+{{/report}}
+
 The project may consists of such independent components for which it makes sense to manage the secure development process separately. A good rule of thumb is that running the secure development process separately may make sense if the component is independently updateable and if it is being developed by a separate team or a separate subproject.
 
 Notes:
@@ -8,11 +12,11 @@ Notes:
 
 * A component may be used as a building block in other projects. To avoid duplicate work, the secure development for the project is documented just once, where it was originally done, and it is referred elsewhere as a technology selection.
 
-== How to decide if this control is required
+== How to decide if this activity is needed
 
-This control is required, if the project has possible subprojects or suppliers that develop custom components, if the development project makes substantial modifications to 3rd party products, or rebrands 3rd party products.
+This activity is needed if the project has possible subprojects or suppliers that develop custom components, if the project makes substantial modifications to 3rd party products, or rebrands 3rd party products.
 
-If none of these is applicable, you can mark this control out of scope.
+If none of these is applicable, you can mark this activity as not needed.
 
 == How to implement
 
@@ -20,15 +24,3 @@ If the project includes an independent subproject, then set up secure developmen
 
 Create a review of the project structure and follow the instructions in the template.
 
-{{#report}}
-  "name": "secdeva/reports/createReview",
-  "template": "secdeva/templates/projectStructureReview",
-  "buttonLabel": "Create a project structure review",
-  "phase": "secdeva_phase_design"
-{{/report}}
-
-== Assessment
-
-{{#report}}
-  "name": "secdeva/reports/internalControlAssessment"
-{{/report}}

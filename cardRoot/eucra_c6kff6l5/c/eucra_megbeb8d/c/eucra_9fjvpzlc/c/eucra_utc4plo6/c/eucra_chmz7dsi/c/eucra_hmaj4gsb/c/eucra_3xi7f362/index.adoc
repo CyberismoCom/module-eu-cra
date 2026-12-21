@@ -1,0 +1,5 @@
+The requirements for the product (Article 6 and Annex I Part I) and for the handling of vulnerabilities (Annex I Part II).
+
+{{#report}}
+  "name": "eucra/reports/craComplianceScore"
+{{/report}}

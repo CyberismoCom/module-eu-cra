@@ -1,0 +1,20 @@
+{
+    "name": "secdeva/fieldTypes/requiredAdoptionStep",
+    "displayName": "Required adoption step",
+    "dataType": "enum",
+    "enumValues": [
+        {
+            "enumValue": "step1",
+            "enumDisplayValue": "Step 1"
+        },
+        {
+            "enumValue": "step2",
+            "enumDisplayValue": "Step 2"
+        },
+        {
+            "enumValue": "step3",
+            "enumDisplayValue": "Step 3"
+        }
+    ],
+    "description": "The activities up to this step must be in order before a release, and for the security check of the project. Empty: no activities are required"
+}

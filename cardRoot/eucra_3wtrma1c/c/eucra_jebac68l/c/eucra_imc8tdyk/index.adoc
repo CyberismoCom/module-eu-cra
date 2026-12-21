@@ -1,0 +1,29 @@
+Other modules and the rules of this module find cards by the field "Identifier" (`base/fieldTypes/identifier`). These identifiers do not change in a minor version.
+
+== The CRA requirements
+
+* `eucra_register_cra-requirements`: the register "CRA requirements".
+* `eucra_compliance-requirement_` and the item of the CRA: the requirements, for example `eucra_compliance-requirement_article-13-1` and `eucra_compliance-requirement_annex-I-2-1`.
+
+The requirements have the identifiers of the deprecated template `eucra/templates/compliance`, so one mapping serves the cards of both templates.
+
+== The CRA basics library
+
+* `eucra_register_cra-organisation`: the register "CRA requirements of the organisation".
+* `eucra_organisation_` and the item of the CRA: the requirements of the organisation, for example `eucra_organisation_art-14-1`. The requirement `eucra_organisation_portfolio` is the analysis of the product portfolio.
+* `eucra_register_cra-portfolio`: the register "CRA product portfolio".
+* `eucra_control_analyse-product-portfolio`: "Analyse the product portfolio for the CRA".
+
+== Activities and evidence
+
+* `eucra_control_support-period`: "Determine the support period".
+* `eucra_control_technical-documentation-review`: "Review technical documentation".
+* `eucra_control_obligations-of-importers`: "Fulfill the importer obligations".
+* `eucra_control_obligations-of-distributors`: "Fulfill the distributor obligations".
+* `eucra_document_support-period`: the support period document.
+* `eucra_review_technical-documentation`: the technical documentation review.
+* `eucra_review_imported-products`: the review of imported products.
+* `eucra_review_distributed-products`: the review of distributed products.
+* `eucra_document_security-advisory`: the security advisory.
+
+The deprecated templates have other identifiers, for example `eucra_control_obligations-of-importers-and-distributors`. The rules keep them, so that existing projects keep working.

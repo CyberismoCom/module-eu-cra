@@ -7,9 +7,9 @@
 
 === Related assets
 
-This risk is related to the development project or its results.
+This risk is related to the security project or its results.
 
-#TODO: If necessary, link the more detailed assets in the threat model or the asset register that this risk affects.#
+#TODO: If necessary, link the more detailed assets in the threat model or the Assets list that this risk affects.#
 
 {{#createLinks}}
   "buttonLabel": "Link affected assets",
@@ -56,14 +56,14 @@ order(1, "results", 1, "title", "ASC").
 
 === Existing risk mitigations
 
-#TODO:# Describe possible existing security requirements, tasks, and controls. Link the security requirements and tasks that mitigate this risk, if applicable.
+#TODO:# Describe possible existing security requirements, tasks, and controls. Link the security requirements, tasks, and activities that mitigate this risk, if applicable.
 
 {{#createLinks}}
   "buttonLabel": "Link existing mitigations",
   "linkType": "ismsa/linkTypes/mitigates",
   "direction": "inbound",
   "query": {{#quoted}}
-result(X) :- secdeva_closestProject({{{@root.cardKey}}}, Project), secdeva_closestProject(X, Project), base_projectCardType(X, ("secdeva/cardTypes/requirement"; "base/cardTypes/task"; "base/cardTypes/monthlyTask"; "base/cardTypes/quarterlyTask"; "base/cardTypes/annualTask")).
+result(X) :- secdeva_closestProject({{{@root.cardKey}}}, Project), secdeva_closestProject(X, Project), base_projectCardType(X, ("secdeva/cardTypes/requirement"; "base/cardTypes/task"; "base/cardTypes/monthlyTask"; "base/cardTypes/quarterlyTask"; "base/cardTypes/annualTask"; "ismsa/cardTypes/internalControl")).
 select(1, "results", "title").
 select(1, "results", "cardType").
 order(1, "results", 1, "title", "ASC").

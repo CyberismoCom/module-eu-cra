@@ -1,3 +1,7 @@
+{{#report}}
+  "name": "secdeva/reports/activityStatus"
+{{/report}}
+
 .View diagram
 [%collapsible]
 ====
@@ -7,41 +11,31 @@
 {{/graph}}
 ====
 
-Process scoping refers to deciding which internal controls are applicable for the development project. To do this, analyse the project characteristics, intended use, and risk profile to determine which secure development tasks must be carried out.
+In this activity, you decide which activities the security project needs. To do this, analyse the project characteristics, intended use, and risk profile.
 
-== How to decide if this secure development task is required
+A new project has the core activities that every project needs. Libraries add activities for one kind of work. For example, the secure development library adds the activities for teams that write or change software. First add the libraries that apply to the project. Then decide for each activity if it is needed.
 
-Process scoping is always required. Every development project must determine which internal controls apply, regardless of size or complexity.
+== How to decide if this activity is needed
+
+This activity is always needed. Every security project must decide which activities apply, regardless of size or complexity.
 
 == How to implement
 
-Review the list of internal controls and determine which ones are required for this project. The scoping decision shall be based on the following considerations:
+Review the list of activities and decide which ones this project needs. Base the decision on the following considerations:
 
 * The intended use and deployment environment of the product
 * The risk level based on the security context and threat landscape
 * The type of product (e.g. standalone software, embedded system, cloud service)
 * Whether the product handles personal data, safety-critical functions, or financial transactions
 * The maturity of the development organization's security practices
-* The scoping advice provided in the description of the control
+* The advice in the description of each activity
 
-For each internal control, set an owner and transition the control to the appropriate workflow state:
+For each activity, set an owner and move the activity to the correct workflow state:
 
-* Mark *in scope* — the control must be implemented
-* Mark *out of scope* — the control does not apply. Document the justification in the *Scoping justification field*.
+* Mark as *needed*: the project must do the activity.
+* Mark as *not needed*: the activity does not apply. Write the reason in the *Justification of the need* field first.
 
-TIP: You can see a summary of the scoping decisions in the internal control register, see {{#report}}"name": "secdeva/reports/xref", "identifier": "secdeva_register_internal-controls"{{/report}}.
+TIP: You can see a summary of the decisions in the Activities list, see {{#report}}"name": "secdeva/reports/xref", "identifier": "secdeva_register_internal-controls"{{/report}}.
 
-Create a review of scoping and follow the instructions in the template. The review should be performed by a security specialist with sufficient competence.
+Create a review of the choice of activities and follow the instructions in the template. The review should be performed by a security specialist with sufficient competence.
 
-{{#report}}
-  "name": "secdeva/reports/createReview",
-  "template": "secdeva/templates/scopingReview",
-  "buttonLabel": "Create a review of process scoping",
-  "phase": "secdeva_phase_design"
-{{/report}}
-
-== Assessment
-
-{{#report}}
-  "name": "secdeva/reports/internalControlAssessment"
-{{/report}}

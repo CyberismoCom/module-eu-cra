@@ -19,10 +19,6 @@ field(result, "assessmentExplanation", Explanation) :-
 
 % The release review and the release notes. Any child that carries an assessment is
 % listed, which matches how secdeva/calculations/release rolls them up.
-%
-% The state of the project as a whole is deliberately not reported here. The release
-% review checks the internal controls, the security issues and the automated policy
-% checks, and repeating them on this page would only duplicate that review.
 
 childResult(result, Item, "items") :-
     parent(Item, {{cardKey}}),
@@ -40,3 +36,79 @@ field(result, "missingNotes", "void") :-
     secdeva_releaseMissingNotes({{cardKey}}).
 
 order(2, "items", 1, "rank", "ASC").
+
+% A Draft release also lists the security work of the project that blocks it: the
+% internal controls and the security requirements that are not OK, and the security
+% issues above the deferrable severity. secdeva/calculations/release finds them.
+
+childResult(result, Card, "blocking") :-
+    secdeva_releaseBlockingControl({{cardKey}}, Card).
+
+childResult(result, Card, "blocking") :-
+    secdeva_releaseBlockingRequirement({{cardKey}}, Card).
+
+field(Card, "blockingKind", "Internal control") :-
+    secdeva_releaseBlockingControl({{cardKey}}, Card).
+
+field(Card, "blockingKind", "Security requirement") :-
+    secdeva_releaseBlockingRequirement({{cardKey}}, Card).
+
+field(Card, "blockingAssessment", Display) :-
+    childResult(result, Card, "blocking"),
+    field(Card, "base/fieldTypes/assessment", Value),
+    field(("base/fieldTypes/assessment", Value), "enumDisplayValue", Display).
+
+% The internal controls between the required and the target adoption step that are
+% not OK or not needed. They do not block the release.
+
+childResult(result, Control, "target") :-
+    secdeva_releaseProject({{cardKey}}, Project),
+    secdeva_projectTargetControl(Project, Control),
+    not secdeva_passing(Control).
+
+field(Control, "targetAssessment", Display) :-
+    childResult(result, Control, "target"),
+    field(Control, "base/fieldTypes/assessment", Value),
+    field(("base/fieldTypes/assessment", Value), "enumDisplayValue", Display).
+
+childResult(result, Issue, "blockingIssues") :-
+    secdeva_releaseBlockingIssue({{cardKey}}, Issue, _).
+
+field(Issue, "severity", Display) :-
+    childResult(result, Issue, "blockingIssues"),
+    field(Issue, "secdeva/fieldTypes/severity", Value),
+    field(("secdeva/fieldTypes/severity", Value), "enumDisplayValue", Display).
+
+% The version that a CI/CD pipeline uses to find the release.
+
+field(result, "version", Version) :-
+    secdeva_releaseGate({{cardKey}}),
+    field({{cardKey}}, "secdeva/fieldTypes/version", Version).
+
+% When another release has the same version or a release identifier that is the
+% version, the pipeline uses the release identifier.
+
+field(result, "instance", Version) :-
+    secdeva_releaseGate({{cardKey}}),
+    field({{cardKey}}, "secdeva/fieldTypes/version", Version),
+    not secdeva_releaseVersionShared({{cardKey}}).
+
+field(result, "instance", Identifier) :-
+    secdeva_releaseVersionShared({{cardKey}}),
+    not secdeva_releaseIdentifierShared({{cardKey}}),
+    secdeva_releaseIdentifier({{cardKey}}, Identifier).
+
+% When the release identifier is shared too, no instance name finds the release.
+
+field(result, "unfindable", "void") :-
+    secdeva_releaseUnfindable({{cardKey}}).
+
+field(result, "versionShared", "void") :-
+    secdeva_releaseVersionShared({{cardKey}}).
+
+field(result, "draft", "void") :-
+    secdeva_releaseDraft({{cardKey}}).
+
+order(2, "blocking", 1, "title", "ASC").
+order(2, "blockingIssues", 1, "title", "ASC").
+order(2, "target", 1, "title", "ASC").

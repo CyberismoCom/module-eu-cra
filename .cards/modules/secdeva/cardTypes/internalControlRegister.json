@@ -1,6 +1,6 @@
 {
     "name": "secdeva/cardTypes/internalControlRegister",
-    "displayName": "Internal control register",
+    "displayName": "Activity register",
     "workflow": "secdeva/workflows/void",
     "customFields": [
         {
@@ -44,6 +44,6 @@
     "optionallyVisibleFields": [
         "base/fieldTypes/identifier"
     ],
-    "description": "A register for tracking the secure development tasks and internal controls of a development project.",
+    "description": "A register for tracking the secure development tasks and activities of a security project.",
     "category": "Secure development"
 }

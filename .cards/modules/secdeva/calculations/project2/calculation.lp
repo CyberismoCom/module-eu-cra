@@ -2,7 +2,7 @@
 
 ismsa_disableAssetControl(Card) :- base_projectCardType(Card, "secdeva/cardTypes/project2").
 
-ismsa_asset(Card, "Development project") :-
+ismsa_asset(Card, "Security project") :-
   base_projectCardType(Card, "secdeva/cardTypes/project2").
 
 secdeva_closestProject(Project, Project) :-

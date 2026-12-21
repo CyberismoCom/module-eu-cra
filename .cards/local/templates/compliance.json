@@ -1,6 +1,6 @@
 {
     "name": "eucra/templates/compliance",
-    "displayName": "EU CRA - Compliance",
+    "displayName": "EU CRA - Compliance (deprecated)",
     "category": "EU Cyber Resilience Act",
-    "description": "EU CRA requirements"
+    "description": "EU CRA requirements that are assessed by hand. Deprecated: use the template CRA requirements"
 }

@@ -1,0 +1,23 @@
+{
+    "description": "A project with a programme in another workspace and two requirements: Article 14 (3), which the programme assesses completely, and Article 13 (6), which has shared activities and project work. The project work has not started, so its score is 0%.",
+    "report": {
+        "name": "eucra/reports/craComplianceScore",
+        "cardKey": "eucra_rsextp01"
+    },
+    "expect": [
+        "assesses all or a part of 2 requirements.",
+        "| All of it",
+        "| The shared activities",
+        ".Requirements that need attention",
+        "[widget: 0% | OK | Score of the project work]",
+        "CRA requirements that the project assesses are OK]"
+    ],
+    "reject": [
+        "none.",
+        "*Total score:* 0%",
+        "| OK | CRA compliance score]",
+        "*Score of the project work:*",
+        "Open work",
+        "The score includes the work of the governance programme"
+    ]
+}

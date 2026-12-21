@@ -1,12 +1,12 @@
 == Introduction
 
-Threat modelling is a process to identify security threats based on the projected product architecture. This threat model covers the scope of the development project.
+Threat modelling is a process to identify security threats based on the projected product architecture. This threat model covers the scope that its title names. A project can have more than one threat model, for example one for each product or system.
 
 {{#each results}}
 
 == Assets
 
-Assets are documented as part of the threat model and, if necessary, separately in the asset register, see {{#each assetRegisterRefs}}{{#unless @first}}{{#unless @last}}, {{/unless}}{{/unless}}{{#if @last}}{{#unless @first}} and {{/unless}}{{/if}}{{#xref}}"cardKey": "{{this.key}}"{{/xref}}{{/each}}.
+Assets are documented as part of the threat model and, if necessary, separately in the Assets list, see {{#each assetRegisterRefs}}{{#unless @first}}{{#unless @last}}, {{/unless}}{{/unless}}{{#if @last}}{{#unless @first}} and {{/unless}}{{/if}}{{#xref}}"cardKey": "{{this.key}}"{{/xref}}{{/each}}.
 
 {{#if assets}}
 
@@ -46,7 +46,7 @@ a|
 
 {{else}}
 
-There are no assets in this project.
+There are no assets in this threat model.
 
 {{/if}}
 
@@ -388,7 +388,7 @@ If the risk affects a certain element such as a process or a data store, then cr
 ====
 
 {{#if allRisks}}
-.All risks in this project
+.Risks of this threat model, its elements, and the project
 [cols="5,2,3"]
 |===
 | Risk | State | Affected assets
@@ -476,7 +476,7 @@ No security issues have been identified in this threat model.
 
 {{/if}}
 
-See the security issue register ({{#each securityIssueRegisterRefs}}{{#unless @first}}{{#unless @last}}, {{/unless}}{{/unless}}{{#if @last}}{{#unless @first}} and {{/unless}}{{/if}}{{#xref}}"cardKey": "{{this.key}}"{{/xref}}{{/each}}) for a complete list of security issues in this project.
+See the Security issues list ({{#each securityIssueRegisterRefs}}{{#unless @first}}{{#unless @last}}, {{/unless}}{{/unless}}{{#if @last}}{{#unless @first}} and {{/unless}}{{/if}}{{#xref}}"cardKey": "{{this.key}}"{{/xref}}{{/each}}) for a complete list of security issues in this project.
 
 {{#createLinks}}
   "buttonLabel": "Link security issues that affect the entire product",

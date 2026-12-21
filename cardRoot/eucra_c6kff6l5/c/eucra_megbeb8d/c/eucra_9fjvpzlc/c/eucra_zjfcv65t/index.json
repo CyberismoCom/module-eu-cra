@@ -1,0 +1,11 @@
+{
+    "rank": "0|z",
+    "workflowState": "None",
+    "createdAt": "2026-12-09T14:53:34.172Z",
+    "links": [],
+    "cardType": "secdeva/cardTypes/page",
+    "title": "Meetings",
+    "templateCardKey": "secdeva_373bqs38",
+    "base/fieldTypes/identifier": "secdeva_phase_meetings",
+    "lastUpdated": "2026-12-09T14:53:34.174Z"
+}

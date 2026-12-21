@@ -1,8 +1,13 @@
 {
     "name": "secdeva/cardTypes/project2",
-    "displayName": "Development project",
+    "displayName": "Security project",
     "workflow": "ismsa/workflows/asset",
     "customFields": [
+        {
+            "name": "secdeva/fieldTypes/description",
+            "displayName": "",
+            "isCalculated": false
+        },
         {
             "name": "base/fieldTypes/owner",
             "displayName": "",
@@ -15,6 +20,11 @@
         },
         {
             "name": "base/fieldTypes/adoptionStep",
+            "displayName": "Target adoption step",
+            "isCalculated": false
+        },
+        {
+            "name": "secdeva/fieldTypes/requiredAdoptionStep",
             "displayName": "",
             "isCalculated": false
         },
@@ -28,16 +38,60 @@
             "displayName": "",
             "isCalculated": false,
             "enableOverride": false
+        },
+        {
+            "name": "secdeva/fieldTypes/guidedSetUp",
+            "displayName": "",
+            "isCalculated": false
+        },
+        {
+            "name": "secdeva/fieldTypes/projectWritesSoftware",
+            "isCalculated": false,
+            "displayName": "Writes software"
+        },
+        {
+            "name": "secdeva/fieldTypes/projectCra",
+            "isCalculated": false,
+            "displayName": "Must meet the EU CRA"
+        },
+        {
+            "name": "secdeva/fieldTypes/governanceProgramme",
+            "isCalculated": false,
+            "displayName": "Governance programme"
+        },
+        {
+            "name": "secdeva/fieldTypes/projectCommonCriteria",
+            "isCalculated": false,
+            "displayName": "Evaluated under Common Criteria"
+        },
+        {
+            "name": "base/fieldTypes/assessment",
+            "displayName": "Security check",
+            "isCalculated": true
+        },
+        {
+            "name": "base/fieldTypes/assessmentExplanation",
+            "displayName": "Security check explanation",
+            "isCalculated": true
         }
     ],
     "alwaysVisibleFields": [
+        "secdeva/fieldTypes/description",
         "base/fieldTypes/owner",
         "base/fieldTypes/informationClassification",
         "base/fieldTypes/adoptionStep",
-        "secdeva/fieldTypes/adoptionStepJustification"
+        "secdeva/fieldTypes/requiredAdoptionStep",
+        "secdeva/fieldTypes/governanceProgramme"
     ],
     "optionallyVisibleFields": [
-        "base/fieldTypes/identifier"
+        "secdeva/fieldTypes/adoptionStepJustification",
+        "base/fieldTypes/identifier",
+        "secdeva/fieldTypes/guidedSetUp",
+        "secdeva/fieldTypes/projectWritesSoftware",
+        "secdeva/fieldTypes/projectCra",
+        "secdeva/fieldTypes/projectCommonCriteria",
+        "base/fieldTypes/assessment",
+        "base/fieldTypes/assessmentExplanation"
     ],
-    "description": "A software or hardware development project"
+    "description": "The security work of a software or hardware development project"
 }

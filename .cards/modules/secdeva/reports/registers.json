@@ -1,6 +1,6 @@
 {
     "name": "secdeva/reports/registers",
     "displayName": "Registers",
-    "description": "Shows a summary of the registers of a development project",
+    "description": "Shows a summary of the registers of a security project",
     "category": "Secure development"
 }

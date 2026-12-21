@@ -2,3 +2,16 @@ result(Card) :-
   secdeva_closestProject(Card, Project),
   secdeva_closestProject({{cardKey}}, Project),
   field(Card, "base/fieldTypes/identifier", "{{identifier}}").
+
+% New project2 projects have no page "Status & next steps": its content is on
+% the project card. A link to the page goes to the project card.
+
+secdeva_xrefStatusPage(Project) :-
+  secdeva_closestProject(Card, Project),
+  field(Card, "base/fieldTypes/identifier", "secdeva_status-and-next-steps").
+
+result(Project) :-
+  "{{identifier}}" = "secdeva_status-and-next-steps",
+  secdeva_closestProject({{cardKey}}, Project),
+  secdeva_project2(Project),
+  not secdeva_xrefStatusPage(Project).

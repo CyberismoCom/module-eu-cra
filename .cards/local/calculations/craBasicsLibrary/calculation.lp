@@ -43,7 +43,7 @@ ismsa_installableExtension(
     "ismsa_register_central-controls",
     "the CRA basics library",
     "eucra/templates/craPortfolioControl",
-    "Add the control for the CRA product portfolio",
+    "Add the activity for the CRA product portfolio",
     "eucra_control_analyse-product-portfolio"
 ).
 
@@ -58,7 +58,8 @@ ismsa_libraryRank("the CRA basics library", 6).
 % The kick-off of the CRA work is a group of steps on the dashboard of the home, after the shared
 % activities of ismsa (rank 20). The step is done when the control "Analyse the product portfolio for
 % the CRA" is OK or out of scope. The group counts in the tile "Shared work" of ismsa, because the
-% control is in the central control register. The label must be the same as the label of ismsa. The rules are in ismsa/calculations/homeSteps.
+% control is in the central control register. The label must be the same as the label of ismsa. The
+% rules are in ismsa/calculations/homeSteps.
 %
 
 ismsa_homeStepGroup("cra", 25, "Prepare for the CRA").
@@ -83,7 +84,7 @@ ismsa_homeRequirementsTile("eucra_register_cra-organisation", 10, "CRA requireme
 ismsa_frameworkLibrary("cra", "the CRA basics library", "CRA basics").
 
 ismsa_libraryCoverage("the CRA basics library",
-    "The duties of the organisation under the CRA: the notifications of actively exploited vulnerabilities and severe incidents, the information to the users, the reports to the maintainers of components, the policy for coordinated vulnerability disclosure, the single point of contact, the records for ten years, and the cooperation with the market surveillance authorities. Each requirement links to the controls of the home that implement it. The product portfolio shows the CRA scope, the supply chain role, and the product category of each product.",
+    "The duties of the organisation under the CRA: the notifications of actively exploited vulnerabilities and severe incidents, the information to the users, the reports to the maintainers of components, the policy for coordinated vulnerability disclosure, the single point of contact, the records for ten years, and the cooperation with the market surveillance authorities. Each requirement links to the activities of the governance programme that implement it. The product portfolio shows the CRA scope, the supply chain role, and the product category of each product.",
     "The duties for each product, for example the risk assessment, the SBOM, the technical documentation, and the conformity assessment. Do them in the security projects of the EU CRA module. The portfolio has a button that creates a security project for a product in the CRA scope.").
 
 %
@@ -134,13 +135,13 @@ secdeva_registerMember(Item, Register) :-
 
 % The CRA compliance score of a security project (E9-D13). The portfolio shows it for each item
 % that has a project. The score is the progress of a card of the project that has the progress
-% label "compliance-score" of ismsa and one of the identifiers below. The eucra part of E6 adds
-% these cards to the projects. Until then, no project has a score, and the portfolio shows "No
-% score yet".
+% label "compliance-score" of ismsa and one of the identifiers below. The register "CRA
+% requirements" (eucra/templates/craRequirements) is such a card. A project without the register,
+% or in its guided set-up, has no score, and the portfolio shows "No score yet".
 %
 % eucra_craScoreCard(Identifier): the identifiers of the cards that hold the CRA score of a project
 
-eucra_craScoreCard("eucra_phase_requirements").
+eucra_craScoreCard("eucra_register_cra-requirements").
 
 eucra_projectScoreCard(Project, Card) :-
     link(Item, Project, "secdeva/linkTypes/developedIn"),

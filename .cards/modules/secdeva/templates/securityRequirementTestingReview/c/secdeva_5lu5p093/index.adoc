@@ -1,6 +1,6 @@
 == Introduction
 
-This document is a review of security requirement testing in a development project.
+This document is a review of security requirement testing in a security project.
 
 === Goal of testing
 
@@ -10,7 +10,7 @@ When a security requirement mitigates a cyber risk, the testing must also attemp
 
 === Scope of testing
 
-The scope of this review includes the security requirements of this development project. They are listed in the security requirement register {{#report}} "name": "secdeva/reports/xref", "identifier": "secdeva_register_security-requirements" {{/report}}.
+The scope of this review includes the security requirements of this project. They are listed in the Security requirements list {{#report}} "name": "secdeva/reports/xref", "identifier": "secdeva_register_security-requirements" {{/report}}.
 
 #TODO: Link the security requirements that you have tested to this card.#
 
@@ -20,6 +20,20 @@ The scope of this review includes the security requirements of this development 
   "direction": "outbound",
   "query": {{#quoted}}
 result(X) :- secdeva_closestProject({{{@root.cardKey}}}, Project), secdeva_closestProject(X, Project), base_projectCardType(X, "secdeva/cardTypes/requirement").
+select(1, "results", "title").
+select(1, "results", "cardType").
+order(1, "results", 1, "title", "ASC").
+{{/quoted}}
+{{/createLinks}}
+
+Link assessed security requirements with "evidences" links. When this review passes, it counts as a verification of each linked assessed security requirement.
+
+{{#createLinks}}
+  "buttonLabel": "Link assessed security requirements",
+  "linkType": "ismsa/linkTypes/evidences",
+  "direction": "outbound",
+  "query": {{#quoted}}
+result(X) :- secdeva_closestProject({{{@root.cardKey}}}, Project), secdeva_closestProject(X, Project), base_projectCardType(X, "ismsa/cardTypes/assessedSecurityRequirement").
 select(1, "results", "title").
 select(1, "results", "cardType").
 order(1, "results", 1, "title", "ASC").

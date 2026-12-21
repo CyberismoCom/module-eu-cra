@@ -5,8 +5,11 @@ result(result).
 ismsa_piRequirement(Identifier) :-
     field({{cardKey}}, "base/fieldTypes/identifier", Identifier).
 
+% The home of the requirement is its governance programme, as in
+% ismsa/calculations/assessedComplianceRequirement.
+
 ismsa_piControlInHome(ControlIdentifier, Control) :-
-    ismsa_closestHome({{cardKey}}, Home),
+    ismsa_programmeOf({{cardKey}}, Home),
     field(Control, "base/fieldTypes/identifier", ControlIdentifier),
     base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
     ismsa_closestHome(Control, Home).
@@ -43,6 +46,13 @@ resultField(("planned", ControlIdentifier), "assessment", Name, "shortText") :-
     ismsa_piControlInHome(ControlIdentifier, Control),
     field(Control, "base/fieldTypes/assessment", Assessment),
     ismsa_piAssessmentName(Assessment, Name).
+
+% When the programme is in another workspace, the planned activities are there.
+
+resultField(("planned", ControlIdentifier), "external", "yes", "shortText") :-
+    ismsa_piRequirement(Requirement),
+    ismsa_plannedImplementation(Requirement, ControlIdentifier),
+    ismsa_programmeExternal({{cardKey}}).
 
 resultField(result, "missing", "yes", "shortText") :-
     ismsa_assessedRequirementMissingPlannedControl({{cardKey}}).

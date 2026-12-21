@@ -1,0 +1,14 @@
+{
+    "rank": "0|e",
+    "workflowState": "Open",
+    "createdAt": "2026-12-09T14:53:34.172Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "Write security requirements",
+    "templateCardKey": "secdeva_6sqftr3m",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "base/fieldTypes/reviewMonth": "may",
+    "base/fieldTypes/identifier": "secdeva_control_security-requirements",
+    "lastUpdated": "2026-12-09T14:53:34.184Z"
+}

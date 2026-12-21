@@ -1,0 +1,32 @@
+== Install
+
+Go to the folder of your project and run:
+
+----
+cyberismo module install https://github.com/CyberismoCom/module-eu-cra.git
+----
+
+The base module, the ISMS essentials module, and the secure development essentials module come with it.
+
+== Find the products that the CRA applies to
+
+In the set-up of your governance programme, answer "Yes" to the question about the CRA. The set-up then adds the CRA basics library. Record your products in the register "CRA product portfolio", and create a security project for each product in the CRA scope. See xref:eucra_r06tlgze.adoc[The CRA basics library].
+
+If you already know that the CRA applies to a product, you can start with its security project.
+
+== Add the EU CRA library to a security project
+
+Make one security project for each product. The documentation of the secure development essentials module says how to create a security project.
+
+In a new project, the guided set-up asks "Must the product meet the EU Cyber Resilience Act (CRA)?". Answer "Yes". The button of the last set-up step then adds the EU CRA library, together with the other libraries of the project.
+
+In a project that is already set up, open the section "Libraries" on the project card and click "Add the EU CRA library". The button also sets the answer of the CRA question to "Yes".
+
+The buttons work in the app. An exported site or document does not show them.
+
+== Next steps
+
+. Determine the support period of the product. The activity is in the phase Design, at adoption step 1. See xref:eucra_tu43c9qa.adoc[CRA activities].
+. Open the list "Compliance requirements" of the project, and then the register "CRA requirements". The register shows the CRA compliance score and the requirements that need attention.
+. Read the explanation of each requirement that needs attention. The explanation names the activity or the card that is missing or not OK.
+. Give each product in the solution structure its delivery model and, for a product that you import or distribute, its vendor. See xref:eucra_4atrdk5z.adoc[Economic operator obligations].

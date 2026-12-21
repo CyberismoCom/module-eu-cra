@@ -1,0 +1,11 @@
+{
+    "title": "Article 13 (6) Reporting vulnerabilities to 3rd party component maintainers",
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|g",
+    "lastUpdated": "2026-12-09T14:50:32.053Z",
+    "base/fieldTypes/identifier": "eucra_compliance-requirement_article-13-6",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/informationClassification": "internal"
+}

@@ -8,7 +8,7 @@ These activities are planned to implement this requirement. A planned activity i
 
 {{#each this.planned}}
 |{{#if this.controlKey}}xref:{{this.controlKey}}.adoc[{{this.controlTitle}}]{{else}}{{this.controlTitle}}{{/if}}
-|{{#if this.controlKey}}In this programme{{else}}Not in this programme. It comes from {{this.library}}{{/if}}
+|{{#if this.controlKey}}In this programme{{else}}{{#if this.external}}In the governance programme in another workspace{{else}}Not in this programme. It comes from {{this.library}}{{/if}}{{/if}}
 |{{this.assessment}}
 {{/each}}
 |===

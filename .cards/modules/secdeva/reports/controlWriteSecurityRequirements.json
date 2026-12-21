@@ -1,6 +1,6 @@
 {
     "name": "secdeva/reports/controlWriteSecurityRequirements",
-    "displayName": "Control - Write security requirements",
-    "description": "The content of the internal control 'Write security requirements'",
+    "displayName": "Activity - Write security requirements",
+    "description": "The content of the activity 'Write security requirements'",
     "category": "Secure development"
 }

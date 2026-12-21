@@ -19,6 +19,11 @@
             "isCalculated": false
         },
         {
+            "name": "secdeva/fieldTypes/productOrigin",
+            "displayName": "",
+            "isCalculated": false
+        },
+        {
             "name": "secdeva/fieldTypes/deliveryModel",
             "displayName": "",
             "isCalculated": false
@@ -71,7 +76,12 @@
             "isCalculated": false
         },
         {
-            "name": "secdeva/fieldTypes/supportPeriodEnd",
+            "name": "secdeva/fieldTypes/supportPeriodStatus",
+            "displayName": "",
+            "isCalculated": false
+        },
+        {
+            "name": "secdeva/fieldTypes/supportPeriodDetails",
             "displayName": "",
             "isCalculated": false
         },
@@ -87,22 +97,24 @@
         }
     ],
     "alwaysVisibleFields": [
+        "secdeva/fieldTypes/supplyChainRole",
+        "secdeva/fieldTypes/supplyChainRoleJustification",
+        "secdeva/fieldTypes/craScope",
+        "secdeva/fieldTypes/craScopeExplanation"
+    ],
+    "optionallyVisibleFields": [
         "base/fieldTypes/owner",
         "secdeva/fieldTypes/portfolioGranularity",
         "secdeva/fieldTypes/productCount",
+        "secdeva/fieldTypes/productOrigin",
         "secdeva/fieldTypes/deliveryModel",
-        "secdeva/fieldTypes/supplyChainRole",
-        "secdeva/fieldTypes/supplyChainRoleJustification",
         "secdeva/fieldTypes/craProductWithDigitalElements",
         "secdeva/fieldTypes/craEuMarket",
         "secdeva/fieldTypes/craExclusion",
-        "secdeva/fieldTypes/craScope",
-        "secdeva/fieldTypes/craScopeExplanation",
         "secdeva/fieldTypes/craScopeJustification",
         "secdeva/fieldTypes/craProductCategory",
-        "secdeva/fieldTypes/supportPeriodEnd"
-    ],
-    "optionallyVisibleFields": [
+        "secdeva/fieldTypes/supportPeriodStatus",
+        "secdeva/fieldTypes/supportPeriodDetails",
         "base/fieldTypes/informationClassification",
         "base/fieldTypes/identifier"
     ],

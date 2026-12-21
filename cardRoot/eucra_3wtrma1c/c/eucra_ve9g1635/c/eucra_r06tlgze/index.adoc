@@ -1,0 +1,33 @@
+== What it is for
+
+The CRA basics library has the CRA work that a manufacturer does once for the organisation, and not for each product. Add it to the governance programme of the ISMS essentials module. The obligations for each product stay in the security projects. See xref:eucra_jfkydtzc.adoc[The EU CRA library].
+
+== How the cards work together
+
+The library has three parts:
+
+* The register "CRA requirements of the organisation" (`eucra/templates/craOrganisationRequirements`), in the list "Compliance requirements" of the programme. It has ten assessed compliance requirements: the reporting obligations of Article 14, the handling of vulnerability reports, the single point of contact, the records and the cooperation with the authorities, and the analysis of the product portfolio.
+* The register "CRA product portfolio" (`eucra/templates/craProductPortfolio`), under the card of the programme. Its items are portfolio items of the secure development essentials module (`secdeva/cardTypes/portfolioItem`): products, product families, or groups of products.
+* The activity "Analyse the product portfolio for the CRA" (`eucra/templates/craPortfolioControl`), in the list "Activities" of the programme. Its evidence is the register "CRA product portfolio".
+
+The set-up of a governance programme asks whether the CRA applies. A "yes" adds the library. The section "Libraries" of the programme has a button that adds the parts that are missing.
+
+Add the library "Security response and compliance basics" of the ISMS essentials module too. Its shared activities implement nine of the ten requirements.
+
+== The product portfolio
+
+For each item, record the origin and the delivery model, and answer the questions about the CRA scope. The rules calculate the supply chain role and the scope. When the CRA applies, choose the product category, and record the status of the support period. When it does not apply, write the justification.
+
+For an item in the CRA scope, a button creates a security project and links the item to it.
+
+== What the rules check
+
+* The activity "Analyse the product portfolio for the CRA" is OK when the register has at least one item and every item is analysed.
+* Each requirement follows the assessments of the activities that implement it. While a planned activity is not in the programme, the requirement is "Not started".
+
+== What you see
+
+* The register "CRA product portfolio" shows the items by CRA scope, the items in the scope by supply chain role and by product category, and the number of items in the scope that have a security project.
+* The table of the register shows the CRA score of each security project. It is the score of the register "CRA requirements" of the project. See xref:eucra_2d6azed0.adoc[CRA requirements and the compliance score]. A project without that register, or in its guided set-up, shows "No score yet".
+* The dashboard of the programme has the step "Analyse the product portfolio for the CRA" after the steps of the shared activities. The step counts in the tile "Shared work".
+* The tile "CRA requirements" of the dashboard shows the share of the CRA requirements of the organisation in scope that are OK.

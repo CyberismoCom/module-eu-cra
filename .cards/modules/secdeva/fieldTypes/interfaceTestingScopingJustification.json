@@ -2,5 +2,5 @@
     "name": "secdeva/fieldTypes/interfaceTestingScopingJustification",
     "displayName": "Justification for testing",
     "dataType": "longText",
-    "description": "Justification for why the testing activities are required or not required"
+    "description": "Justification for why the testing activities are needed or not needed"
 }

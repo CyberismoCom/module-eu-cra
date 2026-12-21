@@ -1,0 +1,13 @@
+{
+    "rank": "0|a",
+    "workflowState": "Needed",
+    "createdAt": "2026-12-09T14:53:37.091Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "title": "NIS2 requirement in a project with the programme in another workspace",
+    "templateCardKey": "eucra_v5mirw95",
+    "base/fieldTypes/identifier": "ismsa_nis2_art-23",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-09T21:53:00.905Z"
+}

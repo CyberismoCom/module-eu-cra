@@ -10,9 +10,11 @@ Create every threat model **inside a project**, a card of type `secdeva/cardType
 
 The project connects the threat model to everything else:
 
-- The project's *Manage threat models* control lists the threat model as its evidence automatically.
+- The *Manage threat models* activity of the project lists the threat model as its evidence automatically.
 - Risks go to the project's **Risks** register, security issues to **Security issues**, security requirements to **Security requirements**, and the products that implement the elements to the **Solution structure**.
 - Processes, data stores and interfaces of the threat model are assets of the project.
+
+A project can have more than one threat model, for example one for each product or system. Give each threat model a title that names its scope, because a new threat model gets the same default title as the first one. The page of a threat model lists only its own elements, the risks of those elements, and the risks of the project. If a part of the product has its own team and schedule, make it a subproject with its own threat model instead.
 
 ### Projects in this Cyberismo project
 

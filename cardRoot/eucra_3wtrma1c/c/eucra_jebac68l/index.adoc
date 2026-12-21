@@ -1,0 +1,5 @@
+The pages under this page are for authors of modules that build on the EU CRA module.
+
+{{#report}}
+  "name": "base/reports/childrenList"
+{{/report}}

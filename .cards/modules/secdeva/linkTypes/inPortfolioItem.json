@@ -1,0 +1,15 @@
+{
+    "name": "secdeva/linkTypes/inPortfolioItem",
+    "displayName": "In portfolio item",
+    "outboundDisplayName": "is in portfolio item",
+    "inboundDisplayName": "includes product",
+    "sourceCardTypes": [
+        "secdeva/cardTypes/product"
+    ],
+    "destinationCardTypes": [
+        "secdeva/cardTypes/portfolioItem"
+    ],
+    "enableLinkDescription": false,
+    "description": "Links a product of the solution structure to the portfolio item that covers it",
+    "category": "Product portfolio"
+}

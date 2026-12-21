@@ -3,7 +3,7 @@
 %
 % The fixtures are in cardRoot, under "Test content". Both test homes were created on
 % 2026-11-23 from ismsa/templates/moduleHome2 of ismsa 1.10.0 (PR #45 at dbd8a10). Since
-% 2026-12-10 the tests run on the released ismsa 1.15.2:
+% 2026-12-22 the tests run on the released ismsa 1.16.0:
 %
 % - Test home A (eucra_34n4guw9) has the library "Security response and compliance basics" and
 %   the CRA requirements of the organisation. No evidence is created, so the central controls
@@ -417,23 +417,34 @@ result(("FAIL CRA requirements tile in home C")) :-
 %
 % The CRA compliance score of a project (E9-D13)
 %
-% No project has a CRA score card yet (the eucra part of E6), so the test adds the facts of two
-% projects here: one with a score card that shows 40, and one without. Their items are test facts
-% too, so that the items of the test homes do not change.
+% The test adds the facts of three portfolio items here, so that the items of the test homes do not
+% change. One item has the real "CRA test project", with the register "CRA requirements"
+% (eucra/templates/craRequirements). The other two have projects that exist only in this test: one
+% with a score card that shows 40, and one without.
+
+secdeva_portfolioItem(eucra_testItemReal).
+link(eucra_testItemReal, eucra_9fjvpzlc, "secdeva/linkTypes/developedIn").
+
+result(("FAIL no CRA score for the project with the CRA requirements")) :-
+    not eucra_projectCraScore(eucra_9fjvpzlc, _).
+
+result(("FAIL the CRA score is not the score of the register", Value)) :-
+    eucra_projectCraScore(eucra_9fjvpzlc, Value),
+    not ismsa_scoreProjectWork(eucra_hmaj4gsb, Value).
 
 secdeva_portfolioItem(eucra_testItemScored).
 secdeva_portfolioItem(eucra_testItemNotScored).
 link(eucra_testItemScored, eucra_testProjectScored, "secdeva/linkTypes/developedIn").
 link(eucra_testItemNotScored, eucra_testProjectNotScored, "secdeva/linkTypes/developedIn").
 ancestor(eucra_testScoreCard, eucra_testProjectScored).
-field(eucra_testScoreCard, "base/fieldTypes/identifier", "eucra_phase_requirements").
+field(eucra_testScoreCard, "base/fieldTypes/identifier", "eucra_register_cra-requirements").
 field(eucra_testScoreCard, "ismsa/fieldTypes/progress", "compliance-score").
 field(eucra_testScoreCard, "base/fieldTypes/progress", 40).
 
 % A card with the identifier but without the label of the compliance score does not count.
 
 ancestor(eucra_testOtherCard, eucra_testProjectNotScored).
-field(eucra_testOtherCard, "base/fieldTypes/identifier", "eucra_phase_requirements").
+field(eucra_testOtherCard, "base/fieldTypes/identifier", "eucra_register_cra-requirements").
 field(eucra_testOtherCard, "base/fieldTypes/progress", 70).
 
 result(("FAIL wrong project score", Value)) :-
@@ -448,4 +459,5 @@ result(("FAIL score without a compliance score card", Value)) :-
 
 result(("FAIL a project has a CRA score", Project, Value)) :-
     eucra_projectCraScore(Project, Value),
-    Project != eucra_testProjectScored.
+    Project != eucra_testProjectScored,
+    Project != eucra_9fjvpzlc.

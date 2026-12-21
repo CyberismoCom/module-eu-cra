@@ -81,6 +81,12 @@ secdeva_registerMember(Requirement, Register) :-
   secdeva_closestProject(Requirement, Project),
   base_projectCardType(Requirement, "secdeva/cardTypes/requirement").
 
+secdeva_registerMember(Requirement, Register) :-
+  secdeva_closestProject(Register, Project),
+  field(Register, "base/fieldTypes/identifier", "secdeva_register_security-requirements"),
+  secdeva_closestProject(Requirement, Project),
+  base_projectCardType(Requirement, "ismsa/cardTypes/assessedSecurityRequirement").
+
 % members of the technology assessments register
 
 secdeva_registerMember(Asset, Register) :-
@@ -129,38 +135,57 @@ secdeva_registerMember(Asset, Register) :-
 % Assessment
 %
 
-% An empty register has "open" assessment
+% secdeva_registerItem(Item, Register) means that Item is a member of Register that still
+% applies. An item in a state of secdeva_registerItemNotCountedState does not count in the
+% assessment of the register. Approved, accepted, and other closed records still count.
+
+secdeva_registerItemNotCountedState("Archived").
+secdeva_registerItemNotCountedState("Closed as duplicate").
+secdeva_registerItemNotCountedState("Closed as not applicable").
+secdeva_registerItemNotCountedState("Closed as rejected").
+secdeva_registerItemNotCountedState("Not needed").
+
+secdeva_registerItem(Item, Register) :-
+  secdeva_registerMember(Item, Register),
+  not field(Item, "workflowState", State) : secdeva_registerItemNotCountedState(State).
+
+% secdeva_emptyRegister(Register) means that Register has no items. An empty register
+% has the assessment "open". It is not evidence of an activity yet (the link rule in
+% secdeva/calculations/evidence), so a new project does not show the activity as
+% "In progress" before anything is recorded.
+
+secdeva_emptyRegister(Register) :-
+  secdeva_register(Register),
+  not secdeva_registerItem(_, Register).
 
 field(Register, "base/fieldTypes/assessment", "open" ):-
-  secdeva_register(Register),
-  not secdeva_registerMember(_, Register).
-    
-field(Register, "base/fieldTypes/assessmentExplanation", "The register does not contain any items" ):-
-  secdeva_register(Register),
-  not secdeva_registerMember(_, Register).
+  secdeva_emptyRegister(Register).
+
+field(Register, "base/fieldTypes/assessmentExplanation", "The register has no items that apply yet" ):-
+  secdeva_emptyRegister(Register).
 
 % The assessment of a register is Not OK, if there are items with policy check failures
 
 field(Register, "base/fieldTypes/assessment", "notOk" ):-
   secdeva_register(Register),
-  secdeva_registerMember(Item, Register),
+  secdeva_registerItem(Item, Register),
   base_policyCheckFailure(Item, _, _, _).
 
 field(Register, "base/fieldTypes/assessmentExplanation", "There are policy check failures in the items of this register. Fix the policy check failures." ):-
   secdeva_register(Register),
-  secdeva_registerMember(Item, Register),
+  secdeva_registerItem(Item, Register),
   base_policyCheckFailure(Item, _, _, _).
 
 % If all the items have no failures, then the assessment of the register is OK
 
 field(Register, "base/fieldTypes/assessment", "ok" ):-
   secdeva_register(Register),
-  secdeva_registerMember(_, Register),
+  not secdeva_emptyRegister(Register),
   not base_policyCheckFailure(Item, _, _, _) :
-  secdeva_registerMember(Item, Register).
+  secdeva_registerItem(Item, Register).
 
 field(Register, "base/fieldTypes/assessmentExplanation", "The register contains items and there are no policy check failures." ):-
   secdeva_register(Register),
-  secdeva_registerMember(_, Register),
+  not secdeva_emptyRegister(Register),
   not base_policyCheckFailure(Item, _, _, _) :
-  secdeva_registerMember(Item, Register).
+  secdeva_registerItem(Item, Register).

@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/fieldTypes/releaseIdentifier",
+    "displayName": "Release identifier",
+    "dataType": "shortText",
+    "description": "The name of the security project and the version of the release, for example \"Mobile app/1.4.0\". A CI/CD pipeline can find the release by it with the report base/reports/gateCheck, also when another security project has a release with the same version"
+}

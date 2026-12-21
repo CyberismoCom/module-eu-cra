@@ -1,0 +1,30 @@
+selectAll.
+
+result({{cardKey}}).
+
+% Compliance requirements that this requirement implements, for example a CRA
+% item or an ENISA playbook. The description comes from the mapping fact, when
+% there is one.
+
+childResult({{cardKey}}, Requirement, "complianceRequirements") :-
+  link({{cardKey}}, Requirement, "ismsa/linkTypes/implements"),
+  secdeva_complianceRequirement(Requirement).
+
+resultField(Requirement, "mappingDescription", Description, "shortText") :-
+  childResult({{cardKey}}, Requirement, "complianceRequirements"),
+  field({{cardKey}}, "base/fieldTypes/identifier", ImplementationIdentifier),
+  field(Requirement, "base/fieldTypes/identifier", RequirementIdentifier),
+  secdeva_implements(ImplementationIdentifier, RequirementIdentifier, Description),
+  Description != "".
+
+% The more general requirements that this requirement refines
+
+childResult({{cardKey}}, Requirement, "refinedRequirements") :-
+  link({{cardKey}}, Requirement, "ismsa/linkTypes/refines").
+
+% The detailed requirements that refine this requirement
+
+childResult({{cardKey}}, Refinement, "refinements") :-
+  link(Refinement, {{cardKey}}, "ismsa/linkTypes/refines").
+
+orderBy("title", "ASC").

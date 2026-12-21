@@ -1,0 +1,18 @@
+{
+    "name": "secdeva/fieldTypes/projectCra",
+    "displayName": "Must meet the EU CRA",
+    "dataType": "enum",
+    "enumValues": [
+        {
+            "enumValue": "yes",
+            "enumDisplayValue": "Yes",
+            "enumDescription": ""
+        },
+        {
+            "enumValue": "no",
+            "enumDisplayValue": "No",
+            "enumDescription": ""
+        }
+    ],
+    "description": "Must the product meet the EU Cyber Resilience Act (CRA)? A yes means that the project needs the EU CRA library of the eu-cra module. secdeva asks no question about this field. The eu-cra module adds the question to the guided set-up."
+}

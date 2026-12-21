@@ -1,0 +1,14 @@
+{
+    "rank": "0|b",
+    "workflowState": "None",
+    "createdAt": "2026-12-09T14:53:34.172Z",
+    "links": [],
+    "cardType": "secdeva/cardTypes/assetRegister",
+    "title": "Assets",
+    "templateCardKey": "secdeva_02tv3hbo",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/progress": "asset-progress",
+    "base/fieldTypes/identifier": "secdeva_register_assets",
+    "secdeva/fieldTypes/assetCriticalityRequirement": "notRequired",
+    "lastUpdated": "2026-12-09T14:53:34.177Z"
+}

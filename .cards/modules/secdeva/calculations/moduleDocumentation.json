@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/calculations/moduleDocumentation",
+    "displayName": "Module documentation",
+    "calculation": "calculation.lp",
+    "description": "The cards of the module documentation get the owner and the classification of their parent"
+}

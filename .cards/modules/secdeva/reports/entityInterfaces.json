@@ -1,6 +1,6 @@
 {
-    "displayName": "Interfaces of an entity",
-    "description": "External interfaces of a dataflow model entity",
-    "category": "Threat model",
+    "displayName": "Interfaces of an entity (deprecated)",
+    "description": "External interfaces of a dataflow model entity. Deprecated: used only by the deprecated threat model templates.",
+    "category": "Deprecated",
     "name": "secdeva/reports/entityInterfaces"
 }

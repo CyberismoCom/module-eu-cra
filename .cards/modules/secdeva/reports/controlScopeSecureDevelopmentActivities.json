@@ -1,6 +1,6 @@
 {
     "name": "secdeva/reports/controlScopeSecureDevelopmentActivities",
-    "displayName": "Control - Scope secure development activities",
-    "description": "The content of the internal control 'Scope secure development activities'",
+    "displayName": "Activity - Decide which activities are needed",
+    "description": "The content of the activity 'Decide which activities are needed'",
     "category": "Secure development"
 }

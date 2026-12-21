@@ -1,0 +1,356 @@
+% The gate check finds the gate of the gate type and the instance name, and
+% shows the assessment, the policy checks, and the notifications of the gate
+% card and of the cards in its required scope as test cases. It lists the
+% cards in its advisory scope that are not in order apart from the test cases
+% (base/calculations/gate).
+%
+% Exit codes: 0 when the assessment of the gate is OK, 10 when it is not or
+% when it is overridden without an explanation, 11 when there is no gate, and
+% 12 when there are several gates.
+%
+% The parameter mode is blocking (the default) or advisory. An advisory run
+% does not fail when the gate fails: it exits with 0, and the failed test
+% cases are skipped, with messages that start with "Would fail: ". A run that
+% finds no gate, or several, still exits with 11 or 12.
+
+%
+% The gate and the exit code
+%
+
+base_gateCheckFound(Gate) :- base_gateInstance(Gate, "{{gate}}", "{{instance}}").
+base_gateCheckCount(Count) :- Count = #count { Gate : base_gateCheckFound(Gate) }.
+base_gateCheckGate(Gate) :- base_gateCheckFound(Gate), base_gateCheckCount(1).
+
+% An override of the assessment is a waiver only with an explanation: an
+% override of the assessment explanation too.
+base_gateCheckUnexplained(Gate) :-
+    base_gateCheckGate(Gate),
+    fieldOverride(Gate, "base/fieldTypes/assessment", _),
+    not fieldOverride(Gate, "base/fieldTypes/assessmentExplanation", _).
+
+base_gateCheckPassed(Gate) :-
+    base_gateCheckGate(Gate),
+    field(Gate, "base/fieldTypes/assessment", "ok"),
+    not base_gateCheckUnexplained(Gate).
+
+{{#if mode}}
+base_gateCheckMode("{{mode}}").
+{{/if}}
+base_gateCheckAdvisoryRun :- base_gateCheckMode("advisory").
+
+exitCode(0) :- base_gateCheckPassed(_).
+exitCode(0) :- base_gateCheckGate(Gate), not base_gateCheckPassed(Gate), base_gateCheckAdvisoryRun.
+exitCode(10) :- base_gateCheckGate(Gate), not base_gateCheckPassed(Gate), not base_gateCheckAdvisoryRun.
+exitCode(11) :- base_gateCheckCount(0).
+exitCode(12) :- base_gateCheckCount(Count), Count > 1.
+
+%
+% The cards that the report shows
+%
+% base_gateCheckCard(Card, Role): the role is gate (the gate card), required
+% (a card in the required scope), or advisory (a card in the advisory scope
+% that is not OK or Not needed). A card in the required scope is not shown in
+% the advisory scope.
+
+base_gateCheckCard(Gate, gate) :- base_gateCheckGate(Gate).
+
+base_gateCheckCard(Card, required) :-
+    base_gateCheckGate(Gate),
+    base_gateRequiredScope(Gate, Card),
+    Card != Gate.
+
+base_gateCheckCard(Card, advisory) :-
+    base_gateCheckGate(Gate),
+    base_gateAdvisoryScope(Gate, Card),
+    Card != Gate,
+    not base_gateRequiredScope(Gate, Card),
+    not field(Card, "base/fieldTypes/assessment", "ok"),
+    not field(Card, "base/fieldTypes/assessment", "notApplicable").
+
+base_gateCheckTitle(Card, Title) :-
+    base_gateCheckCard(Card, _),
+    field(Card, "title", Title).
+base_gateCheckTitle(Card, Card) :-
+    base_gateCheckCard(Card, _),
+    not field(Card, "title", _).
+
+base_gateCheckDisplay(Assessment, Display) :-
+    field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", Display).
+
+% The assessment of a card as a sentence, for its test case or its line in
+% the advisory list.
+base_gateCheckAssessmentText(Card, @concatenate("Assessment: ", Display, ". ", Explanation)) :-
+    base_gateCheckCard(Card, _),
+    field(Card, "base/fieldTypes/assessment", Assessment),
+    base_gateCheckDisplay(Assessment, Display),
+    field(Card, "base/fieldTypes/assessmentExplanation", Explanation).
+base_gateCheckAssessmentText(Card, @concatenate("Assessment: ", Display, ".")) :-
+    base_gateCheckCard(Card, _),
+    field(Card, "base/fieldTypes/assessment", Assessment),
+    base_gateCheckDisplay(Assessment, Display),
+    not field(Card, "base/fieldTypes/assessmentExplanation", _).
+base_gateCheckAssessmentText(Gate, "The gate has no assessment.") :-
+    base_gateCheckCard(Gate, gate),
+    not field(Gate, "base/fieldTypes/assessment", _).
+base_gateCheckAssessmentText(Card, "No assessment.") :-
+    base_gateCheckCard(Card, advisory),
+    not field(Card, "base/fieldTypes/assessment", _).
+
+%
+% The test cases
+%
+% base_gateCheckCase(Case, Card, Kind, Name, Status): the test case Case of the
+% card Card. The kind is assessment, override, or check. The status is
+% passed, failed, or skipped.
+
+base_gateCheckStatus("passed"; "failed"; "skipped").
+
+% The assessment of the gate: only OK passes, because the check exits with 10
+% for any other value. A gate without an assessment fails too.
+base_gateCheckCase(("assessment", Gate), Gate, assessment, Title, "passed") :-
+    base_gateCheckCard(Gate, gate),
+    base_gateCheckTitle(Gate, Title),
+    field(Gate, "base/fieldTypes/assessment", "ok").
+base_gateCheckCase(("assessment", Gate), Gate, assessment, Title, "failed") :-
+    base_gateCheckCard(Gate, gate),
+    base_gateCheckTitle(Gate, Title),
+    not field(Gate, "base/fieldTypes/assessment", "ok").
+
+% The assessment of a card in the required scope: OK passes, Not needed is
+% skipped, and any other value fails. A card without an assessment has no
+% test case.
+base_gateCheckCase(("assessment", Card), Card, assessment, Title, "passed") :-
+    base_gateCheckCard(Card, required),
+    base_gateCheckTitle(Card, Title),
+    field(Card, "base/fieldTypes/assessment", "ok").
+base_gateCheckCase(("assessment", Card), Card, assessment, Title, "skipped") :-
+    base_gateCheckCard(Card, required),
+    base_gateCheckTitle(Card, Title),
+    field(Card, "base/fieldTypes/assessment", "notApplicable").
+base_gateCheckCase(("assessment", Card), Card, assessment, Title, "failed") :-
+    base_gateCheckCard(Card, required),
+    base_gateCheckTitle(Card, Title),
+    field(Card, "base/fieldTypes/assessment", Assessment),
+    Assessment != "ok",
+    Assessment != "notApplicable".
+
+base_gateCheckMessage(("assessment", Card), Text) :-
+    base_gateCheckCase(("assessment", Card), _, _, _, _),
+    base_gateCheckAssessmentText(Card, Text).
+
+% An override without an explanation is a failed case of its own.
+base_gateCheckCase(("override", Gate), Gate, override, "Override explained", "failed") :-
+    base_gateCheckUnexplained(Gate).
+base_gateCheckMessage(("override", Gate), "The assessment of the gate is overridden without an explanation. Explain the override, or remove it.") :-
+    base_gateCheckUnexplained(Gate).
+
+% A test case for each policy check of the gate and of the cards in the
+% required scope. CI tools follow a test by its class name (the card key) and
+% its name (the category and title of the check), so the title of a policy
+% check must stay the same between versions. A card has one case for each
+% category and title, with a message for each failure.
+%
+% A failure of the gate card fails its case: the policy checks of the gate are
+% blockers, and the module fails the gate assessment for them. For a card in
+% the required scope, only its assessment decides, so a failure is a skipped
+% case, and each message starts with "Not blocking: ". Then a failed case in
+% the report is always a blocker.
+base_gateCheckFailureStatus(gate, "failed").
+base_gateCheckFailureStatus(required, "skipped").
+
+base_gateCheckCase(("check", Card, Category, Title), Card, check, @concatenate(Category, ": ", Title), Status) :-
+    base_gateCheckCard(Card, Role),
+    base_gateCheckFailureStatus(Role, Status),
+    base_policyCheckFailure(Card, Category, Title, _).
+base_gateCheckCase(("check", Card, Category, Title), Card, check, @concatenate(Category, ": ", Title), "passed") :-
+    base_gateCheckCard(Card, Role), Role != advisory,
+    policyCheckSuccess(Card, Category, Title),
+    not base_policyCheckFailure(Card, Category, Title, _).
+base_gateCheckMessage(("check", Card, Category, Title), Message) :-
+    base_gateCheckCase(("check", Card, Category, Title), _, _, _, "failed"),
+    base_policyCheckFailure(Card, Category, Title, Message).
+base_gateCheckMessage(("check", Card, Category, Title), @concatenate("Not blocking: ", Message)) :-
+    base_gateCheckCase(("check", Card, Category, Title), _, _, _, "skipped"),
+    base_policyCheckFailure(Card, Category, Title, Message).
+
+% The output can skip a failed case, with a prefix on each of its messages
+% (base_gateCheckSkippedAs). A waiver: the assessment of the gate is
+% overridden with an explanation, so the check passes, and the prefix is
+% "Waived: ". An advisory run without a waiver: the prefix is "Would fail: ".
+% Otherwise, the output has the status and the messages of the case.
+base_gateCheckWaived(Gate) :-
+    base_gateCheckPassed(Gate),
+    fieldOverride(Gate, "base/fieldTypes/assessment", _).
+base_gateCheckSkippedAs(Case, "Waived: ") :-
+    base_gateCheckWaived(_),
+    base_gateCheckCase(Case, _, _, _, "failed").
+base_gateCheckSkippedAs(Case, "Would fail: ") :-
+    base_gateCheckAdvisoryRun,
+    not base_gateCheckWaived(_),
+    base_gateCheckCase(Case, _, _, _, "failed").
+
+base_gateCheckOutputStatus(Case, Status) :-
+    base_gateCheckCase(Case, _, _, _, Status),
+    not base_gateCheckSkippedAs(Case, _).
+base_gateCheckOutputStatus(Case, "skipped") :- base_gateCheckSkippedAs(Case, _).
+
+base_gateCheckOutputMessage(Case, Message) :-
+    base_gateCheckMessage(Case, Message),
+    not base_gateCheckSkippedAs(Case, _).
+base_gateCheckOutputMessage(Case, @concatenate(Prefix, Message)) :-
+    base_gateCheckMessage(Case, Message),
+    base_gateCheckSkippedAs(Case, Prefix).
+
+% The order of the test cases: the assessment of the gate, the policy checks
+% of the gate, then the cards in the required scope by card key, each with
+% its assessment first. Within a group, the cases sort by card key, then by
+% this rank, then by name.
+%
+% base_gateCheckSort(Role, Kind, Group, Rank)
+base_gateCheckSort(gate, assessment, 1, 1).
+base_gateCheckSort(gate, override, 1, 2).
+base_gateCheckSort(gate, check, 2, 1).
+base_gateCheckSort(required, assessment, 3, 1).
+base_gateCheckSort(required, check, 3, 2).
+
+%
+% Notifications: the items to track to closure
+%
+
+base_gateCheckNote(Card, Category, Title, Message) :-
+    base_gateCheckCard(Card, Role), Role != advisory,
+    notification(Card, Category, Title, Message).
+
+%
+% The result
+%
+
+result(check).
+resultField(check, "gate", "{{gate}}", "shortText").
+resultField(check, "instance", "{{instance}}", "shortText").
+resultField(check, "gateCount", Count, "integer") :- base_gateCheckCount(Count).
+resultField(check, "several", "true", "boolean") :- base_gateCheckCount(Count), Count > 1.
+
+% The name of the test suite: the display name of the gate type
+% (base_gateType), or the gate type, then the title of the gate, or the
+% instance name when there is no gate or there are several. If a module gives
+% a gate type several names, the first in the sort order wins.
+base_gateCheckTypeName(Name) :-
+    base_gateType("{{gate}}", _),
+    Name = #min { N : base_gateType("{{gate}}", N) }.
+base_gateCheckTypeName("{{gate}}") :- not base_gateType("{{gate}}", _).
+
+resultField(check, "suite", @concatenate(TypeName, ": ", Title), "shortText") :-
+    base_gateCheckTypeName(TypeName),
+    base_gateCheckGate(Gate),
+    base_gateCheckTitle(Gate, Title).
+resultField(check, "suite", @concatenate(TypeName, ": ", "{{instance}}"), "shortText") :-
+    base_gateCheckTypeName(TypeName),
+    not base_gateCheckGate(_).
+
+resultField(check, "gateKey", Gate, "shortText") :- base_gateCheckGate(Gate).
+resultField(check, "gateTitle", Title, "shortText") :-
+    base_gateCheckGate(Gate),
+    base_gateCheckTitle(Gate, Title).
+resultField(check, "passed", "true", "boolean") :- base_gateCheckPassed(_).
+resultField(check, "unexplained", "true", "boolean") :- base_gateCheckUnexplained(_).
+resultField(check, "advisoryRun", "true", "boolean") :- base_gateCheckAdvisoryRun.
+resultField(check, "wouldFailCount", Count, "integer") :-
+    base_gateCheckAdvisoryRun,
+    Count = #count { Case : base_gateCheckSkippedAs(Case, "Would fail: ") }.
+resultField(check, "assessment", Display, "shortText") :-
+    base_gateCheckGate(Gate),
+    field(Gate, "base/fieldTypes/assessment", Assessment),
+    base_gateCheckDisplay(Assessment, Display).
+resultField(check, "explanation", Explanation, "longText") :-
+    base_gateCheckGate(Gate),
+    field(Gate, "base/fieldTypes/assessmentExplanation", Explanation).
+
+% An override of the gate assessment is a waiver: the report shows it, with
+% the calculated value.
+resultField(check, "overridden", "true", "boolean") :-
+    base_gateCheckGate(Gate),
+    fieldOverride(Gate, "base/fieldTypes/assessment", _).
+resultField(check, "calculatedAssessment", Display, "shortText") :-
+    base_gateCheckGate(Gate),
+    fieldOverride(Gate, "base/fieldTypes/assessment", _),
+    fieldCalculated(Gate, "base/fieldTypes/assessment", Assessment),
+    base_gateCheckDisplay(Assessment, Display).
+
+% The JUnit test suite has properties for an advisory run and for an override.
+resultField(check, "properties", "true", "boolean") :- base_gateCheckAdvisoryRun.
+resultField(check, "properties", "true", "boolean") :-
+    base_gateCheckGate(Gate),
+    fieldOverride(Gate, "base/fieldTypes/assessment", _).
+
+resultField(check, "tests", Count, "integer") :-
+    base_gateCheckGate(_),
+    Count = #count { Case : base_gateCheckCase(Case, _, _, _, _) }.
+resultField(check, @concatenate(Status, "Count"), Count, "integer") :-
+    base_gateCheckGate(_),
+    base_gateCheckStatus(Status),
+    Count = #count { Case : base_gateCheckOutputStatus(Case, Status) }.
+
+% The test cases. "gateOverride" marks the cases of the gate assessment when
+% the assessment is overridden: their JUnit output says so.
+childResultCollection(check, "cases").
+childResult(check, Case, "cases") :- base_gateCheckCase(Case, _, _, _, _).
+resultField(Case, "classname", Card, "shortText") :- base_gateCheckCase(Case, Card, _, _, _).
+resultField(Case, "name", Name, "shortText") :- base_gateCheckCase(Case, _, _, Name, _).
+resultField(Case, "status", Status, "shortText") :- base_gateCheckOutputStatus(Case, Status).
+resultField(Case, Status, "true", "boolean") :- base_gateCheckOutputStatus(Case, Status).
+resultField(Case, "gateOverride", "true", "boolean") :-
+    base_gateCheckCase(Case, Gate, Kind, _, _),
+    base_gateCheckSort(gate, Kind, 1, _),
+    fieldOverride(Gate, "base/fieldTypes/assessment", _).
+resultField(Case, "group", Group, "integer") :-
+    base_gateCheckCase(Case, Card, Kind, _, _),
+    base_gateCheckCard(Card, Role),
+    base_gateCheckSort(Role, Kind, Group, _).
+resultField(Case, "rank", Rank, "integer") :-
+    base_gateCheckCase(Case, Card, Kind, _, _),
+    base_gateCheckCard(Card, Role),
+    base_gateCheckSort(Role, Kind, _, Rank).
+order(2, "cases", 1, "group", "ASC").
+order(2, "cases", 2, "classname", "ASC").
+order(2, "cases", 3, "rank", "ASC").
+order(2, "cases", 4, "name", "ASC").
+
+% A case can have several messages: for example, two failures of one card
+% with the same category and title. Each message is a child of its case.
+childResultCollection(Case, "messages") :- base_gateCheckCase(Case, _, _, _, _).
+childResult(Case, (Case, Message), "messages") :- base_gateCheckOutputMessage(Case, Message).
+resultField((Case, Message), "text", Message, "longText") :- base_gateCheckOutputMessage(Case, Message).
+order(3, "messages", 1, "text", "ASC").
+
+% The advisory cards, apart from the test cases.
+childResultCollection(check, "advisory").
+childResult(check, ("advisory", Card), "advisory") :- base_gateCheckCard(Card, advisory).
+resultField(("advisory", Card), "card", Card, "shortText") :- base_gateCheckCard(Card, advisory).
+resultField(("advisory", Card), "title", Title, "shortText") :-
+    base_gateCheckCard(Card, advisory),
+    base_gateCheckTitle(Card, Title).
+resultField(("advisory", Card), "message", Text, "longText") :-
+    base_gateCheckCard(Card, advisory),
+    base_gateCheckAssessmentText(Card, Text).
+order(2, "advisory", 1, "card", "ASC").
+
+childResultCollection(check, "notes").
+childResult(check, ("note", Card, Category, Title, Message), "notes") :-
+    base_gateCheckNote(Card, Category, Title, Message).
+resultField(("note", Card, Category, Title, Message), "card", Card, "shortText") :-
+    base_gateCheckNote(Card, Category, Title, Message).
+resultField(("note", Card, Category, Title, Message), "cardTitle", CardTitle, "shortText") :-
+    base_gateCheckNote(Card, Category, Title, Message),
+    base_gateCheckTitle(Card, CardTitle).
+resultField(("note", Card, Category, Title, Message), "title", @concatenate(Category, ": ", Title), "shortText") :-
+    base_gateCheckNote(Card, Category, Title, Message).
+resultField(("note", Card, Category, Title, Message), "message", Message, "longText") :-
+    base_gateCheckNote(Card, Category, Title, Message).
+order(2, "notes", 1, "card", "ASC").
+order(2, "notes", 2, "title", "ASC").
+
+% The JUnit test suite has one system-out, for the advisory cards and the
+% notifications.
+resultField(check, "systemOut", "true", "boolean") :- base_gateCheckCard(_, advisory).
+resultField(check, "systemOut", "true", "boolean") :- base_gateCheckNote(_, _, _, _).

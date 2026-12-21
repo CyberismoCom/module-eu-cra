@@ -1,15 +1,15 @@
 {
-    "schemaVersion": 9,
+    "schemaVersion": 10,
     "cardKeyPrefix": "secdeva",
     "name": "Secure Development Essentials",
     "description": "",
-    "version": "1.17.0",
+    "version": "1.18.0",
     "modules": [
         {
             "name": "base",
             "location": "https://github.com/CyberismoCom/module-base.git",
             "private": false,
-            "version": "^1.15.0"
+            "version": "^1.17.0"
         },
         {
             "name": "ismsa",

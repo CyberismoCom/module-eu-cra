@@ -1,12 +1,16 @@
 % secdeva_evidence declares that a certain identifier is evidence of a certain task:
 % secdeva_evidence(TaskIdentifier, EvidenceIdentifier, EvidenceTitle)
+%
+% A register is evidence only when it has an item (secdeva_emptyRegister in
+% secdeva/calculations/registers).
 
 link(Evidence, Task, "ismsa/linkTypes/evidences") :-
   secdeva_closestProject(Task, Project),
   secdeva_closestProject(Evidence, Project),
   secdeva_evidence(TaskIdentifier, EvidenceIdentifier, _),
   field(Task, "base/fieldTypes/identifier", TaskIdentifier),
-  field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier).
+  field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier),
+  not secdeva_emptyRegister(Evidence).
 
 % TODO: the secdeva_legacyEvidence facts support backwards compatibility to content
 % that has been created from old versions of the development project template.

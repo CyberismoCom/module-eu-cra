@@ -22,8 +22,8 @@ policyCheckFailure(
 policyCheckFailure(
     Project,
     "Secure development",
-    "Adoption step is a required field",
-    "The project has no adoption step. Set the adoption step. Step 1 has the essential activities.",
+    "Target adoption step is a required field",
+    "The project has no target adoption step. Set the target adoption step. Step 1 has the essential activities.",
     "base/fieldTypes/adoptionStep") :-
         base_projectCardType(Project, "secdeva/cardTypes/project2"),
         not field(Project, "workflowStateCategory", "initial"),

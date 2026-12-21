@@ -1,5 +1,5 @@
 {{#each results}}
-Adoption step of this project (you can change it here): {{#field}}"cardKey": "{{this.project.key}}", "field": "base/fieldTypes/adoptionStep", "display": "inline"{{/field}}
+Target adoption step of this project (you can change it here): {{#field}}"cardKey": "{{this.project.key}}", "field": "base/fieldTypes/adoptionStep", "display": "inline"{{/field}}
 
 {{#unless (eq this.project.[base/fieldTypes/adoptionStep].value "step3")}}
 The following tables do not include activities on higher adoption steps. To include them, select a higher adoption step.

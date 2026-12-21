@@ -28,7 +28,7 @@ All activities of the current adoption step are done. When you are ready, raise 
 ====
 Do the activities in this order. An activity is done when it is OK or not needed.
 
-Adoption step: {{#field}}"field": "base/fieldTypes/adoptionStep", "display": "inline", "showLabel": false{{/field}} +
+Target adoption step: {{#field}}"field": "base/fieldTypes/adoptionStep", "display": "inline", "showLabel": false{{/field}} +
 Raise the step when the activities of the current step are done.
 
 {{#each this.allSteps}}
@@ -37,7 +37,7 @@ Raise the step when the activities of the current step are done.
 ====
 {{else}}
 {{#if this.noLevel}}
-The project has no adoption step, so it has no activities. Set the adoption step: {{#field}}"field": "base/fieldTypes/adoptionStep", "display": "inline", "showLabel": false{{/field}}
+The project has no target adoption step, so it has no activities. Set the target adoption step: {{#field}}"field": "base/fieldTypes/adoptionStep", "display": "inline", "showLabel": false{{/field}}
 {{else}}
 The project has no activities at its adoption step.
 {{/if}}

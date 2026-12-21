@@ -10,6 +10,16 @@
             "enableOverride": true
         },
         {
+            "name": "secdeva/fieldTypes/version",
+            "displayName": "",
+            "isCalculated": false
+        },
+        {
+            "name": "secdeva/fieldTypes/releaseIdentifier",
+            "displayName": "",
+            "isCalculated": true
+        },
+        {
             "name": "secdeva/fieldTypes/releaseDate",
             "displayName": "",
             "isCalculated": false
@@ -27,6 +37,11 @@
             "enableOverride": true
         },
         {
+            "name": "secdeva/fieldTypes/releaseAssessmentExplanation",
+            "displayName": "",
+            "isCalculated": false
+        },
+        {
             "name": "base/fieldTypes/informationClassification",
             "displayName": "",
             "isCalculated": false
@@ -34,11 +49,14 @@
     ],
     "alwaysVisibleFields": [
         "base/fieldTypes/owner",
+        "secdeva/fieldTypes/version",
         "secdeva/fieldTypes/releaseDate",
         "base/fieldTypes/assessment",
         "base/fieldTypes/assessmentExplanation"
     ],
     "optionallyVisibleFields": [
+        "secdeva/fieldTypes/releaseIdentifier",
+        "secdeva/fieldTypes/releaseAssessmentExplanation",
         "base/fieldTypes/informationClassification"
     ],
     "description": "A release of the products of a security project",

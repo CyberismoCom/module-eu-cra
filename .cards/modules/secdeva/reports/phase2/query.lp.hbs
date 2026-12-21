@@ -157,6 +157,15 @@ resultField(Key, "nextAction", Text, "shortText") :-
     secdeva_phaseItem(_, Key, 2, Evidence, _, _),
     secdeva_evidenceNextAction(Evidence, Text).
 
+% A planned register that is empty is still missing evidence of a needed activity, so
+% its row has the badge "Missing", as the assessment of the activity says. The page lists
+% missing evidence only for a needed activity.
+
+resultField(Key, "missing", "true", "shortText") :-
+    secdeva_phaseItem(Card, Key, 2, Register, _, _),
+    field(Card, "workflowState", "Needed"),
+    secdeva_activityPendingEvidence(Card, Register).
+
 order(3, "items", 1, "order", "ASC").
 order(3, "items", 2, "title", "ASC").
 

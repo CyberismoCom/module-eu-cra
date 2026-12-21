@@ -7,7 +7,7 @@ Decide whether the project needs this activity.
   "buttonLabel": "Mark as needed",
   "actions": [
     {{#quoted}}
-    transition({{this.key}}, "Mark in scope").
+    transition({{this.key}}, "Mark as needed").
     {{/quoted}}
   ]
 {{/action}}
@@ -24,7 +24,7 @@ If the project does not need it, write why: {{#field}}"cardKey": "{{this.key}}",
   "variant": "outlined",
   "actions": [
     {{#quoted}}
-    transition({{this.key}}, "Mark out of scope").
+    transition({{this.key}}, "Mark as not needed").
     {{/quoted}}
   ]
 {{/action}}

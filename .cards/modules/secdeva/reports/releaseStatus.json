@@ -1,6 +1,6 @@
 {
     "name": "secdeva/reports/releaseStatus",
     "displayName": "Release status",
-    "description": "The readiness of a release, based on its release review and release notes",
+    "description": "The readiness of a release: its release review and release notes, and for a Draft release, the security work of the project that blocks it",
     "category": "Secure development"
 }

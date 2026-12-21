@@ -1,6 +1,6 @@
 {
     "name": "secdeva/reports/controlManage3rdPartySoftwareUpdates",
-    "displayName": "Control - Manage third-party software updates",
-    "description": "The content of the internal control 'Manage third-party software updates'",
+    "displayName": "Activity - Manage third-party software updates",
+    "description": "The content of the activity 'Manage third-party software updates'",
     "category": "Secure development"
 }

@@ -16,13 +16,13 @@ childResult(result, Card, "inScope") :-
   secdeva_closestProject(Card, Project),
   secdeva_closestProject({{cardKey}}, Project),
   field(Card, "cardType", "ismsa/cardTypes/internalControl"),
-  field(Card, "workflowState", "In scope").
+  field(Card, "workflowState", "Needed").
 
 childResult(result, Card, "outOfScope") :-
   secdeva_closestProject(Card, Project),
   secdeva_closestProject({{cardKey}}, Project),
   field(Card, "cardType", "ismsa/cardTypes/internalControl"),
-  field(Card, "workflowState", "Out of scope").
+  field(Card, "workflowState", "Not needed").
 
 field(Card, "compoundRank", Rank) :-
   card(Card),

@@ -16,5 +16,5 @@
             "enumDisplayValue": "Step 3"
         }
     ],
-    "description": "Adoption progress level (step 1–3)"
+    "description": "The step of a staged adoption, from 1 to 3. On a project, the target step: the team works toward it, and the project includes the activities up to it. On an activity, a control, or a task, the step that adds it"
 }

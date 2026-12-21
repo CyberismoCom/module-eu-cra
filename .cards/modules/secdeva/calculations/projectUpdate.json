@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/calculations/projectUpdate",
+    "displayName": "Project update",
+    "description": "Finds what a security project that was created from an earlier version of the project2 template needs to match the current template. The button of secdeva/reports/projectUpdate does the changes that need no decision, and the skill secdeva/skills/projectUpdate guides an assistant through the others.",
+    "calculation": "calculation.lp"
+}

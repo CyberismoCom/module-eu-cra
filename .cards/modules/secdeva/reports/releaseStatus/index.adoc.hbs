@@ -36,4 +36,87 @@
 
 {{/if}}
 
+{{#if this.blocking}}
+
+.Security work that blocks the release
+[cols="4,2,4"]
+|===
+| Card | Type | Assessment
+
+{{#each this.blocking}}
+|xref:{{this.key}}.adoc[{{this.title}}]
+|{{this.blockingKind}}
+|{{this.blockingAssessment}}: {{this.[base/fieldTypes/assessmentExplanation]}}
+{{/each}}
+|===
+
+{{/if}}
+
+{{#if this.target}}
+
+.Needed for the target adoption step
+[cols="6,4"]
+|===
+| Internal control | Assessment
+
+{{#each this.target}}
+|xref:{{this.key}}.adoc[{{this.title}}]
+|{{this.targetAssessment}}: {{this.[base/fieldTypes/assessmentExplanation]}}
+{{/each}}
+|===
+
+These activities are at the target adoption step of the project, but above its required adoption step, so they do not block the release.
+
+{{/if}}
+
+{{#if this.blockingIssues}}
+
+.Security issues that block the release
+[cols="6,2,2"]
+|===
+| Security issue | Severity | Workflow state
+
+{{#each this.blockingIssues}}
+|xref:{{this.key}}.adoc[{{this.title}}]
+|{{this.severity}}
+|{{this.workflowState}}
+{{/each}}
+|===
+
+{{/if}}
+
+{{#if this.instance}}
+
+[%collapsible]
+.Running this release check on the command line
+====
+{{#if this.versionShared}}
+Another release in this Cyberismo project has the version or the release identifier *{{this.version}}*, so a CI/CD pipeline finds this release by its release identifier *{{this.instance}}*.
+{{else}}
+A CI/CD pipeline finds this release by its version *{{this.version}}*.
+{{/if}}
+Run the check in the folder of the Cyberismo project. For a JUnit report that a pipeline shows as test results:
+
+[source,bash]
+----
+cyberismo report base/reports/gateCheck --param gate=secdeva_gate_release --param instance={{{shellEscape this.instance}}} --param format=junit release-check.xml
+----
+
+For a Markdown report, for example for a comment on a pull request:
+
+[source,bash]
+----
+cyberismo report base/reports/gateCheck --param gate=secdeva_gate_release --param instance={{{shellEscape this.instance}}} --param format=markdown release-check.md
+----
+
+The command exits with 0 when the assessment of the release is OK and any override of it is explained, and with 10 otherwise. The JUnit report fails only on what blocks the release. The Markdown report also lists the activities that are needed for the target adoption step.
+====
+{{else if this.unfindable}}
+
+Another release has the same version, and another release has the same release identifier, so a CI/CD pipeline cannot find this release. Change the version or the title of the security project.
+{{else if this.draft}}
+
+This release has no version. Set the field Version, so that a CI/CD pipeline can find the release.
+{{/if}}
+
 {{/each}}

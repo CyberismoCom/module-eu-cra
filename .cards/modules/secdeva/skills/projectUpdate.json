@@ -1,0 +1,15 @@
+{
+    "name": "secdeva/skills/projectUpdate",
+    "displayName": "Update a security project to the current template",
+    "category": "secure development",
+    "description": "Update a security project of the card type secdeva/cardTypes/project2 that was created from an earlier version of the project2 template, so that it matches the current template: the button that updates the project card, the phase registers, renamed activities, and the settings of the Security issues list, the tidying of the page Earlier project description, and the removal of the old Getting started and Status & next steps pages. Use when the user asks to update or upgrade a security project (project2). Not for a project of the deprecated card type secdeva/cardTypes/project (Development project (deprecated)). Converting such a project to project2 is a different task. Lists what each project needs.",
+    "relatedTools": [
+        "get_card",
+        "list_cards",
+        "move_card",
+        "edit_card_metadata",
+        "edit_card_content",
+        "create_card",
+        "remove_card"
+    ]
+}

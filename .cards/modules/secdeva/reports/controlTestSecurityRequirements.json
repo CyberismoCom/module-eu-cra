@@ -1,6 +1,6 @@
 {
     "name": "secdeva/reports/controlTestSecurityRequirements",
-    "displayName": "Control - Test security requirements",
-    "description": "The content of the internal control 'Test security requirements'",
+    "displayName": "Activity - Test security requirements",
+    "description": "The content of the activity 'Test security requirements'",
     "category": "Secure development"
 }

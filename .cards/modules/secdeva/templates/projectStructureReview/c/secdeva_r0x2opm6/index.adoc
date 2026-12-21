@@ -1,8 +1,8 @@
 == Introduction
 
-A development project may consists of such independent components for which it makes sense to manage the secure development process separately. A good rule of thumb is that running the secure development process separately may make sense if the component is independently updateable and if it is being developed by a separate team or a separate subproject.
+A security project may consist of such independent components for which it makes sense to manage the secure development process separately. A good rule of thumb is that running the secure development process separately may make sense if the component is independently updateable and if it is being developed by a separate team or a separate subproject.
 
-This document records a review of the subproject structure of a development project.
+This document records a review of the subproject structure of a security project.
 
 == Review checklist
 

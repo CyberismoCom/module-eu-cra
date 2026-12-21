@@ -1,6 +1,6 @@
 == Introduction
 
-This document records a review of static code analysis in the development project.
+This document records a review of static code analysis in the security project.
 
 == Review checklist
 

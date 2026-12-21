@@ -1,6 +1,6 @@
 {
     "displayName": "Review of security issue management",
-    "description": "A review of security issue management in a development project",
+    "description": "A review of security issue management in a security project",
     "category": "Secure development reviews",
     "name": "secdeva/templates/defectManagementReview"
 }

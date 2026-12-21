@@ -1,0 +1,7 @@
+{
+    "name": "base/reports/gateCheck",
+    "displayName": "Gate check",
+    "description": "Checks a gate in a CI/CD pipeline: a JUnit or Markdown report of the gate card and the cards in its scope, with the exit code 0 when the gate passes, 10 when it fails, 11 when there is no gate, and 12 when there are several gates. With the parameter mode=advisory, a gate that fails exits with 0, and the test cases that would fail are skipped",
+    "category": "Checks",
+    "exitCode": "required"
+}

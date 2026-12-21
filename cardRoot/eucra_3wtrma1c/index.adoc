@@ -1,0 +1,27 @@
+The EU CRA module helps a manufacturer to show that a product with digital elements meets the EU Cyber Resilience Act (CRA). It builds on the secure development essentials module, and it works in the security projects of that module.
+
+The module adds the EU CRA library to a security project. The library has four activities for the CRA obligations of a manufacturer, an importer, and a distributor. It also has the register "CRA requirements", with 70 requirements of the CRA. The rules assess each requirement from the activities and the security requirements that implement it, and calculate a CRA compliance score for the project.
+
+The module also checks the obligations that follow from the economic operator role of a product. When the module is installed, the central controls of the ISMS essentials module show their CRA guidance.
+
+== Status
+
+The EU CRA module is open content. You can use it under the Creative Commons Attribution-ShareAlike 4.0 International Public License. The source is in the repository https://github.com/CyberismoCom/module-eu-cra[module-eu-cra] on GitHub.
+
+The module needs Cyberismo 1.7.0 or later.
+
+Some CRA requirements do not have a mapping to an activity yet. See xref:eucra_2d6azed0.adoc[CRA requirements and the compliance score].
+
+== Dependencies
+
+{{#report}}
+  "name": "base/reports/moduleDependencies"
+{{/report}}
+
+== Start here
+
+* xref:eucra_obr6f3ul.adoc[Getting started]: install the module and add the EU CRA library to a security project.
+* xref:eucra_jfkydtzc.adoc[The EU CRA library]: what the library adds to a security project.
+* xref:eucra_2d6azed0.adoc[CRA requirements and the compliance score]: how the rules assess each CRA requirement.
+* xref:eucra_jwy1o37i.adoc[Reference]: all templates and reports of the module.
+* xref:eucra_jebac68l.adoc[For module authors]: the extensions that the module registers and its identifiers.

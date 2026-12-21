@@ -1,0 +1,5 @@
+The pages under this page describe the main concepts of the EU CRA module.
+
+{{#report}}
+  "name": "base/reports/childrenList"
+{{/report}}

@@ -1,0 +1,6 @@
+The deprecated templates are in the category "Deprecated". Existing projects can still use them. The description of a deprecated template says what replaces it.
+
+{{#report}}
+  "name": "base/reports/moduleResources",
+  "type": "templates"
+{{/report}}

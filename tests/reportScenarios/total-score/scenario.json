@@ -1,0 +1,24 @@
+{
+    "description": "The register of the CRA test project inside its programme: nothing is external, so the report shows the gauge of the total score with the status bar, and a tile for each of the six groups. The project is inside its governance programme, so the report says that the score includes the work of the programme, and the column \"Open work\" says who must act.",
+    "report": {
+        "name": "eucra/reports/craComplianceScore",
+        "cardKey": "eucra_hmaj4gsb"
+    },
+    "expect": [
+        "[widget: 1% | OK | CRA compliance score]",
+        "CRA requirements in scope are OK]",
+        "| Essential requirements | Obligations of manufacturers | Reporting obligations | Importers and distributors | Documentation | Conformity and CE marking | Score of each group]",
+        "The score includes the work of the governance programme, such as its shared activities. 16 requirements in scope depend on it.",
+        "| Requirement | Assessment | Open work | Explanation",
+        "[Annex I (2) (5): Policy on coordinated vulnerability disclosure]\n| Not started\n| Governance programme\n",
+        "[Annex I (2) (4): Documenting vulnerabilities]\n| Not started\n| Both\n",
+        "[Annex I (1) (2) (a): No known exploitable vulnerabilities]\n| Not started\n| Project\n"
+    ],
+    "reject": [
+        "not available",
+        "Score of the project work",
+        "Assessed in the governance programme",
+        "*Total score:*",
+        "The scores leave out"
+    ]
+}

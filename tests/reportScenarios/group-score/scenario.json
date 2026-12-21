@@ -1,0 +1,16 @@
+{
+    "description": "A group page of the CRA test project: the report shows the gauge of the score of the group with the status bar, and no tiles, because the page has no groups below it.",
+    "report": {
+        "name": "eucra/reports/craComplianceScore",
+        "cardKey": "eucra_3xi7f362"
+    },
+    "expect": [
+        "| OK | CRA compliance score]",
+        "CRA requirements in scope are OK]"
+    ],
+    "reject": [
+        "Score of each group",
+        "*Total score:*",
+        "not available"
+    ]
+}

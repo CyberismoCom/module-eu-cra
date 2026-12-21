@@ -1,0 +1,124 @@
+{{#each results}}
+{{#if (eq ../format "junit")}}
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="{{{xmlEscape this.suite}}}">
+{{#if this.gateKey}}
+  <testsuite name="{{{xmlEscape this.suite}}}" tests="{{this.tests}}" failures="{{this.failedCount}}" errors="0" skipped="{{this.skippedCount}}">
+{{#if this.properties}}
+    <properties>
+{{#if this.advisoryRun}}
+      <property name="mode" value="advisory"/>
+{{/if}}
+{{#if this.overridden}}
+      <property name="override" value="The assessment of the gate is overridden{{#if this.calculatedAssessment}}. The calculated assessment is {{{xmlEscape this.calculatedAssessment}}}{{/if}}."/>
+{{/if}}
+    </properties>
+{{/if}}
+{{#each this.cases}}
+    <testcase classname="{{{xmlEscape this.classname}}}" name="{{{xmlEscape this.name}}}">
+{{#if this.failed}}
+      <failure message="{{#each this.messages}}{{#unless @first}} {{/unless}}{{{xmlEscape this.text}}}{{/each}}">{{#each this.messages}}{{#unless @first}} {{/unless}}{{{xmlEscape this.text}}}{{/each}}</failure>
+{{/if}}
+{{#if this.skipped}}
+      <skipped message="{{#each this.messages}}{{#unless @first}} {{/unless}}{{{xmlEscape this.text}}}{{/each}}"/>
+{{/if}}
+{{#if this.gateOverride}}
+      <system-out>The assessment of the gate is overridden{{#if ../this.calculatedAssessment}}. The calculated assessment is {{{xmlEscape ../this.calculatedAssessment}}}{{/if}}. {{#each this.messages}}{{#unless @first}} {{/unless}}{{{xmlEscape this.text}}}{{/each}}</system-out>
+{{else if this.passed}}
+{{#if this.messages}}
+      <system-out>{{#each this.messages}}{{#unless @first}} {{/unless}}{{{xmlEscape this.text}}}{{/each}}</system-out>
+{{/if}}
+{{/if}}
+    </testcase>
+{{/each}}
+{{#if this.systemOut}}
+    <system-out>{{#if this.advisory}}Advisory, not blocking:
+{{#each this.advisory}}
+- {{{xmlEscape this.title}}} ({{{xmlEscape this.card}}}): {{{xmlEscape this.message}}}
+{{/each}}
+{{/if}}{{#if this.notes}}Items to track:
+{{#each this.notes}}
+- {{{xmlEscape this.cardTitle}}} ({{{xmlEscape this.card}}}): {{{xmlEscape this.title}}}. {{{xmlEscape this.message}}}
+{{/each}}
+{{/if}}
+    </system-out>
+{{/if}}
+  </testsuite>
+{{else}}
+  <testsuite name="{{{xmlEscape this.suite}}}" tests="1" failures="0" errors="1" skipped="0">
+    <testcase classname="gate" name="Find the gate">
+      <error message="{{#if this.several}}There are {{this.gateCount}} gates{{else}}There is no gate{{/if}} of the type {{{xmlEscape this.gate}}} with the instance name {{{xmlEscape this.instance}}}."/>
+    </testcase>
+  </testsuite>
+{{/if}}
+</testsuites>
+{{else}}
+## {{{this.suite}}}
+
+{{#if this.gateKey}}
+**{{#if this.passed}}Passed{{else}}{{#if this.advisoryRun}}Would fail{{else}}Failed{{/if}}{{/if}}.** Gate: {{{this.gateTitle}}} ({{{this.gateKey}}}). Assessment: {{#if this.assessment}}{{{this.assessment}}}{{else}}none{{/if}}.
+{{#if this.advisoryRun}}
+{{#unless this.passed}}
+
+This run is advisory, so the check does not fail. Test cases that would fail: {{this.wouldFailCount}}. They are skipped, and their messages start with "Would fail: ".
+{{/unless}}
+{{/if}}
+{{#if this.overridden}}
+
+The assessment of the gate is overridden{{#if this.calculatedAssessment}}. The calculated assessment is {{{this.calculatedAssessment}}}{{/if}}.{{#if this.unexplained}} The override has no explanation, so the check {{#if this.advisoryRun}}would fail{{else}}fails{{/if}}.{{else}}{{#if this.explanation}} Explanation: {{{this.explanation}}}{{/if}}{{/if}}
+{{/if}}
+
+Tests: {{this.tests}}. Failed: {{this.failedCount}}. Passed: {{this.passedCount}}. Skipped: {{this.skippedCount}}.
+{{#if this.failedCount}}
+
+### Failed
+
+{{#each this.cases}}
+{{#if this.failed}}
+- {{{this.name}}} ({{{this.classname}}}): {{#each this.messages}}{{#unless @first}} {{/unless}}{{{this.text}}}{{/each}}
+{{/if}}
+{{/each}}
+{{/if}}
+{{#if this.advisory}}
+
+### Advisory
+
+These cards are not in order, but they do not fail the check.
+
+{{#each this.advisory}}
+- {{{this.title}}} ({{{this.card}}}): {{{this.message}}}
+{{/each}}
+{{/if}}
+{{#if this.notes}}
+
+### Items to track
+
+{{#each this.notes}}
+- {{{this.cardTitle}}} ({{{this.card}}}): {{{this.title}}}. {{{this.message}}}
+{{/each}}
+{{/if}}
+{{#if this.passedCount}}
+
+### Passed
+
+{{#each this.cases}}
+{{#if this.passed}}
+- {{{this.name}}} ({{{this.classname}}}){{#if this.messages}}: {{#each this.messages}}{{#unless @first}} {{/unless}}{{{this.text}}}{{/each}}{{/if}}
+{{/if}}
+{{/each}}
+{{/if}}
+{{#if this.skippedCount}}
+
+### Skipped
+
+{{#each this.cases}}
+{{#if this.skipped}}
+- {{{this.name}}} ({{{this.classname}}}){{#if this.messages}}: {{#each this.messages}}{{#unless @first}} {{/unless}}{{{this.text}}}{{/each}}{{/if}}
+{{/if}}
+{{/each}}
+{{/if}}
+{{else}}
+**Failed.** {{#if this.several}}There are {{this.gateCount}} gates{{else}}There is no gate{{/if}} of the type {{{this.gate}}} with the instance name {{{this.instance}}}.
+{{/if}}
+{{/if}}
+{{/each}}

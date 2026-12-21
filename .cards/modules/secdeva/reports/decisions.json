@@ -1,6 +1,6 @@
 {
     "name": "secdeva/reports/decisions",
     "displayName": "Decisions",
-    "description": "A list of decisions of a development project",
+    "description": "A list of decisions of a security project",
     "category": "Secure development"
 }

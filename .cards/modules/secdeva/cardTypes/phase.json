@@ -31,6 +31,6 @@
     "optionallyVisibleFields": [
         "base/fieldTypes/adoptionStep"
     ],
-    "description": "A development project phase",
+    "description": "A security project phase",
     "category": "Secure development"
 }

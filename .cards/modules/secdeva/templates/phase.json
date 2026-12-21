@@ -1,6 +1,6 @@
 {
     "name": "secdeva/templates/phase",
-    "displayName": "Development project phase",
+    "displayName": "Security project phase",
     "category": "Secure development",
-    "description": "A phase of a development project"
+    "description": "A phase of a security project"
 }

@@ -39,6 +39,6 @@
     "optionallyVisibleFields": [
         "base/fieldTypes/identifier"
     ],
-    "description": "A register of the products and components that make up the solution of a development project.",
+    "description": "A register of the products and components that make up the solution of a security project.",
     "category": "Secure development"
 }

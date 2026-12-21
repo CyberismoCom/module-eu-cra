@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/calculations/projectProgramme",
+    "displayName": "Governance programme of a security project",
+    "description": "The automatic link 'governed by' to the only governance programme of the workspace, a programme in another workspace, and the checks of the field 'Governance programme'",
+    "calculation": "calculation.lp"
+}

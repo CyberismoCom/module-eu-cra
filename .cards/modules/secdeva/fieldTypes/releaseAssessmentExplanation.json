@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/fieldTypes/releaseAssessmentExplanation",
+    "displayName": "Assessment explanation at release",
+    "dataType": "longText",
+    "description": "The assessment explanation of the release when the release was made. The Release transition stores it, so the card keeps what the security gate checked"
+}

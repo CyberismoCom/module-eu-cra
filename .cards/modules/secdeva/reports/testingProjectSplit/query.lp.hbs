@@ -139,7 +139,7 @@ resultField(Template, "template", Template, "shortText") :-
 resultField(Template, "verdict", "PASS", "shortText") :-
     secdeva_splitInstallOk(Template).
 
-resultField(Template, "verdict", "FAIL: no installable extension for a register of project2", "shortText") :-
+resultField(Template, "verdict", "FAIL: no installable library for a register of project2", "shortText") :-
     secdeva_splitLibraryTemplate(Template),
     not secdeva_splitInstallOk(Template).
 

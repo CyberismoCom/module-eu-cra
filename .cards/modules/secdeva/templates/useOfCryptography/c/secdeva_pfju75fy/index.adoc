@@ -1,6 +1,6 @@
 == Introduction
 
-This document describes the use of cryptography in a development project, to make sure that cryptography is used properly and effectively.
+This document describes the use of cryptography in a security project, to make sure that cryptography is used properly and effectively.
 
 == Use cases for cryptography
 

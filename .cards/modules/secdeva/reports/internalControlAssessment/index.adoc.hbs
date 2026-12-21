@@ -3,21 +3,21 @@
 
 {{#if (eq this.workflowState "Open")}}
 
-* [ ] Scoping: The workflow state of this task is *Open* (scoping not done).
-* [ ] Assessment: To be checked, once the task has been scoped.
+* [ ] Need: The workflow state of this activity is *Open* (not decided yet).
+* [ ] Assessment: To be checked, once you decide that the activity is needed.
 
-Determine whether the task is in scope and select an appropriate workflow transition.
+Decide whether the activity is needed and select an appropriate workflow transition.
 
 {{else}}
 
-{{#if (eq this.workflowState "Out of scope")}}
+{{#if (eq this.workflowState "Not needed")}}
 
-* [x] Scoping has been done. This task is out of scope.
+* [x] The need is decided. This activity is not needed.
 * [x] Assessment: There is no need to check evidence.
 
 {{else}}
 
-* [x] Scoping has been done. This task is in scope.
+* [x] The need is decided. This activity is needed.
 {{#if (eq this.[base/fieldTypes/assessment].value "ok")}}
 * [x] Assessment: *{{this.[base/fieldTypes/assessment].displayValue}}*: {{this.[base/fieldTypes/assessmentExplanation]}}
 {{else}}

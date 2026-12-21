@@ -1,6 +1,6 @@
 {
     "name": "secdeva/reports/controlManage3rdPartyTechnologies",
-    "displayName": "Control - Manage third-party technologies",
-    "description": "The content of the internal control 'Manage third-party technologies'",
+    "displayName": "Activity - Manage third-party technologies",
+    "description": "The content of the activity 'Manage third-party technologies'",
     "category": "Secure development"
 }

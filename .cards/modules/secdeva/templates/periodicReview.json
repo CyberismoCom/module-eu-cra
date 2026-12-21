@@ -1,6 +1,6 @@
 {
     "displayName": "Periodic review",
-    "description": "Periodic review of security in a development project",
+    "description": "Periodic review of security in a security project",
     "category": "Secure development reviews",
     "name": "secdeva/templates/periodicReview"
 }

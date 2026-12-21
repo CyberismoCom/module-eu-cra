@@ -1,6 +1,6 @@
 == Introduction
 
-This document records a review of the protection of environments of the development project.
+This document records a review of the protection of environments of the security project.
 
 == Review checklist
 

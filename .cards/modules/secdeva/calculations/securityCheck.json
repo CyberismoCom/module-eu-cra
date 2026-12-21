@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/calculations/securityCheck",
+    "displayName": "Security check",
+    "description": "The continuous security check of a security project for CI/CD pipelines, and the scope of the security work that a release requires",
+    "calculation": "calculation.lp"
+}

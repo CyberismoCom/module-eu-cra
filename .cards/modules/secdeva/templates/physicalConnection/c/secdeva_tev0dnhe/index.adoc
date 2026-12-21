@@ -212,7 +212,7 @@ In this optional section, you can specify additional information about the desig
 [NOTE]
 ====
 
-Security testing activities may be applicable to interface. Document the scoping decisions (which of the testing activities are applicable) and the justification of the decisions in the metadata of this card.
+Security testing activities may be needed for the interface. Document the decisions about which testing activities are needed, and the justification of the decisions, in the metadata of this card.
 
 Security testing for interface tests fall into the following categories.
 

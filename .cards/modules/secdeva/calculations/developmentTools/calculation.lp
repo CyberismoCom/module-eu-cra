@@ -21,7 +21,7 @@ secdeva_developmentToolsControl(Project, Control)
 
 secdeva_developmentToolsManaged(Project)
     Project has the control, and the control is not in the workflow state
-    "Out of scope". The rule reads the workflow state and not the assessment,
+    "Not needed". The rule reads the workflow state and not the assessment,
     because a user can override the assessment.
 
 This calculation:
@@ -45,7 +45,7 @@ secdeva_developmentToolsControl(Project, Control) :-
 
 secdeva_developmentToolsManaged(Project) :-
     secdeva_developmentToolsControl(Project, Control),
-    not field(Control, "workflowState", "Out of scope").
+    not field(Control, "workflowState", "Not needed").
 
 % The document and its tools. Archived tools are left out. All the tools of an
 % archived document are left out too, because a user can archive a draft that

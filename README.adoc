@@ -18,6 +18,10 @@ See the Creative Commons Attribution-ShareAlike 4.0 International Public License
 
 See separate file CONTRIBUTING.
 
+The module needs Cyberismo 1.6.0 or later.
+
+To test the module, run the assertion tests from the project root: `cyberismo calc run tests/cra-compliance.lp`. The tests pass when the "results" array is empty. The fixtures are under the page _Test content_.
+
 == About the Cyberismo EU Cyber Resilience Act module
 
 This module defines additional content on top of the Cyberismo secure development essentials module. The goal of this module is to help product manufacturers comply with the EU Cyber Resilience Act.

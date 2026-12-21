@@ -1,14 +1,14 @@
 == Scope
 
-This review covers the asset register of the home: the primary assets, the supporting assets, the suppliers, and the development projects.
+This review covers the Assets list of the governance programme: the primary assets, the supporting assets, the suppliers, and the security projects.
 
 == Review
 
-* Check that the new business processes, services, information systems, devices, and suppliers since the last review are in the register.
+* Check that the new business processes, services, information systems, devices, and suppliers since the last review are in the list.
 * Check that each asset has an owner and an up-to-date classification.
 * Check that each AI tool in use is an AI asset, and that its assessment is up to date.
 * Check that the removed assets have been archived, and that their information has been returned or disposed of.
-* Check that the assets that need a risk evaluation have risks in the risk register.
+* Check that the assets that need a risk evaluation have risks in the Risks list.
 
 == Findings
 
@@ -23,4 +23,4 @@ This review covers the asset register of the home: the primary assets, the suppo
   "name": "base/reports/childrenTable"
 {{/report}}
 
-Mark the review as *Passed* when the register is up to date and the actions are recorded. Otherwise, mark it as *Failed*. Both transitions set the *Last reviewed* field to the current date.
+Mark the review as *Passed* when the list is up to date and the actions are recorded. Otherwise, mark it as *Failed*. Both transitions set the *Last reviewed* field to the current date.

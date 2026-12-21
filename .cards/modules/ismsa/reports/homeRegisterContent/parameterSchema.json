@@ -12,7 +12,7 @@
       "type": "string"
     },
     "register": {
-      "description": "The register whose content is shown",
+      "description": "The list whose content is shown",
       "type": "string",
       "enum": [
         "aiActRequirements",

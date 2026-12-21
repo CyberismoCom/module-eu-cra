@@ -1,13 +1,13 @@
 {{#each results}}
 The organisation identifies, analyses, and treats the information security risks of its assets with a documented process, and the risk owners accept the residual risks.
 
-== How to decide if this control is required
+== How to decide if this activity is needed
 
-This control is required when the organisation runs an ISMS, or when NIS2 applies. The risks of a single product are assessed in its development project.
+This activity is needed when the organisation runs an ISMS, or when NIS2 applies. The risks of a single product are assessed in its security project.
 
 == How to implement
 
-Document the risk management process, and set the acceptable risk level in the risk register. Identify and analyse the risks of the assets, and plan the treatment of each risk.
+Document the risk management process, and set the acceptable risk level in the Risks list. Identify and analyse the risks of the assets, and plan the treatment of each risk.
 
 Include the risks of the use of AI, for example:
 
@@ -16,7 +16,7 @@ Include the risks of the use of AI, for example:
 * prompt injection: instructions hidden in documents, web pages, or emails that an AI tool reads
 * actions of AI agents and integrations that nobody approved, for example sending, deleting, or publishing.
 
-Review the risk register at least once a year, and after significant changes or incidents.
+Review the Risks list at least once a year, and after significant changes or incidents.
 
 {{#report}}
   "name": "ismsa/reports/createEvidence",
@@ -29,12 +29,12 @@ Review the risk register at least once a year, and after significant changes or 
   "name": "ismsa/reports/createEvidence",
   "identifier": "ismsa_review_risk-register",
   "template": "ismsa/templates/riskRegisterReview",
-  "buttonLabel": "Create a review of the risk register"
+  "buttonLabel": "Create a review of the Risks list"
 {{/report}}
 
-Check that the process is approved, and that the review of the risk register has passed.
+Check that the process is approved, and that the review of the Risks list has passed.
 
-The control also checks the risk register of this home. The control is not OK while the register has no risks, while a risk is still open, or while a risk is analysed but its treatment is not planned.
+The activity also checks the Risks list of this governance programme. The activity needs attention while the list has no risks, while a risk is still open, or while a risk is analysed but its treatment is not planned.
 
 == Assessment
 

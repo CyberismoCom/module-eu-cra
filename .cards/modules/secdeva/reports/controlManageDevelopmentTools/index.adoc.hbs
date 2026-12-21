@@ -1,3 +1,7 @@
+{{#report}}
+  "name": "secdeva/reports/activityStatus"
+{{/report}}
+
 Development tools, such as compilers, build tools, static code analysis tools, and test tools, have an effect on the security of the product. Managing development tools includes documenting the tool versions that are in use, validating new tool versions before upgrading, and making sure that the approved tool version is the one that is actually used.
 
 == How to decide if this control is required
@@ -9,19 +13,6 @@ The control is not required if the project has only a few tools and records them
 == How to implement
 
 Create the document about the development tools, add each relevant tool to it, and follow the instructions in the document. One document is enough for a project.
-
-{{#report}}
-  "name": "secdeva/reports/createDocument",
-  "template": "secdeva/templates/developmentTools",
-  "buttonLabel": "Create a document about the development tools",
-  "phase": "secdeva_phase_design"
-{{/report}}
-
-== Assessment
-
-{{#report}}
-  "name": "secdeva/reports/internalControlAssessment"
-{{/report}}
 
 == References
 

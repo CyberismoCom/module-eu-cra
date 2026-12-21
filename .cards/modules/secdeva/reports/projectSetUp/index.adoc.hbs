@@ -1,0 +1,62 @@
+{{#each results}}
+{{#unless this.setUp}}
+{{#if this.notice}}
+[NOTE]
+====
+*The set-up of this project has open steps* ({{this.doneCount}} of {{this.stepCount}} done)
+{{else}}
+*Start with the guided set-up below.* After the last step, this page shows the dashboard of the project and its phases.
+
+*Guided set-up* ({{this.doneCount}} of {{this.stepCount}} steps done)
+{{/if}}
+
+[.steps]
+{{#if this.nameDone}}* [x]{{else}}* [ ]{{/if}} *Name:* {{#field}}"field": "title", "display": "inline", "showLabel": false{{/field}}{{#unless this.nameDone}} +
+Click the title and write the name of the product, for example "Acme gateway".{{/unless}}
+{{#if this.descriptionDone}}* [x]{{else}}* [ ]{{/if}} *Description:* {{#field}}"field": "secdeva/fieldTypes/description", "display": "inline", "showLabel": false{{/field}}{{#unless this.descriptionDone}} +
+In one or two sentences: what the product is, who uses it, and what it must protect.{{/unless}}
+{{#if this.ownerDone}}* [x]{{else}}* [ ]{{/if}} *Owner:* {{#field}}"field": "base/fieldTypes/owner", "display": "inline", "showLabel": false{{/field}}{{#unless this.ownerDone}} +
+The person who is responsible for the security of the product. The activities of the project get this owner.{{/unless}}
+{{#if this.levelDone}}* [x]{{else}}* [ ]{{/if}} *Adoption step:* {{#field}}"field": "base/fieldTypes/adoptionStep", "display": "inline", "showLabel": false{{/field}}{{#if this.levelDone}}{{#unless this.notice}} +
+The project adds its security activities in three steps. Step 1 has the essential activities. Start with it, and raise the step later.{{/unless}}{{else}} +
+The project adds its security activities in three steps. Step 1 has the essential activities. Start with it, and raise the step later.{{/if}}
+{{#if this.answersDone}}* [x]{{else}}* [ ]{{/if}} *Questions:*{{#unless this.answersDone}} the answers decide which libraries the project needs.{{/unless}}
+{{#each this.questions}}
+** {{this.text}} {{#field}}"field": "{{this.field}}", "display": "inline", "showLabel": false{{/field}}
+{{/each}}
+{{#if this.finishDone}}
+* [x] *Finish the set-up*
+{{else}}
+{{#if this.answersDone}}
+{{#if this.notice}}
+* [ ] *Libraries:* the project does not have all the activities of {{#each this.libraries}}{{this.name}}{{#unless @last}} and {{/unless}}{{/each}}.
+{{else}}
+* [ ] *Finish the set-up:* {{#if this.libraries}}the button adds {{#each this.libraries}}{{this.name}}{{#unless @last}} and {{/unless}}{{/each}}.{{else}}the answers need no library.{{/if}}
+{{/if}}
+{{#each this.libraries}}{{#if this.blocked}}
++
+The project does not have the register of some activities of {{this.name}}. Restore the register, and then add the activities.
+{{/if}}{{/each}}
+{{#if this.showButton}}
++
+{{#action}}
+  "buttonLabel": "{{#if this.notice}}Add the missing activities{{else}}{{#if this.oneLibrary}}Add the library and finish the set-up{{else}}{{#if this.libraries}}Add the libraries and finish the set-up{{else}}Finish the set-up{{/if}}{{/if}}{{/if}}",
+  "actions": [
+    {{#quoted}}
+    create(Register, Template) :- secdeva_projectLibraryPartToAdd({{{cardKey}}}, Template, Register).
+    transition({{{cardKey}}}, "Activate") :- field({{{cardKey}}}, "workflowState", "Draft").
+    setField({{{cardKey}}}, "secdeva/fieldTypes/guidedSetUp", "false").
+    {{/quoted}}
+  ]
+{{/action}}
+{{/if}}
+{{else}}
+* [ ] *{{#if this.notice}}Libraries{{else}}Finish the set-up{{/if}}:* answer the questions first.
+{{/if}}
+{{/if}}
+{{#if this.notice}}
+
+====
+{{/if}}
+{{/unless}}
+{{/each}}

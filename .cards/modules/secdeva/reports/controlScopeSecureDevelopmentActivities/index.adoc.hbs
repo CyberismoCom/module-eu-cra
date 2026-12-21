@@ -1,3 +1,7 @@
+{{#report}}
+  "name": "secdeva/reports/activityStatus"
+{{/report}}
+
 .View diagram
 [%collapsible]
 ====
@@ -7,7 +11,9 @@
 {{/graph}}
 ====
 
-Process scoping refers to deciding which internal controls are applicable for the development project. To do this, analyse the project characteristics, intended use, and risk profile to determine which secure development tasks must be carried out.
+Process scoping refers to deciding which internal controls are applicable for the development project. To do this, analyse the project characteristics, intended use, and risk profile to determine which security tasks must be carried out.
+
+A new project has the core controls that every project needs. Libraries add controls for one kind of work. For example, the secure development library adds the controls for teams that write or change software. First add the libraries that apply to the project. Then scope each control.
 
 == How to decide if this secure development task is required
 
@@ -33,15 +39,3 @@ TIP: You can see a summary of the scoping decisions in the internal control regi
 
 Create a review of scoping and follow the instructions in the template. The review should be performed by a security specialist with sufficient competence.
 
-{{#report}}
-  "name": "secdeva/reports/createReview",
-  "template": "secdeva/templates/scopingReview",
-  "buttonLabel": "Create a review of process scoping",
-  "phase": "secdeva_phase_design"
-{{/report}}
-
-== Assessment
-
-{{#report}}
-  "name": "secdeva/reports/internalControlAssessment"
-{{/report}}

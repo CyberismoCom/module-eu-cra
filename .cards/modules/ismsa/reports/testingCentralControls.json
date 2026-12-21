@@ -1,6 +1,6 @@
 {
     "name": "ismsa/reports/testingCentralControls",
-    "displayName": "Testing central controls",
-    "description": "Executable assertions for the assessment, evidence links, progress, and owners of the central controls of the ISMS home",
+    "displayName": "Testing shared activities",
+    "description": "Executable assertions for the assessment, evidence links, progress, and owners of the shared activities of the governance programme",
     "category": "Testing"
 }

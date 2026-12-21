@@ -1,93 +1,124 @@
 {{#each results}}
 
-{{#if this.tasks_step1}}
+{{#if this.noControls}}
 
-.Adoption step 1. Complete these controls first.
-[cols="2,3,3"]
-|===
-| Internal control | Assessment | Evidence
+This project has no activities in this phase yet.{{#if this.extensions}} In the app, each button below adds the activities of a library to this phase.{{/if}}
 
-{{#each this.tasks_step1}}
+{{#each this.extensions}}
+{{#action}}
+  "buttonLabel": "{{this.buttonLabel}}",
+  "actions": [
+    {{#quoted}}
+    create({{this.register}}, "{{this.template}}") :- secdeva_extensionToAdd(_, "{{this.template}}", {{this.register}}).
+    {{/quoted}}
+  ]
+{{/action}}
 
-{{#if (eq this.[base/fieldTypes/assessment].value "ok")}}
-a| * [x] {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
-{{else if (eq this.[base/fieldTypes/assessment].value "notApplicable")}}
-a| * [x] {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
-{{else}}
-a| * [ ] {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
-{{/if}}
-| *{{this.[base/fieldTypes/assessment].displayValue}}*: {{this.[base/fieldTypes/assessmentExplanation]}}
-{{#if (eq this.[base/fieldTypes/assessment].value "notApplicable")}}
-| Not required
-{{else}}
-a|
-{{#each this.evidence}} 
-* {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
 {{/each}}
-{{/if}}
-{{/each}}
-|===
 
 {{/if}}
 
-{{#if this.tasks_step2}}
+{{#unless this.noControls}}
+{{#unless this.total}}
 
-.Adoption step 2. Complete these controls after adoption step 1.
-[cols="2,3,3"]
-|===
-| Internal control | Assessment | Evidence
+This phase has no activities on the adoption step of the project. Higher adoption steps add activities to this phase. You can change the step on the project page.
 
-{{#each this.tasks_step2}}
+{{/unless}}
+{{/unless}}
 
-{{#if (eq this.[base/fieldTypes/assessment].value "ok")}}
-a| * [x] {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
-{{else if (eq this.[base/fieldTypes/assessment].value "notApplicable")}}
-a| * [x] {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
+{{#if this.total}}
+
+{{#report}}
+  "name": "base/reports/statusSummaryWidget",
+  "title": "{{this.doneCount}} of {{this.total}} {{#if (eq this.total 1)}}activity{{else}}activities{{/if}} done or not needed",
+  "segments": [
+    { "label": "{{this.label_notOk}}", "count": {{this.count_notOk}}, "colour": "red" },
+    { "label": "{{this.label_inProgress}}", "count": {{this.count_inProgress}}, "colour": "yellow" },
+    { "label": "{{this.label_notStarted}}", "count": {{this.count_notStarted}}, "colour": "lightGrey" },
+    { "label": "{{this.label_open}}", "count": {{this.count_open}}, "colour": "blue" },
+    { "label": "{{this.label_ok}}", "count": {{this.count_ok}}, "colour": "green" },
+    { "label": "{{this.label_notApplicable}}", "count": {{this.count_notApplicable}}, "colour": "grey" }
+  ]
+{{/report}}
+
+{{/if}}
+
+{{#each this.active}}
+[.{{this.tone}}]
+====
+[discrete#activity_{{this.key}}]
+=== {{#xref}} "cardKey": "{{this.key}}" {{/xref}} - [.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}*
+
+{{#if this.nextStep}}
+_The next step of the project._
+
+{{/if}}
+
+{{{this.[base/fieldTypes/assessmentExplanation]}}}
+
+{{#if (eq this.workflowState "Open")}}
+{{#report}}
+  "name": "secdeva/reports/activityScoping",
+  "cardKey": "{{this.key}}"
+{{/report}}
+{{/if}}
+
+{{#each this.items}}
+{{#if this.own}}
+* [.badge.{{this.tone}}]*{{this.label}}* {{{this.explanation}}}
+{{else if this.more}}
+* xref:{{this.card}}.adoc[and {{this.more}} more]
 {{else}}
-a| * [ ] {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
+* {{#if this.label}}[.badge.{{this.tone}}]*{{this.label}}* {{/if}}xref:{{this.card}}.adoc[{{{this.title}}}]{{#if this.explanation}}: {{{this.explanation}}}{{/if}}{{#if this.failures}}: {{this.failures}} failed {{#if (eq this.failures 1)}}check{{else}}checks{{/if}}{{/if}}
+{{#if this.nextAction}}
+** _Next:_ {{this.nextAction}}
 {{/if}}
-| *{{this.[base/fieldTypes/assessment].displayValue}}*: {{this.[base/fieldTypes/assessmentExplanation]}}
-{{#if (eq this.[base/fieldTypes/assessment].value "notApplicable")}}
-| Not required
-{{else}}
-a|
-{{#each this.evidence}} 
-* {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
-{{/each}}
-{{/if}}
-{{/each}}
-|===
-
-{{/if}}
-
-{{#if this.tasks_step3}}
-
-.Adoption step 3. Complete these controls after adoption step 2.
-[cols="2,3,3"]
-|===
-| Internal control | Assessment | Evidence
-
-{{#each this.tasks_step3}}
-
-{{#if (eq this.[base/fieldTypes/assessment].value "ok")}}
-a| * [x] {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
-{{else if (eq this.[base/fieldTypes/assessment].value "notApplicable")}}
-a| * [x] {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
-{{else}}
-a| * [ ] {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
-{{/if}}
-| *{{this.[base/fieldTypes/assessment].displayValue}}*: {{this.[base/fieldTypes/assessmentExplanation]}}
-{{#if (eq this.[base/fieldTypes/assessment].value "notApplicable")}}
-| Not required
-{{else}}
-a|
-{{#each this.evidence}} 
-* {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
-{{/each}}
 {{/if}}
 {{/each}}
-|===
+{{#each this.missing}}
+* [.badge.neutral]*Missing* {{{this.title}}}
+{{/each}}
 
+{{#if this.canCreate}}
+[.actions]
+--
+{{#each this.missing}}
+{{#if this.template}}
+{{#createCards}}
+  "template": "{{this.template}}",
+  "buttonLabel": "{{this.buttonLabel}}",
+  "cardKey": "{{this.parent}}",
+  "variant": "outlined"
+{{/createCards}}
+
+{{/if}}
+{{/each}}
+--
+{{/if}}
+====
+
+{{/each}}
+
+{{#if this.done}}
+.Done and not needed ({{this.doneCount}})
+[%collapsible]
+====
+{{#each this.done}}
+* [.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
+{{/each}}
+====
+{{/if}}
+
+{{#if this.later}}
+.Activities on higher adoption steps ({{this.laterCount}})
+[%collapsible]
+====
+The project does not need these activities on its adoption step. To add them, select a higher adoption step on the project page.
+
+{{#each this.later}}
+* {{#xref}} "cardKey": "{{this.key}}" {{/xref}} ({{this.[base/fieldTypes/adoptionStep].displayValue}})
+{{/each}}
+====
 {{/if}}
 
 {{/each}}

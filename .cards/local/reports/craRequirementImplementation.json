@@ -1,0 +1,6 @@
+{
+    "name": "eucra/reports/craRequirementImplementation",
+    "displayName": "Implementation of a CRA requirement",
+    "description": "The planned and the linked cards that implement a CRA requirement, and the planned cards that are missing",
+    "category": "EU Cyber Resilience Act"
+}

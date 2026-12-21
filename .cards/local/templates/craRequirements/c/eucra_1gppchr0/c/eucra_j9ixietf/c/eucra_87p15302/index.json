@@ -1,0 +1,11 @@
+{
+    "title": "Annex I (1) (2) (a): No known exploitable vulnerabilities",
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|d",
+    "lastUpdated": "2026-12-09T14:50:01.539Z",
+    "base/fieldTypes/identifier": "eucra_compliance-requirement_annex-I-1-2-a",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/informationClassification": "internal"
+}

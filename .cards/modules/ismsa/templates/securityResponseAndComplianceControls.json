@@ -1,6 +1,6 @@
 {
     "name": "ismsa/templates/securityResponseAndComplianceControls",
-    "displayName": "Security response and compliance basics controls",
-    "description": "A library of the ISMS home: the six basic central controls for security response and compliance (central security roles, notifications of security issues, notifying about vulnerabilities and incidents, contact with authorities, records, and changes in regulation). Add it with its button on the home card",
-    "category": "ISMS home libraries"
+    "displayName": "Security response and compliance basics activities",
+    "description": "A library of the governance programme: the six basic shared activities for security response and compliance (security roles, notifications of security issues, notifying about vulnerabilities and incidents, contact with authorities, records, and changes in regulation). Add it with its button on the start page of the programme",
+    "category": "Governance programme libraries"
 }

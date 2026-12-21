@@ -1,0 +1,13 @@
+{
+    "rank": "0|c",
+    "workflowState": "Needed",
+    "createdAt": "2026-12-09T14:53:37.091Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "title": "Article 31 (2): Technical documentation: Creation and maintenance of documentation",
+    "templateCardKey": "eucra_vsrmcfrx",
+    "base/fieldTypes/identifier": "eucra_compliance-requirement_article-31-2",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-09T21:53:00.903Z"
+}

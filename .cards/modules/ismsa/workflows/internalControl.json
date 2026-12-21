@@ -1,17 +1,17 @@
 {
     "name": "ismsa/workflows/internalControl",
-    "displayName": "Internal control",
+    "displayName": "Activity",
     "states": [
         {
             "name": "Open",
             "category": "initial"
         },
         {
-            "name": "In scope",
+            "name": "Needed",
             "category": "closed"
         },
         {
-            "name": "Out of scope",
+            "name": "Not needed",
             "category": "closed"
         }
     ],
@@ -24,18 +24,18 @@
             "toState": "Open"
         },
         {
-            "name": "Mark in scope",
-            "toState": "In scope",
+            "name": "Mark as needed",
+            "toState": "Needed",
             "fromState": [
                 "Open",
-                "Out of scope"
+                "Not needed"
             ]
         },
         {
-            "name": "Mark out of scope",
-            "toState": "Out of scope",
+            "name": "Mark as not needed",
+            "toState": "Not needed",
             "fromState": [
-                "In scope",
+                "Needed",
                 "Open"
             ]
         },
@@ -43,10 +43,10 @@
             "name": "Reopen",
             "toState": "Open",
             "fromState": [
-                "In scope",
-                "Out of scope"
+                "Needed",
+                "Not needed"
             ]
         }
     ],
-    "description": "Open → In scope/Out of scope lifecycle for internal controls"
+    "description": "Open → Needed/Not needed lifecycle for activities"
 }

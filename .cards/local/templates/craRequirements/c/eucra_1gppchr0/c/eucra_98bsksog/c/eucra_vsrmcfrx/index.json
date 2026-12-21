@@ -1,0 +1,11 @@
+{
+    "title": "Article 31 (2): Technical documentation: Creation and maintenance of documentation",
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|c",
+    "lastUpdated": "2026-12-09T14:51:15.691Z",
+    "base/fieldTypes/identifier": "eucra_compliance-requirement_article-31-2",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/informationClassification": "internal"
+}

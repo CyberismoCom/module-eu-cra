@@ -1,0 +1,31 @@
+{{#each results}}
+{{#if this.hasRows}}
+[cols="3,4,2"]
+.What implements this requirement
+|===
+| Card | Part of the requirement | Assessment or state
+
+{{#each this.planned}}
+| xref:{{this.key}}.adoc[{{this.title}}]
+| {{this.mappingDescription}}
+| {{#if this.[base/fieldTypes/assessment]}}{{this.[base/fieldTypes/assessment].displayValue}}{{else}}{{this.workflowState}}{{/if}}
+{{/each}}
+{{#each this.missing}}
+| {{this.name}}
+| {{this.mappingDescription}}
+| Missing
+{{/each}}
+{{#each this.own}}
+| xref:{{this.key}}.adoc[{{this.title}}]
+| Linked by the team
+| {{#if this.[base/fieldTypes/assessment]}}{{this.[base/fieldTypes/assessment].displayValue}}{{else}}{{this.workflowState}}{{/if}}
+{{/each}}
+|===
+
+{{#if this.missing}}
+NOTE: The requirement stays "Not started" while a planned card is missing. Add the card to the project, or to the ISMS home for a central control. If it does not apply, add it and mark it out of scope with a justification.
+{{/if}}
+{{else}}
+No control is planned for this requirement yet. Link the cards that implement it with the link type "implements", or the evidence with the link type "evidences".
+{{/if}}
+{{/each}}

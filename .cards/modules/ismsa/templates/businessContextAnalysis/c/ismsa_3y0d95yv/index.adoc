@@ -4,7 +4,7 @@ This document describes the business context for #add scope#.
 == Introduction
 :icons: font
 
-In a competitive commercial environment, it is never possible to have "perfect security". Resources are always limited, and we want to allocate them wisely. Therefore, it makes sense to start cybersecurity scoping from the business context. Taking a business view helps in prioritization and in choosing the controls that are proportional to the assets that we are protecting and to the risks that we have identified.
+In a competitive commercial environment, it is never possible to have "perfect security". Resources are always limited, and we want to allocate them wisely. Therefore, it makes sense to start the choice of cybersecurity work from the business context. Taking a business view helps in prioritisation and in choosing the controls that are proportional to the assets that we are protecting and to the risks that we have identified.
 
 It is useful to analyse and document the business context for the following aspects
 
@@ -13,7 +13,7 @@ It is useful to analyse and document the business context for the following aspe
 * Environment: external compliance requirements, supply chain, delivery chain, the lifecycle of the solutions, competition and product security context
 * High-level assets that need protection
 * Damage scenarios and optionally, an analysis of threat agents
-* Conclusions about the scoping of cybersecurity work and recommended next steps
+* Conclusions about the choice of cybersecurity work and recommended next steps
 
 == Target of evaluation
 
@@ -159,7 +159,7 @@ Security objectives of the #add scope# are:
 
 This section should describe the most important requirements from customers, internal stakeholders, authorities and standards.
 
-For an ISMS, list the interested parties, such as customers, employees, owners, suppliers, and authorities, and their requirements that are relevant to information security. Say which of these requirements the ISMS addresses. Include the requirements for the use of AI, for example customer contracts that limit or forbid the use of AI with customer information. Keep the legal and regulatory requirements in the compliance register. See ISO/IEC 27001:2022 clause 4.2.
+For an ISMS, list the interested parties, such as customers, employees, owners, suppliers, and authorities, and their requirements that are relevant to information security. Say which of these requirements the ISMS addresses. Include the requirements for the use of AI, for example customer contracts that limit or forbid the use of AI with customer information. Keep the legal and regulatory requirements in the Compliance requirements list. See ISO/IEC 27001:2022 clause 4.2.
 ====
 
 The most important requirements for #add scope# are 

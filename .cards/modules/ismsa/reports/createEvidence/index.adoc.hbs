@@ -1,7 +1,7 @@
 {{#each results}}
 
 {{#if this.notInHome}}
-NOTE: This control is not in an ISMS home. The evidence is linked to the control automatically only when both are in the same ISMS home.
+NOTE: This activity is not in a governance programme. The evidence is linked to the activity automatically only when both are in the same programme.
 {{/if}}
 
 {{#if this.evidence}}
@@ -32,7 +32,7 @@ Create another one, if needed. It is created in xref:{{this.target}}.adoc[{{this
 This evidence has not been created yet. The button creates it in xref:{{this.target}}.adoc[{{this.targetTitle}}].
 {{/if}}
 {{else}}
-This evidence does not exist in this home. {{../hint}}
+This evidence does not exist in this governance programme. {{../hint}}
 {{/if}}
 
 {{/if}}

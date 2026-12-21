@@ -1,9 +1,9 @@
 {
-    "schemaVersion": 8,
+    "schemaVersion": 9,
     "cardKeyPrefix": "base",
     "name": "Base",
     "description": "The building blocks that most Cyberismo modules use: pages, tasks, controlled documents, decisions, meeting memos, role assignments, checklists, and dashboard widgets",
-    "version": "1.14.0",
+    "version": "1.15.0",
     "modules": [],
     "hubs": []
 }

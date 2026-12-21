@@ -2,68 +2,214 @@ selectAll.
 
 result(result).
 
-childResult(result, Card, "tasks_step1") :-
-    ancestor(Card, ControlRegister),
-    field(ControlRegister, "base/fieldTypes/identifier", "{{controls}}"),
-    secdeva_closestProject(ControlRegister, Project),
+% The activities of the phase: secdeva_phaseActivity(Card, Assessment, Group, TreeRank).
+% They are the controls of the phase at the adoption step of the project, as on
+% the dashboard (secdeva_projectPhaseStep/3 in secdeva/calculations/projectSteps).
+
+secdeva_phaseStepControl(Project, Card, TreeRank) :-
+    secdeva_projectPhaseStep(Project, {{cardKey}}, Card),
+    secdeva_projectTreeRank(Project, Card, TreeRank).
+
+% An activity is done when it is OK or not needed, as on the dashboard
+% (secdeva_projectStepDone/2). The page lists the active activities first, and
+% the done ones in a collapsed list.
+
+secdeva_phaseActivity(Card, Assessment, "done", TreeRank) :-
+    secdeva_phaseStepControl(Project, Card, TreeRank),
+    field(Card, "base/fieldTypes/assessment", Assessment),
+    secdeva_projectStepDone(Project, Card).
+secdeva_phaseActivity(Card, Assessment, "active", TreeRank) :-
+    secdeva_phaseStepControl(Project, Card, TreeRank),
+    field(Card, "base/fieldTypes/assessment", Assessment),
+    not secdeva_projectStepDone(Project, Card).
+
+childResultCollection(result, "active").
+childResultCollection(result, "done").
+
+childResult(result, Card, Group) :-
+    secdeva_phaseActivity(Card, _, Group, _).
+
+resultFields(Card,
+    "tone", Tone, "shortText",
+    "treeRank", TreeRank, "shortText") :-
+    secdeva_phaseActivity(Card, Assessment, _, TreeRank),
+    secdeva_assessmentTone(Assessment, Tone).
+
+% The first open step of the project, as on the dashboard
+% (secdeva_projectNextStep/3), gets a marker when it is in this phase.
+
+resultField(Card, "nextStep", "true", "shortText") :-
+    secdeva_phaseStepControl(Project, Card, _),
+    secdeva_projectNextStep(Project, 1, Card).
+
+% Both lists follow the order of the navigation tree.
+
+order(2, "active", 1, "treeRank", "ASC").
+order(2, "done", 1, "treeRank", "ASC").
+
+% The activities of the phase on a higher adoption step than the project. The
+% page lists them in a collapsed list, so that the user can see what a higher
+% step adds.
+
+secdeva_phaseLaterActivity(Card, TreeRank) :-
+    secdeva_projectControlPhase(Project, Card, {{cardKey}}, _),
+    base_greaterAdoptionStep(Card, Project),
+    secdeva_projectTreeRank(Project, Card, TreeRank).
+
+childResultCollection(result, "later").
+
+childResult(result, Card, "later") :-
+    secdeva_phaseLaterActivity(Card, _).
+
+resultField(Card, "treeRank", TreeRank, "shortText") :-
+    secdeva_phaseLaterActivity(Card, TreeRank).
+
+order(2, "later", 1, "treeRank", "ASC").
+
+resultField(result, "laterCount", N, "integer") :-
+    N = #count { Card : secdeva_phaseLaterActivity(Card, _) }.
+
+% The counts for the summary widget, and the labels of the assessment values
+
+resultField(result, "total", N, "integer") :-
+    N = #count { Card : secdeva_phaseActivity(Card, _, _, _) }.
+resultField(result, "doneCount", N, "integer") :-
+    N = #count { Card : secdeva_phaseActivity(Card, _, "done", _) }.
+resultField(result, @concatenate("count_", Assessment), N, "integer") :-
+    field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", _),
+    N = #count { Card : secdeva_phaseActivity(Card, Assessment, _, _) }.
+resultField(result, @concatenate("label_", Assessment), Label, "shortText") :-
+    field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", Label).
+
+% What needs attention in an active activity: its own policy check failures,
+% the evidence that is not ready or not OK, and the evidence and register items
+% that fail policy checks, each with the number of its failed checks. Evidence
+% without an assessment, such as a page, is not ready (ismsa/calculations/
+% internalControl). A link to the
+% register gives the number of the items that the list leaves out
+% (secdeva_activityListedFailedItem in secdeva/calculations/activityStatus).
+% The keys are tuples, so that they do not collide with the keys of the
+% activities or with each other.
+
+childResultCollection(Card, "items") :- secdeva_phaseActivity(Card, _, "active", _).
+
+secdeva_phaseItem(Card, ("own", Card, Title, Message), 1, Card, "notOk", Message) :-
+    secdeva_phaseActivity(Card, _, "active", _),
+    base_policyCheckFailure(Card, _, Title, Message).
+
+secdeva_phaseItem(Card, ("evidence", Card, Evidence), 2, Evidence, Assessment, Explanation) :-
+    secdeva_phaseActivity(Card, _, "active", _),
+    secdeva_activityEvidence(Card, Evidence, Assessment, Explanation),
+    not secdeva_projectStepDoneValue(Assessment),
+    not secdeva_activityItemFailure(Card, Evidence, _, _, _).
+
+secdeva_phaseItem(Card, ("evidence", Card, Evidence), 2, Evidence, "notOk", "") :-
+    secdeva_phaseActivity(Card, _, "active", _),
+    secdeva_activityEvidence(Card, Evidence, Assessment, _),
+    secdeva_projectStepDoneValue(Assessment),
+    base_policyCheckFailure(Evidence, _, _, _).
+
+resultField(("evidence", Card, Evidence), "failures", Failures, "integer") :-
+    secdeva_phaseItem(Card, ("evidence", Card, Evidence), _, _, "notOk", ""),
+    Failures = #count { Title, Message : base_policyCheckFailure(Evidence, _, Title, Message) }.
+
+secdeva_phaseItem(Card, ("item", Card, Item), 3, Item, "notOk", "") :-
+    secdeva_phaseActivity(Card, _, "active", _),
+    secdeva_activityListedFailedItem(Card, _, Item).
+
+resultField(("item", Card, Item), "failures", Failures, "integer") :-
+    secdeva_phaseItem(Card, ("item", Card, Item), _, _, _, _),
+    secdeva_activityFailedItem(Card, _, Item, Failures).
+
+childResult(Card, ("more", Card, Register), "items") :-
+    secdeva_phaseActivity(Card, _, "active", _),
+    secdeva_activityMoreFailedItems(Card, Register, _).
+
+resultFields(("more", Card, Register),
+    "order", 4, "integer",
+    "card", Register, "shortText",
+    "more", Count, "integer") :-
+    childResult(Card, ("more", Card, Register), "items"),
+    secdeva_activityMoreFailedItems(Card, Register, Count).
+
+childResult(Card, Key, "items") :-
+    secdeva_phaseItem(Card, Key, _, _, _, _).
+
+resultField(Key, "order", Order, "integer") :-
+    secdeva_phaseItem(_, Key, Order, _, _, _).
+resultField(Key, "card", Target, "shortText") :-
+    secdeva_phaseItem(_, Key, _, Target, _, _).
+resultField(Key, "title", Title, "shortText") :-
+    secdeva_phaseItem(_, Key, _, Target, _, _),
+    field(Target, "title", Title).
+resultField(Key, "own", "true", "shortText") :-
+    secdeva_phaseItem(_, Key, 1, _, _, _).
+resultField(Key, "label", Label, "shortText") :-
+    secdeva_phaseItem(_, Key, _, _, Assessment, _),
+    field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", Label).
+resultField(Key, "tone", Tone, "shortText") :-
+    secdeva_phaseItem(_, Key, _, _, Assessment, _),
+    secdeva_assessmentTone(Assessment, Tone).
+resultField(Key, "explanation", Explanation, "shortText") :-
+    secdeva_phaseItem(_, Key, _, _, _, Explanation).
+
+resultField(Key, "nextAction", Text, "shortText") :-
+    secdeva_phaseItem(_, Key, 2, Evidence, _, _),
+    secdeva_evidenceNextAction(Evidence, Text).
+
+order(3, "items", 1, "order", "ASC").
+order(3, "items", 2, "title", "ASC").
+
+% The planned evidence that is missing, with a button to create it. Only an
+% activity that is in scope has missing evidence.
+
+childResultCollection(Card, "missing") :- secdeva_phaseActivity(Card, _, "active", _).
+
+childResult(Card, ("missing", Card, Identifier), "missing") :-
+    secdeva_phaseActivity(Card, _, "active", _),
+    field(Card, "workflowState", "In scope"),
+    secdeva_activityMissingEvidence(Card, Identifier, _).
+
+resultField(("missing", Card, Identifier), "title", Title, "shortText") :-
+    childResult(Card, ("missing", Card, Identifier), "missing"),
+    secdeva_activityMissingEvidence(Card, Identifier, Title).
+
+resultFields(("missing", Card, Identifier),
+    "template", Template, "shortText",
+    "buttonLabel", ButtonLabel, "shortText",
+    "parent", Phase, "shortText") :-
+    childResult(Card, ("missing", Card, Identifier), "missing"),
+    secdeva_activityCreate(Card, Identifier, Template, ButtonLabel, Phase).
+
+order(3, "missing", 1, "title", "ASC").
+
+resultField(Card, "canCreate", "true", "shortText") :-
+    childResult(Card, ("missing", Card, Identifier), "missing"),
+    secdeva_activityCreate(Card, Identifier, _, _, _).
+
+% A phase without controls offers the extensions of its register that are
+% not added (secdeva_extensionToAdd/3 in secdeva/calculations/extensions).
+
+secdeva_phaseRegister(Project, Register) :-
     secdeva_closestProject({{cardKey}}, Project),
-    field(Card, "cardType", "ismsa/cardTypes/internalControl"),
-    field(Card, "base/fieldTypes/adoptionStep", "step1").
+    secdeva_closestProject(Register, Project),
+    field(Register, "base/fieldTypes/identifier", "{{controls}}").
 
-childResult(result, Card, "tasks_step1") :-
-    ancestor(Card, ControlRegister),
-    field(ControlRegister, "base/fieldTypes/identifier", "{{controls}}"),
-    secdeva_closestProject(ControlRegister, Project),
-    secdeva_closestProject({{cardKey}}, Project),
-    field(Card, "cardType", "ismsa/cardTypes/internalControl"),
-    not field(Card, "base/fieldTypes/adoptionStep", _).
+secdeva_phaseHasControls :-
+    secdeva_projectControlPhase(_, _, {{cardKey}}, _).
 
-childResult(result, Card, "tasks_step2") :-
-    ancestor(Card, ControlRegister),
-    field(ControlRegister, "base/fieldTypes/identifier", "{{controls}}"),
-    secdeva_closestProject(ControlRegister, Project),
-    secdeva_closestProject({{cardKey}}, Project),
-    field(Card, "cardType", "ismsa/cardTypes/internalControl"),
-    field(Card, "base/fieldTypes/adoptionStep", "step2").
+resultField(result, "noControls", "true", "shortText") :-
+    secdeva_phaseRegister(_, _),
+    not secdeva_phaseHasControls.
 
-childResult(result, Card, "tasks_step3") :-
-    ancestor(Card, ControlRegister),
-    field(ControlRegister, "base/fieldTypes/identifier", "{{controls}}"),
-    secdeva_closestProject(ControlRegister, Project),
-    secdeva_closestProject({{cardKey}}, Project),
-    field(Card, "cardType", "ismsa/cardTypes/internalControl"),
-    field(Card, "base/fieldTypes/adoptionStep", "step3").
+childResult(result, (Template, Register), "extensions") :-
+    secdeva_phaseRegister(Project, Register),
+    not secdeva_phaseHasControls,
+    secdeva_extensionToAdd(Project, Template, Register).
 
-childResult(Task, Evidence, "evidence") :-
-    childResult(result, Task, "tasks_step1"),
-    link(Evidence, Task, "ismsa/linkTypes/evidences").
-
-childResult(Task, Evidence, "evidence") :-
-    childResult(result, Task, "tasks_step2"),
-    link(Evidence, Task, "ismsa/linkTypes/evidences").
-
-childResult(Task, Evidence, "evidence") :-
-    childResult(result, Task, "tasks_step3"),
-    link(Evidence, Task, "ismsa/linkTypes/evidences").
-
-field(Card, "visible", "Yes") :- childResult(result, Card, "tasks_step1"), not hiddenInTreeView(Card).
-field(Card, "visible", "No") :- childResult(result, Card, "tasks_step1"), hiddenInTreeView(Card).
-field(Card, "visible", "Yes") :- childResult(result, Card, "tasks_step2"), not hiddenInTreeView(Card).
-field(Card, "visible", "No") :- childResult(result, Card, "tasks_step2"), hiddenInTreeView(Card).
-field(Card, "visible", "Yes") :- childResult(result, Card, "tasks_step3"), not hiddenInTreeView(Card).
-field(Card, "visible", "No") :- childResult(result, Card, "tasks_step3"), hiddenInTreeView(Card).
-
-field(Card, "compoundRank", Rank) :-
-    card(Card),
-    not parent(Card, _),
-    field(Card, "rank", Rank).
-
-field(Card, "compoundRank", @concatenate(ParentRank, " - ", Rank)) :-
-    card(Card),
-    parent(Card, Parent),
-    field(Card, "rank", Rank),
-    field(Parent, "compoundRank", ParentRank).
-
-order(2, "tasks_step1", 1, "compoundRank", "ASC").
-order(2, "tasks_step2", 1, "compoundRank", "ASC").
-order(2, "tasks_step3", 1, "compoundRank", "ASC").
+resultFields((Template, Register),
+    "template", Template, "shortText",
+    "register", Register, "shortText",
+    "buttonLabel", ButtonLabel, "shortText") :-
+    childResult(result, (Template, Register), "extensions"),
+    secdeva_installableExtension("{{controls}}", _, Template, ButtonLabel).

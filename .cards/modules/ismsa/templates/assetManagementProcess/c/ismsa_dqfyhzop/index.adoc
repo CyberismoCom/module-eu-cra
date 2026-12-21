@@ -1,4 +1,4 @@
-This document describes how the organisation manages its assets in the scope of this home.
+This document describes how the organisation manages its assets in the scope of this governance programme.
 
 == Introduction
 
@@ -18,11 +18,11 @@ locations and utilities, organisational infrastructure (e.g. policies, procedure
 |Role |Person |Responsibilities
 
 |Business Process Owner
-|The owner of each business process in the primary assets of the asset register
+|The owner of each business process in the primary assets of the Assets list
 a|
-* Ensures critical assets with their dependencies are identified and recorded in the asset register
+* Ensures critical assets with their dependencies are identified and recorded in the Assets list
 
-|Asset Owner  |Defined for each asset in the asset register
+|Asset Owner  |Defined for each asset in the Assets list
 a|
 * Determines the value of an asset to the organisation.
 
@@ -32,7 +32,7 @@ a|
 
 == Process description
 
-Assets are recorded in the asset register. If assets (with relevant details) for some categories are already recorded in some other tool, it is enough to add link for reference.
+Assets are recorded in the Assets list. If assets (with relevant details) for some categories are already recorded in some other tool, it is enough to add link for reference.
 
 
 === STEP 1: Identify primary assets, asset owners and locations (incl. backups)
@@ -52,7 +52,7 @@ Assets are recorded in the asset register. If assets (with relevant details) for
 
 . Hardware, devices and equipment
 
-. AI tools and services, and the AI features of other services. They are recorded in the register "AI tools" when the home has the AI use basics library
+. AI tools and services, and the AI features of other services. They are recorded in the AI tools list when the programme has the AI use basics library
 
 === STEP 3: Classify assets
 
@@ -87,7 +87,7 @@ Additionally, information/Data and Information systems are classified at least a
 
 * *Data categories*: for example Personal data, Sensitive personal data, Credentials, and Operational data
 
-Additional attributes can be specified in the asset register for each asset type as needed.
+Additional attributes can be specified in the Assets list for each asset type as needed.
 
 *Note*: If personal data is involved, related processing activities shall be documented into Records of Processing Activities (ROPA).
 
@@ -103,7 +103,7 @@ When assets are no longer needed, they are disposed-off in a secure manner. More
 
 == Document/Process Maintenance and enforcement
 
-The asset owners review the asset register at least once a year, in the review of the asset register.
+The asset owners review the Assets list at least once a year, in the review of the Assets list.
 
 == Related documents/processes
 

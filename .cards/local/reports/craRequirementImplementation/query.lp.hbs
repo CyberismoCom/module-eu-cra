@@ -1,0 +1,61 @@
+selectAll.
+
+result(result).
+
+% What implements this CRA requirement. The planned implementations come from
+% the mapping facts (secdeva_implements in eucra/calculations/craMapping).
+% A planned implementation is linked when the project or the closest ISMS
+% home has the card, and missing when it has not. The cards that the team
+% linked itself are listed too.
+
+eucra_riIdentifier(Identifier) :-
+    field({{cardKey}}, "base/fieldTypes/identifier", Identifier).
+
+eucra_riPlanned(ImplementationIdentifier, Description) :-
+    eucra_riIdentifier(Identifier),
+    secdeva_implements(ImplementationIdentifier, Identifier, Description).
+
+eucra_riLinked(ImplementationIdentifier, Card) :-
+    eucra_riPlanned(ImplementationIdentifier, _),
+    link(Card, {{cardKey}}, "ismsa/linkTypes/implements"),
+    field(Card, "base/fieldTypes/identifier", ImplementationIdentifier).
+
+childResult(result, Card, "planned") :-
+    eucra_riLinked(_, Card).
+
+resultField(Card, "mappingDescription", Description, "shortText") :-
+    eucra_riLinked(ImplementationIdentifier, Card),
+    eucra_riPlanned(ImplementationIdentifier, Description),
+    Description != "".
+
+childResult(result, ("missing", ImplementationIdentifier), "missing") :-
+    ismsa_missingImplementation({{cardKey}}, ImplementationIdentifier).
+
+resultField(("missing", ImplementationIdentifier), "name", Name, "shortText") :-
+    ismsa_missingImplementation({{cardKey}}, ImplementationIdentifier),
+    ismsa_missingImplementationName(ImplementationIdentifier, Name).
+
+resultField(("missing", ImplementationIdentifier), "mappingDescription", Description, "shortText") :-
+    ismsa_missingImplementation({{cardKey}}, ImplementationIdentifier),
+    eucra_riPlanned(ImplementationIdentifier, Description),
+    Description != "".
+
+% Cards that the team linked with "implements" or "evidences", and that the
+% mapping does not plan.
+
+eucra_riOwn(Card) :-
+    link(Card, {{cardKey}}, "ismsa/linkTypes/implements"),
+    not eucra_riLinked(_, Card).
+
+eucra_riOwn(Card) :-
+    link(Card, {{cardKey}}, "ismsa/linkTypes/evidences").
+
+childResult(result, Card, "own") :-
+    eucra_riOwn(Card).
+
+order(2, "planned", 1, "title", "ASC").
+order(2, "missing", 1, "name", "ASC").
+order(2, "own", 1, "title", "ASC").
+
+resultField(result, "hasRows", "yes", "shortText") :-
+    childResult(result, _, _).

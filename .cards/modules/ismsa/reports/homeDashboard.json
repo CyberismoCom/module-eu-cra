@@ -1,6 +1,6 @@
 {
     "name": "ismsa/reports/homeDashboard",
-    "displayName": "Dashboard of the ISMS home",
-    "description": "The top of the home card when the home is set up or has a library: the progress of each area of work, and the next steps. The steps are in ismsa/calculations/homeSteps",
-    "category": "Central controls"
+    "displayName": "Dashboard of the governance programme",
+    "description": "The top of the start page of a governance programme when the programme is set up or has a library: the progress of each area of work, and the next steps. The steps are in ismsa/calculations/homeSteps",
+    "category": "Governance programme"
 }

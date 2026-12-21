@@ -1,6 +1,6 @@
 == Scope
 
-This review covers the risk register of the home, and the risk treatment.
+This review covers the Risks list of the governance programme, and the risk treatment.
 
 == Review
 
@@ -23,4 +23,4 @@ This review covers the risk register of the home, and the risk treatment.
   "name": "base/reports/childrenTable"
 {{/report}}
 
-Mark the review as *Passed* when the risk register is up to date and the actions are recorded. Otherwise, mark it as *Failed*. Both transitions set the *Last reviewed* field to the current date.
+Mark the review as *Passed* when the Risks list is up to date and the actions are recorded. Otherwise, mark it as *Failed*. Both transitions set the *Last reviewed* field to the current date.

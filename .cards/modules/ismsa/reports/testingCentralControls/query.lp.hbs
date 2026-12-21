@@ -4,16 +4,16 @@
 % ismsa_expectCentral(Scope, ControlIdentifier, Assessment, Explanation, EvidenceLinks)
 % Scope is the identifier of the test home, or of the register for controls outside a home.
 
-ismsa_expectCentral("ismsa_test_cc_home-a", "ismsa_control_receive-security-issue-notifications", "ok", "The control is in scope and there is valid evidence", 1).
-ismsa_expectCentral("ismsa_test_cc_home-a", "ismsa_control_notify-about-vulnerabilities-and-incidents", "ok", "The control is in scope and there is valid evidence", 2).
-ismsa_expectCentral("ismsa_test_cc_home-a", "ismsa_control_contact-with-authorities", "inProgress", "The control is in scope, but the linked evidence is not ready yet", 1).
-ismsa_expectCentral("ismsa_test_cc_home-a", "ismsa_control_follow-changes-in-regulation", "notOk", "The control has failed policy checks", 1).
-ismsa_expectCentral("ismsa_test_cc_home-a", "ismsa_control_protect-records", "notApplicable", "The control has been marked out of scope", 0).
-ismsa_expectCentral("ismsa_test_cc_home-a", "ismsa_control_assign-central-security-roles", "open", "The control has not been scoped yet", 0).
-ismsa_expectCentral("ismsa_test_cc_home-b", "ismsa_control_receive-security-issue-notifications", "notStarted", "The control is in scope, but no evidence has been linked yet", 0).
-ismsa_expectCentral("ismsa_test_cc_home-b", "ismsa_control_notify-about-vulnerabilities-and-incidents", "inProgress", "The control is in scope, but some of its planned evidence is missing", 1).
-ismsa_expectCentral("ismsa_test_cc_home-b", "ismsa_control_assign-central-security-roles", "ok", "The control is in scope and there is valid evidence", 1).
-ismsa_expectCentral("ismsa_test_cc_no-home", "ismsa_control_receive-security-issue-notifications", "notStarted", "The control is in scope, but no evidence has been linked yet", 0).
+ismsa_expectCentral("ismsa_test_cc_home-a", "ismsa_control_receive-security-issue-notifications", "ok", "The activity is needed, and there is valid evidence", 1).
+ismsa_expectCentral("ismsa_test_cc_home-a", "ismsa_control_notify-about-vulnerabilities-and-incidents", "ok", "The activity is needed, and there is valid evidence", 2).
+ismsa_expectCentral("ismsa_test_cc_home-a", "ismsa_control_contact-with-authorities", "inProgress", "The activity is needed, but the linked evidence is not ready yet", 1).
+ismsa_expectCentral("ismsa_test_cc_home-a", "ismsa_control_follow-changes-in-regulation", "notOk", "The activity has failed policy checks", 1).
+ismsa_expectCentral("ismsa_test_cc_home-a", "ismsa_control_protect-records", "notApplicable", "The activity has been marked as not needed", 0).
+ismsa_expectCentral("ismsa_test_cc_home-a", "ismsa_control_assign-central-security-roles", "open", "It is not decided yet whether the activity is needed", 0).
+ismsa_expectCentral("ismsa_test_cc_home-b", "ismsa_control_receive-security-issue-notifications", "notStarted", "The activity is needed, but no evidence has been linked yet", 0).
+ismsa_expectCentral("ismsa_test_cc_home-b", "ismsa_control_notify-about-vulnerabilities-and-incidents", "inProgress", "The activity is needed, but some of its planned evidence is missing", 1).
+ismsa_expectCentral("ismsa_test_cc_home-b", "ismsa_control_assign-central-security-roles", "ok", "The activity is needed, and there is valid evidence", 1).
+ismsa_expectCentral("ismsa_test_cc_no-home", "ismsa_control_receive-security-issue-notifications", "notStarted", "The activity is needed, but no evidence has been linked yet", 0).
 
 % ismsa_expectProgress(HomeIdentifier, Progress) for the control register of the home
 ismsa_expectProgress("ismsa_test_cc_home-a", 50).
@@ -119,7 +119,7 @@ resultField(("missing", ScopeId, ControlId), "control", ControlId, "shortText") 
 childResult(result, ("other", "progress", HomeId), "otherChecks") :-
     ismsa_expectProgress(HomeId, _).
 
-resultField(("other", "progress", HomeId), "check", @concatenate("Progress of the control register in ", HomeId), "shortText") :-
+resultField(("other", "progress", HomeId), "check", @concatenate("Progress of the Activities list in ", HomeId), "shortText") :-
     ismsa_expectProgress(HomeId, _).
 
 resultField(("other", "progress", HomeId), "verdict", "PASS", "shortText") :-

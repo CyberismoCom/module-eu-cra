@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/reports/activityScoping",
+    "displayName": "Activity scoping",
+    "category": "Secure development",
+    "description": "Shows the buttons and the justification field for deciding whether an open activity is needed"
+}

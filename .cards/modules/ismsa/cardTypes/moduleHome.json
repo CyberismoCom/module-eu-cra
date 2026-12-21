@@ -60,7 +60,7 @@
         "base/fieldTypes/owner",
         "base/fieldTypes/informationClassification"
     ],
-    "displayName": "Module home",
+    "displayName": "Governance programme",
     "optionallyVisibleFields": [
         "base/fieldTypes/identifier"
     ],

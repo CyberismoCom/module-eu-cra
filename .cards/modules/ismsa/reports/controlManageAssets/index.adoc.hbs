@@ -1,13 +1,13 @@
 {{#each results}}
-The organisation knows its assets that need protection: the business processes, the information, the information systems, the devices, the AI tools, the suppliers, and the development projects. Each asset has an owner and a classification.
+The organisation knows its assets that need protection: the business processes, the information, the information systems, the devices, the AI tools, the suppliers, and the security projects. Each asset has an owner and a classification.
 
-== How to decide if this control is required
+== How to decide if this activity is needed
 
-This control is required when the organisation runs an ISMS, or when NIS2 applies. A team that only needs the central controls for its products manages the components of each product in its development project.
+This activity is needed when the organisation runs an ISMS, or when NIS2 applies. A team that only needs the shared activities for its products manages the components of each product in its security project.
 
 == How to implement
 
-Document the asset management process. Identify the assets, and record them in the asset register of this home. Evaluate each asset, and set its criticality. Record the AI tools as AI assets, and assess them. The AI use basics library adds the register "AI tools" for them. Review the register at least once a year.
+Document the asset management process. Identify the assets, and record them in the Assets list of this governance programme. Evaluate each asset, and set its criticality. Record the AI tools as AI assets, and assess them. The AI use basics library adds the AI tools list for them. Review the list at least once a year.
 
 {{#report}}
   "name": "ismsa/reports/createEvidence",
@@ -20,12 +20,12 @@ Document the asset management process. Identify the assets, and record them in t
   "name": "ismsa/reports/createEvidence",
   "identifier": "ismsa_review_asset-register",
   "template": "ismsa/templates/assetRegisterReview",
-  "buttonLabel": "Create a review of the asset register"
+  "buttonLabel": "Create a review of the Assets list"
 {{/report}}
 
-Check that the process is approved, and that the review of the asset register has passed.
+Check that the process is approved, and that the review of the Assets list has passed.
 
-The control also checks the asset register of this home. The control is not OK while the register has no assets, while an asset has no overall asset criticality, or while an AI asset is not assessed.
+The activity also checks the Assets list of the programme. The activity needs attention while the list has no assets, while an asset has no overall asset criticality, or while an AI asset is not assessed.
 
 == Assessment
 

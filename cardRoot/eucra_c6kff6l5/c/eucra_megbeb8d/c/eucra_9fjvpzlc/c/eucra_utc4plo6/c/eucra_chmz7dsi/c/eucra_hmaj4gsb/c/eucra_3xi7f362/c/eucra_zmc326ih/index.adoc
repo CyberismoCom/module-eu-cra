@@ -1,0 +1,9 @@
+{{#report}}
+  "name": "eucra/reports/craRequirementImplementation"
+{{/report}}
+
+== Requirement content
+
+Manufacturers of the products with digital elements shall:
+
+(2)  in relation to the risks posed to products with digital elements, address and remediate vulnerabilities without delay, including by providing security updates; where technically feasible, new security updates shall be provided separately from functionality updates;

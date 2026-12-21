@@ -23,7 +23,7 @@ field(result, "showReviews", "void") :-
 
 % The buttons are for a requirement in scope in a project. A card in a template
 % cannot be changed, and the workflow has "Reopen reviews" only in the state
-% "In scope". "Reopen reviews" shows when at least one role has answered.
+% "Needed". "Reopen reviews" shows when at least one role has answered.
 select("canReopen").
 field(result, "canReopen", "void") :-
     ismsa_securityRequirementInScope({{cardKey}}),

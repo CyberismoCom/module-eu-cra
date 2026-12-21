@@ -12,7 +12,7 @@
       "type": "string"
     },
     "collapsed": {
-      "description": "Show the section collapsed, also when the library choice is not complete. The set-up of the home card uses it, because the set-up has the questions and the buttons",
+      "description": "Show the section collapsed, also when the library choice is not complete. The set-up of the governance programme uses it, because the set-up has the questions and the buttons",
       "type": "boolean"
     }
   },

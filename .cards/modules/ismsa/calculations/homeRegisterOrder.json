@@ -1,6 +1,6 @@
 {
     "name": "ismsa/calculations/homeRegisterOrder",
-    "displayName": "Order of the registers of the ISMS home",
+    "displayName": "Order of the lists of the governance programme",
     "calculation": "calculation.lp",
-    "description": "The order of the registers of an ISMS home in the tree, and the rank changes that the buttons of the libraries make to reach it"
+    "description": "The order of the lists of a governance programme in the tree, and the rank changes that the buttons of the libraries make to reach it"
 }

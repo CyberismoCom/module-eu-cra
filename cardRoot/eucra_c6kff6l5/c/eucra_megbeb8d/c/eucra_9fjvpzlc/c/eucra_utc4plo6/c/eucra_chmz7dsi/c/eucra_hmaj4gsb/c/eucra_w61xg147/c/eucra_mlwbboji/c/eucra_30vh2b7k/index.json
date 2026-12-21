@@ -1,0 +1,18 @@
+{
+    "rank": "0|b",
+    "workflowState": "Closed as done",
+    "createdAt": "2026-12-09T14:53:53.804Z",
+    "links": [
+        {
+            "linkType": "ismsa/linkTypes/implements",
+            "cardKey": "eucra_mlwbboji"
+        }
+    ],
+    "cardType": "base/cardTypes/task",
+    "title": "Publish the archive of earlier versions",
+    "templateCardKey": "base_3",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-09T14:53:56.379Z",
+    "lastTransitioned": "2026-12-09T14:53:56.379Z",
+    "base/fieldTypes/owner": "test.owner@example.com"
+}

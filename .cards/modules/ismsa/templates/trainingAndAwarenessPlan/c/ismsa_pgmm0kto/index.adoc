@@ -24,7 +24,7 @@ This plan defines the security training and the awareness activities of the year
 |#TODO#
 
 |Developers and administrators
-|#TODO: For example, secure development training. The training of a development project team is planned in its project#
+|#TODO: For example, secure development training. The training of a security project team is planned in its project#
 |#TODO#
 |#TODO#
 |===

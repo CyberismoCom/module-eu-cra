@@ -1,3 +1,7 @@
+{{#report}}
+  "name": "secdeva/reports/activityStatus"
+{{/report}}
+
 Input validation testing verifies that input validation works as specified. This refers to basic checks such as edge and boundary value testing, equivalence class testing or testing of object schema validation functionality that are not specifically targeted at security.
 
 == How to decide if this control is required
@@ -11,19 +15,6 @@ This control is common to all interfaces and parsers of the product. Please docu
 == How to implement
 
 Create a review of basic input validation testing and follow the instructions in the template.
-
-{{#report}}
-  "name": "secdeva/reports/createReview",
-  "template": "secdeva/templates/basicInputValidationTest",
-  "buttonLabel": "Create a review of basic input validation testing",
-  "phase": "secdeva_phase_verification"
-{{/report}}
-
-=== Assessment
-
-{{#report}}
-  "name": "secdeva/reports/internalControlAssessment"
-{{/report}}
 
 == References
 

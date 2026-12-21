@@ -1,3 +1,7 @@
+{{#report}}
+  "name": "secdeva/reports/activityStatus"
+{{/report}}
+
 The project may consists of such independent components for which it makes sense to manage the secure development process separately. A good rule of thumb is that running the secure development process separately may make sense if the component is independently updateable and if it is being developed by a separate team or a separate subproject.
 
 Notes:
@@ -20,15 +24,3 @@ If the project includes an independent subproject, then set up secure developmen
 
 Create a review of the project structure and follow the instructions in the template.
 
-{{#report}}
-  "name": "secdeva/reports/createReview",
-  "template": "secdeva/templates/projectStructureReview",
-  "buttonLabel": "Create a project structure review",
-  "phase": "secdeva_phase_design"
-{{/report}}
-
-== Assessment
-
-{{#report}}
-  "name": "secdeva/reports/internalControlAssessment"
-{{/report}}

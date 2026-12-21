@@ -1,0 +1,148 @@
+selectAll.
+
+% The activity
+
+result({{cardKey}}) :- secdeva_activity({{cardKey}}).
+
+resultField({{cardKey}}, "tone", Tone, "shortText") :-
+  field({{cardKey}}, "base/fieldTypes/assessment", Assessment),
+  secdeva_assessmentTone(Assessment, Tone).
+
+% An activity that is in scope and not done yet gets a line on how to finish it
+
+resultField({{cardKey}}, "notDone", "true", "shortText") :-
+  field({{cardKey}}, "workflowState", "In scope"),
+  field({{cardKey}}, "base/fieldTypes/assessment", Assessment),
+  not secdeva_projectStepDoneValue(Assessment).
+
+% The status of each piece of counted evidence
+
+childResultCollection({{cardKey}}, "evidence") :- secdeva_activity({{cardKey}}).
+
+childResult({{cardKey}}, Evidence, "evidence") :-
+  secdeva_activityEvidence({{cardKey}}, Evidence, _, _).
+
+resultField(Evidence, "tone", Tone, "shortText") :-
+  secdeva_activityEvidence({{cardKey}}, Evidence, Assessment, _),
+  secdeva_assessmentTone(Assessment, Tone).
+
+resultField(Evidence, "nextAction", Text, "shortText") :-
+  secdeva_activityEvidence({{cardKey}}, Evidence, _, _),
+  secdeva_evidenceNextAction(Evidence, Text).
+
+% Evidence that needs attention comes first
+
+resultField(Evidence, "order", Order, "integer") :-
+  secdeva_activityEvidence({{cardKey}}, Evidence, Assessment, _),
+  secdeva_assessmentOrder(Assessment, Order).
+
+resultField(Evidence, "order", 7, "integer") :-
+  secdeva_activityEvidence({{cardKey}}, Evidence, "", _).
+
+order(2, "evidence", 1, "order", "ASC").
+order(2, "evidence", 2, "title", "ASC").
+
+% The policy check failures of the activity itself
+
+childResultCollection({{cardKey}}, "ownFailures") :- secdeva_activity({{cardKey}}).
+
+childResult({{cardKey}}, ("ownFailure", Title, Message), "ownFailures") :-
+  secdeva_activity({{cardKey}}),
+  base_policyCheckFailure({{cardKey}}, _, Title, Message).
+
+resultField(("ownFailure", Title, Message), "message", Message, "shortText") :-
+  childResult({{cardKey}}, ("ownFailure", Title, Message), "ownFailures").
+
+order(2, "ownFailures", 1, "message", "ASC").
+
+resultField({{cardKey}}, "notOkLabel", Label, "shortText") :-
+  secdeva_activity({{cardKey}}),
+  field(("base/fieldTypes/assessment", "notOk"), "enumDisplayValue", Label).
+
+% The register items that fail policy checks, each with the number of its failed
+% checks, and a link to the register for the items that the list leaves out
+% (secdeva_activityListedFailedItem in secdeva/calculations/activityStatus). The
+% keys have their own tags, so that they do not collide with other result keys.
+
+childResultCollection(Register, "failures") :-
+  secdeva_activityEvidence({{cardKey}}, Register, _, _),
+  secdeva_register(Register).
+
+childResult(Register, ("failure", Item), "failures") :-
+  secdeva_activityListedFailedItem({{cardKey}}, Register, Item).
+
+resultFields(("failure", Item),
+  "item", Item, "shortText",
+  "itemTitle", Title, "shortText",
+  "failures", Failures, "integer") :-
+  secdeva_activityListedFailedItem({{cardKey}}, Register, Item),
+  secdeva_activityFailedItem({{cardKey}}, Register, Item, Failures),
+  field(Item, "title", Title).
+
+childResult(Register, ("more", Register), "failures") :-
+  secdeva_activityMoreFailedItems({{cardKey}}, Register, _).
+
+resultFields(("more", Register),
+  "item", Register, "shortText",
+  "itemTitle", "", "shortText",
+  "more", Count, "integer") :-
+  secdeva_activityMoreFailedItems({{cardKey}}, Register, Count).
+
+% The link to the register comes last
+
+resultField(("failure", Item), "order", 1, "integer") :-
+  childResult(_, ("failure", Item), "failures").
+resultField(("more", Register), "order", 2, "integer") :-
+  childResult(Register, ("more", Register), "failures").
+
+order(3, "failures", 1, "order", "ASC").
+order(3, "failures", 2, "itemTitle", "ASC").
+
+% Evidence that no longer counts, such as an archived document or a superseded review
+
+childResultCollection({{cardKey}}, "earlier") :- secdeva_activity({{cardKey}}).
+
+childResult({{cardKey}}, Evidence, "earlier") :-
+  secdeva_activityEarlierEvidence({{cardKey}}, Evidence).
+
+order(2, "earlier", 1, "title", "ASC").
+
+% The planned evidence that is missing
+
+childResultCollection({{cardKey}}, "missing") :- secdeva_activity({{cardKey}}).
+
+childResult({{cardKey}}, ("missing", Identifier), "missing") :-
+  secdeva_activityMissingEvidence({{cardKey}}, Identifier, _).
+
+resultField(("missing", Identifier), "title", Title, "shortText") :-
+  secdeva_activityMissingEvidence({{cardKey}}, Identifier, Title).
+
+order(2, "missing", 1, "title", "ASC").
+
+% A button for each piece of planned evidence. A review or a threat model can have more
+% than one card, so the button stays after the first card exists. The page shows the
+% buttons for missing evidence first, and the buttons that replace existing evidence
+% apart, so that the user does not create a duplicate by mistake.
+
+childResultCollection({{cardKey}}, "create") :- secdeva_activity({{cardKey}}).
+childResultCollection({{cardKey}}, "replace") :- secdeva_activity({{cardKey}}).
+
+secdeva_activityCreateGroup(Identifier, "create") :-
+  secdeva_activityCreate({{cardKey}}, Identifier, _, _, _),
+  secdeva_activityMissingEvidence({{cardKey}}, Identifier, _).
+secdeva_activityCreateGroup(Identifier, "replace") :-
+  secdeva_activityCreate({{cardKey}}, Identifier, _, _, _),
+  not secdeva_activityMissingEvidence({{cardKey}}, Identifier, _).
+
+childResult({{cardKey}}, (Group, Identifier), Group) :-
+  secdeva_activityCreateGroup(Identifier, Group).
+
+resultFields((Group, Identifier),
+  "template", Template, "shortText",
+  "buttonLabel", ButtonLabel, "shortText",
+  "parent", Phase, "shortText") :-
+  secdeva_activityCreateGroup(Identifier, Group),
+  secdeva_activityCreate({{cardKey}}, Identifier, Template, ButtonLabel, Phase).
+
+order(2, "create", 1, "buttonLabel", "ASC").
+order(2, "replace", 1, "buttonLabel", "ASC").

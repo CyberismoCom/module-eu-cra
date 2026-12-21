@@ -9,6 +9,12 @@
   "measured" is true in a browser (the app and exported sites) and false in
   exported documents. There, Vega has no canvas and estimates text much wider
   than it is, so the "limit" of text would cut most labels.
+
+  "width" and "height" are numbers, and signals of the same name compute the
+  real size. Vega computes a signal with "update" only when the chart runs,
+  and the app draws the chart once before that. A size that is only a signal
+  is then undefined, and the browser reports a "NaN" height. The numbers are
+  the size of the first drawing.
 --}}
 {{#vega}}
   "spec": {
@@ -17,8 +23,8 @@
     "background": "transparent",
     "padding": 5,
     "autosize": "pad",
-    "width": {"signal": "columns * (tileWidth + gap) - gap"},
-    "height": {"signal": "rows * (tileHeight + rowGap) - rowGap"},
+    "width": 630,
+    "height": 150,
 {{#if title}}
     "title": {
       "text": "{{{jsonEscape title}}}",{{#if legend}}
@@ -56,7 +62,9 @@
       {"name": "rows", "update": "ceil(count / maxColumns)"},
       {"name": "columns", "update": "ceil(count / rows)"},
       {"name": "tileWidth", "update": "min(maxTile, floor((maxWidth + gap) / columns - gap))"},
-      {"name": "textWidth", "update": "tileWidth - 8"}
+      {"name": "textWidth", "update": "tileWidth - 8"},
+      {"name": "width", "update": "columns * (tileWidth + gap) - gap"},
+      {"name": "height", "update": "rows * (tileHeight + rowGap) - rowGap"}
     ],
     "data": [
       {

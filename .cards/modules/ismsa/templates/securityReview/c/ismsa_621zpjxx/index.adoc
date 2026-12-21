@@ -8,13 +8,13 @@
 
 * Status of action points from previous meeting 
 
-* Status of the controls: the assessments in the control register
+* Status of the activities: the assessments in the Activities list
 
 * Incidents and near misses since the previous review
 
 * Status of the risks and the risk treatment
 
-* Status of the other ISMS registers
+* Status of the other lists of the governance programme
 
 * What have we achieved during the past period 
 
@@ -30,7 +30,7 @@
 
 * #TODO: Add meeting minutes#
 
-=== Status of the controls
+=== Status of the activities
 
 * #TODO: Add meeting minutes#
 
@@ -42,7 +42,7 @@
 
 * #TODO: Add meeting minutes#
 
-=== Status of the other ISMS registers
+=== Status of the other lists of the governance programme
 
 * #TODO: Add meeting minutes#
 

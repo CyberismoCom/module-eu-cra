@@ -1,6 +1,6 @@
 {
     "name": "ismsa/reports/controlFollowChangesInRegulation",
-    "displayName": "Control - Follow changes in regulation",
-    "description": "The content of the internal control 'Follow changes in regulation'",
-    "category": "Central controls"
+    "displayName": "Activity - Follow changes in regulation",
+    "description": "The content of the activity 'Follow changes in regulation'",
+    "category": "Shared activities"
 }

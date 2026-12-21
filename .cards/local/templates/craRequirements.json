@@ -1,0 +1,6 @@
+{
+    "name": "eucra/templates/craRequirements",
+    "displayName": "CRA requirements",
+    "category": "EU Cyber Resilience Act",
+    "description": "The requirements of the EU Cyber Resilience Act for a product, assessed from the controls and the security requirements that implement them, with the CRA compliance score"
+}

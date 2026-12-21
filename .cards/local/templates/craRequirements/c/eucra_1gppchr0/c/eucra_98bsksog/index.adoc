@@ -1,0 +1,5 @@
+The technical documentation (Article 31 and Annex VII) and the information and instructions to the user (Annex II).
+
+{{#report}}
+  "name": "eucra/reports/craComplianceScore"
+{{/report}}

@@ -18,5 +18,5 @@
     ],
     "enableLinkDescription": false,
     "category": "Cybersecurity management",
-    "description": "Links a controlled document or a review to a task, an internal control, an assessed compliance requirement, or an assessed security requirement that it evidences"
+    "description": "Links a controlled document or a review to a task, an activity, an assessed compliance requirement, or an assessed security requirement that it evidences"
 }

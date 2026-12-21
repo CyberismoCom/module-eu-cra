@@ -1,0 +1,6 @@
+{
+    "name": "eucra/calculations/craMapping",
+    "displayName": "CRA requirement mapping",
+    "calculation": "calculation.lp",
+    "description": "What implements each CRA requirement of a development project: secdeva_implements facts"
+}

@@ -1,0 +1,13 @@
+{
+    "rank": "0|x",
+    "workflowState": "Needed",
+    "createdAt": "2026-12-09T14:53:37.091Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "title": "Annex I (2) (8): Timely and free of charge dissemination of documented security updates",
+    "templateCardKey": "eucra_rfl81227",
+    "base/fieldTypes/identifier": "eucra_compliance-requirement_annex-I-2-8",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-09T21:53:00.916Z"
+}

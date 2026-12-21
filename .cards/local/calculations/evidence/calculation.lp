@@ -86,3 +86,16 @@ secdeva_evidence(
 ).
 
 %secdeva_evidence("eucra_control_eu-conformity-assessment", "eucra_TODO", "TODO: Evidence to be planned").
+
+%
+% Templates for creating planned evidence
+%
+% secdeva_evidenceTemplate(EvidenceIdentifier, Template, ButtonLabel, PhaseIdentifier)
+% gives a create button for missing evidence on the activity and phase pages.
+% See secdeva/calculations/activityStatus.
+%
+
+secdeva_evidenceTemplate("eucra_document_support-period", "eucra/templates/supportPeriod", "Create a support period document", "secdeva_phase_design").
+secdeva_evidenceTemplate("eucra_review_technical-documentation", "eucra/templates/technicalDocumentationReview", "Create a technical documentation review", "secdeva_phase_implementation").
+secdeva_evidenceTemplate("eucra_review_imported-products", "eucra/templates/reviewOfImportedProducts", "Create a review of imported products", "secdeva_phase_implementation").
+secdeva_evidenceTemplate("eucra_review_distributed-products", "eucra/templates/reviewOfDistributedProducts", "Create a review of distributed products", "secdeva_phase_implementation").

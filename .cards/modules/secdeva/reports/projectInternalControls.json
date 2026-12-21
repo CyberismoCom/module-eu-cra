@@ -1,6 +1,6 @@
 {
     "name": "secdeva/reports/projectInternalControls",
-    "displayName": "Project internal controls",
-    "category": "Secure development",
-    "description": "Tables of internal controls in different states for project status page"
+    "displayName": "Project internal controls (deprecated)",
+    "category": "Deprecated",
+    "description": "Tables of internal controls in different states, for the Status & next steps page of older projects. Deprecated: new projects list the activities in the dashboard of secdeva/reports/projectDashboard."
 }

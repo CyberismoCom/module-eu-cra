@@ -15,6 +15,14 @@
 
 |===
 
+A project can have more than one threat model, for example one for each product or system. Give each threat model a title that names its scope. If a part of the product has its own team and schedule, make it a subproject with its own threat model.
+
+{{#createCards}}
+  "template": "{{../template}}",
+  "buttonLabel": "Create another threat model",
+  "cardKey": "{{phase.key}}"
+{{/createCards}}
+
 {{else}}
 You have not created a threat model yet.
 

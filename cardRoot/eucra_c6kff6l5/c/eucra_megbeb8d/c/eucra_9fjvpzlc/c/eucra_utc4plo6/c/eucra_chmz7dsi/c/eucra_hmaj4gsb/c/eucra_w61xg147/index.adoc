@@ -1,0 +1,5 @@
+The obligations of a manufacturer in Article 13.
+
+{{#report}}
+  "name": "eucra/reports/craComplianceScore"
+{{/report}}

@@ -1,37 +1,30 @@
 {{#each results}}
+{{#each this.librariesToAdd}}
 
-{{#unless this.uninstalledExtensions}}
+{{#if this.partly}}The project does not have all the activities of {{this.name}}.{{else}}The project does not have {{this.name}}.{{/if}} In the app, one click on the button adds {{#if this.partly}}the missing activities{{else}}its activities{{/if}} to the phases.
 
-There are no uninstalled extensions available.
-
-{{/unless}}
-
-{{#each this.uninstalledExtensions}}
-
-Add new content under {{#xref}}"cardKey": "{{this.extensibleCard}}"{{/xref}} from {{this.moduleDescription}}:
-
-{{#createCards}}
-  "cardKey": "{{this.extensibleCard}}",
-  "template": "{{this.template}}",
-  "buttonLabel": "{{this.buttonLabel}}"
-{{/createCards}}
+{{#action}}
+  "buttonLabel": {{#quoted}}Add {{{this.name}}}{{/quoted}},
+  "actions": [
+    {{#quoted}}
+    create(Card, Template) :- secdeva_closestProject({{{cardKey}}}, Project), secdeva_libraryPartToAdd(Project, "{{{logicEscape this.name}}}", Template, Card).
+    setField(Project, Field, "yes") :- secdeva_closestProject({{{cardKey}}}, Project), secdeva_project2(Project), secdeva_projectQuestionAdds(Field, "{{{logicEscape this.name}}}").
+    {{/quoted}}
+  ]
+{{/action}}
 {{/each}}
 
+{{#each this.librariesBlocked}}
 
-{{#if this.installedExtensions}}
-
-.Extensions that have been installed
-[%collapsible]
-=====
-{{#each this.installedExtensions}}
-
-Content from {{this.moduleDescription}} has been added under {{#xref}}"cardKey": "{{this.extensibleCard}}"{{/xref}}.
-
+The project does not have the register of some activities of {{this.name}}. Restore the register, and then add the activities.
 {{/each}}
-=====
-{{else}}
 
-No extensions have been installed.
+{{#each this.librariesInProject}}
 
-{{/if}}
+The project has {{this.name}}.
+{{/each}}
+{{#unless this.librariesToAdd}}{{#unless this.librariesInProject}}{{#unless this.librariesBlocked}}
+
+The project has no libraries.
+{{/unless}}{{/unless}}{{/unless}}
 {{/each}}

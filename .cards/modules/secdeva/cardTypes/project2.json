@@ -4,6 +4,11 @@
     "workflow": "ismsa/workflows/asset",
     "customFields": [
         {
+            "name": "secdeva/fieldTypes/description",
+            "displayName": "",
+            "isCalculated": false
+        },
+        {
             "name": "base/fieldTypes/owner",
             "displayName": "",
             "isCalculated": false
@@ -28,16 +33,29 @@
             "displayName": "",
             "isCalculated": false,
             "enableOverride": false
+        },
+        {
+            "name": "secdeva/fieldTypes/guidedSetUp",
+            "displayName": "",
+            "isCalculated": false
+        },
+        {
+            "name": "secdeva/fieldTypes/projectWritesSoftware",
+            "isCalculated": false,
+            "displayName": "Writes software"
         }
     ],
     "alwaysVisibleFields": [
+        "secdeva/fieldTypes/description",
         "base/fieldTypes/owner",
         "base/fieldTypes/informationClassification",
-        "base/fieldTypes/adoptionStep",
-        "secdeva/fieldTypes/adoptionStepJustification"
+        "base/fieldTypes/adoptionStep"
     ],
     "optionallyVisibleFields": [
-        "base/fieldTypes/identifier"
+        "secdeva/fieldTypes/adoptionStepJustification",
+        "base/fieldTypes/identifier",
+        "secdeva/fieldTypes/guidedSetUp",
+        "secdeva/fieldTypes/projectWritesSoftware"
     ],
     "description": "A software or hardware development project"
 }

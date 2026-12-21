@@ -1,6 +1,6 @@
 == Scope
 
-#TODO: List the systems that were reviewed. Include at least the identity provider and the critical systems in the asset register.#
+#TODO: List the systems that were reviewed. Include at least the identity provider and the critical systems in the Assets list.#
 
 == Review
 

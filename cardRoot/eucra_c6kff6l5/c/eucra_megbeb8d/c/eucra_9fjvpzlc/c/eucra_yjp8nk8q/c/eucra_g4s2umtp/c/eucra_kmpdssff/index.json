@@ -1,0 +1,16 @@
+{
+    "rank": "0|f",
+    "workflowState": "Needed",
+    "createdAt": "2026-12-09T14:53:34.172Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "Manage third-party technologies",
+    "templateCardKey": "secdeva_k5ny25qj",
+    "base/fieldTypes/adoptionStep": "step1",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "base/fieldTypes/reviewMonth": "march",
+    "base/fieldTypes/identifier": "secdeva_control_3rd-party-technologies",
+    "lastUpdated": "2026-12-09T21:53:00.884Z",
+    "lastTransitioned": "2026-12-09T14:53:35.175Z"
+}

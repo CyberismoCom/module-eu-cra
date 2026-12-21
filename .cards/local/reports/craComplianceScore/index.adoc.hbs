@@ -1,0 +1,33 @@
+{{#each results}}
+{{#if this.total}}
+{{#report}}
+  "name": "base/reports/statusSummaryWidget",
+  "title": "{{this.count_ok}} of {{this.inScope}} CRA requirements in scope are OK",
+  "segments": [
+    { "label": "{{this.label_notOk}}", "count": {{this.count_notOk}}, "colour": "red" },
+    { "label": "{{this.label_inProgress}}", "count": {{this.count_inProgress}}, "colour": "yellow" },
+    { "label": "{{this.label_notStarted}}", "count": {{this.count_notStarted}}, "colour": "lightGrey" },
+    { "label": "{{this.label_ok}}", "count": {{this.count_ok}}, "colour": "green" },
+    { "label": "{{this.label_notApplicable}}", "count": {{this.count_notApplicable}}, "colour": "grey" }
+  ]
+{{/report}}
+
+{{#if this.attention}}
+[cols="3,1,4"]
+.Requirements that need attention
+|===
+| Requirement | Assessment | Explanation
+
+{{#each this.attention}}
+| xref:{{this.key}}.adoc[{{this.title}}]
+| {{this.[base/fieldTypes/assessment].displayValue}}
+| {{this.[base/fieldTypes/assessmentExplanation]}}
+{{/each}}
+|===
+{{else}}
+Every CRA requirement in scope is OK or not applicable.
+{{/if}}
+{{else}}
+There are no CRA requirements below this card.
+{{/if}}
+{{/each}}

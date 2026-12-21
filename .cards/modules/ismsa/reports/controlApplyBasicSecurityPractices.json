@@ -1,6 +1,6 @@
 {
     "name": "ismsa/reports/controlApplyBasicSecurityPractices",
-    "displayName": "Control - Apply basic security practices",
-    "description": "The content of the internal control 'Apply basic security practices'",
-    "category": "ISMS home libraries"
+    "displayName": "Activity - Apply basic security practices",
+    "description": "The content of the activity 'Apply basic security practices'",
+    "category": "Governance programme libraries"
 }

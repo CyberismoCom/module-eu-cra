@@ -1,0 +1,49 @@
+selectAll.
+
+result(result).
+
+% The CRA requirements below this card: the assessed compliance requirements
+% that eucra/calculations/craMapping maps. The score is the share of the
+% requirements in scope that are OK, as the progress label "compliance-score"
+% calculates it (ismsa/calculations/complianceProgress).
+
+eucra_csRequirement(Requirement) :-
+    ismsa_assessedRequirement(Requirement),
+    ancestor(Requirement, {{cardKey}}),
+    not hiddenInTreeView(Requirement).
+
+eucra_csAssessment(Requirement, Assessment) :-
+    eucra_csRequirement(Requirement),
+    field(Requirement, "base/fieldTypes/assessment", Assessment).
+
+resultField(result, "total", N, "integer") :-
+    N = #count { Requirement : eucra_csRequirement(Requirement) }.
+
+resultField(result, "inScope", N, "integer") :-
+    N = #count { Requirement : eucra_csRequirement(Requirement), ismsa_assessedRequirementInScope(Requirement) }.
+
+resultField(result, @concatenate("count_", Assessment), N, "integer") :-
+    field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", _),
+    N = #count { Requirement : eucra_csAssessment(Requirement, Assessment) }.
+
+resultField(result, @concatenate("label_", Assessment), Label, "shortText") :-
+    field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", Label).
+
+% The requirements that need attention: not OK first, then in progress, then
+% not started. Each row has the explanation of its assessment.
+
+eucra_csAttentionRank("notOk", 1).
+eucra_csAttentionRank("inProgress", 2).
+eucra_csAttentionRank("notStarted", 3).
+
+childResult(result, Requirement, "attention") :-
+    eucra_csAssessment(Requirement, Assessment),
+    eucra_csAttentionRank(Assessment, _).
+
+resultField(Requirement, "attentionRank", Rank, "integer") :-
+    childResult(result, Requirement, "attention"),
+    eucra_csAssessment(Requirement, Assessment),
+    eucra_csAttentionRank(Assessment, Rank).
+
+order(2, "attention", 1, "attentionRank", "ASC").
+order(2, "attention", 2, "title", "ASC").

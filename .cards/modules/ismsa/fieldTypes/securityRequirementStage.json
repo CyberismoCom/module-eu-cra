@@ -6,7 +6,7 @@
         {
             "enumValue": "notStarted",
             "enumDisplayValue": "Not started",
-            "enumDescription": "In scope, but nothing has started: no review role has answered yet, or, without the requirement review, nothing implements or verifies the requirement yet"
+            "enumDescription": "Needed, but nothing has started: no review role has answered yet, or, without the requirement review, nothing implements or verifies the requirement yet"
         },
         {
             "enumValue": "reviewInProgress",
@@ -40,13 +40,13 @@
         },
         {
             "enumValue": "notOk",
-            "enumDisplayValue": "Not OK",
+            "enumDisplayValue": "Needs attention",
             "enumDescription": "Something has failed and needs attention"
         },
         {
             "enumValue": "notApplicable",
-            "enumDisplayValue": "Not applicable",
-            "enumDescription": "The requirement has been marked out of scope"
+            "enumDisplayValue": "Not needed",
+            "enumDescription": "The requirement has been marked as not needed"
         }
     ],
     "description": "The stage of the requirement in its lifecycle, from the reviews through the implementation work to the verification"

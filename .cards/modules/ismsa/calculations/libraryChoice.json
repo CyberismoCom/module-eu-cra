@@ -1,6 +1,6 @@
 {
     "name": "ismsa/calculations/libraryChoice",
-    "displayName": "Choosing the libraries of the home",
+    "displayName": "Choosing the libraries of the governance programme",
     "calculation": "calculation.lp",
-    "description": "Decides from the answers on the home card which libraries the home needs, and why the other libraries are not needed"
+    "description": "Decides from the answers on the start page of the governance programme which libraries the programme needs, and why the other libraries are not needed"
 }

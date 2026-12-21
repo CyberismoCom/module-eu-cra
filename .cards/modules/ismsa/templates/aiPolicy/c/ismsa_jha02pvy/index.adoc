@@ -12,7 +12,7 @@ This policy covers the AI tools and services that the organisation uses, and the
 
 == High-level objectives
 
-* Only approved AI tools are used for work. The active AI tools in the register "AI tools" are the approved tools.
+* Only approved AI tools are used for work. The active AI tools in the AI tools list are the approved tools.
 * Each approved AI tool has a highest classification of information that it can get. People do not give a tool information above that classification.
 * Customer information is given to an AI tool only when the contract with the customer allows it.
 * Personal data is given to an AI tool only when the tool is approved for it and the processing has a legal basis.
@@ -40,7 +40,7 @@ Each employee and contractor who uses AI in their work gets the training that th
 
 == New AI tools
 
-A new AI tool is approved before it is used for work. This also applies to new AI features of the services in use, and to browser extensions that use AI. To ask for a new AI tool, a person adds it to the register "AI tools" as a draft, or asks #TODO: the AI responsible, or another role# to add it. The owner of the tool assesses it. The assessment covers at least the allowed information, the use of training data, the EU AI Act risk category, the need for human oversight, and the categories of data.
+A new AI tool is approved before it is used for work. This also applies to new AI features of the services in use, and to browser extensions that use AI. To ask for a new AI tool, a person adds it to the AI tools list as a draft, or asks #TODO: the AI responsible, or another role# to add it. The owner of the tool assesses it. The assessment covers at least the allowed information, the use of training data, the EU AI Act risk category, the need for human oversight, and the categories of data.
 
 #TODO: Name the role that approves new AI tools, for example the AI responsible.#
 

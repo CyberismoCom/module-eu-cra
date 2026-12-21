@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/reports/projectDashboard",
+    "displayName": "Project dashboard",
+    "description": "Produces the start page of a development project: the progress of each phase, the next steps, and what needs attention",
+    "category": "Secure development"
+}

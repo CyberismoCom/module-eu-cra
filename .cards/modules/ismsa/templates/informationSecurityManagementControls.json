@@ -1,6 +1,6 @@
 {
     "name": "ismsa/templates/informationSecurityManagementControls",
-    "displayName": "Information security management basics controls",
-    "description": "A library of the ISMS home: the controls for the scope and context, the policy, training and awareness, human resources security, security metrics, and the yearly planning and review of an information security management system. Add it with its button on the home card",
-    "category": "ISMS home libraries"
+    "displayName": "Information security management basics activities",
+    "description": "A library of the governance programme: the activities for the scope and context, the policy, training and awareness, human resources security, security metrics, and the yearly planning and review of an information security management system. Add it with its button on the start page of the programme",
+    "category": "Governance programme libraries"
 }

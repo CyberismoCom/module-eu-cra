@@ -70,7 +70,7 @@ Check the registrations in the review of this document. Update the information w
 |A personal data breach
 |Without undue delay and, where feasible, within 72 hours
 
-|#TODO: Add the other regulations in the compliance register#
+|#TODO: Add the other regulations in the Compliance requirements list#
 |
 |
 |===

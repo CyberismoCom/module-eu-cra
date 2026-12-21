@@ -2,5 +2,5 @@
     "name": "secdeva/fieldTypes/adoptionStepJustification",
     "displayName": "Adoption step justification",
     "dataType": "longText",
-    "description": "Why the project uses the selected adoption step, or why the adoption step is not set"
+    "description": "Why the project uses the selected adoption step. In projects of the deprecated card type, also why the adoption step is not set."
 }

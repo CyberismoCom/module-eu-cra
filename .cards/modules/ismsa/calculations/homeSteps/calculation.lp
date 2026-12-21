@@ -18,16 +18,16 @@
 % ismsa_homeSetUpStep(Ordinal, Text)
 %
 
-ismsa_homeSetUpStep(1, "Write the scope of the home in the title").
+ismsa_homeSetUpStep(1, "Name the governance programme").
 ismsa_homeSetUpStep(2, "Describe the scope").
-ismsa_homeSetUpStep(3, "Set the owner of the home").
+ismsa_homeSetUpStep(3, "Set the owner of the governance programme").
 ismsa_homeSetUpStep(4, "Answer the questions about the libraries").
 ismsa_homeSetUpStep(5, "Add the libraries that you chose").
 
 ismsa_homeSetUpStepDone(Home, 1) :-
     ismsa_newHome(Home),
     field(Home, "title", Title),
-    Title != "ISMS home for (scope)".
+    not ismsa_homeDefaultTitle(Title).
 
 ismsa_homeSetUpStepDone(Home, 2) :-
     ismsa_newHome(Home),
@@ -141,6 +141,9 @@ ismsa_requiredLibraryBlocked(Home, Library) :-
 % shows only the steps whose control is in the home, so the steps of libraries that are not added
 % are left out.
 %
+% Another module can add its own steps with these facts: a group, its steps, and the area of the
+% group. The CRA library of eucra adds a group after the central controls, for example.
+%
 % ismsa_homeStep(Group, Ordinal, ControlIdentifier, StepText)
 %
 
@@ -176,16 +179,18 @@ ismsa_homeStep("improvement", 2, "ismsa_control_human-resources-security", "Agre
 ismsa_homeStep("improvement", 3, "ismsa_control_measure-security-effectiveness", "Choose the security metrics, and measure them").
 ismsa_homeStep("improvement", 4, "ismsa_control_plan-and-review-isms", "Set the yearly targets, plan the annual wheel, and hold the management review").
 
-% ismsa_homeStepGroup(Group, Rank, Heading): the groups of the checklist, in order.
+% ismsa_homeStepGroup(Group, Rank, Heading): the groups of the checklist, in order. The ranks
+% leave gaps of ten, so that another module can put a group between two groups of ismsa. Two
+% groups must not have the same rank. The ordinal of a step must be below 100.
 
-ismsa_homeStepGroup("start", 1, "Get started").
-ismsa_homeStepGroup("central", 2, "Set up the central controls").
-ismsa_homeStepGroup("assets", 3, "Manage the assets that need protection").
-ismsa_homeStepGroup("risks", 4, "Manage the risks").
-ismsa_homeStepGroup("suppliers", 5, "Manage the suppliers").
-ismsa_homeStepGroup("operations", 6, "Run security operations and plan business continuity").
-ismsa_homeStepGroup("ai", 7, "Use AI safely").
-ismsa_homeStepGroup("improvement", 8, "Plan continuous improvement").
+ismsa_homeStepGroup("start", 10, "Get started").
+ismsa_homeStepGroup("central", 20, "Set up the shared activities").
+ismsa_homeStepGroup("assets", 30, "Manage the assets that need protection").
+ismsa_homeStepGroup("risks", 40, "Manage the risks").
+ismsa_homeStepGroup("suppliers", 50, "Manage the suppliers").
+ismsa_homeStepGroup("operations", 60, "Run security operations and plan business continuity").
+ismsa_homeStepGroup("ai", 70, "Use AI safely").
+ismsa_homeStepGroup("improvement", 80, "Plan continuous improvement").
 
 % The control of a step in a home. If a home has two controls with the same identifier, the first
 % card key is used.
@@ -244,7 +249,7 @@ ismsa_homeNextStep(Home, Index, Group, Ordinal) :-
 % ismsa_homeArea(Group, Area, Rank, Label)
 %
 
-ismsa_homeArea("central", "central", 1, "Central work").
+ismsa_homeArea("central", "central", 1, "Shared work").
 ismsa_homeArea("start", "management", 2, "Management").
 ismsa_homeArea("improvement", "management", 2, "Management").
 ismsa_homeArea("assets", "assetsRisks", 3, "Assets and risks").
@@ -291,28 +296,48 @@ ismsa_homeAreaControl(Home, Area, Control) :-
     ismsa_homeStepControl(Home, Group, Ordinal, Control).
 
 %
-% NIS2 requirements
+% Requirement tiles
 %
-% When the home has the NIS2 basics library, the dashboard also shows the share of the NIS2
-% requirements in scope that are met.
+% When the home has a register of assessed compliance requirements that is listed here, the
+% dashboard shows the share of its requirements in scope that are met. Another module can add a
+% register with the same fact.
+%
+% ismsa_homeRequirementsTile(RegisterIdentifier, Rank, Label)
 %
 
-ismsa_homeNis2Register(Home, Register) :-
+ismsa_homeRequirementsTile("ismsa_register_nis2", 9, "NIS2 requirements").
+
+ismsa_homeRequirementsRegister(Home, Identifier, Register) :-
+    ismsa_homeRequirementsTile(Identifier, _, _),
     ismsa_newHome(Home),
     ismsa_closestHome(Register, Home),
-    field(Register, "base/fieldTypes/identifier", "ismsa_register_nis2").
+    field(Register, "base/fieldTypes/identifier", Identifier).
 
-ismsa_homeNis2Requirement(Home, Requirement) :-
-    ismsa_homeNis2Register(Home, Register),
+ismsa_homeRequirementsRequirement(Home, Identifier, Requirement) :-
+    ismsa_homeRequirementsRegister(Home, Identifier, Register),
     parent(Requirement, Register),
     base_projectCardType(Requirement, "ismsa/cardTypes/assessedComplianceRequirement").
 
-ismsa_homeNis2Progress(Home, Value) :-
-    ismsa_homeNis2Requirement(Home, _),
-    Total = #count { R : ismsa_homeNis2Requirement(Home, R), not field(R, "base/fieldTypes/assessment", "notApplicable") },
+% ismsa_homeRequirementsProgress(Home, RegisterIdentifier, Value): the share of the requirements in
+% scope that are OK, in per cent.
+
+ismsa_homeRequirementsProgress(Home, Identifier, Value) :-
+    ismsa_homeRequirementsRequirement(Home, Identifier, _),
+    Total = #count { R : ismsa_homeRequirementsRequirement(Home, Identifier, R), not field(R, "base/fieldTypes/assessment", "notApplicable") },
     Total > 0,
-    Done = #count { R : ismsa_homeNis2Requirement(Home, R), field(R, "base/fieldTypes/assessment", "ok") },
+    Done = #count { R : ismsa_homeRequirementsRequirement(Home, Identifier, R), field(R, "base/fieldTypes/assessment", "ok") },
     Value = 100 * Done / Total.
+
+% The NIS2 rules of ismsa 1.13.0, kept for the modules that use them
+
+ismsa_homeNis2Register(Home, Register) :-
+    ismsa_homeRequirementsRegister(Home, "ismsa_register_nis2", Register).
+
+ismsa_homeNis2Requirement(Home, Requirement) :-
+    ismsa_homeRequirementsRequirement(Home, "ismsa_register_nis2", Requirement).
+
+ismsa_homeNis2Progress(Home, Value) :-
+    ismsa_homeRequirementsProgress(Home, "ismsa_register_nis2", Value).
 
 %
 % The registers in the tree

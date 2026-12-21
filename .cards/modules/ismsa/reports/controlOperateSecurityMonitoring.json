@@ -1,6 +1,6 @@
 {
     "name": "ismsa/reports/controlOperateSecurityMonitoring",
-    "displayName": "Control - Operate security monitoring",
-    "description": "The content of the internal control 'Operate security monitoring'",
-    "category": "ISMS home libraries"
+    "displayName": "Activity - Operate security monitoring",
+    "description": "The content of the activity 'Operate security monitoring'",
+    "category": "Governance programme libraries"
 }

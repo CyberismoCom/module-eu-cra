@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/reports/phaseRegisterLink",
+    "displayName": "Phase register link",
+    "category": "Secure development",
+    "description": "Links a phase register of a development project to the phase page of the same project"
+}

@@ -1,0 +1,12 @@
+{
+    "rank": "0|en",
+    "workflowState": "None",
+    "createdAt": "2026-12-09T14:53:34.172Z",
+    "links": [],
+    "cardType": "secdeva/cardTypes/register",
+    "title": "Decisions",
+    "templateCardKey": "secdeva_uwdq507z",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "secdeva_register_decisions",
+    "lastUpdated": "2026-12-09T14:53:34.180Z"
+}

@@ -44,13 +44,13 @@ resultField(result, Flag, "yes", "shortText") :-
 %
 % ismsa_hsQuestion(Rank, Question, Label, Text)
 
-ismsa_hsQuestion(1, "cra", "CRA", "Must the products in the scope of this home meet the EU Cyber Resilience Act (CRA)?").
+ismsa_hsQuestion(1, "cra", "CRA", "Must the products in the scope of this governance programme meet the EU Cyber Resilience Act (CRA)?").
 ismsa_hsQuestion(2, "nis2", "NIS2", "Does NIS2 apply to the organisation, or do you want to follow NIS2 for another reason, for example because customers require it?").
-ismsa_hsQuestion(3, "aiUse", "AI", "Do the people in the scope of this home use AI tools or AI features in their work (EU AI Act)?").
-ismsa_hsQuestion(4, "centralWork", "central work", "Do you want to do the central security work in this home, for example security roles, vulnerability reports, and incident notifications?").
-ismsa_hsQuestion(5, "fullIsms", "ISMS", "Do you want an information security management system (ISMS) in this home, as a foundation for ISO/IEC 27001?").
-ismsa_hsQuestion(6, "assetRisks", "asset risks", "Do you want to manage the risks of your assets in this home?").
-ismsa_hsQuestion(7, "ownServices", "own services", "Do you want to manage the security of your own IT or cloud services in this home?").
+ismsa_hsQuestion(3, "aiUse", "AI", "Do the people in the scope of this governance programme use AI tools or AI features in their work (EU AI Act)?").
+ismsa_hsQuestion(4, "centralWork", "shared work", "Do you want to do the shared work in this governance programme, for example security roles, vulnerability reports, and incident notifications?").
+ismsa_hsQuestion(5, "fullIsms", "ISMS", "Do you want an information security management system (ISMS) in this governance programme, as a foundation for ISO/IEC 27001?").
+ismsa_hsQuestion(6, "assetRisks", "asset risks", "Do you want to manage the risks of your assets in this governance programme?").
+ismsa_hsQuestion(7, "ownServices", "own services", "Do you want to manage the security of your own IT or cloud services in this governance programme?").
 
 childResultCollection(result, "questions").
 
@@ -169,6 +169,26 @@ resultField(result, "addLabel", "Add the library", "shortText") :-
 resultField(result, "addLabel", @concatenate("Add the ", N, " libraries"), "shortText") :-
     ismsa_hsAddCount(N),
     N > 1.
+
+% The same button in the set-up view. It is the last step, and a click shows the dashboard
+% (ismsa_homeDashboardView/1), so the label says that it finishes the guided set-up. The notice
+% on the dashboard keeps the label "addLabel".
+
+resultField(result, "finishLabel", "Add the library and finish the set-up", "shortText") :-
+    ismsa_hsAddCount(1).
+
+resultField(result, "finishLabel", @concatenate("Add the ", N, " libraries and finish the set-up"), "shortText") :-
+    ismsa_hsAddCount(N),
+    N > 1.
+
+% A step before the libraries is open. The text of the last step says that the open steps show
+% as a notice on the dashboard.
+
+resultField(result, "otherStepsOpen", "yes", "shortText") :-
+    ismsa_hsHome(Home),
+    ismsa_homeSetUpStep(S, _),
+    S < 5,
+    not ismsa_homeSetUpStepDone(Home, S).
 
 % The chosen libraries that the button cannot add, because the home does not have the register
 % that their content goes to (ismsa_requiredLibraryBlocked/2). The template names them in a

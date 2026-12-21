@@ -19,12 +19,12 @@
 .Libraries: the questions, and the libraries that you chose
 [%collapsible]
 {{else}}
-.Choose the libraries of the home
+.Choose the libraries of the governance programme
 [%collapsible%open]
 {{/if}}
 {{/if}}
 ====
-A library adds controls, registers, and requirements to the home. The diagram shows the libraries and their state in this home. To change the libraries, click an answer below the diagram.
+A library adds activities, lists, and requirements to the governance programme. The diagram shows the libraries and their state in this programme. To change the libraries, click an answer below the diagram.
 
 [mermaid]
 ----
@@ -48,14 +48,14 @@ flowchart TB
         aiUse["`**AI use basics**
         AI policy, AI tools, and the EU AI Act`"]:::{{this.stateAiUse}}
     end
-    subgraph work["What do you want this home to do?"]
+    subgraph work["What do you want this programme to do?"]
         direction LR
         centralWork["`**Security response and compliance basics**
         Roles, vulnerability reports, and notifications`"]:::{{this.stateCentralWork}}
         fullIsms["`**Information security management basics**
         Policy, training, targets, and reviews`"]:::{{this.stateFullIsms}}
         assetRisks["`**Asset and risk management**
-        Asset register and risk register`"]:::{{this.stateAssetRisks}}
+        Assets list and Risks list`"]:::{{this.stateAssetRisks}}
         ownServices["`**Security operations basics**
         Access, backups, and monitoring`"]:::{{this.stateOwnServices}}
     end
@@ -78,34 +78,34 @@ flowchart TB
     style work fill:transparent,stroke:#808080
 ----
 
-Green: in the home. Orange: chosen, and not added in full. Grey: not chosen. An arrow goes from a framework to the work that it recommends. AI use basics always comes with asset and risk management.{{#if this.craBox}} No module of this project has a library for the CRA. The box of the CRA has a solid outline when the CRA applies.{{/if}}
+Green: in the programme. Orange: chosen, and not added in full. Grey: not chosen. An arrow goes from a framework to the work that it recommends. AI use basics always comes with asset and risk management.{{#if this.craBox}} No module of this project has a library for the CRA. The box of the CRA has a solid outline when the CRA applies.{{/if}}
 
 [cols="6,3"]
 |===
 | Question | Answer
 
-| Must the products in the scope of this home meet the EU Cyber Resilience Act (CRA)?
+| Must the products in the scope of this governance programme meet the EU Cyber Resilience Act (CRA)?
 | {{#field}}"field": "ismsa/fieldTypes/homeCra", "display": "inline", "showLabel": false{{/field}}
 
 | Does NIS2 apply to the organisation, or do you want to follow NIS2 for another reason, for example because customers require it?
 | {{#field}}"field": "ismsa/fieldTypes/homeNis2", "display": "inline", "showLabel": false{{/field}}
 
-| Do the people in the scope of this home use AI tools or AI features in their work (EU AI Act)?
+| Do the people in the scope of this governance programme use AI tools or AI features in their work (EU AI Act)?
 | {{#field}}"field": "ismsa/fieldTypes/homeAiUse", "display": "inline", "showLabel": false{{/field}}
 
-| Do you want to do the central security work in this home, for example security roles, vulnerability reports, and incident notifications?
+| Do you want to do the shared work in this governance programme, for example security roles, vulnerability reports, and incident notifications?
 | {{#field}}"field": "ismsa/fieldTypes/homeCentralWork", "display": "inline", "showLabel": false{{/field}}{{#if this.defaultCentralWork}} (recommended){{/if}}{{#if this.againstCentralWork}} +
 Recommended: yes, because {{#each this.recCentralWork}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}. If another ISMS does this work, check that it covers these duties.{{/if}}
 
-| Do you want an information security management system (ISMS) in this home, as a foundation for ISO/IEC 27001?
+| Do you want an information security management system (ISMS) in this governance programme, as a foundation for ISO/IEC 27001?
 | {{#field}}"field": "ismsa/fieldTypes/homeFullIsms", "display": "inline", "showLabel": false{{/field}}{{#if this.defaultFullIsms}} (recommended){{/if}}{{#if this.againstFullIsms}} +
 Recommended: yes, because {{#each this.recFullIsms}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}. The NIS2 requirements show what is missing.{{/if}}
 
-| Do you want to manage the risks of your assets in this home?
+| Do you want to manage the risks of your assets in this governance programme?
 | {{#if this.assetRisksIncluded}}Yes, included in {{this.assetRisksIncluded}}{{else}}{{#field}}"field": "ismsa/fieldTypes/homeAssetRisks", "display": "inline", "showLabel": false{{/field}}{{#if this.defaultAssetRisks}} (recommended){{/if}}{{#if this.againstAssetRisks}} +
 Recommended: yes, because {{#each this.recAssetRisks}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}. The NIS2 requirements show what is missing.{{/if}}{{/if}}
 
-| Do you want to manage the security of your own IT or cloud services in this home?
+| Do you want to manage the security of your own IT or cloud services in this governance programme?
 | {{#field}}"field": "ismsa/fieldTypes/homeOwnServices", "display": "inline", "showLabel": false{{/field}}{{#if this.defaultOwnServices}} (recommended){{/if}}{{#if this.againstOwnServices}} +
 Recommended: yes, because {{#each this.recOwnServices}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}. The NIS2 requirements show what is missing.{{/if}}
 |===

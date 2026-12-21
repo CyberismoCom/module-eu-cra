@@ -86,11 +86,11 @@ ismsa_securityRequirement(Requirement) :-
 
 ismsa_securityRequirementInScope(Requirement) :-
   ismsa_securityRequirement(Requirement),
-  field(Requirement, "workflowState", "In scope").
+  field(Requirement, "workflowState", "Needed").
 
 ismsa_securityRequirementOutOfScope(Requirement) :-
   ismsa_securityRequirement(Requirement),
-  field(Requirement, "workflowState", "Out of scope").
+  field(Requirement, "workflowState", "Not needed").
 
 %
 % The requirement review is optional
@@ -411,10 +411,10 @@ ismsa_securityRequirementStageCase(Requirement, "nothingYet") :-
 % reviews, a requirement that nothing implements or verifies is not started,
 % and the stage "content ready" does not occur.
 
-ismsa_securityRequirementStageText("outOfScope", ("on"; "off"), "notApplicable", "The requirement has been marked out of scope").
+ismsa_securityRequirementStageText("outOfScope", ("on"; "off"), "notApplicable", "The requirement has been marked as not needed").
 ismsa_securityRequirementStageText("policyFailure", ("on"; "off"), "notOk", "The requirement has failed policy checks").
 ismsa_securityRequirementStageText("changesNeeded", "on", "notOk", "A review of the requirement asks for changes").
-ismsa_securityRequirementStageText("notReviewed", "on", "notStarted", "The requirement is in scope, but no review role has answered yet").
+ismsa_securityRequirementStageText("notReviewed", "on", "notStarted", "The requirement is needed, but no review role has answered yet").
 ismsa_securityRequirementStageText("partlyReviewed", "on", "reviewInProgress", "The requirement is under review, but the review roles have not all answered yet").
 
 ismsa_securityRequirementStageText("verificationFailing", "on", "notOk", "The requirement has been reviewed, but a verification is failing or has failed policy checks").
@@ -432,10 +432,10 @@ ismsa_securityRequirementStageText("verified", "off", "ok", "The requirement has
 ismsa_securityRequirementStageText("implementationDone", ("on"; "off"), "toBeVerified", "The implementation work is done, but nothing verifies the requirement yet").
 
 ismsa_securityRequirementStageText("verificationNotApplicable", "on", "contentReady", "The requirement has been reviewed, but everything that verifies it is not applicable").
-ismsa_securityRequirementStageText("verificationNotApplicable", "off", "notStarted", "The requirement is in scope, but everything that verifies it is not applicable").
+ismsa_securityRequirementStageText("verificationNotApplicable", "off", "notStarted", "The requirement is needed, but everything that verifies it is not applicable").
 
 ismsa_securityRequirementStageText("nothingYet", "on", "contentReady", "The requirement has been reviewed, but nothing implements or verifies it yet, or the only work on it is not applicable").
-ismsa_securityRequirementStageText("nothingYet", "off", "notStarted", "The requirement is in scope, but nothing implements or verifies it yet, or the only work on it is not applicable").
+ismsa_securityRequirementStageText("nothingYet", "off", "notStarted", "The requirement is needed, but nothing implements or verifies it yet, or the only work on it is not applicable").
 
 ismsa_securityRequirementReviewMode(Requirement, "on") :-
   ismsa_securityRequirementReviewsOn(Requirement).
@@ -620,8 +620,8 @@ transitionDenied(
 
 transitionDenied(
   Requirement,
-  "Mark out of scope",
-  "To mark this requirement as out of scope, you must first provide a justification. Fill in the scoping justification field."
+  "Mark as not needed",
+  "To mark this requirement as not needed, you must first provide a justification. Fill in the field 'Justification of the need'."
 ) :-
   ismsa_securityRequirement(Requirement),
   not field(Requirement, "base/fieldTypes/justification", _).
@@ -630,7 +630,7 @@ policyCheckFailure(
   Requirement,
   "Security requirement",
   "Justification missing",
-  "A scoping justification is mandatory for requirements that have been marked out of scope. Set this field.",
+  "A justification of the need is mandatory for requirements that have been marked as not needed. Set this field.",
   "base/fieldTypes/justification"
 ) :-
   ismsa_securityRequirementOutOfScope(Requirement),

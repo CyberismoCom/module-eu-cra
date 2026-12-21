@@ -17,7 +17,7 @@
         },
         {
             "name": "base/fieldTypes/justification",
-            "displayName": "Scoping justification",
+            "displayName": "Justification of the need",
             "isCalculated": false,
             "enableOverride": false
         },

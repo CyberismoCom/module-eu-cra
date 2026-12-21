@@ -1,6 +1,6 @@
-Follows the changes in regulation, and keeps the compliance register, the authority contacts, and the records retention plan up to date.
+Follows the changes in regulation, and keeps the Compliance requirements list, the authority contacts, and the records retention plan up to date.
 
-*Authority:* Can ask the owners of controls and records for the information that compliance needs, and set the deadlines for it.
+*Authority:* Can ask the owners of activities and records for the information that compliance needs, and set the deadlines for it.
 
 *Competence:* The laws and the standards that apply to the organisation.
 

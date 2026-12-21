@@ -35,6 +35,16 @@ attr(node, Requirement, label, @concatenate("<<font point-size='32'> <b>", @wrap
     visible(Requirement).
 
 % evidence
+%
+% appliedEvidence(Evidence, Task): Evidence is evidence of Task, and it applies. Evidence
+% with the assessment "notApplicable", for example an archived document, is not drawn.
+% A planned piece of evidence that has only such evidence gets a placeholder, in the
+% same way as secdeva/calculations/evidence finds that it is missing.
+
+appliedEvidence(Evidence, Task) :-
+    link(Evidence, Task, "ismsa/linkTypes/evidences"),
+    not field(Evidence, "base/fieldTypes/assessment", "notApplicable").
+
 drawableCard(Document) :- field(Document, "cardType", "base/cardTypes/controlledDocument").
 drawableCard(ThreatModel) :- field(ThreatModel, "cardType", "secdeva/cardTypes/threatModel").
 drawableCard(Interface) :- field(Interface, "cardType", "secdeva/cardTypes/interface").
@@ -44,14 +54,14 @@ evidence(Evidence) :-
     internalControl(Task),
     visible(Task),
     drawableCard(Evidence),
-    link(Evidence, Task, "ismsa/linkTypes/evidences").
+    appliedEvidence(Evidence, Task).
 
 node(Evidence, toplevelGraph) :- evidence(Evidence).
 
 attr(node, Evidence, label, @concatenate("<<font point-size='32'>", @wrap(Title), "</font> <br/> <font point-size='19'>", EvidenceLabel , "</font>>")) :-
     internalControl(Task),
     visible(Task),
-    link(Evidence, Task, "ismsa/linkTypes/evidences"),
+    appliedEvidence(Evidence, Task),
     secdeva_evidence(TaskIdentifier, EvidenceIdentifier, EvidenceLabel),
     field(Task, "base/fieldTypes/identifier", TaskIdentifier),
     field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier),
@@ -64,7 +74,7 @@ evidencePlaceholder(@concatenate(Task, EvidenceIdentifier, EvidenceLabel)) :-
     secdeva_evidence(TaskIdentifier, EvidenceIdentifier, EvidenceLabel),
     field(Task, "base/fieldTypes/identifier", TaskIdentifier),
     not field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier) :
-    link(Evidence, Task, "ismsa/linkTypes/evidences").
+    appliedEvidence(Evidence, Task).
 
 node(Evidence, toplevelGraph) :- evidencePlaceholder(Evidence).
 
@@ -74,7 +84,7 @@ attr(node, @concatenate(Task, EvidenceIdentifier, EvidenceLabel), label, @concat
     secdeva_evidence(TaskIdentifier, EvidenceIdentifier, EvidenceLabel),
     field(Task, "base/fieldTypes/identifier", TaskIdentifier),
     not field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier) :
-    link(Evidence, Task, "ismsa/linkTypes/evidences").
+    appliedEvidence(Evidence, Task).
 
 % "implements" relationship
 edge((Task2, Task1, 1), toplevelGraph) :-
@@ -110,7 +120,7 @@ attr(edge, (Task2, Task1, 1), label, "<<font point-size='24'>Required by</font>>
 edge((Task, Evidence, 1), toplevelGraph) :-
     internalControl(Task),
     visible(Task),
-    link(Evidence, Task, "ismsa/linkTypes/evidences"),
+    appliedEvidence(Evidence, Task),
     secdeva_evidence(TaskIdentifier, EvidenceIdentifier, _),
     field(Task, "base/fieldTypes/identifier", TaskIdentifier),
     field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier),
@@ -118,7 +128,7 @@ edge((Task, Evidence, 1), toplevelGraph) :-
 attr(edge, (Task, Evidence, 1), label, "<<font point-size='24'>Evidenced by</font>>") :-
     internalControl(Task),
     visible(Task),
-    link(Evidence, Task, "ismsa/linkTypes/evidences"),
+    appliedEvidence(Evidence, Task),
     secdeva_evidence(TaskIdentifier, EvidenceIdentifier, _),
     field(Task, "base/fieldTypes/identifier", TaskIdentifier),
     field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier).
@@ -130,14 +140,14 @@ edge((Task, @concatenate(Task, EvidenceIdentifier, EvidenceLabel), 1), toplevelG
     secdeva_evidence(TaskIdentifier, EvidenceIdentifier, EvidenceLabel),
     field(Task, "base/fieldTypes/identifier", TaskIdentifier),
     not field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier) :
-    link(Evidence, Task, "ismsa/linkTypes/evidences").
+    appliedEvidence(Evidence, Task).
 attr(edge, (Task, @concatenate(Task, EvidenceIdentifier, EvidenceLabel), 1), label, "<<font point-size='24'>Evidenced by</font>>") :-
     internalControl(Task),
     visible(Task),
     secdeva_evidence(TaskIdentifier, EvidenceIdentifier, EvidenceLabel),
     field(Task, "base/fieldTypes/identifier", TaskIdentifier),
     not field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier) :
-    link(Evidence, Task, "ismsa/linkTypes/evidences").
+    appliedEvidence(Evidence, Task).
 
 % To make the links work with SVGs, add the href attribute for nodes
 attr(node, X, href, @concatenate("/cards/", X)) :- node(X, _), not evidencePlaceholder(X).

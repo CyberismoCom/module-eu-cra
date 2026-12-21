@@ -28,6 +28,7 @@ The tests cover:
 - the score on the CRA requirements card,
 - the create buttons for the planned evidence of the eucra activities,
 - the name and the templates of the EU CRA library,
+- the CRA question of the guided set-up and the library that a yes requires,
 - the automatic link to the only governance programme of the workspace.
 
 For the last item, "Test content" also has a project at the root of the
@@ -229,11 +230,57 @@ eucra_test_ok("17 each evidence template creates a card with the planned identif
 
 eucra_test("18 the EU CRA library has its name and not the deprecated template").
 eucra_test_ok("18 the EU CRA library has its name and not the deprecated template") :-
-    2 = #count { Template : secdeva_installableExtension(_, "the EU CRA library", Template, _) },
+    3 = #count { Template : secdeva_installableExtension(_, "the EU CRA library", Template, _) },
     not secdeva_installableExtension(_, _, "eucra/templates/essentialRequirements", _).
 
+% 10. The question of the guided set-up
+%
+% The fixture project answers "yes". Two projects of facts only answer "yes"
+% and "no". They have no registers, so no button can add the library.
 
-% 10. The automatic link to the only governance programme (secdeva/calculations/projectProgramme)
+field(Project, "secdeva/fieldTypes/projectCra", "yes") :- eucra_test_project(Project).
+
+base_projectCardType(eucra_test_craYes, "secdeva/cardTypes/project2").
+base_projectCardType(eucra_test_craNo, "secdeva/cardTypes/project2").
+field(eucra_test_craYes, "secdeva/fieldTypes/projectCra", "yes").
+field(eucra_test_craNo, "secdeva/fieldTypes/projectCra", "no").
+
+eucra_test("19 the set-up asks the CRA question second, and a yes adds the EU CRA library").
+eucra_test_ok("19 the set-up asks the CRA question second, and a yes adds the EU CRA library") :-
+    secdeva_projectQuestion(2, "secdeva/fieldTypes/projectCra", "Must the product meet the EU Cyber Resilience Act (CRA)?"),
+    1 = #count { Ordinal : secdeva_projectQuestion(Ordinal, "secdeva/fieldTypes/projectCra", _) },
+    secdeva_projectQuestionAdds("secdeva/fieldTypes/projectCra", "the EU CRA library"),
+    1 = #count { Library : secdeva_projectQuestionAdds("secdeva/fieldTypes/projectCra", Library) },
+    secdeva_installableExtension(_, "the EU CRA library", _, _).
+
+eucra_test("20 a yes requires the EU CRA library, and a no does not").
+eucra_test_ok("20 a yes requires the EU CRA library, and a no does not") :-
+    secdeva_projectLibraryRequired(eucra_test_craYes, "the EU CRA library"),
+    not secdeva_projectLibraryRequired(eucra_test_craNo, "the EU CRA library").
+
+eucra_test("21 a project that answers yes and has no registers misses the library").
+eucra_test_ok("21 a project that answers yes and has no registers misses the library") :-
+    secdeva_projectLibraryMissing(eucra_test_craYes),
+    not secdeva_projectLibraryMissing(eucra_test_craNo).
+
+eucra_test("22 the fixture project answers yes and has the whole EU CRA library").
+eucra_test_ok("22 the fixture project answers yes and has the whole EU CRA library") :-
+    eucra_test_project(Project),
+    secdeva_projectQuestionAnswered(Project, "secdeva/fieldTypes/projectCra"),
+    secdeva_projectLibraryRequired(Project, "the EU CRA library"),
+    not secdeva_projectLibraryPartToAdd(Project, "eucra/templates/design2", _),
+    not secdeva_projectLibraryPartToAdd(Project, "eucra/templates/implementation2", _).
+
+% A yes also adds the CRA requirements, with the CRA compliance score.
+
+eucra_test("23 the CRA requirements are a part of the EU CRA library").
+eucra_test_ok("23 the CRA requirements are a part of the EU CRA library") :-
+    secdeva_installableExtension("secdeva_register_compliance-controls", "the EU CRA library", "eucra/templates/craRequirements", _),
+    eucra_test_project(Project),
+    secdeva_projectHasLibraryPart(Project, "the EU CRA library"),
+    secdeva_extensionAdded(Project, "eucra/templates/craRequirements").
+
+% 11. The automatic link to the only governance programme (secdeva/calculations/projectProgramme)
 
 eucra_test_programmeProject(Title, Project) :-
     Title = ("Programme test: project at the root of the workspace"; "Programme test: project inside a project at the root"),

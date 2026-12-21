@@ -8,10 +8,10 @@ resultField({{cardKey}}, "tone", Tone, "shortText") :-
   field({{cardKey}}, "base/fieldTypes/assessment", Assessment),
   secdeva_assessmentTone(Assessment, Tone).
 
-% An activity that is in scope and not done yet gets a line on how to finish it
+% An activity that is needed and not done yet gets a line on how to finish it
 
 resultField({{cardKey}}, "notDone", "true", "shortText") :-
-  field({{cardKey}}, "workflowState", "In scope"),
+  field({{cardKey}}, "workflowState", "Needed"),
   field({{cardKey}}, "base/fieldTypes/assessment", Assessment),
   not secdeva_projectStepDoneValue(Assessment).
 
@@ -29,6 +29,14 @@ resultField(Evidence, "tone", Tone, "shortText") :-
 resultField(Evidence, "nextAction", Text, "shortText") :-
   secdeva_activityEvidence({{cardKey}}, Evidence, _, _),
   secdeva_evidenceNextAction(Evidence, Text).
+
+% A planned register that is empty is still missing evidence of a needed activity, so
+% its row has the badge "Missing", as the assessment of the activity says. The page lists
+% missing evidence only for a needed activity.
+
+resultField(Register, "missing", "true", "shortText") :-
+  field({{cardKey}}, "workflowState", "Needed"),
+  secdeva_activityPendingEvidence({{cardKey}}, Register).
 
 % Evidence that needs attention comes first
 

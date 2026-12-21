@@ -17,7 +17,7 @@ Click the title and write the name of the product, for example "Acme gateway".{{
 In one or two sentences: what the product is, who uses it, and what it must protect.{{/unless}}
 {{#if this.ownerDone}}* [x]{{else}}* [ ]{{/if}} *Owner:* {{#field}}"field": "base/fieldTypes/owner", "display": "inline", "showLabel": false{{/field}}{{#unless this.ownerDone}} +
 The person who is responsible for the security of the product. The activities of the project get this owner.{{/unless}}
-{{#if this.levelDone}}* [x]{{else}}* [ ]{{/if}} *Adoption step:* {{#field}}"field": "base/fieldTypes/adoptionStep", "display": "inline", "showLabel": false{{/field}}{{#if this.levelDone}}{{#unless this.notice}} +
+{{#if this.levelDone}}* [x]{{else}}* [ ]{{/if}} *Target adoption step:* {{#field}}"field": "base/fieldTypes/adoptionStep", "display": "inline", "showLabel": false{{/field}}{{#if this.levelDone}}{{#unless this.notice}} +
 The project adds its security activities in three steps. Step 1 has the essential activities. Start with it, and raise the step later.{{/unless}}{{else}} +
 The project adds its security activities in three steps. Step 1 has the essential activities. Start with it, and raise the step later.{{/if}}
 {{#if this.answersDone}}* [x]{{else}}* [ ]{{/if}} *Questions:*{{#unless this.answersDone}} the answers decide which libraries the project needs.{{/unless}}

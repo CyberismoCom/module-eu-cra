@@ -1,6 +1,6 @@
 {
     "name": "secdeva/reports/registerInternalControls",
-    "displayName": "Register - Internal controls",
-    "description": "Produces the contents of the internal controls register",
+    "displayName": "Register - Activities",
+    "description": "Produces the contents of the Activities list",
     "category": "Secure development"
 }

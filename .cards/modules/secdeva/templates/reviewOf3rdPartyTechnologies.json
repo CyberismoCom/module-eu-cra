@@ -2,5 +2,5 @@
     "name": "secdeva/templates/reviewOf3rdPartyTechnologies",
     "displayName": "Review of third-party technologies",
     "category": "Secure development reviews",
-    "description": "A review of security requirement management in a development project"
+    "description": "A review of security requirement management in a security project"
 }

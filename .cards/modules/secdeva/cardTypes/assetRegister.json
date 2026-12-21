@@ -50,6 +50,6 @@
     "optionallyVisibleFields": [
         "base/fieldTypes/identifier"
     ],
-    "description": "A register of the assets of a development project. Defines which criticality fields are required for the assets.",
+    "description": "A register of the assets of a security project. Defines which criticality fields are required for the assets.",
     "category": "Secure development"
 }

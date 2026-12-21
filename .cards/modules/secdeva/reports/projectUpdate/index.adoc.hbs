@@ -1,0 +1,62 @@
+{{#each results}}
+.Update the project
+****
+This project was created from an earlier version of the template.
+
+{{#if this.button}}
+One click on the button makes these changes:
+
+{{#if this.projectCard}}
+* Replaces the content of the project card with the set-up and the dashboard of the current template. A new page "Earlier project description" under the project card keeps the text that was on the project card.
+{{/if}}
+{{#if this.registers}}
+* Moves the activities of each phase under the phase, with the title "Activities". The tree then keeps the phase selected when you open an activity.
+{{/if}}
+{{#if this.titles}}
+* Updates the titles of activities that the template renamed. A title that you changed stays.
+{{/if}}
+{{#if this.settings}}
+* Sets the acceptable and deferrable severity of the Security issues list to the values of the template, low and medium. A value that you set stays.
+{{/if}}
+
+The activities, the evidence, and the progress of the phases do not change.
+
+[.actions]
+--
+{{#action}}
+  "buttonLabel": "Update the project",
+  "actions": [
+    {{#quoted}}
+    create(Project, "base/templates/page") :- secdeva_closestProject({{{cardKey}}}, Project), secdeva_projectCardOutdated(Project).
+    move(Register, Phase) :- secdeva_closestProject({{{cardKey}}}, Project), secdeva_phaseRegisterToMove(Project, Register, Phase).
+    setField(Register, "title", "Activities") :- secdeva_closestProject({{{cardKey}}}, Project), secdeva_phaseRegisterToMove(Project, Register, _).
+    setField(Card, "title", Title) :- secdeva_closestProject({{{cardKey}}}, Project), secdeva_titleToUpdate(Project, Card, Title).
+    setField(Card, Field, Value) :- secdeva_closestProject({{{cardKey}}}, Project), secdeva_fieldToSet(Project, Card, Field, Value).
+    {{/quoted}},
+    {{#quoted}}
+    copyContent(Page, Project) :- secdeva_closestProject({{{cardKey}}}, Project), created(Page, Project, "base/templates/page", _, _).
+    setField(Page, "title", Title) :- secdeva_closestProject({{{cardKey}}}, Project), created(Page, Project, "base/templates/page", _, _), secdeva_earlierDescriptionTitle(Title).
+    {{/quoted}},
+    {{#quoted}}
+    copyContent(Project, Template) :- secdeva_closestProject({{{cardKey}}}, Project), created(_, Project, "base/templates/page", _, _), secdeva_project2TemplateCard(Template).
+    setField(Project, "secdeva/fieldTypes/guidedSetUp", false) :- secdeva_closestProject({{{cardKey}}}, Project), created(_, Project, "base/templates/page", _, _).
+    {{/quoted}}
+  ]
+{{/action}}
+
+--
+
+{{/if}}
+{{#if this.earlierDescription}}
+{{#each this.earlierDescription}}
+The page {{#xref}}"cardKey": "{{this.key}}"{{/xref}} has the text that was on the project card. Move the text that you still need to its place, for example the description of the product to the field Description of the project card. Then remove the page, or give it another title if you keep it. This notice shows until you do. The page shows a macro error where the text had the fields of the adoption step, because these fields are now on the project card. Remove these field macros from the page.
+{{/each}}
+
+{{/if}}
+{{#if this.oldPages}}
+The current template does not have the pages "Getting started" and "Status & next steps". The project card shows what they showed. Remove them when you no longer need them.
+
+{{/if}}
+An AI assistant that is connected to this project can help with the skill "Update a security project to the current template". Ask it, for example: "Update this project to the latest template."
+****
+{{/each}}

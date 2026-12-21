@@ -93,7 +93,7 @@ Record each finding as the right kind of card. The buttons on the element's page
 |---|---|---|---|
 | A **threat**: something that can cause harm by exploiting weaknesses | Risk | `secdeva/templates/productRisk2` in the Risks register | element → risk: `ismsa/linkTypes/presentsRisk`, from each affected element |
 | A **weakness** or vulnerability in the design or in a component | Security issue | `secdeva/templates/securityIssue` in the Security issues register | element → issue: `ismsa/linkTypes/presentsRisk`; issue → risk: `secdeva/linkTypes/increasesRisk` |
-| A **countermeasure** to build or enforce | Security requirement | `secdeva/templates/securityRequirement` in the Security requirements register | requirement → element: `secdeva/linkTypes/appliesTo`; requirement → risk or issue: `ismsa/linkTypes/mitigates` |
+| A **countermeasure** to build or enforce | Security requirement | `secdeva/templates/securityRequirement` in the Security requirements list | requirement → element: `secdeva/linkTypes/appliesTo`; requirement → risk or issue: `ismsa/linkTypes/mitigates` |
 | A **product** that implements an element | Product | `secdeva/templates/thirdPartyProduct` or `secdeva/templates/ownProduct` in the solution structure | element → product: `secdeva/linkTypes/implementedBy` |
 | A **design decision**, such as accepting a risk | Decision | `base/templates/decision` in the Decisions register | element → decision: `base/linkTypes/relatesTo` |
 
@@ -102,7 +102,7 @@ Record each finding as the right kind of card. The buttons on the element's page
 ### Risk
 
 ```
-create_card(template="secdeva/templates/productRisk2", parentKey="<risk register>")
+create_card(template="secdeva/templates/productRisk2", parentKey="<Risks list>")
 edit_card_metadata(cardKey="<risk>", field="title", value="Unauthorised control of the turbine governor through the vendor 4G modem")
 create_link(sourceKey="<affected element>", destinationKey="<risk>", linkType="ismsa/linkTypes/presentsRisk")
 ```
@@ -118,7 +118,7 @@ Fill in the sections of the risk's content with `edit_card_content`: related ass
 ### Security issue
 
 ```
-create_card(template="secdeva/templates/securityIssue", parentKey="<security issue register>")
+create_card(template="secdeva/templates/securityIssue", parentKey="<Security issues list>")
 create_link(sourceKey="<affected element>", destinationKey="<issue>", linkType="ismsa/linkTypes/presentsRisk")
 create_link(sourceKey="<issue>", destinationKey="<risk>", linkType="secdeva/linkTypes/increasesRisk")
 ```
@@ -147,7 +147,7 @@ Describe the issue in the content: what it is, how it could be exploited, which 
 ### Security requirement
 
 ```
-create_card(template="secdeva/templates/securityRequirement", parentKey="<security requirement register>")
+create_card(template="secdeva/templates/securityRequirement", parentKey="<Security requirements list>")
 create_link(sourceKey="<requirement>", destinationKey="<element>", linkType="secdeva/linkTypes/appliesTo")
 create_link(sourceKey="<requirement>", destinationKey="<risk or issue>", linkType="ismsa/linkTypes/mitigates")
 ```

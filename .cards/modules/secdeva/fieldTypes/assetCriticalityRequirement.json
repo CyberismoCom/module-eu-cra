@@ -19,5 +19,5 @@
             "enumDescription": "The criticality of confidentiality, integrity, availability and health, safety and the environment is required for each asset, in addition to the overall criticality"
         }
     ],
-    "description": "Defines which criticality fields are required for the assets of a development project"
+    "description": "Defines which criticality fields are required for the assets of a security project"
 }

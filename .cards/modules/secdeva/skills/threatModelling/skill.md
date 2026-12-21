@@ -10,7 +10,7 @@ Create every threat model **inside a project**, a card of type `secdeva/cardType
 
 The project connects the threat model to everything else:
 
-- The project's *Manage threat models* control lists the threat model as its evidence automatically.
+- The *Manage threat models* activity of the project lists the threat model as its evidence automatically.
 - Risks go to the project's **Risks** register, security issues to **Security issues**, security requirements to **Security requirements**, and the products that implement the elements to the **Solution structure**.
 - Processes, data stores and interfaces of the threat model are assets of the project.
 

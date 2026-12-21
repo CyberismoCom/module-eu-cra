@@ -1,6 +1,6 @@
 == What it is for
 
-The register "CRA requirements" shows how far a product is from meeting the CRA. Nobody sets the assessment of a CRA requirement by hand. The rules assess each requirement from the cards that implement it. The CRA compliance score is the share of the requirements in scope that are OK.
+The register "CRA requirements" shows how far a product is from meeting the CRA. By default, the rules assess each requirement from the cards that implement it. If a requirement cannot be evidenced automatically, you can override its assessment, but you must also override "Assessment explanation" to explain the manual assessment. The CRA compliance score is the share of the requirements in scope that are OK.
 
 == How the cards work together
 

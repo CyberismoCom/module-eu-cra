@@ -69,3 +69,17 @@ resultField(Register, "templateCardType", CardType, "shortText") :-
 childResult(Project, Page, "earlierDescription") :-
   result(Project),
   secdeva_earlierDescriptionPage(Project, Page).
+
+% The registers under "Registers", in the order in which the phases use them
+% (secdeva_registerPlace in secdeva/calculations/registerPlaces). The skill
+% lists them only when a register is out of order.
+
+childResult(Project, Register, "registerOrder") :-
+  result(Project),
+  secdeva_registerOutOfOrder(Project, _),
+  secdeva_registerPlace(Project, Register, _, _).
+resultField(Register, "placeOrder", N, "integer") :-
+  childResult(Project, Register, "registerOrder"),
+  secdeva_registerPlace(Project, Register, (N, _), _).
+
+order(2, "registerOrder", 1, "placeOrder", "ASC").

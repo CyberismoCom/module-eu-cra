@@ -121,5 +121,55 @@ The project does not need these activities on its adoption step. To add them, se
 ====
 {{/if}}
 
+{{#if this.registers}}
+== Registers of this phase
+
+The registers of the project are under "Registers". This phase uses these:
+
+{{#each this.registers}}
+[.neutral]
+====
+[discrete]
+=== {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
+
+{{#if this.text}}
+{{this.text}}
+
+{{/if}}
+{{#if this.itemCount}}
+{{#if (eq this.itemCount 1)}}One item{{else}}{{this.itemCount}} items{{/if}}, {{#if (eq this.openCount this.itemCount)}}all open{{else if this.openCount}}{{this.openCount}} open{{else}}none open{{/if}}.
+{{else}}
+The register has no items that apply yet.
+{{/if}}
+
+{{#if this.failedItems}}
+Items that fail policy checks:
+
+{{#each this.failedItems}}
+{{#if (eq (min @index 4) @index)}}
+* xref:{{this.item}}.adoc[{{{this.itemTitle}}}]: {{this.failures}} failed {{#if (eq this.failures 1)}}check{{else}}checks{{/if}}
+{{/if}}
+{{/each}}
+{{#if (ne (min this.failedItems.length 5) this.failedItems.length)}}
+* xref:{{this.key}}.adoc[and {{subtract this.failedItems.length 5}} more]
+{{/if}}
+
+{{/if}}
+{{#if this.template}}
+[.actions]
+--
+{{#createCards}}
+  "template": "{{this.template}}",
+  "buttonLabel": "{{this.buttonLabel}}",
+  "cardKey": "{{this.key}}",
+  "variant": "outlined"
+{{/createCards}}
+--
+{{/if}}
+====
+
+{{/each}}
+{{/if}}
+
 {{/each}}
 

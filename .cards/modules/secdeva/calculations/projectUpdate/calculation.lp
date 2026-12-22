@@ -9,8 +9,10 @@
 % - the changes that need no decision, which the button of
 %   secdeva/reports/projectUpdate does in one click: the phase registers move
 %   under their phases, the default titles that changed, the empty settings
-%   of the security issue register, and the content of the project card,
-%   whose earlier text the button keeps on a page,
+%   of the security issue register, the order of the registers
+%   (secdeva_registerRank in secdeva/calculations/registerPlaces), and the
+%   content of the project card, whose earlier text the button keeps on a
+%   page,
 % - the changes that need a decision of the user, which the skill
 %   secdeva/skills/projectUpdate guides an assistant through: the page with
 %   the earlier text, and the cards that the template no longer has,
@@ -125,6 +127,7 @@ secdeva_projectButtonUpdate(Project) :- secdeva_phaseRegisterToMove(Project, _, 
 secdeva_projectButtonUpdate(Project) :- secdeva_titleToUpdate(Project, _, _).
 secdeva_projectButtonUpdate(Project) :- secdeva_fieldToSet(Project, _, _, _).
 secdeva_projectButtonUpdate(Project) :- secdeva_projectCardOutdated(Project).
+secdeva_projectButtonUpdate(Project) :- secdeva_registerOutOfOrder(Project, _).
 
 %
 % The project card

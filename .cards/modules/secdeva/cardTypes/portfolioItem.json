@@ -1,8 +1,13 @@
 {
     "name": "secdeva/cardTypes/portfolioItem",
     "displayName": "Portfolio item",
-    "workflow": "ismsa/workflows/asset",
+    "workflow": "secdeva/workflows/portfolioItem",
     "customFields": [
+        {
+            "name": "secdeva/fieldTypes/shortDescription",
+            "displayName": "",
+            "isCalculated": false
+        },
         {
             "name": "base/fieldTypes/owner",
             "displayName": "",
@@ -46,6 +51,11 @@
             "isCalculated": false
         },
         {
+            "name": "secdeva/fieldTypes/craPlacedFrom2027",
+            "displayName": "",
+            "isCalculated": false
+        },
+        {
             "name": "secdeva/fieldTypes/craExclusion",
             "displayName": "",
             "isCalculated": false
@@ -67,6 +77,11 @@
         },
         {
             "name": "secdeva/fieldTypes/craProductCategory",
+            "displayName": "",
+            "isCalculated": false
+        },
+        {
+            "name": "secdeva/fieldTypes/craRemoteDataProcessing",
             "displayName": "",
             "isCalculated": false
         },
@@ -98,15 +113,18 @@
         "secdeva/fieldTypes/craScopeExplanation"
     ],
     "optionallyVisibleFields": [
+        "secdeva/fieldTypes/shortDescription",
         "base/fieldTypes/owner",
         "secdeva/fieldTypes/productCount",
         "secdeva/fieldTypes/productOrigin",
         "secdeva/fieldTypes/deliveryModel",
         "secdeva/fieldTypes/craProductWithDigitalElements",
         "secdeva/fieldTypes/craEuMarket",
+        "secdeva/fieldTypes/craPlacedFrom2027",
         "secdeva/fieldTypes/craExclusion",
         "secdeva/fieldTypes/craScopeJustification",
         "secdeva/fieldTypes/craProductCategory",
+        "secdeva/fieldTypes/craRemoteDataProcessing",
         "secdeva/fieldTypes/supportPeriodStatus",
         "secdeva/fieldTypes/supportPeriodDetails",
         "base/fieldTypes/informationClassification",

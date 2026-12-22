@@ -53,15 +53,28 @@ secdeva_craOutOfScopeReason(Item, 5, "The product is a built-in component of ano
     secdeva_portfolioItem(Item),
     field(Item, "secdeva/fieldTypes/supplyChainRole", "integratedComponent").
 
+% The CRA applies to each unit. Units placed on the market before 11 December 2027 have only the
+% reporting obligations (Article 69), and Article 14 gives those to the manufacturer.
+
+secdeva_craOutOfScopeReason(Item, 6, "All units were placed on the market before 11 December 2027, so only the reporting obligations apply, and they belong to the manufacturer.") :-
+    secdeva_portfolioItem(Item),
+    field(Item, "secdeva/fieldTypes/craPlacedFrom2027", "no"),
+    field(Item, "secdeva/fieldTypes/supplyChainRole", Role),
+    secdeva_craInScopeExplanation(Role, _),
+    Role != "manufacturer".
+
 % A scope question without an answer
 
-secdeva_craQuestion("secdeva/fieldTypes/craProductWithDigitalElements").
-secdeva_craQuestion("secdeva/fieldTypes/craExclusion").
-secdeva_craQuestion("secdeva/fieldTypes/craEuMarket").
+secdeva_craQuestion("secdeva/fieldTypes/craProductWithDigitalElements",
+    "Record whether the product is a product with digital elements.").
+secdeva_craQuestion("secdeva/fieldTypes/craExclusion",
+    "Record whether Article 2 of the CRA excludes the product.").
+secdeva_craQuestion("secdeva/fieldTypes/craEuMarket",
+    "Record whether the product is made available on the EU market.").
 
-secdeva_craQuestionOpen(Item) :-
+secdeva_craQuestionOpen(Item, Question, Message) :-
     secdeva_portfolioItem(Item),
-    secdeva_craQuestion(Question),
+    secdeva_craQuestion(Question, Message),
     not field(Item, Question, _).
 
 % The roles that bring obligations under the CRA
@@ -75,13 +88,34 @@ secdeva_craScope(Item, "outOfScope", Explanation) :-
     Priority = #min { P : secdeva_craOutOfScopeReason(Item, P, _) },
     secdeva_craOutOfScopeReason(Item, Priority, Explanation).
 
-secdeva_craScope(Item, "inScope", Explanation) :-
+% The CRA applies to the product, with all obligations or only some of them
+
+secdeva_craApplies(Item, Role) :-
     secdeva_portfolioItem(Item),
     not secdeva_craOutOfScopeReason(Item, _, _),
     field(Item, "secdeva/fieldTypes/craProductWithDigitalElements", "yes"),
     field(Item, "secdeva/fieldTypes/craExclusion", "no"),
     field(Item, "secdeva/fieldTypes/craEuMarket", "yes"),
     field(Item, "secdeva/fieldTypes/supplyChainRole", Role),
+    secdeva_craInScopeExplanation(Role, _).
+
+% The workflow state does not decide the obligations: a product that is retired after
+% 11 December 2027 keeps them. It decides only whether the question about the date must have an
+% answer. Without an answer, a planned or active product has all obligations.
+
+secdeva_craPlacedQuestionOpen(Item) :-
+    secdeva_craApplies(Item, _),
+    field(Item, "workflowState", "Retired"),
+    not field(Item, "secdeva/fieldTypes/craPlacedFrom2027", _).
+
+secdeva_craScope(Item, "reportingOnly", "All units were placed on the market before 11 December 2027, so only the reporting obligations of the manufacturer apply.") :-
+    secdeva_craApplies(Item, "manufacturer"),
+    field(Item, "secdeva/fieldTypes/craPlacedFrom2027", "no").
+
+secdeva_craScope(Item, "inScope", Explanation) :-
+    secdeva_craApplies(Item, Role),
+    not field(Item, "secdeva/fieldTypes/craPlacedFrom2027", "no"),
+    not secdeva_craPlacedQuestionOpen(Item),
     secdeva_craInScopeExplanation(Role, Explanation).
 
 secdeva_craScopeDecided(Item) :-
@@ -90,8 +124,15 @@ secdeva_craScopeDecided(Item) :-
 secdeva_craScopeDecided(Item) :-
     secdeva_craScope(Item, "inScope", _).
 
+secdeva_craScopeDecided(Item) :-
+    secdeva_craScope(Item, "reportingOnly", _).
+
+secdeva_craScope(Item, "toAnalyse", "The product is retired. Record whether units were placed on the EU market on or after 11 December 2027.") :-
+    secdeva_craPlacedQuestionOpen(Item).
+
 secdeva_craScope(Item, "toAnalyse", "Answer the questions about the CRA scope, and record the origin and the delivery model.") :-
     secdeva_portfolioItem(Item),
+    not secdeva_craPlacedQuestionOpen(Item),
     not secdeva_craScopeDecided(Item).
 
 fieldCalculated(Item, "secdeva/fieldTypes/craScope", Scope) :-
@@ -107,13 +148,28 @@ fieldCalculated(Item, "secdeva/fieldTypes/craScopeExplanation", Explanation) :-
 % can use these checks to show how far the analysis is.
 %
 
+% One failure for each open question, on the field that needs the answer. When one answer already
+% puts the product out of scope, the other questions need no answer.
+
 policyCheckFailure(
-    Item, "Product portfolio", "The CRA scope is not analysed",
-    "Answer the questions about the CRA scope: product with digital elements, exclusion by Article 2, and the EU market.",
-    "secdeva/fieldTypes/craProductWithDigitalElements") :-
+    Item, "Product portfolio", "The CRA scope is not analysed", Message, Question) :-
         secdeva_portfolioItem(Item),
+        secdeva_craScope(Item, "toAnalyse", _),
         field(Item, "secdeva/fieldTypes/deliveryModel", _),
-        secdeva_craQuestionOpen(Item).
+        secdeva_craQuestionOpen(Item, Question, Message).
+
+policyCheckFailure(
+    Item, "Product portfolio", "Date of the last units not given for a retired product",
+    "Record whether units of this product were placed on the EU market, or substantially modified, on or after 11 December 2027. The answer decides whether all CRA obligations apply, or only the reporting obligations.",
+    "secdeva/fieldTypes/craPlacedFrom2027") :-
+        secdeva_craPlacedQuestionOpen(Item).
+
+policyCheckFailure(
+    Item, "Product portfolio", "Remote data processing not given",
+    "Record whether the product includes a remote data processing solution. The solution is part of the product under the CRA.",
+    "secdeva/fieldTypes/craRemoteDataProcessing") :-
+        secdeva_craScope(Item, ("inScope"; "reportingOnly"), _),
+        not field(Item, "secdeva/fieldTypes/craRemoteDataProcessing", _).
 
 policyCheckFailure(
     Item, "Product portfolio", "Justification not given for a product out of the CRA scope",
@@ -142,6 +198,14 @@ policyCheckFailure(
     "secdeva/fieldTypes/productCount") :-
         secdeva_portfolioItem(Item),
         not field(Item, "secdeva/fieldTypes/productCount", _).
+
+policyCheckFailure(
+    Item, "Product portfolio", "Number of products is less than 1",
+    "An item covers at least one product. Correct the number.",
+    "secdeva/fieldTypes/productCount") :-
+        secdeva_portfolioItem(Item),
+        field(Item, "secdeva/fieldTypes/productCount", Count),
+        Count < 1.
 
 %
 % Products in the solution structure

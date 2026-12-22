@@ -135,6 +135,15 @@ resultField(Control, "dashboardOrder", Index, "integer") :-
   secdeva_dashboardProject(Project),
   secdeva_projectStepIndex(Project, Index, Control).
 
+% The phase of each activity, as the governance programme of ismsa shows the
+% area of each step (E20-D31)
+
+field(Control, "dashboardPhase", PhaseTitle) :-
+  secdeva_dashboardProject(Project),
+  secdeva_projectStepIndex(Project, _, Control),
+  secdeva_projectControlPhase(Project, Control, Phase, _),
+  field(Phase, "title", PhaseTitle).
+
 field(Control, "dashboardDone", "true") :-
   secdeva_dashboardProject(Project),
   secdeva_projectStepDone(Project, Control).

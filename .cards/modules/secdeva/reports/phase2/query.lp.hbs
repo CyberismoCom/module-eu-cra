@@ -222,3 +222,58 @@ resultFields((Template, Register),
     "buttonLabel", ButtonLabel, "shortText") :-
     childResult(result, (Template, Register), "extensions"),
     secdeva_installableExtension("{{controls}}", _, Template, ButtonLabel).
+
+% The registers that the phase uses (secdeva_phasePageRegister in
+% secdeva/calculations/registerPlaces), in the order of the facts. The page
+% lists them after the activities.
+
+childResultCollection(result, "registers").
+
+childResult(result, Register, "registers") :-
+    secdeva_phasePageRegister({{cardKey}}, Register, _).
+
+resultFields(Register,
+    "listOrder", Order, "integer",
+    "itemCount", Items, "integer",
+    "openCount", Open, "integer") :-
+    secdeva_phasePageRegister({{cardKey}}, Register, Order),
+    secdeva_phasePageRegisterItems(Register, Items),
+    secdeva_phasePageRegisterOpenItems(Register, Open).
+
+resultField(Register, "text", Text, "shortText") :-
+    secdeva_phasePageRegister({{cardKey}}, Register, _),
+    field(Register, "base/fieldTypes/identifier", Identifier),
+    field({{cardKey}}, "base/fieldTypes/identifier", PhaseIdentifier),
+    secdeva_registerPhaseText(Identifier, PhaseIdentifier, Text).
+
+resultFields(Register,
+    "template", Template, "shortText",
+    "buttonLabel", Label, "shortText") :-
+    secdeva_phasePageRegister({{cardKey}}, Register, _),
+    field(Register, "base/fieldTypes/identifier", Identifier),
+    secdeva_registerCreate(Identifier, Template, Label).
+
+order(2, "registers", 1, "listOrder", "ASC").
+
+% The items of a register that fail policy checks, in the order of their
+% titles. The template shows the first five and a link to the register with the
+% number of the others. The keys are tuples, so that they do not collide with
+% the keys of the registers.
+
+childResultCollection(Register, "failedItems") :-
+    secdeva_phasePageRegister({{cardKey}}, Register, _).
+
+childResult(Register, (Register, Item), "failedItems") :-
+    secdeva_phasePageRegister({{cardKey}}, Register, _),
+    secdeva_registerFailedItem(Register, Item, _).
+
+resultFields((Register, Item),
+    "item", Item, "shortText",
+    "itemTitle", Title, "shortText",
+    "failures", Failures, "integer") :-
+    secdeva_phasePageRegister({{cardKey}}, Register, _),
+    secdeva_registerFailedItem(Register, Item, Failures),
+    field(Item, "title", Title).
+
+order(3, "failedItems", 1, "itemTitle", "ASC").
+order(3, "failedItems", 2, "item", "ASC").

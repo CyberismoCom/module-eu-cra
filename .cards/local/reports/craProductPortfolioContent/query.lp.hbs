@@ -21,6 +21,9 @@ resultField(result, "toAnalyse", N, "integer") :-
 resultField(result, "inScope", N, "integer") :-
     N = #count { Item : eucra_cppScope(Item, "inScope") }.
 
+resultField(result, "reportingOnly", N, "integer") :-
+    N = #count { Item : eucra_cppScope(Item, "reportingOnly") }.
+
 resultField(result, "outOfScope", N, "integer") :-
     N = #count { Item : eucra_cppScope(Item, "outOfScope") }.
 

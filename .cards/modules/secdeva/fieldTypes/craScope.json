@@ -14,6 +14,11 @@
             "enumDescription": "The CRA applies to the product."
         },
         {
+            "enumValue": "reportingOnly",
+            "enumDisplayValue": "Reporting obligations only",
+            "enumDescription": "All units were placed on the market before 11 December 2027, so only the reporting obligations of the manufacturer (Article 14) apply."
+        },
+        {
             "enumValue": "outOfScope",
             "enumDisplayValue": "Out of scope",
             "enumDescription": "The CRA does not apply to the product."

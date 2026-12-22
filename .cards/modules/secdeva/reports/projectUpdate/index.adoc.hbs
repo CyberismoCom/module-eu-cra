@@ -15,6 +15,9 @@ One click on the button makes these changes:
 {{#if this.titles}}
 * Updates the titles of activities that the template renamed. A title that you changed stays.
 {{/if}}
+{{#if this.order}}
+* Puts the lists under "Registers" in the order in which the phases use them, from Assets to Activities.
+{{/if}}
 {{#if this.settings}}
 * Sets the acceptable and deferrable severity of the Security issues list to the values of the template, low and medium. A value that you set stays.
 {{/if}}
@@ -40,6 +43,18 @@ The activities, the evidence, and the progress of the phases do not change.
     {{#quoted}}
     copyContent(Project, Template) :- secdeva_closestProject({{{cardKey}}}, Project), created(_, Project, "base/templates/page", _, _), secdeva_project2TemplateCard(Template).
     setField(Project, "secdeva/fieldTypes/guidedSetUp", false) :- secdeva_closestProject({{{cardKey}}}, Project), created(_, Project, "base/templates/page", _, _).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- secdeva_closestProject({{{cardKey}}}, Project), secdeva_registerRank(Project, Card, After).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- secdeva_closestProject({{{cardKey}}}, Project), secdeva_registerRank(Project, Card, After).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- secdeva_closestProject({{{cardKey}}}, Project), secdeva_registerRank(Project, Card, After).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- secdeva_closestProject({{{cardKey}}}, Project), secdeva_registerRank(Project, Card, After).
     {{/quoted}}
   ]
 {{/action}}

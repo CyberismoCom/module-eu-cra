@@ -32,7 +32,7 @@ Target adoption step: {{#field}}"field": "base/fieldTypes/adoptionStep", "displa
 Raise the step when the activities of the current step are done.
 
 {{#each this.allSteps}}
-* {{#if this.dashboardDone}}[x]{{else}}[ ]{{/if}} {{#xref}}"cardKey": "{{this.key}}"{{/xref}}
+* {{#if this.dashboardDone}}[x]{{else}}[ ]{{/if}} {{#xref}}"cardKey": "{{this.key}}"{{/xref}}{{#if this.dashboardPhase}} ({{this.dashboardPhase}}){{/if}}
 {{/each}}
 ====
 {{else}}

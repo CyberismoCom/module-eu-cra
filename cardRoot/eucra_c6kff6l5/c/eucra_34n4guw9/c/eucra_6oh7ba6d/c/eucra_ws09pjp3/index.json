@@ -1,6 +1,6 @@
 {
     "rank": "0|b",
-    "workflowState": "Draft",
+    "workflowState": "Planned",
     "createdAt": "2026-11-23T19:21:51.509Z",
     "links": [],
     "cardType": "secdeva/cardTypes/portfolioItem",
@@ -14,5 +14,6 @@
     "secdeva/fieldTypes/craEuMarket": "yes",
     "secdeva/fieldTypes/craProductCategory": "default",
     "secdeva/fieldTypes/productOrigin": "own",
-    "secdeva/fieldTypes/supportPeriodStatus": "beingDefined"
+    "secdeva/fieldTypes/supportPeriodStatus": "beingDefined",
+    "secdeva/fieldTypes/craRemoteDataProcessing": "no"
 }

@@ -3,12 +3,22 @@
 An item can cover one product, or several products that have the same answers. If the answers differ, create a separate item for each set of answers.
 
 {{#field}}
+  "field": "secdeva/fieldTypes/shortDescription"
+{{/field}}
+
+{{#field}}
   "field": "secdeva/fieldTypes/productCount"
 {{/field}}
 
 {{#field}}
   "field": "base/fieldTypes/owner"
 {{/field}}
+
+The status of the item shows where the product is in its life:
+
+* *Planned*: the product is not on the market or in use yet.
+* *Active*: the product is on the market or in use.
+* *Retired*: the product is no longer sold or operated. Keep the item, because obligations can continue after the product is retired.
 
 == Supply chain role
 
@@ -32,7 +42,7 @@ Is the product our own, or does it come from a third party? What do we do with i
 
 == CRA scope
 
-Answer the three questions. The CRA scope is calculated from the answers and the supply chain role.
+Answer the questions. The CRA scope is calculated from the answers and the supply chain role.
 
 {{#field}}
   "field": "secdeva/fieldTypes/craProductWithDigitalElements"
@@ -44,6 +54,12 @@ Answer the three questions. The CRA scope is calculated from the answers and the
 
 {{#field}}
   "field": "secdeva/fieldTypes/craEuMarket"
+{{/field}}
+
+The CRA applies to each unit of a product and not to the product type. If all units were placed on the EU market before 11 December 2027, only the reporting obligations of the manufacturer apply. A substantial modification on or after that date brings all obligations. Answer this question when the product is retired, or when its sales end before that date. Without an answer, the scope of a planned or active product includes all obligations.
+
+{{#field}}
+  "field": "secdeva/fieldTypes/craPlacedFrom2027"
 {{/field}}
 
 {{#field}}
@@ -60,9 +76,17 @@ When the product is out of scope, write the reasons for the answers.
   "field": "secdeva/fieldTypes/craScopeJustification"
 {{/field}}
 
+== Remote data processing
+
+A remote data processing solution is part of the product under the CRA, so the obligations cover it too. A service that the product does not need for its functions is not such a solution.
+
+{{#field}}
+  "field": "secdeva/fieldTypes/craRemoteDataProcessing"
+{{/field}}
+
 == Product category and support period
 
-When the CRA applies, choose the product category. Annex III of the CRA lists the important products, and Annex IV lists the critical products. The category decides the conformity assessment.
+When all CRA obligations apply, choose the product category. Annex III of the CRA lists the important products, and Annex IV lists the critical products. The category decides the conformity assessment.
 
 {{#field}}
   "field": "secdeva/fieldTypes/craProductCategory"

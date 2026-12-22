@@ -1,0 +1,18 @@
+{
+    "name": "secdeva/fieldTypes/craRemoteDataProcessing",
+    "displayName": "Remote data processing solution",
+    "dataType": "enum",
+    "enumValues": [
+        {
+            "enumValue": "yes",
+            "enumDisplayValue": "Yes",
+            "enumDescription": "The product includes a remote data processing solution. The solution is part of the product under the CRA."
+        },
+        {
+            "enumValue": "no",
+            "enumDisplayValue": "No",
+            "enumDescription": "The product does not include a remote data processing solution."
+        }
+    ],
+    "description": "Does the product need data processing at a distance to perform one of its functions, with software that the manufacturer designs and develops, or that is developed under the responsibility of the manufacturer? An example is the cloud service of the manufacturer that a device or a mobile app needs."
+}

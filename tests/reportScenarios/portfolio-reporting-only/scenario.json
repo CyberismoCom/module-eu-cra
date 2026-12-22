@@ -1,0 +1,18 @@
+{
+    "description": "The register \"CRA product portfolio\" with a retired item that has only the reporting obligations. It has its own count and slice, it does not count as in scope or out of scope, and it has no button for a security project.",
+    "report": {
+        "name": "eucra/reports/craProductPortfolioContent",
+        "cardKey": "eucra_6oh7ba6d"
+    },
+    "expect": [
+        "In the CRA scope: *0*",
+        "With the reporting obligations only: *1*",
+        "Out of the CRA scope: *1*",
+        "To analyse: *0*",
+        "Reporting obligations only"
+    ],
+    "reject": [
+        "Create a security project",
+        "by product category"
+    ]
+}

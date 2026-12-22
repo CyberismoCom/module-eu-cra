@@ -1,0 +1,18 @@
+{
+    "name": "secdeva/fieldTypes/craPlacedFrom2027",
+    "displayName": "Placed on the EU market from 11 December 2027",
+    "dataType": "enum",
+    "enumValues": [
+        {
+            "enumValue": "yes",
+            "enumDisplayValue": "Yes",
+            "enumDescription": "Units of the product are placed on the EU market on or after 11 December 2027, or units placed earlier are substantially modified on or after that date. All CRA obligations apply."
+        },
+        {
+            "enumValue": "no",
+            "enumDisplayValue": "No",
+            "enumDescription": "All units were placed on the EU market before 11 December 2027, and none of them is substantially modified on or after that date. Only the reporting obligations of the manufacturer apply (Article 69)."
+        }
+    ],
+    "description": "Are units of the product placed on the EU market, or substantially modified, on or after 11 December 2027? The CRA applies to each unit and not to the product type."
+}

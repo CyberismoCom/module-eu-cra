@@ -18,7 +18,7 @@ Add the library "Security response and compliance basics" of the ISMS essentials
 
 For each item, record the origin and the delivery model, and answer the questions about the CRA scope. The rules calculate the supply chain role and the scope. When the CRA applies, record whether the product includes a remote data processing solution. When all obligations apply, also choose the product category, and record the status of the support period. When the CRA does not apply, write the justification.
 
-The scope is "Reporting obligations only" when the organisation is the manufacturer and all units were placed on the EU market before 11 December 2027. A retired product must have the answer about this date.
+The scope is "Reporting obligations only" when the organisation is the manufacturer and all units were placed on the EU market before 11 December 2027, without a substantial modification on or after that date. A retired product must have the answer about this date.
 
 For an item in the CRA scope with all obligations, a button creates a security project and links the item to it.
 

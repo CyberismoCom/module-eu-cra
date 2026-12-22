@@ -108,9 +108,7 @@
     ],
     "alwaysVisibleFields": [
         "secdeva/fieldTypes/supplyChainRole",
-        "secdeva/fieldTypes/supplyChainRoleJustification",
-        "secdeva/fieldTypes/craScope",
-        "secdeva/fieldTypes/craScopeExplanation"
+        "secdeva/fieldTypes/craScope"
     ],
     "optionallyVisibleFields": [
         "secdeva/fieldTypes/shortDescription",
@@ -118,10 +116,12 @@
         "secdeva/fieldTypes/productCount",
         "secdeva/fieldTypes/productOrigin",
         "secdeva/fieldTypes/deliveryModel",
+        "secdeva/fieldTypes/supplyChainRoleJustification",
         "secdeva/fieldTypes/craProductWithDigitalElements",
         "secdeva/fieldTypes/craEuMarket",
         "secdeva/fieldTypes/craPlacedFrom2027",
         "secdeva/fieldTypes/craExclusion",
+        "secdeva/fieldTypes/craScopeExplanation",
         "secdeva/fieldTypes/craScopeJustification",
         "secdeva/fieldTypes/craProductCategory",
         "secdeva/fieldTypes/craRemoteDataProcessing",

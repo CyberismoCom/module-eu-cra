@@ -1,0 +1,13 @@
+{
+    "description": "The register \"CRA product portfolio\" with two items in the CRA scope without a product category: one of a manufacturer and one of an importer. Only the manufacturer must choose a category, so \"Not chosen yet\" counts one item.",
+    "report": {
+        "name": "eucra/reports/craProductPortfolioContent",
+        "cardKey": "eucra_6oh7ba6d"
+    },
+    "expect": [
+        "In the CRA scope: *2*",
+        "Manufacturer | Importer | 1 | 1 | In the CRA scope, by supply chain role",
+        "Not chosen yet | 1 | In the CRA scope, by product category"
+    ],
+    "reject": []
+}

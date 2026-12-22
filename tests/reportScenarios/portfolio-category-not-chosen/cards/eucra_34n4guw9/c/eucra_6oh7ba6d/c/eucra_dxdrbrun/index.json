@@ -1,0 +1,17 @@
+{
+    "rank": "0|c",
+    "workflowState": "Planned",
+    "createdAt": "2026-11-23T19:21:52.821Z",
+    "links": [],
+    "cardType": "secdeva/cardTypes/portfolioItem",
+    "title": "Test product that we import",
+    "templateCardKey": "secdeva_crnodec8",
+    "secdeva/fieldTypes/productCount": 1,
+    "lastUpdated": "2026-11-23T19:21:52.822Z",
+    "secdeva/fieldTypes/deliveryModel": "weImportAndDeliver",
+    "secdeva/fieldTypes/craProductWithDigitalElements": "yes",
+    "secdeva/fieldTypes/craExclusion": "no",
+    "secdeva/fieldTypes/craEuMarket": "yes",
+    "secdeva/fieldTypes/productOrigin": "thirdParty",
+    "secdeva/fieldTypes/craRemoteDataProcessing": "no"
+}

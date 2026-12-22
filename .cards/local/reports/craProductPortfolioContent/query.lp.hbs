@@ -100,8 +100,12 @@ eucra_cppItemCategory(Item, Category) :-
     eucra_cppScope(Item, "inScope"),
     field(Item, "secdeva/fieldTypes/craProductCategory", Category).
 
+% Only the manufacturer must choose a category, so an importer or a distributor without one does
+% not count as "Not chosen yet".
+
 eucra_cppItemCategory(Item, "none") :-
     eucra_cppScope(Item, "inScope"),
+    field(Item, "secdeva/fieldTypes/supplyChainRole", "manufacturer"),
     not field(Item, "secdeva/fieldTypes/craProductCategory", _).
 
 childResultCollection(result, "roles").

@@ -162,18 +162,23 @@ policyCheckFailure(
         secdeva_craScope(Item, "outOfScope", _),
         not field(Item, "secdeva/fieldTypes/craScopeJustification", _).
 
+% The manufacturer does the conformity assessment and decides the support period, so an importer
+% or a distributor does not have to record the product category and the support period.
+
 policyCheckFailure(
     Item, "Product portfolio", "CRA product category not given",
-    "The CRA applies to this product. Choose its product category. It decides the conformity assessment.",
+    "The CRA applies, and we are the manufacturer of this product. Choose its product category. It decides the conformity assessment.",
     "secdeva/fieldTypes/craProductCategory") :-
         secdeva_craScope(Item, "inScope", _),
+        field(Item, "secdeva/fieldTypes/supplyChainRole", "manufacturer"),
         not field(Item, "secdeva/fieldTypes/craProductCategory", _).
 
 policyCheckFailure(
     Item, "Product portfolio", "Support period status not given",
-    "The CRA applies to this product. Record whether its support period is decided. The answer can also be that the work is in progress or not started.",
+    "The CRA applies, and we are the manufacturer of this product. Record whether its support period is decided. The answer can also be that the work is in progress or not started.",
     "secdeva/fieldTypes/supportPeriodStatus") :-
         secdeva_craScope(Item, "inScope", _),
+        field(Item, "secdeva/fieldTypes/supplyChainRole", "manufacturer"),
         not field(Item, "secdeva/fieldTypes/supportPeriodStatus", _).
 
 policyCheckFailure(

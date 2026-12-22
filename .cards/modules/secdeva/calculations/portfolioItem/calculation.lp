@@ -203,12 +203,14 @@ policyCheckFailure(
 % structure link to their portfolio item with secdeva/linkTypes/inPortfolioItem. A product
 % and its item have the same rules for the supply chain role, so different roles mean that
 % the answers of one of them are out of date. An item can still cover products with
-% different roles, so this is a notification and not a policy check.
+% different roles, so this is a notification and not a policy check. An inactive product is no
+% longer part of the solution, so its role does not matter.
 %
 
 secdeva_portfolioRoleMismatch(Product, Item, ProductRole, ItemRole) :-
     link(Product, Item, "secdeva/linkTypes/inPortfolioItem"),
     secdeva_portfolioItem(Item),
+    not field(Product, "workflowState", "Inactive"),
     field(Product, "secdeva/fieldTypes/supplyChainRole", ProductRole),
     field(Item, "secdeva/fieldTypes/supplyChainRole", ItemRole),
     ProductRole != ItemRole.

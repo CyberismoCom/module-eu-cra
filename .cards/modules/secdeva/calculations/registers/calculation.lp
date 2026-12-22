@@ -164,28 +164,86 @@ field(Register, "base/fieldTypes/assessment", "open" ):-
 field(Register, "base/fieldTypes/assessmentExplanation", "The register has no items that apply yet" ):-
   secdeva_emptyRegister(Register).
 
-% The assessment of a register is Not OK, if there are items with policy check failures
+% secdeva_registerItemNotOk(Item, Register) means that the item needs attention, and
+% secdeva_registerItemNotReady(Item, Register) means that work on the item is not done.
+%
+% A risk has its own assessment (ismsa/calculations/riskStatus), and the register uses it.
+% An open risk fails the checks of the required fields until somebody analyses it, so its
+% failures do not count here, and its assessment is "notStarted". Other items need
+% attention when they fail a policy check. The same applies to risks without an
+% assessment, which come from an ismsa version before 1.17.0.
 
-field(Register, "base/fieldTypes/assessment", "notOk" ):-
-  secdeva_register(Register),
+secdeva_assessedRisk(Risk, Assessment) :-
+  base_projectCardType(Risk, "ismsa/cardTypes/risk"),
+  field(Risk, "base/fieldTypes/assessment", Assessment).
+
+secdeva_registerItemNotOk(Item, Register) :-
   secdeva_registerItem(Item, Register),
+  secdeva_assessedRisk(Item, "notOk").
+
+secdeva_registerItemNotOk(Item, Register) :-
+  secdeva_registerItem(Item, Register),
+  not secdeva_assessedRisk(Item, _),
   base_policyCheckFailure(Item, _, _, _).
 
-field(Register, "base/fieldTypes/assessmentExplanation", "There are policy check failures in the items of this register. Fix the policy check failures." ):-
-  secdeva_register(Register),
+secdeva_notReadyAssessment("open").
+secdeva_notReadyAssessment("notStarted").
+secdeva_notReadyAssessment("inProgress").
+
+secdeva_registerItemNotReady(Item, Register) :-
   secdeva_registerItem(Item, Register),
+  secdeva_assessedRisk(Item, Assessment),
+  secdeva_notReadyAssessment(Assessment).
+
+secdeva_registerNotOk(Register) :- secdeva_registerItemNotOk(_, Register).
+secdeva_registerNotReady(Register) :- secdeva_registerItemNotReady(_, Register).
+
+secdeva_registerCheckFailure(Register) :-
+  secdeva_registerItemNotOk(Item, Register),
   base_policyCheckFailure(Item, _, _, _).
 
-% If all the items have no failures, then the assessment of the register is OK
+secdeva_registerHasAssessedRisk(Register) :-
+  secdeva_registerItem(Item, Register),
+  secdeva_assessedRisk(Item, _).
 
-field(Register, "base/fieldTypes/assessment", "ok" ):-
+% secdeva_registerAssessment(Register, Assessment, Explanation) pairs the assessment of a
+% register that has items with its explanation. The bodies are mutually exclusive.
+
+% Not OK, because an item needs attention. A user can also override the assessment of a
+% risk to "notOk" when it fails no policy check.
+
+secdeva_registerAssessment(Register, "notOk", "There are policy check failures in the items of this register. Fix the policy check failures.") :-
+  secdeva_register(Register),
+  secdeva_registerCheckFailure(Register).
+
+secdeva_registerAssessment(Register, "notOk", "Some risks in this register need attention.") :-
+  secdeva_register(Register),
+  secdeva_registerNotOk(Register),
+  not secdeva_registerCheckFailure(Register).
+
+% In progress, because a risk is not analysed or its treatment is not complete
+
+secdeva_registerAssessment(Register, "inProgress", "Some risks in this register are not analysed, or their treatment is not complete.") :-
+  secdeva_register(Register),
+  secdeva_registerNotReady(Register),
+  not secdeva_registerNotOk(Register).
+
+% OK, because no item needs attention or more work
+
+secdeva_registerAssessment(Register, "ok", "No risk in this register needs more work.") :-
+  secdeva_register(Register),
+  secdeva_registerHasAssessedRisk(Register),
+  not secdeva_registerNotOk(Register),
+  not secdeva_registerNotReady(Register).
+
+secdeva_registerAssessment(Register, "ok", "The register contains items and there are no policy check failures.") :-
   secdeva_register(Register),
   not secdeva_emptyRegister(Register),
-  not base_policyCheckFailure(Item, _, _, _) :
-  secdeva_registerItem(Item, Register).
+  not secdeva_registerHasAssessedRisk(Register),
+  not secdeva_registerNotOk(Register).
 
-field(Register, "base/fieldTypes/assessmentExplanation", "The register contains items and there are no policy check failures." ):-
-  secdeva_register(Register),
-  not secdeva_emptyRegister(Register),
-  not base_policyCheckFailure(Item, _, _, _) :
-  secdeva_registerItem(Item, Register).
+field(Register, "base/fieldTypes/assessment", Assessment) :-
+  secdeva_registerAssessment(Register, Assessment, _).
+
+field(Register, "base/fieldTypes/assessmentExplanation", Explanation) :-
+  secdeva_registerAssessment(Register, _, Explanation).

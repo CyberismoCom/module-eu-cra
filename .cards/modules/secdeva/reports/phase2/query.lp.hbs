@@ -2,6 +2,15 @@ selectAll.
 
 result(result).
 
+% The notice of a project from an earlier version of the template. The nested
+% report secdeva/reports/projectUpdate runs the whole logic program one more
+% time, so the page has it only when the project needs an update.
+
+resultField(result, "needsUpdate", "true", "shortText") :-
+    secdeva_closestProject({{cardKey}}, Project),
+    not secdeva_outerProject({{cardKey}}, Project),
+    secdeva_projectNeedsUpdate(Project).
+
 % The activities of the phase: secdeva_phaseActivity(Card, Assessment, Group, TreeRank).
 % They are the controls of the phase at the adoption step of the project, as on
 % the dashboard (secdeva_projectPhaseStep/3 in secdeva/calculations/projectSteps).
@@ -85,11 +94,8 @@ resultField(result, @concatenate("label_", Assessment), Label, "shortText") :-
 % the evidence that is not ready or not OK, and the evidence and register items
 % that fail policy checks, each with the number of its failed checks. Evidence
 % without an assessment, such as a page, is not ready (ismsa/calculations/
-% internalControl). A link to the
-% register gives the number of the items that the list leaves out
-% (secdeva_activityListedFailedItem in secdeva/calculations/activityStatus).
-% The keys are tuples, so that they do not collide with the keys of the
-% activities or with each other.
+% internalControl). The keys are tuples, so that they do not collide with the
+% keys of the activities or with each other.
 
 childResultCollection(Card, "items") :- secdeva_phaseActivity(Card, _, "active", _).
 
@@ -113,24 +119,46 @@ resultField(("evidence", Card, Evidence), "failures", Failures, "integer") :-
     secdeva_phaseItem(Card, ("evidence", Card, Evidence), _, _, "notOk", ""),
     Failures = #count { Title, Message : base_policyCheckFailure(Evidence, _, Title, Message) }.
 
-secdeva_phaseItem(Card, ("item", Card, Item), 3, Item, "notOk", "") :-
+% The register items that fail policy checks are in one row for each register,
+% in the order of their titles (secdeva_activityFailedItem in
+% secdeva/calculations/activityStatus). The template shows the first five items
+% of each register and a link to the register with the number of the others.
+
+childResult(Card, ("register", Card, Register), "items") :-
     secdeva_phaseActivity(Card, _, "active", _),
-    secdeva_activityListedFailedItem(Card, _, Item).
+    secdeva_activityFailedItem(Card, Register, _, _).
 
-resultField(("item", Card, Item), "failures", Failures, "integer") :-
-    secdeva_phaseItem(Card, ("item", Card, Item), _, _, _, _),
-    secdeva_activityFailedItem(Card, _, Item, Failures).
-
-childResult(Card, ("more", Card, Register), "items") :-
-    secdeva_phaseActivity(Card, _, "active", _),
-    secdeva_activityMoreFailedItems(Card, Register, _).
-
-resultFields(("more", Card, Register),
-    "order", 4, "integer",
+resultFields(("register", Card, Register),
+    "order", 3, "integer",
     "card", Register, "shortText",
-    "more", Count, "integer") :-
-    childResult(Card, ("more", Card, Register), "items"),
-    secdeva_activityMoreFailedItems(Card, Register, Count).
+    "title", Title, "shortText") :-
+    childResult(Card, ("register", Card, Register), "items"),
+    field(Register, "title", Title).
+
+resultFields(("register", Card, Register),
+    "label", Label, "shortText",
+    "tone", Tone, "shortText") :-
+    childResult(Card, ("register", Card, Register), "items"),
+    field(("base/fieldTypes/assessment", "notOk"), "enumDisplayValue", Label),
+    secdeva_assessmentTone("notOk", Tone).
+
+childResultCollection(("register", Card, Register), "failedItems") :-
+    childResult(Card, ("register", Card, Register), "items").
+
+childResult(("register", Card, Register), ("item", Card, Register, Item), "failedItems") :-
+    secdeva_phaseActivity(Card, _, "active", _),
+    secdeva_activityFailedItem(Card, Register, Item, _).
+
+resultFields(("item", Card, Register, Item),
+    "card", Item, "shortText",
+    "title", Title, "shortText",
+    "failures", Failures, "integer") :-
+    secdeva_phaseActivity(Card, _, "active", _),
+    secdeva_activityFailedItem(Card, Register, Item, Failures),
+    field(Item, "title", Title).
+
+order(4, "failedItems", 1, "title", "ASC").
+order(4, "failedItems", 2, "card", "ASC").
 
 childResult(Card, Key, "items") :-
     secdeva_phaseItem(Card, Key, _, _, _, _).

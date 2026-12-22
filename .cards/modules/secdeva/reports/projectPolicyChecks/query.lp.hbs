@@ -25,4 +25,7 @@ field(Card, "compoundRank", @concatenate(ParentRank, " - ", Rank)) :-
     field(Card, "rank", Rank),
     field(Parent, "compoundRank", ParentRank).
 
-orderBy("compoundRank", "ASC").
+% orderBy sorts only the default collection "results", so each collection has its own order.
+
+order(2, "failures", 1, "compoundRank", "ASC").
+order(2, "successes", 1, "compoundRank", "ASC").

@@ -1,8 +1,10 @@
 {{#each results}}
 {{#if this.dashboardView}}
+{{#if this.needsUpdate}}
 {{#report}}
   "name": "secdeva/reports/projectUpdate"
 {{/report}}
+{{/if}}
 
 {{#if this.anyStep}}
 {{#report}}
@@ -63,35 +65,242 @@ The project has no activities at its adoption step.
 .Security issues
 [%collapsible]
 ======
-{{#report}}
-  "name": "secdeva/reports/securityIssuesNeedingAttention"
-{{/report}}
+{{#if this.issuesNeedingAttention}}
+[caption=]
+.Security issues that need attention
+[cols="5,2,3,3"]
+|===
+| Security issue | Severity | Affected assets | Policy violations
+
+{{#each this.issuesNeedingAttention}}
+|xref:{{this.key}}.adoc[{{this.title}}] [*{{this.workflowState}}*]
+|{{this.[secdeva/fieldTypes/severity].displayValue}}
+{{#if this.affectedAssets}}
+a|
+{{#each this.affectedAssets}}
+* xref:{{this.key}}.adoc[{{this.title}}]
+{{/each}}
+{{else}}
+|
+{{/if}}
+{{#if this.policyChecks.failures}}
+a|
+{{#each this.policyChecks.failures}}
+* {{this.title}}
+{{/each}}
+{{else}}
+|
+{{/if}}
+{{/each}}
+|===
+
+{{else}}
+
+There are no security issues that need attention.
+
+{{/if}}
+
+{{#if this.deferredIssues}}
+.Security issues that have been deferred to future resolution ({{this.deferredIssueCount}})
+[%collapsible]
+====
+
+[cols="5,2,3,3"]
+|===
+| Security issue | Severity | Affected assets | Policy violations
+
+{{#each this.deferredIssues}}
+|xref:{{this.key}}.adoc[{{this.title}}] [*{{this.workflowState}}*]
+|{{this.[secdeva/fieldTypes/severity].displayValue}}
+{{#if this.affectedAssets}}
+a|
+{{#each this.affectedAssets}}
+* xref:{{this.key}}.adoc[{{this.title}}]
+{{/each}}
+{{else}}
+|
+{{/if}}
+{{#if this.policyChecks.failures}}
+a|
+{{#each this.policyChecks.failures}}
+* {{this.title}}
+{{/each}}
+{{else}}
+|
+{{/if}}
+{{/each}}
+|===
+
+====
+{{/if}}
+
+{{#if this.closedIssues}}
+.Security issues that have been tracked to closure ({{this.closedIssueCount}})
+[%collapsible]
+====
+
+[cols="5,2,2,3,3"]
+|===
+| Security issue | Workflow State | Severity | Affected assets | Policy violations
+
+{{#each this.closedIssues}}
+|xref:{{this.key}}.adoc[{{this.title}}]
+|{{this.workflowState}}
+|{{this.[secdeva/fieldTypes/severity].displayValue}}
+{{#if this.affectedAssets}}
+a|
+{{#each this.affectedAssets}}
+* xref:{{this.key}}.adoc[{{this.title}}]
+{{/each}}
+{{else}}
+|
+{{/if}}
+{{#if this.policyChecks.failures}}
+a|
+{{#each this.policyChecks.failures}}
+* {{this.title}}
+{{/each}}
+{{else}}
+|
+{{/if}}
+{{/each}}
+|===
+====
+
+{{/if}}
 ======
 
 .Policy checks
 [%collapsible]
 ======
-{{#report}}
-  "name": "secdeva/reports/projectPolicyChecks"
-{{/report}}
+{{#if this.failures}}
+
+.Policy check failures
+[cols="3,4,5"]
+|===
+| Policy check  | Card | Error
+
+{{#each this.failures}}
+
+{{#each this.policyChecks.failures}}
+| {{this.title}}
+| xref:{{../key}}.adoc[{{../title}}]
+| {{this.errorMessage}}
+{{/each}}
+{{/each}}
+|===
+{{else}}
+
+No policy check failures in this project.
+
+{{/if}}
+
+{{#if this.successes}}
+
+.Successful policy checks
+[%collapsible]
+====
+[cols="3,3"]
+|===
+| Policy check  | Card
+
+{{#each this.successes}}
+
+{{#each this.policyChecks.successes}}
+| {{this.title}}
+| xref:{{../key}}.adoc[{{../title}}]
+{{/each}}
+{{/each}}
+|===
+====
+
+{{/if}}
 ======
 
 .Periodic reviews
 [%collapsible]
 ======
-{{#report}}
-  "name": "secdeva/reports/periodicReviews"
-{{/report}}
+{{#if this.register}}
+The review period is the number of days between periodic reviews. Review period of this project (you can change it here): {{#field}}"cardKey": "{{this.register.key}}", "field": "base/fieldTypes/reviewPeriod", "display": "inline"{{/field}} days.
 
-To do a review, see {{#report}}"name": "secdeva/reports/xref", "identifier": "secdeva_register_periodic-reviews"{{/report}}.
+{{/if}}
+{{#if this.reviews}}
+{{#if (eq this.daysSinceReview 0)}}
+The latest review is from today.
+{{else}}
+{{#unless this.daysSinceReview}}
+You have not completed any periodic reviews yet
+{{/unless}}
+{{/if}}
+{{#if this.daysSinceReview}}
+It has been *{{this.daysSinceReview}} day(s)* since the previous review.
+{{/if}}
+{{#if this.reviewDue}}
+
+IMPORTANT: The project has reached its periodic review interval and requires a new periodic review
+{{/if}}
+
+[cols="3,1,3"]
+|===
+| Review | Status | Policy violations
+
+{{#each this.reviews}}
+| {{#xref}}"cardKey": "{{this.key}}"{{/xref}}
+| {{this.workflowState}}
+{{#if this.policyChecks.failures}}
+a|
+{{#each this.policyChecks.failures}}
+* {{this.title}}
+{{/each}}
+{{else}}
+|
+{{/if}}
+
+{{/each}}
+|===
+
+{{else}}
+
+You have not created any periodic reviews yet.
+
+{{/if}}
+
+{{#if this.register}}
+To do a review, see {{#xref}}"cardKey": "{{this.register.key}}"{{/xref}}.
+{{/if}}
 ======
 
 .Libraries
 [%collapsible]
 ======
-{{#report}}
-  "name": "secdeva/reports/projectExtensions"
-{{/report}}
+{{#each this.librariesToAdd}}
+
+{{#if this.partly}}The project does not have all the activities of {{this.name}}.{{else}}The project does not have {{this.name}}.{{/if}} In the app, one click on the button adds {{#if this.partly}}the missing activities{{else}}its activities{{/if}} to the phases.
+
+{{#action}}
+  "buttonLabel": {{#quoted}}Add {{{this.name}}}{{/quoted}},
+  "actions": [
+    {{#quoted}}
+    create(Card, Template) :- secdeva_closestProject({{{cardKey}}}, Project), secdeva_libraryPartToAdd(Project, "{{{logicEscape this.name}}}", Template, Card).
+    setField(Project, Field, "yes") :- secdeva_closestProject({{{cardKey}}}, Project), secdeva_project2(Project), secdeva_projectQuestionAdds(Field, "{{{logicEscape this.name}}}").
+    {{/quoted}}
+  ]
+{{/action}}
+{{/each}}
+
+{{#each this.librariesBlocked}}
+
+The project does not have the register of some activities of {{this.name}}. Restore the register, and then add the activities.
+{{/each}}
+
+{{#each this.librariesInProject}}
+
+The project has {{this.name}}.
+{{/each}}
+{{#unless this.librariesToAdd}}{{#unless this.librariesInProject}}{{#unless this.librariesBlocked}}
+
+The project has no libraries.
+{{/unless}}{{/unless}}{{/unless}}
 ======
 {{/if}}
 {{/each}}

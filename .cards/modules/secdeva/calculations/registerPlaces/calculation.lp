@@ -196,12 +196,13 @@ secdeva_registerRank(Project, Card, After) :-
 % aggregates in one rule ground each pair of their values.
 %
 % secdeva_registerFailedItem(Register, Item, Failures): an item of a register on a
-% phase page fails Failures policy checks. The phase page lists at most five of
-% them, in the order of their titles, and a link to the register gives the number
-% of the others. The report template picks the first five
-% (secdeva/reports/phase2): a rule that counts the items before each item
-% would ground a rule for each pair of items, because the policy checks are not
-% known when the program is grounded.
+% phase page needs attention (secdeva_registerItemNotOk in
+% secdeva/calculations/registers) and fails Failures policy checks. The phase
+% page lists at most five of them, in the order of their titles, and a link to
+% the register gives the number of the others. The report template picks the
+% first five (secdeva/reports/phase2): a rule that counts the items before each
+% item would ground a rule for each pair of items, because the policy checks are
+% not known when the program is grounded.
 %
 
 secdeva_phasePageRegisterShown(Register) :- secdeva_phasePageRegister(_, Register, _).
@@ -218,7 +219,7 @@ secdeva_phasePageRegisterOpenItems(Register, Open) :-
 
 secdeva_registerItemFailure(Register, Item, Title, Message) :-
     secdeva_phasePageRegisterShown(Register),
-    secdeva_registerItem(Item, Register),
+    secdeva_registerItemNotOk(Item, Register),
     base_policyCheckFailure(Item, _, Title, Message).
 
 secdeva_registerFailedItem(Register, Item, Failures) :-

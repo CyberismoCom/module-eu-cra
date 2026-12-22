@@ -68,43 +68,27 @@ resultField({{cardKey}}, "notOkLabel", Label, "shortText") :-
   field(("base/fieldTypes/assessment", "notOk"), "enumDisplayValue", Label).
 
 % The register items that fail policy checks, each with the number of its failed
-% checks, and a link to the register for the items that the list leaves out
-% (secdeva_activityListedFailedItem in secdeva/calculations/activityStatus). The
-% keys have their own tags, so that they do not collide with other result keys.
+% checks, in the order of their titles (secdeva_activityFailedItem in
+% secdeva/calculations/activityStatus). The template shows the first five and a link
+% to the register with the number of the others. The keys have their own tag, so that
+% they do not collide with other result keys.
 
 childResultCollection(Register, "failures") :-
   secdeva_activityEvidence({{cardKey}}, Register, _, _),
   secdeva_register(Register).
 
-childResult(Register, ("failure", Item), "failures") :-
-  secdeva_activityListedFailedItem({{cardKey}}, Register, Item).
+childResult(Register, ("failure", Register, Item), "failures") :-
+  secdeva_activityFailedItem({{cardKey}}, Register, Item, _).
 
-resultFields(("failure", Item),
+resultFields(("failure", Register, Item),
   "item", Item, "shortText",
   "itemTitle", Title, "shortText",
   "failures", Failures, "integer") :-
-  secdeva_activityListedFailedItem({{cardKey}}, Register, Item),
   secdeva_activityFailedItem({{cardKey}}, Register, Item, Failures),
   field(Item, "title", Title).
 
-childResult(Register, ("more", Register), "failures") :-
-  secdeva_activityMoreFailedItems({{cardKey}}, Register, _).
-
-resultFields(("more", Register),
-  "item", Register, "shortText",
-  "itemTitle", "", "shortText",
-  "more", Count, "integer") :-
-  secdeva_activityMoreFailedItems({{cardKey}}, Register, Count).
-
-% The link to the register comes last
-
-resultField(("failure", Item), "order", 1, "integer") :-
-  childResult(_, ("failure", Item), "failures").
-resultField(("more", Register), "order", 2, "integer") :-
-  childResult(Register, ("more", Register), "failures").
-
-order(3, "failures", 1, "order", "ASC").
-order(3, "failures", 2, "itemTitle", "ASC").
+order(3, "failures", 1, "itemTitle", "ASC").
+order(3, "failures", 2, "item", "ASC").
 
 % Evidence that no longer counts, such as an archived document or a superseded review
 

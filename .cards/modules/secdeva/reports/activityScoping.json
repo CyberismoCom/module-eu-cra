@@ -1,6 +1,6 @@
 {
     "name": "secdeva/reports/activityScoping",
-    "displayName": "Activity decision",
-    "category": "Secure development",
-    "description": "Shows the buttons and the justification field for deciding whether an open activity is needed"
+    "displayName": "Activity decision (deprecated)",
+    "category": "Deprecated",
+    "description": "Shows the buttons and the justification field for deciding whether an open activity is needed. Deprecated: secdeva/reports/activityStatus and secdeva/reports/phase2 have the same content in their own text, because a nested report slows the page down."
 }

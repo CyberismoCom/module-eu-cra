@@ -159,8 +159,8 @@ policyCheckFailure(
         secdeva_craQuestionOpen(Item, Question, Message).
 
 policyCheckFailure(
-    Item, "Product portfolio", "Date of the last units not given for a retired product",
-    "Record whether units of this product were placed on the EU market, or substantially modified, on or after 11 December 2027. The answer decides whether all CRA obligations apply, or only the reporting obligations.",
+    Item, "Product portfolio", "Question about 11 December 2027 not answered for a retired product",
+    "Record whether units of this product were placed on the EU market on or after 11 December 2027. If not, only the reporting obligations apply.",
     "secdeva/fieldTypes/craPlacedFrom2027") :-
         secdeva_craPlacedQuestionOpen(Item).
 

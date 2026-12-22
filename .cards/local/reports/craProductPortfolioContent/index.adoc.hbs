@@ -3,7 +3,7 @@ This register holds the product portfolio of the organisation. An item covers on
 
 For each item, record the origin and the delivery model, and answer the questions about the CRA scope. The supply chain role and the scope are calculated. When the CRA applies, record whether the product includes a remote data processing solution. When all obligations apply, also choose the product category, and record the status of the support period. When the CRA does not apply, write the justification.
 
-When all units of a product were placed on the EU market before 11 December 2027, only the reporting obligations of the manufacturer apply. Record this in the item. A retired product must have this answer.
+Most CRA obligations start on 11 December 2027. If no units of a product are placed on the EU market on or after that date, only the reporting obligations of the manufacturer apply. The item has a question about this. You must answer it for a retired product.
 
 In the table, you can edit the delivery model, the supply chain role, the first three answers about the scope, and the product category. Record the other values in the item.
 
@@ -17,7 +17,7 @@ In the table, you can edit the delivery model, the supply chain role, the first 
 * In the CRA scope: *{{this.inScope}}*
 * With the reporting obligations only: *{{this.reportingOnly}}*
 * Out of the CRA scope: *{{this.outOfScope}}*
-* To analyse: *{{this.toAnalyse}}*
+* CRA scope not known yet: *{{this.toAnalyse}}*
 {{#if this.inScope}}
 * In the CRA scope with a security project: *{{this.withProject}}* of *{{this.inScope}}*
 {{/if}}
@@ -31,7 +31,7 @@ In the table, you can edit the delivery model, the supply chain role, the first 
     {"label": "In scope", "value": {{this.inScope}}, "colour": "blue"},
     {"label": "Reporting obligations only", "value": {{this.reportingOnly}}, "colour": "purple"},
     {"label": "Out of scope", "value": {{this.outOfScope}}, "colour": "green"},
-    {"label": "To analyse", "value": {{this.toAnalyse}}, "colour": "yellow"}
+    {"label": "Not known yet", "value": {{this.toAnalyse}}, "colour": "yellow"}
   ]
 {{/report}}
 

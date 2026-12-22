@@ -8,7 +8,7 @@
         "In the CRA scope: *0*",
         "With the reporting obligations only: *1*",
         "Out of the CRA scope: *1*",
-        "To analyse: *0*",
+        "CRA scope not known yet: *0*",
         "Reporting obligations only"
     ],
     "reject": [

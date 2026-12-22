@@ -5,8 +5,8 @@
     "enumValues": [
         {
             "enumValue": "toAnalyse",
-            "enumDisplayValue": "To analyse",
-            "enumDescription": "Some answers are missing, so the scope is not known yet."
+            "enumDisplayValue": "Not known yet",
+            "enumDescription": "Some answers are missing, so the scope cannot be calculated yet."
         },
         {
             "enumValue": "inScope",

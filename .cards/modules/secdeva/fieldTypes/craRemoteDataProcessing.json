@@ -14,5 +14,5 @@
             "enumDescription": "The product does not include a remote data processing solution."
         }
     ],
-    "description": "Does the product need data processing at a distance to perform one of its functions, with software that the manufacturer designs and develops, or that is developed under the responsibility of the manufacturer? An example is the cloud service of the manufacturer that a device or a mobile app needs."
+    "description": "Does the product need a remote service to perform one of its functions, and is the manufacturer responsible for the software of the service? An example is a cloud service of the manufacturer that a device or a mobile app needs."
 }

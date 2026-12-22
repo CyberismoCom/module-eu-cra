@@ -39,15 +39,16 @@ secdeva_csafPartLabel(Kind, PartLabel) :-
 
 % The role rules apply to the products of the solution structure and to the portfolio items
 % (secdeva/calculations/portfolioItem). Both have the origin and the delivery model, so
-% they get the same role from the same answers. secdeva_roleCategory/2 gives the category
-% of their policy checks. secdeva_roleChecked/1 marks the cards whose required fields are
-% checked: a product only after its initial state, a portfolio item at once.
+% they get the same role from the same answers.
+%
+% secdeva_supplyChainRoleCard(Card, Category): a card that the role rules apply to, with the
+% category of its policy checks.
+% secdeva_supplyChainRoleRequired(Card): a card that must have the origin and the delivery
+% model: a product only after its initial state, a portfolio item at once.
 
-secdeva_roleSubject(P) :- base_projectCardType(P, "secdeva/cardTypes/product").
+secdeva_supplyChainRoleCard(P, "Solution structure") :- base_projectCardType(P, "secdeva/cardTypes/product").
 
-secdeva_roleCategory(P, "Solution structure") :- base_projectCardType(P, "secdeva/cardTypes/product").
-
-secdeva_roleChecked(P) :-
+secdeva_supplyChainRoleRequired(P) :-
     base_projectCardType(P, "secdeva/cardTypes/product"),
     not field(P, "workflowStateCategory", "initial").
 
@@ -57,7 +58,7 @@ secdeva_roleChecked(P) :-
 % because the product containing it answers for it.
 
 secdeva_distinctThirdPartyProduct(P) :-
-    secdeva_roleSubject(P),
+    secdeva_supplyChainRoleCard(P, _),
     field(P, "secdeva/fieldTypes/productOrigin", Origin),
     Origin != "own",
     not link(P, _, "secdeva/linkTypes/defaultComponentOf").
@@ -90,7 +91,7 @@ secdeva_notPlacedOnMarketReason("weConsumeAsService",
 % recorded has no role yet, and the policy check below asks for one.
 
 secdeva_ownProductNotPlacedOnMarket(P) :-
-    secdeva_roleSubject(P),
+    secdeva_supplyChainRoleCard(P, _),
     field(P, "secdeva/fieldTypes/productOrigin", "own"),
     field(P, "secdeva/fieldTypes/deliveryModel", Delivery),
     secdeva_notPlacedOnMarketReason(Delivery, _).
@@ -105,7 +106,7 @@ secdeva_derivedRole(P, Role, Reason) :-
 
 secdeva_derivedRole(P, "manufacturer",
     "We develop this product ourselves and place it on the market, which makes us its manufacturer.") :-
-        secdeva_roleSubject(P),
+        secdeva_supplyChainRoleCard(P, _),
         field(P, "secdeva/fieldTypes/productOrigin", "own"),
         field(P, "secdeva/fieldTypes/deliveryModel", _),
         not secdeva_ownProductNotPlacedOnMarket(P).
@@ -160,16 +161,16 @@ policyCheckFailure(
     P, Category, "Origin is a required field",
     "Record whether this is an own product or a third-party product.",
     "secdeva/fieldTypes/productOrigin") :-
-        secdeva_roleChecked(P),
-        secdeva_roleCategory(P, Category),
+        secdeva_supplyChainRoleRequired(P),
+        secdeva_supplyChainRoleCard(P, Category),
         not field(P, "secdeva/fieldTypes/productOrigin", _).
 
 policyCheckFailure(
     P, Category, "Delivery model is a required field",
     "Record what we do with this product, including who is responsible for operating it. The planned supply chain role is derived from it.",
     "secdeva/fieldTypes/deliveryModel") :-
-        secdeva_roleChecked(P),
-        secdeva_roleCategory(P, Category),
+        secdeva_supplyChainRoleRequired(P),
+        secdeva_supplyChainRoleCard(P, Category),
         not field(P, "secdeva/fieldTypes/deliveryModel", _).
 
 % A safety net for the rules drifting apart from the delivery model enum. Every branch
@@ -187,8 +188,8 @@ policyCheckFailure(
     "No supply chain role could be derived",
     "The origin and the delivery model are both recorded, but no supply chain role follows from them, which means the rules do not cover this combination. Set the planned supply chain role by hand and explain it in the justification, and report this as a defect in the secure development module.",
     "secdeva/fieldTypes/supplyChainRole") :-
-        secdeva_roleChecked(P),
-        secdeva_roleCategory(P, Category),
+        secdeva_supplyChainRoleRequired(P),
+        secdeva_supplyChainRoleCard(P, Category),
         field(P, "secdeva/fieldTypes/productOrigin", _),
         field(P, "secdeva/fieldTypes/deliveryModel", Delivery),
         Delivery != "weDevelopAndDeliver",
@@ -199,7 +200,7 @@ policyCheckFailure(
     "Justification not given for an overridden supply chain role",
     "The supply chain role has been set by hand, so the derived justification no longer describes it. Explain the role by overriding the supply chain role justification field.",
     "secdeva/fieldTypes/supplyChainRoleJustification") :-
-        secdeva_roleCategory(P, Category),
+        secdeva_supplyChainRoleCard(P, Category),
         fieldOverride(P, "secdeva/fieldTypes/supplyChainRole", _),
         not fieldOverride(P, "secdeva/fieldTypes/supplyChainRoleJustification", _).
 
@@ -267,7 +268,7 @@ policyCheckFailure(
     Title,
     Message,
     "secdeva/fieldTypes/deliveryModel") :-
-        secdeva_roleCategory(P, Category),
+        secdeva_supplyChainRoleCard(P, Category),
         field(P, "secdeva/fieldTypes/deliveryModel", Delivery),
         secdeva_deliveryModelRequiresOrigin(Delivery, Required, Title, Message),
         field(P, "secdeva/fieldTypes/productOrigin", Origin),

@@ -6,12 +6,12 @@
         {
             "enumValue": "toAnalyse",
             "enumDisplayValue": "Not known yet",
-            "enumDescription": "Some answers are missing, so the scope cannot be calculated yet."
+            "enumDescription": "Some answers are missing or contradict each other, so the scope cannot be calculated yet."
         },
         {
             "enumValue": "inScope",
             "enumDisplayValue": "In scope",
-            "enumDescription": "The CRA applies to the product."
+            "enumDescription": "All CRA obligations of our supply chain role apply."
         },
         {
             "enumValue": "reportingOnly",
@@ -21,8 +21,8 @@
         {
             "enumValue": "outOfScope",
             "enumDisplayValue": "Out of scope",
-            "enumDescription": "The CRA does not apply to the product."
+            "enumDescription": "The CRA gives us no obligations for the product."
         }
     ],
-    "description": "Whether the CRA applies to the product. It is calculated from the supply chain role and the CRA questions."
+    "description": "Which CRA obligations we have for the product. It is calculated from the supply chain role and the CRA questions."
 }

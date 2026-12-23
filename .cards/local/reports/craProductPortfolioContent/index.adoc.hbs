@@ -54,18 +54,18 @@ In the table, you can edit the delivery model, the supply chain role, the first 
 {{/if}}
 
 {{#if this.rows}}
-[cols="88,82,107,78,78,64,57,88,99"]
+[cols="88,84,107,152,88,101"]
 |===
-| Product | Delivery model | Supply chain role | Digital elements | Excluded | EU market | CRA scope | Product category | Security project
+| Product | Delivery model | Supply chain role | CRA scope | Product category | Security project
 
 {{#each this.rows}}
 | xref:{{this.key}}.adoc[{{this.title}}]
 | {{#field}}"field": "secdeva/fieldTypes/deliveryModel", "cardKey": "{{this.key}}", "display": "inline"{{/field}}
 | {{#field}}"field": "secdeva/fieldTypes/supplyChainRole", "cardKey": "{{this.key}}", "display": "inline"{{/field}}
-| {{#field}}"field": "secdeva/fieldTypes/craProductWithDigitalElements", "cardKey": "{{this.key}}", "display": "inline"{{/field}}
-| {{#field}}"field": "secdeva/fieldTypes/craExclusion", "cardKey": "{{this.key}}", "display": "inline"{{/field}}
-| {{#field}}"field": "secdeva/fieldTypes/craEuMarket", "cardKey": "{{this.key}}", "display": "inline"{{/field}}
-| {{#field}}"field": "secdeva/fieldTypes/craScope", "cardKey": "{{this.key}}", "display": "inline"{{/field}}
+a| *{{#field}}"field": "secdeva/fieldTypes/craScope", "cardKey": "{{this.key}}", "display": "inline"{{/field}}* +
+Digital elements: {{#field}}"field": "secdeva/fieldTypes/craProductWithDigitalElements", "cardKey": "{{this.key}}", "display": "inline"{{/field}} +
+Excluded: {{#field}}"field": "secdeva/fieldTypes/craExclusion", "cardKey": "{{this.key}}", "display": "inline"{{/field}} +
+EU market: {{#field}}"field": "secdeva/fieldTypes/craEuMarket", "cardKey": "{{this.key}}", "display": "inline"{{/field}}
 | {{#field}}"field": "secdeva/fieldTypes/craProductCategory", "cardKey": "{{this.key}}", "display": "inline"{{/field}}
 a| {{#if this.projectKey}}xref:{{this.projectKey}}.adoc[{{this.projectTitle}}] +
 {{#if this.noScore}}No CRA score yet{{else}}CRA score: {{this.score}}%{{/if}}{{else}}{{#if this.createProject}}

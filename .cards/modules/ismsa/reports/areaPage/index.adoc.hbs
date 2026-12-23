@@ -1,0 +1,144 @@
+{{#each results}}
+{{#if this.noActivities}}
+
+This governance programme has no activities in this area yet. To add them, add a library in the section "Libraries" of xref:{{this.home}}.adoc[{{{this.homeTitle}}}].
+
+{{/if}}
+{{#if this.total}}
+
+{{#report}}
+  "name": "base/reports/statusSummaryWidget",
+  "title": "{{this.doneCount}} of {{this.total}} {{#if (eq this.total 1)}}activity{{else}}activities{{/if}} done or not needed",
+  "segments": [
+    { "label": "{{this.label_notOk}}", "count": {{this.count_notOk}}, "colour": "red" },
+    { "label": "{{this.label_inProgress}}", "count": {{this.count_inProgress}}, "colour": "yellow" },
+    { "label": "{{this.label_notStarted}}", "count": {{this.count_notStarted}}, "colour": "lightGrey" },
+    { "label": "{{this.label_open}}", "count": {{this.count_open}}, "colour": "blue" },
+    { "label": "{{this.label_ok}}", "count": {{this.count_ok}}, "colour": "green" },
+    { "label": "{{this.label_notApplicable}}", "count": {{this.count_notApplicable}}, "colour": "grey" }
+  ]
+{{/report}}
+
+{{/if}}
+{{#each this.active}}
+[.{{this.tone}}]
+====
+[discrete#activity_{{this.key}}]
+=== {{#xref}} "cardKey": "{{this.key}}" {{/xref}} [.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}*
+
+{{#if this.nextStep}}
+_The next step of the governance programme._
+
+{{/if}}
+{{#if this.stepText}}{{this.stepText}}.{{else}}{{{this.[base/fieldTypes/description]}}}{{/if}}
+
+{{#if this.[base/fieldTypes/assessmentExplanation]}}{{{this.[base/fieldTypes/assessmentExplanation]}}}.{{/if}}
+
+{{#if (eq this.workflowState "Open")}}
+Decide whether the governance programme needs this activity.
+
+[.actions]
+--
+{{#action}}
+  "buttonLabel": "Mark as needed",
+  "actions": [
+    {{#quoted}}
+    transition({{this.key}}, "Mark as needed").
+    {{/quoted}}
+  ]
+{{/action}}
+
+--
+
+If the programme does not need it, write why: {{#field}}"cardKey": "{{this.key}}", "field": "base/fieldTypes/justification", "display": "inline"{{/field}}
+
+{{#if this.[base/fieldTypes/justification]}}
+[.actions]
+--
+{{#action}}
+  "buttonLabel": "Mark as not needed",
+  "variant": "outlined",
+  "actions": [
+    {{#quoted}}
+    transition({{this.key}}, "Mark as not needed").
+    {{/quoted}}
+  ]
+{{/action}}
+
+--
+{{else}}
+After you write the reason, a button to mark the activity as not needed appears here.
+{{/if}}
+{{/if}}
+
+{{#each this.items}}
+{{#if this.own}}
+* [.badge.{{this.tone}}]*{{this.label}}* {{{this.explanation}}}
+{{else}}
+* {{#if this.label}}[.badge.{{this.tone}}]*{{this.label}}* {{/if}}xref:{{this.card}}.adoc[{{{this.title}}}]{{#if this.explanation}}: {{{this.explanation}}}{{/if}}{{#if this.failures}}: {{this.failures}} failed {{#if (eq this.failures 1)}}check{{else}}checks{{/if}}{{/if}}
+{{#if this.nextAction}}
+** _Next:_ {{this.nextAction}}
+{{/if}}
+{{/if}}
+{{/each}}
+{{#each this.missing}}
+* [.badge.neutral]*Missing* {{{this.title}}}{{#if this.unidentified}}: a card that is made from its template has no identifier. The page of the activity tells what to do.{{/if}}
+{{/each}}
+
+{{#if this.canCreate}}
+[.actions]
+--
+{{#each this.missing}}
+{{#if this.template}}
+{{#createCards}}
+  "template": "{{this.template}}",
+  "buttonLabel": "{{this.buttonLabel}}",
+  "cardKey": "{{this.parent}}",
+  "variant": "outlined"
+{{/createCards}}
+
+{{/if}}
+{{/each}}
+--
+{{/if}}
+====
+
+{{/each}}
+{{#if this.done}}
+.Done and not needed ({{this.doneCount}})
+[%collapsible]
+====
+{{#each this.done}}
+* [.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
+{{/each}}
+====
+{{/if}}
+{{#if this.activityList}}
+
+Add an activity of your own to this area, if needed. Link its evidence to it with the link type "is evidenced by".
+
+{{#createCards}}
+  "template": "ismsa/templates/internalControl",
+  "buttonLabel": "Add an activity",
+  "cardKey": "{{this.activityList}}",
+  "variant": "outlined"
+{{/createCards}}
+
+{{/if}}
+{{#if this.documents}}
+
+.Documents of this area
+[cols="3,1",options="header"]
+|===
+|Document |State
+{{#each this.documents}}
+|{{#xref}}"cardKey": "{{this.card}}"{{/xref}}
+|{{this.state}}
+{{/each}}
+|===
+{{/if}}
+{{#if this.documentList}}
+
+The documents of all areas are in the list {{#xref}}"cardKey": "{{this.documentList}}"{{/xref}}. A planned document is linked to its activity, so it shows on the card of its area. To write a document that no activity plans, use the buttons of the list.
+{{/if}}
+{{/each}}

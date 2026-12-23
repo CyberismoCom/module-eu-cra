@@ -1,6 +1,6 @@
 {
     "name": "ismsa/templates/centralRoleAssignments",
-    "displayName": "Security role assignments",
-    "description": "Planned evidence of the activity \"Assign the security roles\": the security roles with their assignees, deputies, authority, and competence, and a review of the assignments",
+    "displayName": "Review of the security roles",
+    "description": "Planned evidence of the activity \"Assign the security roles\": a review of the list \"Security roles\": the assignees, the deputies, the approval of the management, the competence, and the segregation of duties",
     "category": "Governance programme evidence"
 }

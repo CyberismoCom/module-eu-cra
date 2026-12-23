@@ -1,12 +1,5 @@
 {{#each results}}
 {{#if this.dashboard}}
-{{#if this.notice}}
-{{#report}}
-  "name": "ismsa/reports/homeSetUp",
-  "notice": true
-{{/report}}
-
-{{/if}}
 {{#if this.scopeDescription}}
 {{#field}}
   "field": "ismsa/fieldTypes/homeScopeDescription"
@@ -17,102 +10,768 @@
 The owner of this governance programme is {{#field}}"field": "base/fieldTypes/owner", "display": "inline", "showLabel": false{{/field}}.
 
 {{/if}}
+{{#if this.notice}}
+{{#each this.setUp}}
+[NOTE]
+====
+*The set-up of this governance programme has open steps or new questions.*
+
+{{#unless this.nameDone}}
+* *Name:* {{#field}}"field": "title", "display": "inline", "showLabel": false{{/field}} +
+Click the title and name the governance programme, for example "Governance programme of Example Ltd".
+{{/unless}}
+{{#unless this.scopeDone}}
+* *Scope:* {{#field}}"field": "ismsa/fieldTypes/homeScopeDescription", "display": "inline", "showLabel": false{{/field}} +
+In one or two sentences: what the programme covers, and what it does not cover.
+{{/unless}}
+{{#unless this.ownerDone}}
+* *Owner:* {{#field}}"field": "base/fieldTypes/owner", "display": "inline", "showLabel": false{{/field}} +
+The lists, activities, and records of the programme get this owner.
+{{/unless}}
+{{#unless this.answersDone}}
+* *Answers:* answer the open questions. The answers decide which libraries the programme offers. A "yes" adds nothing by itself.
+{{#each this.questions}}
+{{#unless this.answer}}
+** {{this.text}} {{#field}}"field": "{{this.field}}", "display": "inline", "showLabel": false{{/field}}
+{{/unless}}
+{{/each}}
+{{/unless}}
+{{#if this.missingLibraries}}
+* *Libraries:* the programme does not have all the content of {{#if this.oneMissing}}this library{{else}}these libraries{{/if}} that you chose: {{#each this.missingLibraries}}{{this.title}}{{#unless @last}}, {{/unless}}{{/each}}.{{#if this.fewMissingCards}} Missing: {{#each this.missingCards}}{{this.title}}{{#unless @last}}, {{/unless}}{{/each}}.{{/if}}{{#if this.missingCardCount}} Missing: {{this.missingCardCount}} cards.{{/if}} {{#if this.canAdd}}A click on *{{this.addLabel}}* adds what {{#if this.anyBlocked}}it can add{{else}}is missing{{/if}}, and you stay on this page.{{#if this.anyBlocked}} {{#if this.oneBlocked}}The button cannot add this library, because the programme does not have the list that its content goes to{{else}}The button cannot add these libraries, because the programme does not have the list that their content goes to{{/if}}: {{#each this.blockedLibraries}}{{this.title}}{{#unless @last}}, {{/unless}}{{/each}}.{{/if}}{{else}}You cannot add the content, because the programme does not have the list that it goes to.{{/if}} If the programme does not need a library, change its answer in the section "Libraries" below.
+{{#if this.canAdd}}
++
+{{#action}}
+  "buttonLabel": "{{this.addLabel}}",
+  "actions": [
+    {{#quoted}}
+    create(Target, Template, Order) :- ismsa_requiredLibraryPartToAdd({{{cardKey}}}, Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    create(Target, Template, Order) :- ismsa_requiredLibraryPartToAdd({{{cardKey}}}, Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
+    move(Card, Target) :- ismsa_listToMove({{{cardKey}}}, Card, Target).
+    {{/quoted}},
+    {{#quoted}}
+    create(Target, Template, Order) :- ismsa_requiredLibraryPartToAdd({{{cardKey}}}, Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
+    move(Card, Target) :- ismsa_listToMove({{{cardKey}}}, Card, Target).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}}
+  ]
+{{/action}}
+
+{{/if}}
+{{/if}}
+====
+{{/each}}
+
+{{/if}}
+{{#each this.progress}}
+{{#if this.tiles}}
 {{#report}}
-  "name": "ismsa/reports/homeDashboard"
+  "name": "base/reports/progressTilesWidget",
+  "title": "Progress",
+  "legend": "{{#if this.anyStep}}Work done in each area. {{#if this.areaPages}}Click a tile to open the area.{{else}}Click a tile to open the next activity.{{/if}}{{else}}Requirements that are OK, of the requirements that are needed. Click the tile to open the requirements.{{/if}}",
+  "tiles": [{{#each this.tiles}}{"value": {{this.value}}, "label": "{{{jsonEscape this.label}}}", {{#if this.text}}"text": "{{{jsonEscape this.text}}}", {{/if}}{{#if this.overAcceptable}}"text": "{{this.value}}%, {{this.overAcceptable}} too high", "colour": "red", {{/if}}"cardKey": "{{this.cardKey}}"}{{#unless @last}}, {{/unless}}{{/each}}]
 {{/report}}
+
+{{/if}}
+{{#if this.addAreaCards}}
+.New structure: area cards
+[.neutral]
+====
+{{#if this.oldAreaPages}}The area cards replace the area pages of this programme. {{else}}Each area of work gets its own card at the top of the programme. {{/if}}An area card shows the status of the activities of its area, and holds its documents and lists. A click on a tile then opens the area card. The button adds the area cards. It moves xref:{{this.activities}}.adoc[{{{this.activitiesTitle}}}] under Foundation, each activity of a step to the list of its area, each list under its area card, and the planned evidence of each activity to its area card or to its list. Other documents stay where they are.
+
+{{#action}}
+  "buttonLabel": "Add the area cards",
+  "variant": "outlined",
+  "actions": [
+    {{#quoted}}
+    create({{{cardKey}}}, "ismsa/templates/homeAreaPages") :- ismsa_homeNeedsTopAreaCards({{{cardKey}}}).
+    {{/quoted}},
+    {{#quoted}}
+    move(Card, Target) :- ismsa_centralListToMove({{{cardKey}}}, Card, Target).
+    move(Card, Target) :- ismsa_listToMove({{{cardKey}}}, Card, Target).
+    {{/quoted}},
+    {{#quoted}}
+    move(Card, List) :- ismsa_activityToMove({{{cardKey}}}, Card, List).
+    move(Card, Target) :- ismsa_evidenceToMove({{{cardKey}}}, Card, Target).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}}
+  ]
+{{/action}}
+
+====
+
+{{/if}}
+{{#if this.moveCards}}
+[.neutral]
+====
+The activities of an area are in the list of its area card. The planned documents are in the list Documents, and the other planned evidence is under the area card of its activity. {{#if this.activitiesToMove}}{{this.activitiesToMove}} {{#if (eq this.activitiesToMove 1)}}activity is{{else}}activities are{{/if}} not in the {{#if (eq this.activitiesToMove 1)}}list of its area{{else}}lists of their areas{{/if}} yet. {{/if}}{{#if this.listsToMove}}{{this.listsToMove}} {{#if (eq this.listsToMove 1)}}list is{{else}}lists are{{/if}} not under {{#if (eq this.listsToMove 1)}}its area card{{else}}their area cards{{/if}} yet. {{/if}}{{#if this.evidenceToMove}}{{this.evidenceToMove}} {{#if (eq this.evidenceToMove 1)}}card of evidence is{{else}}cards of evidence are{{/if}} not in {{#if (eq this.evidenceToMove 1)}}its place{{else}}their places{{/if}} yet. {{/if}}{{#if this.rolesToMove}}{{this.rolesToMove}} {{#if (eq this.rolesToMove 1)}}security role is{{else}}security roles are{{/if}} not in the list Security roles yet. {{/if}}{{#if this.rankPending}}Some cards at the top of the programme or under the area cards are not in order yet. {{/if}}The button moves {{#if this.rankPending}}and orders {{/if}}them. Other documents stay where they are.
+
+{{#action}}
+  "buttonLabel": "Move the cards",
+  "variant": "outlined",
+  "actions": [
+    {{#quoted}}
+    move(Card, Target) :- ismsa_centralListToMove({{{cardKey}}}, Card, Target).
+    move(Card, Target) :- ismsa_listToMove({{{cardKey}}}, Card, Target).
+    {{/quoted}},
+    {{#quoted}}
+    move(Card, List) :- ismsa_activityToMove({{{cardKey}}}, Card, List).
+    move(Card, Target) :- ismsa_evidenceToMove({{{cardKey}}}, Card, Target).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}}
+  ]
+{{/action}}
+
+====
+
+{{/if}}
+{{#if this.anyStep}}
+{{#if this.next}}
+{{#report}}
+  "name": "base/reports/stepsWidget",
+  "title": "Your next steps",
+  "legend": "{{#if this.oneLeft}}One step is left.{{else}}{{this.remaining}} steps are left.{{/if}} Click a step to open its activity. The section \"All steps\" below lists every step.",
+  "nextLabel": "next",
+  "steps": [{{#each this.next}}{"label": "{{{jsonEscape this.label}}}", "status": "{{this.status}}", "cardKey": "{{this.cardKey}}"}{{#unless @last}}, {{/unless}}{{/each}}]
+{{/report}}
+{{else}}
+All steps are done. Keep the activities OK: the block "Needs attention" below shows what needs attention.
+{{/if}}
+{{else}}
+The governance programme has no activities yet. Add a library in the section "Libraries" below.
+{{/if}}
+{{/each}}
+
+{{#each this.attention}}
+*Needs attention*
+
+* {{#if this.activityCount}}*{{#if (eq this.activityCount 1)}}One activity needs{{else}}{{this.activityCount}} activities need{{/if}} attention.*{{else}}No activities need attention.{{/if}}
+* {{#if this.incidentCount}}*{{#if (eq this.incidentCount 1)}}One incident is{{else}}{{this.incidentCount}} incidents are{{/if}} open.*{{else}}No incidents are open.{{/if}}
+* {{#if this.riskCount}}*{{#if (eq this.riskCount 1)}}One risk is{{else}}{{this.riskCount}} risks are{{/if}} over the acceptable level.*{{else}}{{#if this.unassessedRiskCount}}No assessed risks are over the acceptable level.{{else}}No risks are over the acceptable level.{{/if}}{{/if}}
+{{#if this.unassessedRiskCount}}
+* *{{#if (eq this.unassessedRiskCount 1)}}One risk is{{else}}{{this.unassessedRiskCount}} risks are{{/if}} not assessed yet.*
+{{/if}}
+* {{#if this.failureCount}}*{{#if (eq this.failureCount 1)}}One policy check fails.{{else}}{{this.failureCount}} policy checks fail.{{/if}}*{{else}}No policy checks fail.{{/if}}
+* {{#if this.reviewCount}}*{{#if (eq this.reviewCount 1)}}One review is{{else}}{{this.reviewCount}} reviews are{{/if}} due.*{{else}}No reviews are due.{{/if}}
+
+{{#if this.activities}}
+.Activities that need attention
+[%collapsible]
+======
+{{#each this.activities}}
+* {{#xref}}"cardKey": "{{this.card}}"{{/xref}}: {{{this.explanation}}}
+{{/each}}
+======
+
+{{/if}}
+{{#if this.incidents}}
+.Open incidents
+[%collapsible]
+======
+{{#each this.incidents}}
+* {{#xref}}"cardKey": "{{this.card}}"{{/xref}}: {{this.state}}
+{{/each}}
+======
+
+{{/if}}
+{{#if this.risks}}
+.Risks over the acceptable level
+[%collapsible]
+======
+{{#each this.risks}}
+* {{#xref}}"cardKey": "{{this.card}}"{{/xref}}: the risk level is {{this.level}}, and the acceptable level is {{this.acceptable}}.
+{{/each}}
+======
+
+{{/if}}
+{{#if this.unassessedRisks}}
+.Risks that are not assessed yet
+[%collapsible]
+======
+{{#each this.unassessedRisks}}
+* {{#xref}}"cardKey": "{{this.card}}"{{/xref}}: set the initial risk level.
+{{/each}}
+======
+
+{{/if}}
+{{#if this.failures}}
+.Failed policy checks
+[%collapsible]
+======
+{{#each this.failures}}
+* {{#xref}}"cardKey": "{{this.card}}"{{/xref}}
+{{#each this.checks}}
+** {{{this.check}}}{{#if this.message}}. {{{this.message}}}{{/if}}
+{{/each}}
+{{/each}}
+======
+
+{{/if}}
+{{#if this.reviews}}
+.Reviews that are due
+[%collapsible]
+======
+{{#each this.reviews}}
+* {{#xref}}"cardKey": "{{this.card}}"{{/xref}}, for {{#xref}}"cardKey": "{{this.activity}}"{{/xref}}: the review was done {{this.days}} days ago, and the review period is {{this.period}} days.
+{{/each}}
+======
+
+{{/if}}
+{{/each}}
 
 .All steps
 [%collapsible]
 ======
-{{#report}}
-  "name": "ismsa/reports/gettingStarted"
-{{/report}}
+{{#each this.allSteps}}
+{{#if this.inHome}}
+These are the steps to set up the governance programme. After the first steps, each step is done with an activity, and its box is ticked when the activity is OK or not needed. The list has the steps of the libraries that have been added to the programme. The groups follow the order of the work, and each step names the area card of its activity.
+
+*Set up the governance programme*
+
+{{#each this.home}}
+* {{this.checkbox}} {{this.step}}
+{{/each}}
+
+{{#if this.anyStep}}
+
+{{#each this.groups}}
+*{{this.heading}}*
+
+{{#each this.steps}}
+* {{this.checkbox}} {{this.step}}: xref:{{this.controlKey}}.adoc[{{this.controlTitle}}] ({{this.status}}{{#if this.area}}, area {{this.area}}{{/if}})
+{{/each}}
+
+{{/each}}
+Then check the Compliance requirements list, and add the requirements that apply to the organisation and are not there yet.
+{{else}}
+The steps of the libraries are shown here after you add them.
+{{/if}}
+{{else}}
+This checklist is shown only in a governance programme made from the template "Governance programme".
+{{/if}}
+{{/each}}
 ======
 
-{{#report}}
-  "name": "ismsa/reports/homeLibrarySection"{{#if this.notice}},
-  "collapsed": true{{/if}}
-{{/report}}
-
+{{#each this.owners}}
 .Owners and status
 [%collapsible]
 ======
 The lists, activities, and records of the programme get the owner of the programme, until someone changes it. A card under a list gets the owner of the list. To give a list another owner, click its owner in the table below. The security roles are not inherited: each role has its own assignee.
 
-{{#report}}
-  "name": "ismsa/reports/homeRegisters"
-{{/report}}
+{{#if this.lists}}
 
-This table shows the lists that have content. The Activities list has all activities of the programme with their assessments.
+[cols="5,5,2"]
+|===
+| Title | Owner | State
 
-{{#report}}
-  "name": "ismsa/reports/dashboard",
-  "onlyWithContent": true
-{{/report}}
+{{#each this.lists}}
+|xref:{{this.card}}.adoc[{{this.title}}]
+|{{#if this.hasOwnerField}}{{#field}}"field": "base/fieldTypes/owner", "cardKey": "{{this.card}}", "display": "inline", "showLabel": false{{/field}}{{/if}}
+|{{this.state}}
+{{/each}}
+
+|===
+
+{{/if}}
+
+This table shows the area cards and the lists at the top of the programme. The row of an area card counts the activities, the documents, and the lists of the area.
+
+[cols="1,2,2",frame=none]
+|===
+| ^.^| Progress ^.^| Number of policy check failures
+
+{{#each this.rows}}
+
+^.^a| {{#xref}} "cardKey": "{{this.card}}" {{/xref}}
+{{#if this.progress}}
+^.^a| {{#percentage}} "value":{{this.progress}}, "legend": "Completed", "title": "" {{/percentage}}
+{{else}}
+{{#if this.hasProgress}}
+^.^a| {{#percentage}} "value":0, "legend": "Completed", "title": "" {{/percentage}}
+{{else}}
+^.^| Not measured
+{{/if}}
+{{/if}}
+^.^a| {{#scoreCard}} "value":{{this.failureCount}}, "title": "Failures" {{/scoreCard}}
+
+{{/each}}
+
+|===
 
 The open compliance requirements of the programme, with the reason:
 
-{{#report}}
-  "name": "ismsa/reports/openRequirements"
-{{/report}}
-======
-
-.What this governance programme covers
-[%collapsible]
-======
-This governance programme is a starter kit. It sets up the security work that is done once for its scope, at a basic and proportionate level. "Basic" means that the minimum measures and their evidence are in place. It does not mean ready for certification, and it is not legal advice.
-
-[cols="2,5,5"]
+{{#if this.requirements}}
+[cols="4,2,1,5"]
 |===
-| Framework | In this programme | Elsewhere
+| Requirement | List | Assessment | Why it is open
 
-| NIS2
-| Governance (Article 20), the risk-management measures (Article 21(2)), and reporting (Article 23), at a basic level. Each measure has at least one activity in the libraries
-| The details of the national law, for example registration and sector rules. Check the national law.
+{{#each this.requirements}}
+| xref:{{this.card}}.adoc[{{this.title}}]
+| xref:{{this.registerKey}}.adoc[{{this.register}}]
+| {{this.assessment}}
+a| {{this.explanation}}.
+{{#each this.missing}}
 
-| EU Cyber Resilience Act (CRA)
-| The duties of the organisation: the channel for vulnerability reports, the notifications, and the authority contacts
-| The duties for each product, for example risk assessment, SBOM, technical documentation, and conformity assessment. Do them in the security projects of the secure development and EU CRA modules.
+* {{this.controlTitle}}: not in this programme. It comes from {{this.library}}.
+{{/each}}
 
-| ISO/IEC 27001
-| A foundation: scope, policy, roles, assets, risks, targets, and reviews. Competence records and a formal segregation of duties analysis are not part of this programme
-| Certification: Statement of Applicability, internal audit, full management review, corrective actions, and the full Annex A. These are in the ISO/IEC 27001 library.
-
-| EU AI Act
-| The obligations of an organisation that uses AI: AI literacy (Article 4), the prohibited practices (Article 5), transparency (Article 50), and the deployers of high-risk AI systems (Article 26), at a basic level, with the AI use basics library. The library comes with asset and risk management
-| The obligations of the providers of AI systems, and AI in the products. The AI management system of ISO/IEC 42001.
+{{/each}}
 |===
 
-*What each library covers*
-
-{{#report}}
-  "name": "ismsa/reports/homeLibraryCoverage"
-{{/report}}
-
-*When you need more*
-
-* To get certified to ISO/IEC 27001, add the ISO/IEC 27001 library.
-* To develop products under the CRA, create security projects with the secure development module, and install the EU CRA module.
-* To meet the national law, read the law and the guidance of the authority. For example, in Finland, read the Cybersecurity Act (Kyberturvallisuuslaki) and the recommendations of Traficom.
-======
+To close a requirement, add the library that brings its missing activities, or link your own activity to the requirement with the link type "implements". If a requirement does not apply, mark it as not needed with a justification.
 {{else}}
-A governance programme is the place for the security and compliance work of one organisation, or of one part of it. It can hold an information security management system (ISMS) and other work, such as the management of AI use. You start with a few activities, and you add libraries when you need more.
+{{#if this.anyRequirement}}
+No compliance requirement of the governance programme is open. Each needed requirement is OK.
+{{else}}
+The Compliance requirements list is empty. Add the requirements that apply to the organisation.
+{{/if}}
+{{/if}}
+======
+
+{{/each}}
+{{else}}
+A governance programme is the place for the security and compliance work of one organisation, or of one part of it. It can hold an information security management system (ISMS) and other work, such as the management of AI use. You start with the area cards and a few lists, and you add libraries for the activities that you need.
 
 *Start with the guided set-up below.* After the last step, this page shows the dashboard of the programme.
 
-{{#report}}
-  "name": "ismsa/reports/homeSetUp"
-{{/report}}
+{{#each this.setUp}}
+*Guided set-up* ({{this.doneCount}} of {{this.stepCount}} steps done)
 
-{{#report}}
-  "name": "ismsa/reports/homeLibrarySection",
-  "collapsed": true
-{{/report}}
+[.steps]
+{{#if this.nameDone}}* [x]{{else}}* [ ]{{/if}} *Name:* {{#field}}"field": "title", "display": "inline", "showLabel": false{{/field}}{{#unless this.nameDone}} +
+Click the title and name the governance programme, for example "Governance programme of Example Ltd".{{/unless}}
+{{#if this.scopeDone}}* [x]{{else}}* [ ]{{/if}} *Scope:* {{#field}}"field": "ismsa/fieldTypes/homeScopeDescription", "display": "inline", "showLabel": false{{/field}}{{#unless this.scopeDone}} +
+In one or two sentences: what the programme covers, and what it does not cover.{{/unless}}
+{{#if this.ownerDone}}* [x]{{else}}* [ ]{{/if}} *Owner:* {{#field}}"field": "base/fieldTypes/owner", "display": "inline", "showLabel": false{{/field}}{{#unless this.ownerDone}} +
+The lists, activities, and records of the programme get this owner.{{/unless}}
+{{#if this.answersDone}}
+* [x] *Answers:* {{#each this.questions}}{{this.label}}: {{this.answer}}{{#unless @last}}, {{/unless}}{{/each}}.
++
+.Change the answers
+[%collapsible]
+======
+{{#each this.questions}}
+* {{this.text}} {{#if this.included}}Yes, included in {{this.included}}{{else}}{{#field}}"field": "{{this.field}}", "display": "inline", "showLabel": false{{/field}}{{#if this.recommended}} (recommended){{/if}}{{/if}}
+{{/each}}
+======
+{{else}}
+* [ ] *Answer the questions.* The answers decide which libraries the programme offers. A "yes" adds nothing by itself. The first three questions are about what applies to you. The answers about the CRA and NIS2 give the four questions about the work of the programme a recommended answer. The question about ISO/IEC 27001 shows only when a module gives it a library.
+{{#each this.questions}}
+** {{this.text}} {{#if this.included}}Yes, included in {{this.included}}{{else}}{{#field}}"field": "{{this.field}}", "display": "inline", "showLabel": false{{/field}}{{#if this.recommended}} (recommended){{/if}}{{/if}}
+{{/each}}
+{{/if}}
+{{#if this.answersDone}}
+{{#if this.noLibraries}}
+* [x] *Libraries:* you chose no libraries.
+{{else}}
+{{#if this.librariesDone}}
+* [x] *Libraries:* {{#if this.oneLibrary}}added.{{else}}{{#if this.twoLibraries}}both added.{{else}}all {{this.libraryCount}} added.{{/if}}{{/if}}
+{{else}}
+* [ ] *Add the libraries.* {{#if this.oneLibrary}}You chose one library{{else}}You chose {{this.libraryCount}} libraries{{/if}}: {{#each this.libraries}}{{this.title}}{{#if this.neededBy}} (needed by {{#each this.neededBy}}{{this.title}}{{this.separator}}{{/each}}){{/if}}{{#unless @last}}, {{/unless}}{{/each}}. {{#if this.canAdd}}This is the last step. A click on *{{this.finishLabel}}* adds {{#if this.anyBlocked}}what it can add{{else}}{{#if this.oneLibrary}}it{{else}}{{#if this.twoLibraries}}both of them{{else}}all of them{{/if}}{{/if}}{{/if}} and finishes the guided set-up. This page then shows the dashboard of the programme.{{#if this.otherStepsOpen}} The steps above that are not done show as a notice on the dashboard.{{/if}}{{#if this.anyBlocked}} {{#if this.oneBlocked}}The button cannot add this library, because the programme does not have the list that its content goes to{{else}}The button cannot add these libraries, because the programme does not have the list that their content goes to{{/if}}: {{#each this.blockedLibraries}}{{this.title}}{{#unless @last}}, {{/unless}}{{/each}}.{{/if}}{{#if this.anyBlocked}} If the programme does not need a library, change its answer.{{/if}}{{else}}You cannot add the content, because the programme does not have the list that it goes to. If the programme does not need a library, change its answer.{{/if}}
+{{#if this.canAdd}}
++
+{{#action}}
+  "buttonLabel": "{{this.finishLabel}}",
+  "actions": [
+    {{#quoted}}
+    create(Target, Template, Order) :- ismsa_requiredLibraryPartToAdd({{{cardKey}}}, Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    create(Target, Template, Order) :- ismsa_requiredLibraryPartToAdd({{{cardKey}}}, Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
+    move(Card, Target) :- ismsa_listToMove({{{cardKey}}}, Card, Target).
+    {{/quoted}},
+    {{#quoted}}
+    create(Target, Template, Order) :- ismsa_requiredLibraryPartToAdd({{{cardKey}}}, Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
+    move(Card, Target) :- ismsa_listToMove({{{cardKey}}}, Card, Target).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}}
+  ]
+{{/action}}
+
+{{/if}}
+{{/if}}
+{{/if}}
+{{else}}
+* [ ] *Add the libraries.* This step opens when the questions are answered.
+{{/if}}
+{{/each}}
+
+{{/if}}
+{{#each this.librarySection}}
+{{#if this.complete}}
+{{#if this.noneRequired}}
+.Libraries: you chose no libraries
+{{else}}
+{{#if this.oneRequired}}
+.Libraries: the library that you chose is added
+{{else}}
+{{#if this.twoRequired}}
+.Libraries: both libraries that you chose are added
+{{else}}
+.Libraries: all {{this.requiredCount}} libraries that you chose are added
+{{/if}}
+{{/if}}
+{{/if}}
+[%collapsible]
+{{else}}
+.Libraries: the questions, and the libraries that you chose
+[%collapsible]
+{{/if}}
+====
+A library adds activities, lists, and requirements to the governance programme.{{#if this.diagram}} The diagram shows the libraries and their state in this programme. To change the libraries, click an answer below the diagram.{{/if}}
+
+{{#if this.diagram}}
+[mermaid]
+----
+%%{init: { "flowchart": { "wrappingWidth": 150 } } }%%
+flowchart TB
+    subgraph frameworks["What must you comply with?"]
+        direction LR
+{{#if this.craBox}}
+        cra["`**EU Cyber Resilience Act**
+        No CRA library in this project`"]:::{{this.stateCra}}
+{{/if}}
+{{#each this.craLibraries}}
+        cra{{@index}}["`**{{this.title}}**
+        The CRA requirements of the organisation as a checklist`"]:::{{this.state}}
+{{/each}}
+        nis2["`**NIS2 basics**
+        The NIS2 requirements as a checklist`"]:::{{this.stateNis2}}
+{{#each this.nis2Libraries}}
+        nis2Other{{@index}}["`**{{this.title}}**`"]:::{{this.state}}
+{{/each}}
+{{#each this.isoLibraries}}
+        iso{{@index}}["`**{{this.title}}**
+        The ISO/IEC 27001 requirements and the work for certification`"]:::{{this.state}}
+{{/each}}
+        aiUse["`**AI use basics**
+        AI policy, AI tools, and the EU AI Act`"]:::{{this.stateAiUse}}
+    end
+    subgraph work["What do you want this programme to do?"]
+        direction LR
+        centralWork["`**Security response and compliance basics**
+        Roles, vulnerability reports, and notifications`"]:::{{this.stateCentralWork}}
+        fullIsms["`**Information security management basics**
+        Policy, training, targets, and reviews`"]:::{{this.stateFullIsms}}
+        assetRisks["`**Asset and risk management**
+        Assets list and Risks list`"]:::{{this.stateAssetRisks}}
+        ownServices["`**Security operations basics**
+        Access, backups, and monitoring`"]:::{{this.stateOwnServices}}
+    end
+{{#each this.craLibraries}}
+    cra{{@index}} --> centralWork
+{{/each}}
+{{#if this.craBox}}
+    cra --> centralWork
+{{/if}}
+    nis2 --> centralWork
+    nis2 --> fullIsms
+    nis2 --> assetRisks
+    nis2 --> ownServices
+    aiUse --> assetRisks
+    classDef added fill:#2e7d32,stroke:#2e7d32,color:#ffffff,hyphens:none
+    classDef chosen fill:#fff3e0,stroke:#ef6c00,stroke-width:3px,color:#000000,hyphens:none
+    classDef notChosen fill:#6e6e6e,stroke:#9e9e9e,stroke-dasharray:4 3,color:#ffffff,hyphens:none
+    classDef applies fill:#eceff1,stroke:#455a64,stroke-width:2px,color:#000000,hyphens:none
+    style frameworks fill:transparent,stroke:#808080
+    style work fill:transparent,stroke:#808080
+----
+
+Green: in the programme. Orange: chosen, and not added in full. Grey: not chosen. An arrow goes from a framework to the work that it recommends. AI use basics always comes with asset and risk management.{{#if this.craBox}} No module of this project has a library for the CRA. The box of the CRA has a solid outline when the CRA applies.{{/if}}
+{{/if}}
+
+[cols="6,3"]
+|===
+| Question | Answer
+
+| Must the products in the scope of this governance programme meet the EU Cyber Resilience Act (CRA)?
+| {{#field}}"field": "ismsa/fieldTypes/homeCra", "display": "inline", "showLabel": false{{/field}}
+
+| Does NIS2 apply to the organisation, or do you want to follow NIS2 for another reason, for example because customers require it?
+| {{#field}}"field": "ismsa/fieldTypes/homeNis2", "display": "inline", "showLabel": false{{/field}}
+
+| Do the people in the scope of this governance programme use AI tools or AI features in their work (EU AI Act)?
+| {{#field}}"field": "ismsa/fieldTypes/homeAiUse", "display": "inline", "showLabel": false{{/field}}
+
+| Do you want to do the shared work in this governance programme, for example security roles, vulnerability reports, and incident notifications?
+| {{#if this.centralWorkIncluded}}Yes, included in {{this.centralWorkIncluded}}{{else}}{{#field}}"field": "ismsa/fieldTypes/homeCentralWork", "display": "inline", "showLabel": false{{/field}}{{#if this.defaultCentralWork}} (recommended){{/if}}{{#if this.againstCentralWork}} +
+Recommended: yes, because {{#each this.recCentralWork}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}. If another ISMS does this work, check that it covers these duties.{{/if}}{{/if}}
+
+| Do you want an information security management system (ISMS) in this governance programme, as a foundation for ISO/IEC 27001?
+| {{#field}}"field": "ismsa/fieldTypes/homeFullIsms", "display": "inline", "showLabel": false{{/field}}{{#if this.defaultFullIsms}} (recommended){{/if}}{{#if this.againstFullIsms}} +
+Recommended: yes, because {{#each this.recFullIsms}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}. The NIS2 requirements show what is missing.{{/if}}
+
+| Do you want to manage the risks of your assets in this governance programme?
+| {{#if this.assetRisksIncluded}}Yes, included in {{this.assetRisksIncluded}}{{else}}{{#field}}"field": "ismsa/fieldTypes/homeAssetRisks", "display": "inline", "showLabel": false{{/field}}{{#if this.defaultAssetRisks}} (recommended){{/if}}{{#if this.againstAssetRisks}} +
+Recommended: yes, because {{#each this.recAssetRisks}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}. The NIS2 requirements show what is missing.{{/if}}{{/if}}
+
+| Do you want to manage the security of your own IT or cloud services in this governance programme?
+| {{#field}}"field": "ismsa/fieldTypes/homeOwnServices", "display": "inline", "showLabel": false{{/field}}{{#if this.defaultOwnServices}} (recommended){{/if}}{{#if this.againstOwnServices}} +
+Recommended: yes, because {{#each this.recOwnServices}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}. The NIS2 requirements show what is missing.{{/if}}
+{{#if this.isoQuestion}}
+
+| Do you aim for ISO/IEC 27001 certification of the ISMS of this governance programme?
+| {{#field}}"field": "ismsa/fieldTypes/homeIso27001", "display": "inline", "showLabel": false{{/field}}
+{{/if}}
+|===
+
+{{#if this.anyRequired}}
+*Libraries that you chose*
+
+{{#each this.required}}
+{{#if this.added}}
+* [x] *{{this.title}}*: added. Chosen because {{#each this.reasons}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}.
+{{else}}
+* [ ] *{{this.title}}*: {{#if this.partly}}partly added{{else}}not added yet{{/if}}. Chosen because {{#each this.reasons}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}.
+{{#if this.parts}}
++
+A click on *Add {{this.title}}* adds {{#if this.partly}}what is missing{{else}}the library{{/if}}, and you stay on this page.{{#each this.also}} The click also adds {{this.title}}, which this library needs.{{/each}}
++
+{{#each this.parts}}
+** {{this.kindText}} {{this.targetIntro}} xref:{{this.targetKey}}.adoc[{{this.targetTitle}}].
+{{/each}}
+
++
+{{#action}}
+  "buttonLabel": {{#quoted}}Add {{{this.title}}}{{/quoted}},
+  "actions": [
+    {{#quoted}}
+    create(Target, Template, Order) :- ismsa_libraryButtonPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    create(Target, Template, Order) :- ismsa_libraryButtonPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
+    move(Card, Target) :- ismsa_listToMove({{{cardKey}}}, Card, Target).
+    {{/quoted}},
+    {{#quoted}}
+    create(Target, Template, Order) :- ismsa_libraryButtonPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
+    move(Card, Target) :- ismsa_listToMove({{{cardKey}}}, Card, Target).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}}
+  ]
+{{/action}}
+
+{{else}}
++
+You cannot add this library, because the governance programme does not have the list that its content goes to. If the programme does not need the library, change the answer above.
+
+{{/if}}
+{{/if}}
+{{/each}}
+
+{{/if}}
+{{#if this.anyNotNeeded}}
+*Libraries that you did not choose*
+
+{{#each this.notNeeded}}
+* *{{this.title}}*: {{this.reason}}{{#if this.inHome}} Some of its content is already in the governance programme. Remove it, or keep it if you need it.{{/if}}
+{{/each}}
+
+{{/if}}
+{{#if this.anyUndecided}}
+*Libraries that the answers do not decide yet*
+
+{{#each this.undecided}}
+* *{{this.title}}*
+{{/each}}
+
+Answer the questions above to decide these libraries.
+
+{{/if}}
+{{#if this.anyOthers}}
+*Libraries of other modules*
+
+These libraries come from other modules. The questions above do not cover them.
+
+{{#each this.others}}
+{{#if this.added}}
+* [x] *{{this.title}}*: added.
+{{else}}
+* [ ] *{{this.title}}*: {{#if this.partly}}partly added{{else}}not added yet{{/if}}.
+{{#if this.parts}}
++
+A click on *Add {{this.title}}* adds {{#if this.partly}}what is missing{{else}}the library{{/if}}, and you stay on this page.{{#each this.also}} The click also adds {{this.title}}, which this library needs.{{/each}}
++
+{{#each this.parts}}
+** {{this.kindText}} {{this.targetIntro}} xref:{{this.targetKey}}.adoc[{{this.targetTitle}}].
+{{/each}}
+
++
+{{#action}}
+  "buttonLabel": {{#quoted}}Add {{{this.title}}}{{/quoted}},
+  "actions": [
+    {{#quoted}}
+    create(Target, Template, Order) :- ismsa_libraryButtonPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    create(Target, Template, Order) :- ismsa_libraryButtonPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
+    move(Card, Target) :- ismsa_listToMove({{{cardKey}}}, Card, Target).
+    {{/quoted}},
+    {{#quoted}}
+    create(Target, Template, Order) :- ismsa_libraryButtonPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
+    move(Card, Target) :- ismsa_listToMove({{{cardKey}}}, Card, Target).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}}
+  ]
+{{/action}}
+
+{{else}}
++
+You cannot add this library, because the governance programme does not have the list that its content goes to.
+
+{{/if}}
+{{/if}}
+{{/each}}
+{{/if}}
+====
+{{/each}}
 
 .What this governance programme covers
 [%collapsible]
 ======
+{{#if this.iso27001Added}}
+This governance programme sets up the security work that is done once for its scope. Its ISO/IEC 27001 library covers the clauses of ISO/IEC 27001 and the controls of Annex A. Certification also needs an audit by a certification body. The programme is not legal advice.
+{{else}}
 This governance programme is a starter kit. It sets up the security work that is done once for its scope, at a basic and proportionate level. "Basic" means that the minimum measures and their evidence are in place. It does not mean ready for certification, and it is not legal advice.
+{{/if}}
 
 [cols="2,5,5"]
 |===
@@ -127,8 +786,13 @@ This governance programme is a starter kit. It sets up the security work that is
 | The duties for each product, for example risk assessment, SBOM, technical documentation, and conformity assessment. Do them in the security projects of the secure development and EU CRA modules.
 
 | ISO/IEC 27001
+{{#if this.iso27001Added}}
+| The clauses 4 to 10 and the Annex A controls, with the ISO/IEC 27001 library of this programme: the Statement of Applicability, the internal audit, the full management review, and corrective actions
+| The certification audit by a certification body.
+{{else}}
 | A foundation: scope, policy, roles, assets, risks, targets, and reviews. Competence records and a formal segregation of duties analysis are not part of this programme
 | Certification: Statement of Applicability, internal audit, full management review, corrective actions, and the full Annex A. These are in the ISO/IEC 27001 library.
+{{/if}}
 
 | EU AI Act
 | The obligations of an organisation that uses AI: AI literacy (Article 4), the prohibited practices (Article 5), transparency (Article 50), and the deployers of high-risk AI systems (Article 26), at a basic level, with the AI use basics library. The library comes with asset and risk management
@@ -137,15 +801,24 @@ This governance programme is a starter kit. It sets up the security work that is
 
 *What each library covers*
 
-{{#report}}
-  "name": "ismsa/reports/homeLibraryCoverage"
-{{/report}}
+[cols="3,6,6"]
+|===
+| Library | Covers | Does not cover
+
+{{#each this.coverage}}
+| {{this.title}}
+| {{this.covers}}
+| {{this.notCovered}}
+
+{{/each}}
+|===
 
 *When you need more*
 
+{{#unless this.iso27001Added}}
 * To get certified to ISO/IEC 27001, add the ISO/IEC 27001 library.
+{{/unless}}
 * To develop products under the CRA, create security projects with the secure development module, and install the EU CRA module.
 * To meet the national law, read the law and the guidance of the authority. For example, in Finland, read the Cybersecurity Act (Kyberturvallisuuslaki) and the recommendations of Traficom.
 ======
-{{/if}}
 {{/each}}

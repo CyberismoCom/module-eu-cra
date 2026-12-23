@@ -1,0 +1,18 @@
+{
+    "name": "ismsa/fieldTypes/homeIso27001",
+    "displayName": "Answer",
+    "dataType": "enum",
+    "enumValues": [
+        {
+            "enumValue": "yes",
+            "enumDisplayValue": "Yes",
+            "enumDescription": ""
+        },
+        {
+            "enumValue": "no",
+            "enumDisplayValue": "No",
+            "enumDescription": ""
+        }
+    ],
+    "description": "Do you aim for ISO/IEC 27001 certification of the ISMS of this governance programme?"
+}

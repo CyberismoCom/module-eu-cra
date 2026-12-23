@@ -17,6 +17,11 @@
 
 Create a task for each larger change.
 
+{{#report}}
+  "name": "ismsa/reports/recordImprovement",
+  "source": "review"
+{{/report}}
+
 {{#createCards}}
   "template": "base/templates/oneTimeTask",
   "buttonLabel": "Add a new task"

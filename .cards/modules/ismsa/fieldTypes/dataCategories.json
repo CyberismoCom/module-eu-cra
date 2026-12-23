@@ -11,7 +11,7 @@
         {
             "enumValue": "sensitivePersonalData",
             "enumDisplayValue": "Sensitive personal data",
-            "enumDescription": "Special categories of personal data under GDPR Article 9 — health, genetic and biometric data, racial or ethnic origin, political opinions, religious or philosophical beliefs, trade union membership, sex life and sexual orientation and criminal offence data under Article 10."
+            "enumDescription": "Special categories of personal data under GDPR Article 9: health, genetic and biometric data, racial or ethnic origin, political opinions, religious or philosophical beliefs, trade union membership, and sex life and sexual orientation. Also criminal offence data under Article 10."
         },
         {
             "enumValue": "credentials",

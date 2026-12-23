@@ -29,7 +29,8 @@ ismsa_installableExtension(
 
 ismsa_libraryForNewHomes("eucra/templates/craOrganisationRequirements").
 
-% The product portfolio: the register on the home card, and its control in the control register
+% The product portfolio: the register, and its control in the control register. The button creates
+% the register on the home card, and then moves it under its area card (ismsa_listArea below).
 
 ismsa_installableExtension(
     "ismsa_home",
@@ -52,21 +53,28 @@ ismsa_libraryForNewHomes("eucra/templates/craPortfolioControl").
 
 ismsa_libraryRank("the CRA basics library", 6).
 
+% The register goes under the area card Foundation, as its activity does. Its place is before
+% Compliance requirements (90), which has the CRA requirements of the organisation. In a programme
+% without area cards, the register stays on the home card, in the same order.
+
+ismsa_listArea("eucra_register_cra-portfolio", "foundation").
+ismsa_homeRegisterOrder("eucra_register_cra-portfolio", 88).
+
 %
 % The dashboard of the home (E9-D11 and E9-D12)
 %
 % The kick-off of the CRA work is a group of steps on the dashboard of the home, after the shared
 % activities of ismsa (rank 20). The step is done when the control "Analyse the product portfolio for
-% the CRA" is OK or out of scope. The group counts in the tile "Shared work" of ismsa, because the
-% control is in the central control register. The label must be the same as the label of ismsa. The
-% rules are in ismsa/calculations/homeSteps.
+% the CRA" is OK or out of scope. The group belongs to the area Foundation, as the shared activities
+% of ismsa do. So the step counts in the tile "Foundation", and its activity goes under the area card
+% Foundation. The rules are in ismsa/calculations/homeSteps.
 %
 
 ismsa_homeStepGroup("cra", 25, "Prepare for the CRA").
 
 ismsa_homeStep("cra", 1, "eucra_control_analyse-product-portfolio", "Analyse the product portfolio for the CRA, and decide the scope of each product").
 
-ismsa_homeArea("cra", "central", 1, "Shared work").
+ismsa_homeStepGroupArea("cra", "foundation").
 
 % The tile "CRA requirements" shows the share of the CRA requirements of the organisation in
 % scope that are OK.

@@ -3,6 +3,7 @@
     "outboundDisplayName": "presents risk",
     "inboundDisplayName": "affects asset",
     "sourceCardTypes": [
+        "ismsa/cardTypes/aiAsset",
         "ismsa/cardTypes/asset",
         "ismsa/cardTypes/assetData",
         "ismsa/cardTypes/assetDevice",

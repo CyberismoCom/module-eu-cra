@@ -69,6 +69,10 @@
             "displayName": "",
             "isCalculated": false,
             "enableOverride": false
+        },
+        {
+            "name": "ismsa/fieldTypes/assetContinuityTesting",
+            "isCalculated": false
         }
     ],
     "alwaysVisibleFields": [
@@ -83,7 +87,8 @@
         "ismsa/fieldTypes/assetRiskEvaluationNeeded",
         "ismsa/fieldTypes/assetAccessControl",
         "ismsa/fieldTypes/assetUpdates",
-        "ismsa/fieldTypes/assetBackups"
+        "ismsa/fieldTypes/assetBackups",
+        "ismsa/fieldTypes/assetContinuityTesting"
     ],
     "optionallyVisibleFields": [
         "ismsa/fieldTypes/assetLocation",

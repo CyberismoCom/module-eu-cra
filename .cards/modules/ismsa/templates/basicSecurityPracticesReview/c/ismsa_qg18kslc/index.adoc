@@ -4,7 +4,7 @@
 
 == Checklist
 
-The checklist follows the basic hygiene practices that Traficom recommends for NIS2 entities (11.1 to 11.13). Asset management (11.2), and incident management and business continuity (11.12), are not in the checklist, because other activities of the governance programme cover them. For each practice, record if it is in place, the evidence, and the gaps.
+The checklist follows, as an example, the basic hygiene practices that Traficom, the NIS2 authority of Finland, recommends for NIS2 entities. The numbers in brackets (11.1 to 11.13) refer to that recommendation. In other countries, compare the checklist with the guidance of the national authority, and change it where the guidance differs. Asset management (11.2), and incident management and business continuity (11.12), are not in the checklist, because other activities of the governance programme cover them. For each practice, record if it is in place, the evidence, and the gaps.
 
 [cols="3,5,1,3",options="header"]
 |===
@@ -79,6 +79,11 @@ The checklist follows the basic hygiene practices that Traficom recommends for N
 == Findings
 
 #TODO: Record the gaps. Create a task for each gap that was not fixed during the review.#
+
+{{#report}}
+  "name": "ismsa/reports/recordImprovement",
+  "source": "review"
+{{/report}}
 
 {{#createCards}}
   "template": "base/templates/oneTimeTask",

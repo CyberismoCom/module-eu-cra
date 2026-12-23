@@ -9,7 +9,7 @@
 * [ ] *{{this.title}}*: {{#if this.partly}}partly added{{else}}not added yet{{/if}}. Chosen because {{#each this.reasons}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}.
 {{#if this.parts}}
 +
-In the app, one click on *Add {{this.title}}* adds {{#if this.partly}}what is missing{{else}}the library{{/if}}, and you stay on this page.{{#each this.also}} The click also adds {{this.title}}, which this library needs.{{/each}}
+A click on *Add {{this.title}}* adds {{#if this.partly}}what is missing{{else}}the library{{/if}}, and you stay on this page.{{#each this.also}} The click also adds {{this.title}}, which this library needs.{{/each}}
 +
 {{#each this.parts}}
 ** {{this.kindText}} {{this.targetIntro}} xref:{{this.targetKey}}.adoc[{{this.targetTitle}}].
@@ -28,9 +28,25 @@ In the app, one click on *Add {{this.title}}* adds {{#if this.partly}}what is mi
     create(Target, Template, Order) :- ismsa_libraryButtonPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, Order).
     rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
     rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
+    move(Card, Target) :- ismsa_listToMove({{{cardKey}}}, Card, Target).
     {{/quoted}},
     {{#quoted}}
     create(Target, Template, Order) :- ismsa_libraryButtonPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
+    move(Card, Target) :- ismsa_listToMove({{{cardKey}}}, Card, Target).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
     rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
     rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
     {{/quoted}}
@@ -76,7 +92,7 @@ These libraries come from other modules. The questions above do not cover them.
 * [ ] *{{this.title}}*: {{#if this.partly}}partly added{{else}}not added yet{{/if}}.
 {{#if this.parts}}
 +
-In the app, one click on *Add {{this.title}}* adds {{#if this.partly}}what is missing{{else}}the library{{/if}}, and you stay on this page.{{#each this.also}} The click also adds {{this.title}}, which this library needs.{{/each}}
+A click on *Add {{this.title}}* adds {{#if this.partly}}what is missing{{else}}the library{{/if}}, and you stay on this page.{{#each this.also}} The click also adds {{this.title}}, which this library needs.{{/each}}
 +
 {{#each this.parts}}
 ** {{this.kindText}} {{this.targetIntro}} xref:{{this.targetKey}}.adoc[{{this.targetTitle}}].
@@ -95,9 +111,25 @@ In the app, one click on *Add {{this.title}}* adds {{#if this.partly}}what is mi
     create(Target, Template, Order) :- ismsa_libraryButtonPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, Order).
     rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
     rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
+    move(Card, Target) :- ismsa_listToMove({{{cardKey}}}, Card, Target).
     {{/quoted}},
     {{#quoted}}
     create(Target, Template, Order) :- ismsa_libraryButtonPartToAdd({{{cardKey}}}, "{{{logicEscape this.library}}}", Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
+    move(Card, Target) :- ismsa_listToMove({{{cardKey}}}, Card, Target).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
     rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
     rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
     {{/quoted}}

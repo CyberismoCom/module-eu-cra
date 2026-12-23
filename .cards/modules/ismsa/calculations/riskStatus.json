@@ -1,0 +1,5 @@
+{
+    "name": "ismsa/calculations/riskStatus",
+    "displayName": "Risk status",
+    "description": "Calculates the Assessment field of a risk and its explanation from the workflow state and the policy checks of the risk"
+}

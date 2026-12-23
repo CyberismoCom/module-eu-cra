@@ -6,12 +6,19 @@
 
 Review these inputs:
 
-* the status of the actions from the previous management review
+* the status of the actions from the previous annual security review
 * the changes in the context, the scope, and the requirements of the interested parties (see the Compliance requirements list)
-* the assessments of the activities of the governance programme, and the annual wheel
+* the assessments of the activities of the governance programme, and the annual wheel (in the activity "Plan and review the ISMS")
+* the status of the policies: each policy is approved and communicated, and the confirmations of the personnel are recorded
 * the incidents and the near misses of the year (see the Incidents list)
 * the results of the risk assessment, and the status of the risk treatment
 * the security targets of the year, and how well they were met
+* the results of the security metrics report of the year
+* the nonconformities and their corrective actions (see the Improvements list)
+* the results of the audits of the year, internal and external
+* the feedback from the interested parties, for example customers, authorities, and suppliers
+* the results of the recovery test and of the incident response exercise of the year
+* the results of the review of the AI tools, if the organisation uses the AI use basics library
 * the opportunities for improvement
 * if NIS2 applies: the status of the cybersecurity risk-management measures of NIS2 Article 21 (see the NIS2 requirements in the Compliance requirements list)
 
@@ -21,7 +28,12 @@ Review these inputs:
 
 == Actions
 
-Create a task for each action.
+Record each nonconformity and improvement idea as an improvement. Create a task for each other action.
+
+{{#report}}
+  "name": "ismsa/reports/recordImprovement",
+  "source": "review"
+{{/report}}
 
 {{#createCards}}
   "template": "base/templates/oneTimeTask",

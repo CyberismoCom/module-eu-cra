@@ -1,0 +1,11 @@
+{
+    "title": "Access control and acceptable use policy",
+    "cardType": "base/cardTypes/controlledDocument",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|b",
+    "lastUpdated": "2026-12-21T16:53:51.734Z",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/reviewPeriod": 365,
+    "base/fieldTypes/identifier": "ismsa_document_access-control-policy"
+}

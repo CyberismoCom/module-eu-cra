@@ -1,5 +1,6 @@
-% The security roles of the home. Use it on the card that holds the role assignments, for
-% example the central security role assignments.
+% The security roles of the home. Use it on the list "Security roles". A review of the role
+% assignments that was made before the list also shows it. When its roles are in the list, it shows
+% the roles of the list.
 
 ismsa_srCardType("ismsa/cardTypes/securityRole").
 ismsa_srCardType("base/cardTypes/roleAssignment").
@@ -7,11 +8,41 @@ ismsa_srCardType("base/cardTypes/roleAssignment").
 ismsa_srHome(Home) :-
     ismsa_closestHome({{cardKey}}, Home).
 
-ismsa_srRole(Role) :-
-    ancestor(Role, {{cardKey}}),
+ismsa_srRoleUnder(Role, Card) :-
+    Card = {{cardKey}},
+    ancestor(Role, Card),
     ismsa_srCardType(CardType),
     base_projectCardType(Role, CardType),
     not field(Role, "workflowState", "Archived").
+
+ismsa_srRoleUnder(Role, List) :-
+    ismsa_srList(List),
+    ancestor(Role, List),
+    ismsa_srCardType(CardType),
+    base_projectCardType(Role, CardType),
+    not field(Role, "workflowState", "Archived").
+
+ismsa_srList(List) :-
+    ismsa_srHome(Home),
+    ismsa_homeRoleList(Home, List).
+
+ismsa_srOwnRoles :-
+    ismsa_srRoleUnder(_, {{cardKey}}).
+
+ismsa_srRole(Role) :-
+    ismsa_srRoleUnder(Role, {{cardKey}}).
+
+ismsa_srRole(Role) :-
+    ismsa_srRoleUnder(Role, _),
+    not ismsa_srOwnRoles.
+
+% The card that a new role goes to: the list, or this card in a programme without the list
+
+ismsa_srTarget(List) :-
+    ismsa_srList(List).
+
+ismsa_srTarget({{cardKey}}) :-
+    not ismsa_srList(_).
 
 result(result).
 
@@ -49,8 +80,9 @@ resultField(("needed", RoleIdentifier), "template", Template, "shortText") :-
 resultField(("needed", RoleIdentifier), "title", Title, "shortText") :-
     ismsa_srNeeded(RoleIdentifier, _, Title).
 
-resultField(("needed", RoleIdentifier), "targetKey", "{{cardKey}}", "shortText") :-
-    ismsa_srNeeded(RoleIdentifier, _, _).
+resultField(("needed", RoleIdentifier), "targetKey", Target, "shortText") :-
+    ismsa_srNeeded(RoleIdentifier, _, _),
+    ismsa_srTarget(Target).
 
 % The other people with a security role in the home, taken from the registers
 %

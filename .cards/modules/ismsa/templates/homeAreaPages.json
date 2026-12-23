@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/templates/homeAreaPages",
+    "displayName": "Area cards of a governance programme",
+    "description": "One card for each area of work of a governance programme. Each card except Foundation has its list Activities. Foundation gets the old list Activities of the programme. The progress tiles of the dashboard open these cards.",
+    "category": "Governance programme parts"
+}

@@ -2,3 +2,7 @@
   "name": "ismsa/reports/aiActRequirementContent",
   "requirement": "art-50"
 {{/report}}
+
+{{#report}}
+  "name": "ismsa/reports/cardLinkButtons"
+{{/report}}

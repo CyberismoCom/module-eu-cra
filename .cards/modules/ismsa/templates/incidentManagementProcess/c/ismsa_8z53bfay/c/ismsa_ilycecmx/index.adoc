@@ -1,5 +1,5 @@
 == Task description
 
-Review the incident management process. Check that the roles have assignees, that the reporting deadlines match the applicable regulation, and that the process was tested in an exercise.
+Review the incident management process. Check that the roles have assignees, and that the reporting deadlines match the applicable regulation and the customer contracts.
 
 NOTE: The reviewer cannot be the same person as the owner or the approver of the document.

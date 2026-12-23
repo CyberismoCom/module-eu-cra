@@ -1,0 +1,9 @@
+% The steps show for a nonconformity (ismsa/cardTypes/improvement)
+
+result(result).
+
+resultField(result, "nonconformity", "yes", "shortText") :-
+    field({{cardKey}}, "ismsa/fieldTypes/improvementKind", "nonconformity").
+
+resultField(result, "kindChosen", "yes", "shortText") :-
+    field({{cardKey}}, "ismsa/fieldTypes/improvementKind", _).

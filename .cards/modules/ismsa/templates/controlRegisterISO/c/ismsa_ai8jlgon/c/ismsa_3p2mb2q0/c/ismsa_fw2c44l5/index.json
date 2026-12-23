@@ -5,6 +5,8 @@
     "rank": "0|aazq",
     "base/fieldTypes/informationClassification": "internal",
     "ismsa/fieldTypes/controlOrigin": "iso27001y2022Control",
+    "base/fieldTypes/identifier": "ismsa_iso27001-annex-a_5-29",
+    "ismsa/fieldTypes/auditFrequency": "oncePerCycle",
     "links": [],
     "lastUpdated": "2026-08-16T20:13:38.659Z"
 }

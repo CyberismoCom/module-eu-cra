@@ -2,7 +2,7 @@ The changes in each version, newest first.
 
 == Next version
 
-Needs the version of the secure development essentials module that has the card type "Portfolio item". Existing content needs no migration.
+Needs ISMS essentials 1.17.0, and the version of the secure development essentials module that has the card type "Portfolio item". Existing content needs no migration.
 
 *New*
 

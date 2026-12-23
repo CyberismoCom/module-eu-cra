@@ -1,7 +1,7 @@
 result(result).
 
-% A button for the AI responsible, when the home needs the role and has no central security role
-% assignments (see ismsa_roleTarget/2 in ismsa/calculations/centralControls).
+% A button for the AI responsible, when the home needs the role and has no list "Security
+% roles" (see ismsa_roleTarget/2 in ismsa/calculations/centralControls).
 
 resultField(result, "roleTarget", Target, "shortText") :-
     ismsa_closestHome({{cardKey}}, Home),
@@ -13,6 +13,10 @@ resultField(result, "roleTargetTitle", Title, "shortText") :-
     ismsa_roleNeeded(Home, "ismsa_role_ai-responsible"),
     ismsa_roleTarget(Home, Target),
     field(Target, "title", Title).
+
+resultField(result, "roleList", List, "shortText") :-
+    ismsa_closestHome({{cardKey}}, Home),
+    ismsa_homeRoleList(Home, List).
 
 resultField(result, "hasRoleAssignments", "yes", "shortText") :-
     ismsa_closestHome({{cardKey}}, Home),

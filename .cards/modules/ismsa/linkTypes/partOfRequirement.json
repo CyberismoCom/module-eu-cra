@@ -1,0 +1,15 @@
+{
+    "name": "ismsa/linkTypes/partOfRequirement",
+    "displayName": "Part of requirement",
+    "outboundDisplayName": "is part of requirement",
+    "inboundDisplayName": "includes requirement",
+    "sourceCardTypes": [
+        "ismsa/cardTypes/assessedSecurityRequirement",
+        "secdeva/cardTypes/requirement"
+    ],
+    "destinationCardTypes": [
+        "ismsa/cardTypes/assessedSecurityRequirement"
+    ],
+    "enableLinkDescription": false,
+    "description": "Links a detailed security requirement to the more general security requirement that it is a part of, for example an own component capability to an essential security requirement. A part that is still open or that fails holds the general requirement back. A part that is OK does not verify the general requirement: a verification of its own does that, for example a review that says that the parts cover it in full"
+}

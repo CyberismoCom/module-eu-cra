@@ -2,7 +2,7 @@
 
 Incidents are managed according to Incident Management Process. #TODO add link to relevant process#
 
-New incidents are recorded using the incident template that contains four cards:
+New incidents are recorded using the incident template. It creates the incident and three tasks. The task "Incident communication" has a checklist of the groups to inform.
 
 * Incident - This card is for incident description and analysis.
 

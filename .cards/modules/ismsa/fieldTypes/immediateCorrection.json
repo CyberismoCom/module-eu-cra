@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/fieldTypes/immediateCorrection",
+    "displayName": "Immediate correction",
+    "dataType": "longText",
+    "description": "What was done at once to control and correct the nonconformity, and to deal with its consequences"
+}

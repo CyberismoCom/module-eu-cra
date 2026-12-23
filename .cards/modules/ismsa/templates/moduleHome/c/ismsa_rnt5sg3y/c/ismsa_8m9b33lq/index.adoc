@@ -1,6 +1,6 @@
 ## Company asset register
 
-An asset in anything that has value to the organisation and therefore requires protection.
+An asset is anything that has value to the organisation and therefore requires protection.
 
 This register contains an up-to-date registry of #Company Oy# assets.
 

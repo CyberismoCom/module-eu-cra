@@ -1,0 +1,21 @@
+% The button that creates a risk of an asset (ismsa/calculations/riskLists)
+
+result({{cardKey}}).
+
+ismsa_carAiAsset :- base_projectCardType({{cardKey}}, "ismsa/cardTypes/aiAsset").
+
+resultFields({{cardKey}},
+    "template", "ismsa/templates/aiRisk", "shortText",
+    "buttonLabel", "Add an AI risk", "shortText") :-
+    ismsa_carAiAsset.
+
+resultFields({{cardKey}},
+    "template", "ismsa/templates/risk", "shortText",
+    "buttonLabel", "Add a risk", "shortText") :-
+    not ismsa_carAiAsset.
+
+resultFields({{cardKey}},
+    "list", List, "shortText",
+    "listTitle", Title, "shortText") :-
+    ismsa_assetRiskList({{cardKey}}, List),
+    field(List, "title", Title).

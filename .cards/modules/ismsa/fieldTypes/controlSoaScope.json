@@ -1,0 +1,16 @@
+{
+    "name": "ismsa/fieldTypes/controlSoaScope",
+    "displayName": "Statement of Applicability",
+    "dataType": "enum",
+    "enumValues": [
+        {
+            "enumValue": "included",
+            "enumDisplayValue": "Included"
+        },
+        {
+            "enumValue": "leftOut",
+            "enumDisplayValue": "Left out"
+        }
+    ],
+    "description": "Whether an own control of the organisation is listed in the Statement of Applicability. An empty value means included. The Annex A controls are always listed"
+}

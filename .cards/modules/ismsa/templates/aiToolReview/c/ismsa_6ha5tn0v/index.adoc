@@ -13,11 +13,17 @@ This review covers the AI tools in the AI tools list of the governance programme
 * Check that each high-risk use is approved by the management, and that the deployer obligations of Article 26 are met.
 * Check the terms of use of each tool again. Check that the data of the organisation is not used for training, unless the owner of the data approved it.
 * Check that the AI agents and integrations have only the access that their task needs, and that a person approves the actions that cannot be undone.
+* Check that the AI policy is approved and communicated, and that the confirmations of the personnel are recorded.
 * Check that the AI incidents of the year are handled, and that the lessons are in the AI policy or the training.
 
 == Findings
 
 #TODO: Record the findings, and create a task for each action.#
+
+{{#report}}
+  "name": "ismsa/reports/recordImprovement",
+  "source": "review"
+{{/report}}
 
 {{#createCards}}
   "template": "base/templates/oneTimeTask",

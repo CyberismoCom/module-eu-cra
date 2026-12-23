@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/calculations/continuityTesting",
+    "displayName": "Continuity testing",
+    "description": "The continuity tests that the assets need, and the checks of the assets and of the activity \"Plan business continuity and recovery\"",
+    "calculation": "calculation.lp"
+}

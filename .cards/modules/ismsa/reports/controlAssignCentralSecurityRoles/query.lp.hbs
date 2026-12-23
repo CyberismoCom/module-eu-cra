@@ -1,4 +1,8 @@
 result(result).
 
+resultField(result, "roleList", List, "shortText") :-
+    ismsa_closestHome({{cardKey}}, Home),
+    ismsa_homeRoleList(Home, List).
+
 resultField(result, "craGuidance", "yes", "shortText") :-
     ismsa_craGuidance.

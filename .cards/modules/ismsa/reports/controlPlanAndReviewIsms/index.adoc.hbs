@@ -1,20 +1,16 @@
-{{#each results}}
-The organisation sets security targets each year, follows the activities through the year, and the management reviews the ISMS at least once a year.
+{{#report}}
+  "name": "ismsa/reports/activityStatus"
+{{/report}}
+
+The organisation sets security targets each year, follows the activities through the year, and reviews the ISMS with the top management at least once a year.
 
 == How to decide if this activity is needed
 
-This activity is needed when the organisation runs an ISMS. NIS2 requires policies and procedures to assess the effectiveness of the cybersecurity risk-management measures. The metrics are in the activity "Measure the effectiveness of security", and the management review handles their results.
+This activity is needed when the organisation runs an ISMS. NIS2 requires policies and procedures to assess the effectiveness of the cybersecurity risk-management measures. The metrics are in the activity "Measure the effectiveness of security", and the yearly review with the top management handles their results.
 
 == How to implement
 
-Set the security targets of the year in the Security targets list. Follow the annual wheel: each activity has a review month, and the owner reviews the activity in that month. Hold a management review at least once a year.
-
-{{#report}}
-  "name": "ismsa/reports/createEvidence",
-  "identifier": "ismsa_review_management-review",
-  "template": "ismsa/templates/managementReview",
-  "buttonLabel": "Create a management review"
-{{/report}}
+Set the security targets of the year in the Security targets list. Follow the annual wheel: each activity has a review month, and the owner reviews the activity in that month. Hold a security review at least once a quarter. Create it in the Security reviews list, under the list of the year. Hold an annual security review with the top management at least once a year. Create it with the button of this activity. A programme with the ISO/IEC 27001 library holds the management review of ISO/IEC 27001 clause 9.3 in place of the annual security review.
 
 The annual wheel of this governance programme:
 
@@ -22,17 +18,10 @@ The annual wheel of this governance programme:
   "name": "ismsa/reports/annualWheel"
 {{/report}}
 
-Check that the management review of the year has passed, and that its actions are followed up.
-
-== Assessment
-
-{{#report}}
-  "name": "ismsa/reports/internalControlAssessment"
-{{/report}}
+Check that the review of the year has passed, and that its actions are followed up.
 
 == References
 
-* ISO/IEC 27001:2022 clauses 6.2, 9.1, 9.3, and 10
+* ISO/IEC 27001:2022 clauses 6.2, 9.1, and 9.3, and Annex A 5.4
 * NIS2 (Directive (EU) 2022/2555) Article 21(2)(f)
 
-{{/each}}

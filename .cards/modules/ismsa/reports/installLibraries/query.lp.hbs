@@ -1,3 +1,6 @@
+% Deprecated since 1.17.0: ismsa/reports/homeContent has this block itself, so that the home card needs
+% one solve only. The report stays until the next major version, for cards that use it.
+
 % The libraries of a home, on the home card. The rules are in ismsa/calculations/libraryChoice
 % (which libraries the answers require, and why the others are not needed) and in
 % ismsa/calculations/extensions (the parts of the libraries).
@@ -63,7 +66,8 @@ ismsa_ilShownLibrary(("other", Library), Library) :-
 % template). The button adds every missing part of the library and of the libraries that it
 % includes, in the first two runs of ismsa_libraryButtonPartToAdd/5
 % (ismsa/calculations/extensions). Each run also ranks the registers of the home
-% (ismsa/calculations/homeRegisterOrder).
+% (ismsa/calculations/homeRegisterOrder). The second and third runs move the new activities to
+% the pages of their areas (ismsa/calculations/homeStructure).
 % The list under the library says where the missing parts go, with one line for each kind of
 % part and target. A chosen library can have no part to add, when the home does not have the
 % cards of its extension points. Then the template shows no button.
@@ -123,10 +127,45 @@ resultField(("part", Library, Kind, Target), "targetIntro", "the", "shortText") 
 
 ismsa_ilKind(Template, 1, "The activities go to") :-
     ismsa_ilMissingPart(_, Template, Target),
-    field(Target, "base/fieldTypes/identifier", "ismsa_register_central-controls").
+    field(Target, "base/fieldTypes/identifier", "ismsa_register_central-controls"),
+    ismsa_ilHome(Home),
+    not ismsa_homeHasAreaCards(Home).
+
+% In a home with area pages, the button creates the activities in the list and then moves each
+% activity to the page of its area (ismsa/calculations/homeStructure).
+
+ismsa_ilKind(Template, 1, "The activities go to the pages of their areas in") :-
+    ismsa_ilMissingPart(_, Template, Target),
+    field(Target, "base/fieldTypes/identifier", "ismsa_register_central-controls"),
+    ismsa_ilHome(Home),
+    ismsa_homeHasAreaCards(Home),
+    not ismsa_homeHasTopAreaCards(Home).
+
+% In a home with area cards, the button creates the activities in the list of Foundation, and
+% then moves each activity to the list "Activities" of its area card.
+
+ismsa_ilKind(Template, 1, "The activities go to their area cards. The button creates them in") :-
+    ismsa_ilMissingPart(_, Template, Target),
+    field(Target, "base/fieldTypes/identifier", "ismsa_register_central-controls"),
+    ismsa_ilHome(Home),
+    ismsa_homeHasTopAreaCards(Home).
+
+% In a home with area cards, each list goes under its area card
+% (ismsa_listToMove in ismsa/calculations/homeStructure).
+
+ismsa_ilAreaCardLists(Template) :-
+    ismsa_installableExtension(_, _, Template, _, Identifier),
+    ismsa_listArea(Identifier, _),
+    ismsa_ilHome(Home),
+    ismsa_homeHasTopAreaCards(Home).
 
 ismsa_ilKind(Template, 2, "The lists go to") :-
-    ismsa_ilMissingPart(_, Template, {{cardKey}}).
+    ismsa_ilMissingPart(_, Template, {{cardKey}}),
+    not ismsa_ilAreaCardLists(Template).
+
+ismsa_ilKind(Template, 2, "The lists go to their area cards. The button creates them on") :-
+    ismsa_ilMissingPart(_, Template, {{cardKey}}),
+    ismsa_ilAreaCardLists(Template).
 
 ismsa_ilKind(Template, 3, "The requirements go to") :-
     ismsa_ilMissingPart(_, Template, Target),

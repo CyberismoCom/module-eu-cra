@@ -1,0 +1,41 @@
+== Participants
+
+#TODO: List the participants, for example the security lead and the owners of the activities.#
+
+== Inputs
+
+Review these inputs since the previous quarterly security review:
+
+* the status of the actions from the previous review
+* the assessments of the activities of the governance programme: the activities that need attention, and the activities that are in progress
+* the incidents and the near misses (see the Incidents list)
+* the new and the changed risks, and the status of the risk treatment
+* the security metrics, and the progress towards the security targets of the year
+* the status of the improvements and of the audit findings
+* the status of the other lists of the governance programme
+
+== Results
+
+#TODO: Record what the review found: what went well, what needs attention, and the trends of the metrics.#
+
+== Actions
+
+Record each nonconformity and improvement idea as an improvement. Create a task for each other action. Take the results that need a decision of the top management to the annual security review.
+
+{{#report}}
+  "name": "ismsa/reports/recordImprovement",
+  "source": "review"
+{{/report}}
+
+{{#createCards}}
+  "template": "base/templates/oneTimeTask",
+  "buttonLabel": "Add a new task"
+{{/createCards}}
+
+{{#report}}
+  "name": "base/reports/childrenTable"
+{{/report}}
+
+== Review
+
+Mark the review as *Passed* when the inputs are reviewed and the results are recorded. Otherwise, mark it as *Failed*. Both transitions set the *Last reviewed* field to the current date.

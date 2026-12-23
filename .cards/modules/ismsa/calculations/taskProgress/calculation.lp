@@ -1,8 +1,7 @@
-ismsa_task(Task) :-
-    base_projectCardType(Task, "base/cardTypes/task").
+% The one-time tasks and the monthly, quarterly, and yearly tasks (base/calculations/task)
 
 ismsa_task(Task) :-
-    base_projectCardType(Task, "base/cardTypes/recurringTask").
+    base_task(Task).
 
 field(X, "base/fieldTypes/progress", ((100 * (Ok + NotRequired) + 20 * InProgress) + (100 * OkTargets + 20 * InProgressTargets)) / (TotalTasks + TotalTargets)) :-
     field(X, "ismsa/fieldTypes/progress", "task-progress"),

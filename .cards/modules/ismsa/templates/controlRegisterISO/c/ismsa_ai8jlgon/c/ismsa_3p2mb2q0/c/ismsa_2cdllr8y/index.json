@@ -1,10 +1,12 @@
 {
-    "title": "5.36 Compliance with policies, rules and standards for information security",
+    "title": "5.36 Compliance with policies, rules and standards for information security",
     "cardType": "ismsa/cardTypes/control",
     "workflowState": "Open",
     "rank": "0|aazx",
     "base/fieldTypes/informationClassification": "internal",
     "ismsa/fieldTypes/controlOrigin": "iso27001y2022Control",
+    "base/fieldTypes/identifier": "ismsa_iso27001-annex-a_5-36",
+    "ismsa/fieldTypes/auditFrequency": "oncePerCycle",
     "links": [],
     "lastUpdated": "2026-08-16T20:13:38.656Z"
 }

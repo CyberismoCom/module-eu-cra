@@ -14,6 +14,11 @@ This review covers the Risks list of the governance programme, and the risk trea
 
 #TODO: Record the findings, and create a task for each action.#
 
+{{#report}}
+  "name": "ismsa/reports/recordImprovement",
+  "source": "review"
+{{/report}}
+
 {{#createCards}}
   "template": "base/templates/oneTimeTask",
   "buttonLabel": "Add a new task"

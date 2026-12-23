@@ -1,0 +1,32 @@
+% The button records an improvement in the list "Improvements" of the programme of the card
+% (ismsa/calculations/improvement). If the programme has two such lists, the first card key is
+% used. A card that is in no programme, or in a programme without the list, gets no button. Under
+% the button, the report lists the improvements that are linked to the card.
+
+ismsa_riList(List) :-
+    ismsa_closestHome({{cardKey}}, Home),
+    ismsa_improvementList(List),
+    ismsa_closestHome(List, Home).
+
+result(result).
+
+resultFields(result,
+    "list", List, "shortText",
+    "listTitle", Title, "shortText",
+    "source", "{{source}}", "shortText") :-
+    ismsa_riList(_),
+    List = #min { L : ismsa_riList(L) },
+    field(List, "title", Title).
+
+childResultCollection(result, "improvements").
+
+childResult(result, Card, "improvements") :-
+    ismsa_improvementListItem(_, Card),
+    link(Card, {{cardKey}}, "base/linkTypes/relatesTo").
+
+resultFields(Card,
+    "card", Card, "shortText",
+    "state", State, "shortText") :-
+    ismsa_improvementListItem(_, Card),
+    link(Card, {{cardKey}}, "base/linkTypes/relatesTo"),
+    field(Card, "workflowState", State).

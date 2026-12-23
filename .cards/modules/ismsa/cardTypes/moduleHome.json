@@ -54,6 +54,10 @@
         {
             "name": "ismsa/fieldTypes/homeAiUse",
             "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/homeIso27001",
+            "isCalculated": false
         }
     ],
     "alwaysVisibleFields": [

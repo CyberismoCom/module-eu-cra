@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/reports/homeOwnersAndStatus",
+    "displayName": "Owners and status",
+    "category": "Governance programme",
+    "description": "Shows the owners of the lists and area cards of a governance programme, their counts and failed policy checks, and the open compliance requirements"
+}

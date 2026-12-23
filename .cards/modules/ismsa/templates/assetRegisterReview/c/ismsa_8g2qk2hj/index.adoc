@@ -1,6 +1,6 @@
 == Scope
 
-This review covers the Assets list of the governance programme: the primary assets, the supporting assets, the suppliers, and the security projects.
+This review covers the Assets list of the governance programme: the primary assets, the data assets, the supporting assets, the suppliers, and the security projects.
 
 == Review
 
@@ -13,6 +13,11 @@ This review covers the Assets list of the governance programme: the primary asse
 == Findings
 
 #TODO: Record the findings, and create a task for each action.#
+
+{{#report}}
+  "name": "ismsa/reports/recordImprovement",
+  "source": "review"
+{{/report}}
 
 {{#createCards}}
   "template": "base/templates/oneTimeTask",

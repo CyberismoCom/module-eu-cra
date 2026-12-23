@@ -1,0 +1,22 @@
+{{#if results}}
+
+[cols="5,2,2,3,2,2"]
+|===
+| Improvement | Kind | Source | Owner | Due date | State
+
+{{#each results}}
+|{{#xref}}"cardKey": "{{this.key}}"{{/xref}}
+|{{this.[ismsa/fieldTypes/improvementKind].displayValue}}
+|{{this.[ismsa/fieldTypes/improvementSource].displayValue}}
+|{{this.[base/fieldTypes/owner]}}
+|{{#if this.overdue}}[.badge.danger]*{{this.[base/fieldTypes/dueDate]}}*{{else}}{{this.[base/fieldTypes/dueDate]}}{{/if}}
+|{{this.workflowState}}
+{{/each}}
+
+|===
+
+{{else}}
+
+The list has no improvements yet.
+
+{{/if}}

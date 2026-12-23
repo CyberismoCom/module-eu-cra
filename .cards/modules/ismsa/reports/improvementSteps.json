@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/reports/improvementSteps",
+    "displayName": "Improvement steps",
+    "description": "The steps of a nonconformity: the immediate correction, the root cause, the corrective action, and the effectiveness review",
+    "category": "ISMS report"
+}

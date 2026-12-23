@@ -3,7 +3,7 @@
 {{#if this.notice}}
 [NOTE]
 ====
-*The set-up of this governance programme has open steps.*
+*The set-up of this governance programme has open steps or new questions.*
 
 {{#unless this.nameDone}}
 * *Name:* {{#field}}"field": "title", "display": "inline", "showLabel": false{{/field}} +
@@ -17,9 +17,16 @@ In one or two sentences: what the programme covers, and what it does not cover.
 * *Owner:* {{#field}}"field": "base/fieldTypes/owner", "display": "inline", "showLabel": false{{/field}} +
 The lists, activities, and records of the programme get this owner.
 {{/unless}}
-{{#if this.answersDone}}
-{{#unless this.librariesDone}}
-* *Libraries:* the programme does not have all the content of {{#if this.oneMissing}}this library{{else}}these libraries{{/if}} that you chose: {{#each this.missingLibraries}}{{this.title}}{{#unless @last}}, {{/unless}}{{/each}}. {{#if this.canAdd}}In the app, one click on *{{this.addLabel}}* adds what {{#if this.anyBlocked}}it can add{{else}}is missing{{/if}}, and you stay on this page.{{#if this.anyBlocked}} {{#if this.oneBlocked}}The button cannot add this library, because the programme does not have the list that its content goes to{{else}}The button cannot add these libraries, because the programme does not have the list that their content goes to{{/if}}: {{#each this.blockedLibraries}}{{this.title}}{{#unless @last}}, {{/unless}}{{/each}}.{{/if}}{{else}}You cannot add the content, because the programme does not have the list that it goes to.{{/if}} If the programme does not need a library, change its answer in the section "Libraries" below.
+{{#unless this.answersDone}}
+* *Answers:* answer the open questions. The answers decide which libraries the programme offers. A "yes" adds nothing by itself.
+{{#each this.questions}}
+{{#unless this.answer}}
+** {{this.text}} {{#field}}"field": "{{this.field}}", "display": "inline", "showLabel": false{{/field}}
+{{/unless}}
+{{/each}}
+{{/unless}}
+{{#if this.missingLibraries}}
+* *Libraries:* the programme does not have all the content of {{#if this.oneMissing}}this library{{else}}these libraries{{/if}} that you chose: {{#each this.missingLibraries}}{{this.title}}{{#unless @last}}, {{/unless}}{{/each}}.{{#if this.fewMissingCards}} Missing: {{#each this.missingCards}}{{this.title}}{{#unless @last}}, {{/unless}}{{/each}}.{{/if}}{{#if this.missingCardCount}} Missing: {{this.missingCardCount}} cards.{{/if}} {{#if this.canAdd}}A click on *{{this.addLabel}}* adds what {{#if this.anyBlocked}}it can add{{else}}is missing{{/if}}, and you stay on this page.{{#if this.anyBlocked}} {{#if this.oneBlocked}}The button cannot add this library, because the programme does not have the list that its content goes to{{else}}The button cannot add these libraries, because the programme does not have the list that their content goes to{{/if}}: {{#each this.blockedLibraries}}{{this.title}}{{#unless @last}}, {{/unless}}{{/each}}.{{/if}}{{else}}You cannot add the content, because the programme does not have the list that it goes to.{{/if}} If the programme does not need a library, change its answer in the section "Libraries" below.
 {{#if this.canAdd}}
 +
 {{#action}}
@@ -34,9 +41,25 @@ The lists, activities, and records of the programme get this owner.
     create(Target, Template, Order) :- ismsa_requiredLibraryPartToAdd({{{cardKey}}}, Template, Target, Order).
     rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
     rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
+    move(Card, Target) :- ismsa_listToMove({{{cardKey}}}, Card, Target).
     {{/quoted}},
     {{#quoted}}
     create(Target, Template, Order) :- ismsa_requiredLibraryPartToAdd({{{cardKey}}}, Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
+    move(Card, Target) :- ismsa_listToMove({{{cardKey}}}, Card, Target).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
     rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
     rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
     {{/quoted}}
@@ -44,14 +67,6 @@ The lists, activities, and records of the programme get this owner.
 {{/action}}
 
 {{/if}}
-{{/unless}}
-{{else}}
-* *Answers:* answer the open questions. The answers decide which libraries the programme offers. A "yes" adds nothing by itself.
-{{#each this.questions}}
-{{#unless this.answer}}
-** {{this.text}} {{#field}}"field": "{{this.field}}", "display": "inline", "showLabel": false{{/field}}
-{{/unless}}
-{{/each}}
 {{/if}}
 ====
 {{else}}
@@ -75,7 +90,7 @@ The lists, activities, and records of the programme get this owner.{{/unless}}
 {{/each}}
 ======
 {{else}}
-* [ ] *Answer the questions.* The answers decide which libraries the programme offers. A "yes" adds nothing by itself. The first three questions are about what applies to you. The answers about the CRA and NIS2 give the four questions about the work of the programme a recommended answer.
+* [ ] *Answer the questions.* The answers decide which libraries the programme offers. A "yes" adds nothing by itself. The first three questions are about what applies to you. The answers about the CRA and NIS2 give the four questions about the work of the programme a recommended answer. The question about ISO/IEC 27001 shows only when a module gives it a library.
 {{#each this.questions}}
 ** {{this.text}} {{#if this.included}}Yes, included in {{this.included}}{{else}}{{#field}}"field": "{{this.field}}", "display": "inline", "showLabel": false{{/field}}{{#if this.recommended}} (recommended){{/if}}{{/if}}
 {{/each}}
@@ -87,7 +102,7 @@ The lists, activities, and records of the programme get this owner.{{/unless}}
 {{#if this.librariesDone}}
 * [x] *Libraries:* {{#if this.oneLibrary}}added.{{else}}{{#if this.twoLibraries}}both added.{{else}}all {{this.libraryCount}} added.{{/if}}{{/if}}
 {{else}}
-* [ ] *Add the libraries.* {{#if this.oneLibrary}}You chose one library{{else}}You chose {{this.libraryCount}} libraries{{/if}}: {{#each this.libraries}}{{this.title}}{{#unless @last}}, {{/unless}}{{/each}}. {{#if this.canAdd}}This is the last step. In the app, one click on *{{this.finishLabel}}* adds {{#if this.anyBlocked}}what it can add{{else}}{{#if this.oneLibrary}}it{{else}}{{#if this.twoLibraries}}both of them{{else}}all of them{{/if}}{{/if}}{{/if}} and finishes the guided set-up. This page then shows the dashboard of the programme.{{#if this.otherStepsOpen}} The steps above that are not done show as a notice on the dashboard.{{/if}}{{#if this.anyBlocked}} {{#if this.oneBlocked}}The button cannot add this library, because the programme does not have the list that its content goes to{{else}}The button cannot add these libraries, because the programme does not have the list that their content goes to{{/if}}: {{#each this.blockedLibraries}}{{this.title}}{{#unless @last}}, {{/unless}}{{/each}}.{{/if}}{{#if this.anyBlocked}} If the programme does not need a library, change its answer.{{/if}}{{else}}You cannot add the content, because the programme does not have the list that it goes to. If the programme does not need a library, change its answer.{{/if}}
+* [ ] *Add the libraries.* {{#if this.oneLibrary}}You chose one library{{else}}You chose {{this.libraryCount}} libraries{{/if}}: {{#each this.libraries}}{{this.title}}{{#if this.neededBy}} (needed by {{#each this.neededBy}}{{this.title}}{{this.separator}}{{/each}}){{/if}}{{#unless @last}}, {{/unless}}{{/each}}. {{#if this.canAdd}}This is the last step. A click on *{{this.finishLabel}}* adds {{#if this.anyBlocked}}what it can add{{else}}{{#if this.oneLibrary}}it{{else}}{{#if this.twoLibraries}}both of them{{else}}all of them{{/if}}{{/if}}{{/if}} and finishes the guided set-up. This page then shows the dashboard of the programme.{{#if this.otherStepsOpen}} The steps above that are not done show as a notice on the dashboard.{{/if}}{{#if this.anyBlocked}} {{#if this.oneBlocked}}The button cannot add this library, because the programme does not have the list that its content goes to{{else}}The button cannot add these libraries, because the programme does not have the list that their content goes to{{/if}}: {{#each this.blockedLibraries}}{{this.title}}{{#unless @last}}, {{/unless}}{{/each}}.{{/if}}{{#if this.anyBlocked}} If the programme does not need a library, change its answer.{{/if}}{{else}}You cannot add the content, because the programme does not have the list that it goes to. If the programme does not need a library, change its answer.{{/if}}
 {{#if this.canAdd}}
 +
 {{#action}}
@@ -102,9 +117,25 @@ The lists, activities, and records of the programme get this owner.{{/unless}}
     create(Target, Template, Order) :- ismsa_requiredLibraryPartToAdd({{{cardKey}}}, Template, Target, Order).
     rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
     rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
+    move(Card, Target) :- ismsa_listToMove({{{cardKey}}}, Card, Target).
     {{/quoted}},
     {{#quoted}}
     create(Target, Template, Order) :- ismsa_requiredLibraryPartToAdd({{{cardKey}}}, Template, Target, Order).
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    move(Card, Page) :- ismsa_activityToMove({{{cardKey}}}, Card, Page).
+    move(Card, Target) :- ismsa_listToMove({{{cardKey}}}, Card, Target).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
     rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
     rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
     {{/quoted}}

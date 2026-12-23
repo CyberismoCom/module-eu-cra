@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/calculations/homeAttention",
+    "displayName": "Home attention",
+    "description": "Finds what needs attention in a governance programme: activities that need attention, open incidents, risks over the acceptable level, failed policy checks, and reviews that are due",
+    "calculation": "calculation.lp"
+}

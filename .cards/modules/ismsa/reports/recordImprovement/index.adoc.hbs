@@ -1,0 +1,26 @@
+{{#each results}}
+{{#if this.list}}
+Record each nonconformity, observation, and improvement idea that comes from here. The button creates an improvement in xref:{{this.list}}.adoc[{{{this.listTitle}}}], and links it to this card.
+
+{{#action}}
+  "buttonLabel": "Record an improvement",
+  "actions": [
+    {{#quoted}}
+    create({{{this.list}}}, "ismsa/templates/improvement").
+    {{/quoted}},
+    {{#quoted}}
+    setField(Card, "ismsa/fieldTypes/improvementSource", "{{{this.source}}}") :- created(Card, {{{this.list}}}, "ismsa/templates/improvement", _, _).
+    addLink(Card, {{{cardKey}}}, "base/linkTypes/relatesTo") :- created(Card, {{{this.list}}}, "ismsa/templates/improvement", _, _).
+    {{/quoted}}
+  ]
+{{/action}}
+{{#if this.improvements}}
+
+Recorded from here:
+
+{{#each this.improvements}}
+* {{#xref}}"cardKey": "{{this.card}}"{{/xref}} ({{this.state}})
+{{/each}}
+{{/if}}
+{{/if}}
+{{/each}}

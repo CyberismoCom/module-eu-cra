@@ -8,6 +8,7 @@ The project has schema version 10, so the tests need Cyberismo 1.7.0 or later. G
 ----
 cyberismo calc run tests/cra-compliance.lp
 cyberismo calc run tests/cra-organisation-requirements.lp
+cyberismo calc run tests/cra-area-cards.lp
 cyberismo calc run tests/module-documentation.lp
 ----
 +
@@ -15,6 +16,7 @@ The tests pass when the "results" array is empty. Each result is one failed asse
 +
 * `tests/cra-compliance.lp`: the CRA requirements, the mapping, the links in a project and to the ISMS home, the CRA compliance score, the create buttons of the planned evidence, the EU CRA library, and the question of the set-up. The file says where its fixtures are.
 * `tests/cra-organisation-requirements.lp`: the CRA basics library, the product portfolio, the step and the tile on the dashboard, and the CRA score of a project. The file says where its fixtures are.
+* `tests/cra-area-cards.lp`: the area and the place of the register "CRA product portfolio" in a programme with area cards. The file adds the area cards to a test programme as facts.
 * `tests/module-documentation.lp`: the owner and the classification of the documentation cards.
 . Run the tests of the report texts:
 +

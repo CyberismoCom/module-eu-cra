@@ -1,4 +1,7 @@
-{{#each results}}
+{{#report}}
+  "name": "ismsa/reports/activityStatus"
+{{/report}}
+
 The organisation can continue its critical operations during a disruption, and it can restore its systems and data from backups.
 
 == How to decide if this activity is needed
@@ -9,31 +12,18 @@ This activity is needed when the organisation runs IT or services that its busin
 
 Make a business continuity and recovery plan. Set recovery targets for the critical operations, and define the backups and the crisis management. Define the emergency communications: how the crisis team communicates securely when the normal systems are not available. Test the recovery at least once a year.
 
-{{#report}}
-  "name": "ismsa/reports/createEvidence",
-  "identifier": "ismsa_document_continuity-and-recovery-plan",
-  "template": "ismsa/templates/continuityAndRecoveryPlan",
-  "buttonLabel": "Create the business continuity and recovery plan"
-{{/report}}
-
-{{#report}}
-  "name": "ismsa/reports/createEvidence",
-  "identifier": "ismsa_review_recovery-test",
-  "template": "ismsa/templates/recoveryTest",
-  "buttonLabel": "Create a recovery test"
-{{/report}}
-
 Check that the plan is approved, and that the recovery test of the year has passed.
 
-== Assessment
+Decide who tests each critical asset. Set the field "Continuity testing" of the asset in the Assets list:
 
-{{#report}}
-  "name": "ismsa/reports/internalControlAssessment"
-{{/report}}
+* "We test": link a business continuity test or a recovery test to the asset with the link type "tests". One test can cover several assets. The activity needs attention when such an asset has no passed test from the last 365 days.
+* "The supplier tests": check the tests of the supplier in the supplier security review.
+* "Not tested": the asset is not tested, for example because it is not critical.
+
+An asset whose criticality for operations is high gets a notification until the field is set.
 
 == References
 
 * ISO/IEC 27001:2022 Annex A 5.29, 5.30, and 8.13
 * NIS2 (Directive (EU) 2022/2555) Article 21(2)(c), and (j) for the secured emergency communications
 
-{{/each}}

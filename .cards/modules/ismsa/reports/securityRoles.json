@@ -1,6 +1,6 @@
 {
     "name": "ismsa/reports/securityRoles",
     "displayName": "Security roles of a governance programme",
-    "description": "The security roles under a card, with the assignee and the deputy, the roles that the activities of the governance programme need, the other people with a security role in the programme, and possible conflicts of duties",
+    "description": "The security roles of the list Security roles, with the assignee and the deputy, the roles that the activities of the governance programme need, the other people with a security role in the programme, and possible conflicts of duties",
     "category": "Governance programme"
 }

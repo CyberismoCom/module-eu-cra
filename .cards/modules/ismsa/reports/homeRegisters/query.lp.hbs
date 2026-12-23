@@ -1,5 +1,7 @@
 selectAll.
-result(Card) :- card(Card), parent(Card, {{cardKey}}).
+% The cards directly under the home that the tree shows: the lists, and the area cards of a
+% programme with area cards.
+result(Card) :- card(Card), parent(Card, {{cardKey}}), not hiddenInTreeView(Card).
 
 % The field macro fails on a card type without the owner field, so the table shows the
 % editable owner only when the card type has the field.

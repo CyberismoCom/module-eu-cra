@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/templates/centralSecurityRoles",
+    "displayName": "Security roles of the organisation",
+    "description": "A part of the security response and compliance basics library: the five security roles that the shared activities need, in the list \"Security roles\"",
+    "category": "Governance programme libraries"
+}

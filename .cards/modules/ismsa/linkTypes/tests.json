@@ -1,0 +1,17 @@
+{
+    "name": "ismsa/linkTypes/tests",
+    "displayName": "Tests",
+    "outboundDisplayName": "tests the continuity of",
+    "inboundDisplayName": "continuity tested by",
+    "sourceCardTypes": [
+        "base/cardTypes/review"
+    ],
+    "destinationCardTypes": [
+        "ismsa/cardTypes/asset",
+        "ismsa/cardTypes/assetDevice",
+        "ismsa/cardTypes/assetInformationSystem",
+        "ismsa/cardTypes/assetSupplier"
+    ],
+    "enableLinkDescription": false,
+    "description": "Links a business continuity test or a recovery test to the assets whose continuity or recovery it tests"
+}

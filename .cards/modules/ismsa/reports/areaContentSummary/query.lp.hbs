@@ -1,0 +1,127 @@
+% A summary of the content of an area card with a content measure: the assets on the card Asset management,
+% and the risks on the card Risk management (E20-D15). The measures are the same as on the tiles of the
+% dashboard (ismsa_measuredArea in ismsa/calculations/homeSteps).
+
+ismsa_acsArea(Home, Area) :-
+    ismsa_homeAreaCard(Home, Area, {{cardKey}}),
+    ismsa_measuredArea(Area, _).
+
+result(result) :- ismsa_acsArea(_, _).
+
+resultFields(result,
+    "area", Area, "shortText",
+    "total", Total, "integer",
+    "doneCount", Done, "integer") :-
+    ismsa_acsArea(Home, Area),
+    Total = #count { Card : ismsa_homeAreaMeasuredCard(Home, Area, Card) },
+    Done = #count { Card : ismsa_homeAreaMeasuredCardDone(Home, Area, Card) }.
+
+resultField(result, "value", Value, "integer") :-
+    ismsa_acsArea(Home, Area),
+    ismsa_homeAreaMeasure(Home, Area, Value).
+
+% The cards that are not measured: the inactive assets and the closed risks
+
+resultField(result, "otherCount", N, "integer") :-
+    ismsa_acsArea(Home, Area),
+    N = #count { Card : ismsa_homeAreaContent(Home, Area, Card), not ismsa_homeAreaMeasuredCard(Home, Area, Card) }.
+
+% The list that holds the measured cards of the area. An area can have other lists too, for example
+% Own controls on the card Risk management (ismsa_listArea in ismsa/calculations/homeStructure).
+
+ismsa_acsMainList("assets", "ismsa_register_assets").
+ismsa_acsMainList("risks", "ismsa_register_risks").
+
+resultField(result, "list", List, "shortText") :-
+    ismsa_acsArea(Home, Area),
+    ismsa_acsList(Home, Area, _),
+    List = #min { L : ismsa_acsList(Home, Area, L) }.
+
+ismsa_acsList(Home, Area, List) :-
+    ismsa_acsArea(Home, Area),
+    ismsa_acsMainList(Area, Identifier),
+    field(List, "base/fieldTypes/identifier", Identifier),
+    ismsa_closestHome(List, Home).
+
+% The measured cards that are not done, with what they need: an owner, a classification, a
+% treatment plan (the state of the risk), or passed policy checks
+
+childResultCollection(result, "todo").
+
+ismsa_acsTodo(Card) :-
+    ismsa_acsArea(Home, Area),
+    ismsa_homeAreaMeasuredCard(Home, Area, Card),
+    not ismsa_homeAreaMeasuredCardDone(Home, Area, Card).
+
+childResult(result, ("todo", Card), "todo") :- ismsa_acsTodo(Card).
+
+resultFields(("todo", Card),
+    "card", Card, "shortText",
+    "state", State, "shortText",
+    "order", Title, "shortText") :-
+    ismsa_acsTodo(Card),
+    field(Card, "workflowState", State),
+    field(Card, "title", Title).
+
+resultField(("todo", Card), "noOwner", "yes", "shortText") :-
+    ismsa_acsTodo(Card),
+    not field(Card, "base/fieldTypes/owner", _).
+
+resultField(("todo", Card), "noClassification", "yes", "shortText") :-
+    ismsa_acsTodo(Card),
+    ismsa_asset(Card),
+    not field(Card, "base/fieldTypes/informationClassification", _).
+
+resultField(("todo", Card), "failures", N, "integer") :-
+    ismsa_acsTodo(Card),
+    N = #count { C, T, M : base_policyCheckFailure(Card, C, T, M) },
+    N > 0.
+
+resultField(result, "failingCount", N, "integer") :-
+    ismsa_acsArea(_, _),
+    N = #count { Card : ismsa_acsTodo(Card), base_policyCheckFailure(Card, _, _, _) }.
+
+order(2, "todo", 1, "order", "ASC").
+
+% The assets by kind (ismsa_asset/2 in ismsa/calculations/assetControl)
+
+childResultCollection(result, "kinds").
+
+childResult(result, ("kind", Kind), "kinds") :-
+    ismsa_acsArea(Home, "assets"),
+    ismsa_homeAreaMeasuredCard(Home, "assets", Asset),
+    ismsa_asset(Asset, Kind).
+
+resultFields(("kind", Kind),
+    "label", Kind, "shortText",
+    "count", N, "integer") :-
+    ismsa_acsArea(Home, "assets"),
+    ismsa_asset(_, Kind),
+    N = #count { Asset : ismsa_homeAreaMeasuredCard(Home, "assets", Asset), ismsa_asset(Asset, Kind) },
+    N > 0.
+
+order(2, "kinds", 1, "label", "ASC").
+
+% The open risks over the acceptable level (ismsa/calculations/homeAttention)
+
+childResultCollection(result, "overAcceptable").
+
+childResult(result, ("over", Risk), "overAcceptable") :-
+    ismsa_acsArea(Home, "risks"),
+    ismsa_homeRiskOverAcceptable(Home, Risk, _, _).
+
+resultFields(("over", Risk),
+    "card", Risk, "shortText",
+    "level", Label, "shortText",
+    "order", Title, "shortText") :-
+    ismsa_acsArea(Home, "risks"),
+    ismsa_homeRiskOverAcceptable(Home, Risk, Level, _),
+    field(("ismsa/fieldTypes/riskResidualRisk", Level), "enumDisplayValue", Label),
+    field(Risk, "title", Title).
+
+resultField(result, "acceptable", Label, "shortText") :-
+    ismsa_acsArea(Home, "risks"),
+    ismsa_homeRiskOverAcceptable(Home, _, _, Acceptable),
+    field(("ismsa/fieldTypes/acceptableRiskLevel", Acceptable), "enumDisplayValue", Label).
+
+order(2, "overAcceptable", 1, "order", "ASC").

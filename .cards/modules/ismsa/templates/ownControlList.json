@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/templates/ownControlList",
+    "displayName": "Own controls list",
+    "description": "A list for the own controls of the organisation, under the area card Risk management. Part of the asset and risk management library",
+    "category": "Governance programme libraries"
+}

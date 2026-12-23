@@ -1,6 +1,6 @@
 {
     "displayName": "Cybersecurity review",
-    "description": "A memo of a cybersecurity review",
+    "description": "A memo of a cybersecurity review. Deprecated: use the quarterly security review (ismsa/templates/quarterlySecurityReview), which has a review period",
     "category": "Cybersecurity management",
     "name": "ismsa/templates/securityReview"
 }

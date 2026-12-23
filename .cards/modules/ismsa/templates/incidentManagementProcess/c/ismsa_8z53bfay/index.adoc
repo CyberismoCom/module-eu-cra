@@ -6,7 +6,7 @@ A practised incident management process keeps a security event from growing into
 
 == Roles and responsibilities
 
-The security roles are assigned in the security role assignments of this programme. Each role has a deputy, and the role assignments name the deputies.
+The security roles are assigned in the list Security roles of this programme. Each role has a deputy, and the list names the deputies.
 
 [cols="1,3"]
 |===
@@ -16,15 +16,15 @@ The security roles are assigned in the security role assignments of this program
 a|
 * Receives and analyses the reported security events.
 * Records the incidents and the near misses in the Incidents list.
-* Decides if an incident is reportable, and records the time of the decision.
+* Decides if an incident is reportable, and records when the organisation became aware that it is.
 * Organises the incident response.
 * Escalates high-severity incidents to the management.
 
 | External communications responsible
 a|
-* Sends the notifications to the authorities, within the deadlines below.
+* Sends the notifications to the authorities and to the customers, within the deadlines below.
 * Gives the public statements about the incident, if they are needed.
-* Communicates with the customers and the users about the incident, if needed.
+* Communicates with the users about the incident, if needed.
 
 | Security lead
 a|
@@ -69,10 +69,11 @@ Anyone who sees a security event reports it to the incident response lead with t
 | #TODO#
 |===
 
-The incident response lead records each incident in the Incidents list with the template "Cybersecurity incident". Near misses can be recorded with the template "Cybersecurity near miss". The description of the incident has two times:
+The incident response lead records each incident in the Incidents list with the template "Cybersecurity incident". Near misses can be recorded with the template "Cybersecurity near miss". The incident has these fields for the times:
 
-* *Detected at*: when the organisation first became aware of the event.
-* *Reportable at*: when the incident response lead decided that the incident must be reported. The reporting deadlines start from this time.
+* *Detected at*: when the organisation first became aware of the event. This field is required.
+* *Reportable at*: when the organisation became aware that the incident meets the criteria of a regulation in the table of step 3.2, for example that it is a significant incident. The reporting deadlines start from this time. A later decision to report does not change it. If the criteria were clearly met at the detection, use the same time as in *Detected at*. Leave the field empty when the incident is not reportable.
+* *Start date and time* and *End date and time*: when the incident started and ended, if they are known.
 
 === Step 2: Analyse the event
 
@@ -112,7 +113,7 @@ a|
 
 Record the justification of the severity in the incident.
 
-Then the incident response lead decides if the incident is reportable under the regulations in the table of step 3.2, and records the time of the decision.
+The incident response lead also decides if the incident is reportable under the regulations in the table of step 3.2. Make this decision without delay, because the deadlines do not wait for it. If the incident is reportable, record in *Reportable at* when the organisation became aware that the incident meets the criteria, not when the decision was made.
 
 === Step 3.1: Respond to the incident
 
@@ -128,7 +129,7 @@ Record the completed steps in the task "Incident response" of the incident. If y
 
 === Step 3.2: Report and communicate
 
-The external communications responsible sends the notifications to the authorities. If they are not available, the incident response lead sends them. The contact details are in the authority contacts of this programme.
+The external communications responsible sends the notifications to the authorities and to the customers. If they are not available, the incident response lead sends them. The contact details are in the authority contacts of this programme.
 
 [cols="2,2,1,1,2"]
 |===
@@ -158,6 +159,18 @@ The external communications responsible sends the notifications to the authoriti
 | Without undue delay and, where feasible, within 72 hours
 | -
 
+| GDPR, Article 33(2)
+| A personal data breach in the data that the organisation processes for a customer. The notification goes to the customer
+| -
+| Without undue delay
+| -
+
+| Customer contracts
+| #TODO: For example, an incident that affects the information or the services of the customer#
+| #TODO: The shortest deadline in the contracts, for example within 24 hours#
+| #TODO#
+| #TODO#
+
 | #TODO: National law, for example the Cybersecurity Act in Finland#
 | #TODO#
 | #TODO#
@@ -165,13 +178,13 @@ The external communications responsible sends the notifications to the authoriti
 | #TODO#
 |===
 
-The deadlines start when the organisation becomes aware of the reportable event: the time *Reportable at*. Check the national law for the exact deadlines and the receiving authority. The authority can also ask for intermediate reports.
+The deadlines start when the organisation becomes aware of the reportable event: the time *Reportable at*. They do not start from the decision to report. Check the national law for the exact deadlines and the receiving authority. Check each customer contract for its deadline, for the event that starts it, and for the contact person of the customer. The authority can also ask for intermediate reports.
 
 The organisation can also report incidents that are not significant, and vulnerabilities that are not actively exploited, if the report helps others.
 
 The external communications responsible plans the internal and the external communication. Use secured channels. If the normal channels are not available, use the backup channels of the business continuity plan. Only the named people give public statements.
 
-Record the completed steps in the task "Incident communication" of the incident.
+The task "Incident communication" of the incident has a checklist with one item for each group to inform. Set the result of each item, and give the reason when an item is not applicable. The task cannot be closed as done while an item is open.
 
 === Step 4: Complete the post-incident actions
 
@@ -180,6 +193,14 @@ When the incident is resolved, store the evidence in the Incidents list, if poss
 After high-severity and medium-severity incidents, the incident response lead organises a lessons learned session.
 
 Record the completed steps in the task "Post-incident actions" of the incident.
+
+== Process criteria
+
+The process is followed when:
+
+* #TODO: Name the criteria that show that the process works, for example the deadlines of the steps, the approvals, and the records that each step leaves.#
+
+The owner of the process checks the criteria at least once a year, and when something has changed. When the programme has the Security reviews list, the quarterly security reviews in that list also check them.
 
 == Maintenance
 

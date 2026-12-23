@@ -1,0 +1,5 @@
+Foundation sets up the governance programme: the security roles, the scope and the context, the policies, training and the security of people, the contacts with the authorities, the records, and the changes in regulation.
+
+{{#report}}
+  "name": "ismsa/reports/areaPage"
+{{/report}}

@@ -1,4 +1,7 @@
-{{#each results}}
+{{#report}}
+  "name": "ismsa/reports/activityStatus"
+{{/report}}
+
 The organisation knows its business context and the requirements of its interested parties, and it has defined what its information security management system (ISMS) covers.
 
 == How to decide if this activity is needed
@@ -9,24 +12,10 @@ This activity is needed when the organisation runs an ISMS, for example to meet 
 
 Write the business context analysis. It describes the business of the organisation, the internal and external issues, and the interested parties and their requirements. Include the requirements for the use of AI, for example customer contracts that limit or forbid the use of AI with customer information. Its last section defines the scope of the ISMS: the organisational units, the locations, the services, and the information systems, with a reason for each exclusion.
 
-{{#report}}
-  "name": "ismsa/reports/createEvidence",
-  "identifier": "ismsa_document_business-context-analysis",
-  "template": "ismsa/templates/businessContextAnalysis",
-  "buttonLabel": "Create the business context analysis"
-{{/report}}
-
 Check that the business context analysis is approved, and that it is reviewed when the business or the requirements change.
-
-== Assessment
-
-{{#report}}
-  "name": "ismsa/reports/internalControlAssessment"
-{{/report}}
 
 == References
 
 * ISO/IEC 27001:2022 clauses 4.1, 4.2, and 4.3
 * NIS2 (Directive (EU) 2022/2555) Article 21(1)
 
-{{/each}}

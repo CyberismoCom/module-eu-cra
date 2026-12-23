@@ -4,6 +4,8 @@ This plan defines how the organisation detects security events in the services a
 
 == Monitored systems and events
 
+The column "Log retention" is the retention period of the logs. The records retention plan refers to it.
+
 [width="100%",cols="25%,35%,20%,20%",options="header"]
 |===
 |System or service |Logged and monitored events |Log retention |Monitored by

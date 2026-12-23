@@ -1,7 +1,7 @@
 ## Company risk register
 
 Cybersecurity risk management is the core of an information security management system.
-It supports business continuity by identifying the key risks and prioritising the mitigation efforts by starting with the controls the matter the most.
+It supports business continuity by identifying the key risks and prioritising the mitigation efforts by starting with the controls that matter the most.
 
 This register contains an up-to-date registry of #Company Oy# cybersecurity risks.
 

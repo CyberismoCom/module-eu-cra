@@ -7,7 +7,7 @@ The CRA basics library has the CRA work that a manufacturer does once for the or
 The library has three parts:
 
 * The register "CRA requirements of the organisation" (`eucra/templates/craOrganisationRequirements`), in the list "Compliance requirements" of the programme. It has ten assessed compliance requirements: the reporting obligations of Article 14, the handling of vulnerability reports, the single point of contact, the records and the cooperation with the authorities, and the analysis of the product portfolio.
-* The register "CRA product portfolio" (`eucra/templates/craProductPortfolio`), under the card of the programme. Its items are portfolio items of the secure development essentials module (`secdeva/cardTypes/portfolioItem`). An item covers one product, or several products that have the same answers.
+* The register "CRA product portfolio" (`eucra/templates/craProductPortfolio`), under the area card Foundation. In a programme without area cards, it is under the card of the programme. Its items are portfolio items of the secure development essentials module (`secdeva/cardTypes/portfolioItem`). An item covers one product, or several products that have the same answers.
 * The activity "Analyse the product portfolio for the CRA" (`eucra/templates/craPortfolioControl`), in the list "Activities" of the programme. Its evidence is the register "CRA product portfolio".
 
 The set-up of a governance programme asks whether the CRA applies. A "yes" adds the library. The section "Libraries" of the programme has a button that adds the parts that are missing.
@@ -31,5 +31,5 @@ For an item in the CRA scope with all obligations, a button creates a security p
 
 * The register "CRA product portfolio" shows the items by CRA scope, the items in the scope by supply chain role and by product category, and the number of items in the scope that have a security project.
 * The table of the register shows the CRA score of each security project. It is the score of the register "CRA requirements" of the project. See xref:eucra_2d6azed0.adoc[CRA requirements and the compliance score]. A project without that register, or in its guided set-up, shows "No score yet".
-* The dashboard of the programme has the step "Analyse the product portfolio for the CRA" after the steps of the shared activities. The step counts in the tile "Shared work".
+* The dashboard of the programme has the step "Analyse the product portfolio for the CRA" after the steps of the shared activities. The step counts in the tile "Foundation".
 * The tile "CRA requirements" of the dashboard shows the share of the CRA requirements of the organisation in scope that are OK.

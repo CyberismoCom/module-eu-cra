@@ -1,0 +1,13 @@
+% The block "Owners and status" of a governance programme, on the list "Activities" of a programme
+% without area cards (ismsa/reports/homeRegisterContent). In a programme with area cards, the block
+% is on the home card, and ismsa/reports/homeContent has a copy of it, because each nested report is
+% one more solve. Change the texts and the rules of the block in both places.
+
+result(result).
+
+% The nested reports need the key of the home inside the loop over the results
+
+resultField(result, "home", {{cardKey}}, "shortText").
+
+resultField(result, "areaCards", "yes", "shortText") :-
+    ismsa_homeHasTopAreaCards({{cardKey}}).

@@ -1,1 +1,90 @@
 result(result).
+
+% The home of the list. The list "Activities" shows the owners and the status of the lists of
+% its home.
+
+resultField(result, "home", Home, "shortText") :-
+    ismsa_closestHome({{cardKey}}, Home).
+
+% In a programme with area pages, the list "Documents" shows the current documents of the whole
+% programme (ismsa/calculations/homeStructure).
+
+resultField(result, "documentList", "yes", "shortText") :-
+    ismsa_homeDocumentList(_, {{cardKey}}).
+
+resultField(result, "areaCards", "yes", "shortText") :-
+    ismsa_closestHome({{cardKey}}, Home),
+    ismsa_homeHasTopAreaCards(Home).
+
+resultField(result, "areaPages", "yes", "shortText") :-
+    ismsa_closestHome({{cardKey}}, Home),
+    ismsa_homeHasAreaCards(Home).
+
+% The table of the list "Documents": the current documents of the programme with their state, their
+% area, and their activity. In a programme with area cards, the planned documents are under the
+% list. Older documents can be under their area cards, and in a programme with area pages, the
+% documents are under their activities. The table shows them wherever they are. The rules are in
+% ismsa/calculations/homeStructure.
+
+ismsa_hdocHome(Home) :-
+    ismsa_homeDocumentList(Home, {{cardKey}}).
+
+childResultCollection(result, "documents").
+
+childResult(result, ("document", Document), "documents") :-
+    ismsa_hdocHome(Home),
+    ismsa_homeCurrentDocument(Home, Document).
+
+resultFields(("document", Document),
+    "card", Document, "shortText",
+    "state", State, "shortText",
+    "order", Title, "shortText") :-
+    ismsa_hdocHome(Home),
+    ismsa_homeCurrentDocument(Home, Document),
+    field(Document, "workflowState", State),
+    field(Document, "title", Title).
+
+% The activity of the document: the activity that it is evidence of, or the activity that it is
+% under. The link gives the activity of a planned document. A document of two activities shows both.
+% A document that is not evidence of an activity, for example a document of the list itself, has no
+% activity.
+
+ismsa_hdocActivity(Document, Activity) :-
+    ismsa_hdocHome(Home),
+    ismsa_homeCurrentDocument(Home, Document),
+    link(Document, Activity, "ismsa/linkTypes/evidences"),
+    ismsa_activity(Activity),
+    ismsa_closestHome(Activity, Home).
+
+ismsa_hdocActivity(Document, Activity) :-
+    ismsa_hdocHome(Home),
+    ismsa_homeCurrentDocument(Home, Document),
+    parent(Document, Activity),
+    base_projectCardType(Activity, "ismsa/cardTypes/internalControl").
+
+childResultCollection(("document", Document), "activities") :-
+    ismsa_hdocActivity(Document, _).
+
+childResult(("document", Document), ("activity", Document, Activity), "activities") :-
+    ismsa_hdocActivity(Document, Activity).
+
+resultField(("activity", Document, Activity), "card", Activity, "shortText") :-
+    ismsa_hdocActivity(Document, Activity).
+
+% The area cards of the document (ismsa_documentAreaCard in ismsa/calculations/homeStructure): the
+% area of its activity, or the area card that it is under. A document that is not evidence of an
+% activity has no area.
+
+childResultCollection(("document", Document), "areas") :-
+    ismsa_hdocHome(Home),
+    ismsa_documentAreaCard(Home, Document, _).
+
+childResult(("document", Document), ("area", Document, Card), "areas") :-
+    ismsa_hdocHome(Home),
+    ismsa_documentAreaCard(Home, Document, Card).
+
+resultField(("area", Document, Card), "card", Card, "shortText") :-
+    ismsa_hdocHome(Home),
+    ismsa_documentAreaCard(Home, Document, Card).
+
+order(2, "documents", 1, "order", "ASC").

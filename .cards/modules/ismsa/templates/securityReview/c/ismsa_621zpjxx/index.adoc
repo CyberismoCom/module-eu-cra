@@ -62,6 +62,13 @@
 
 * #TODO: Add actions points#
 
+Record each nonconformity and improvement idea as an improvement. Create a task for each other action.
+
+{{#report}}
+  "name": "ismsa/reports/recordImprovement",
+  "source": "review"
+{{/report}}
+
 {{#createCards}}
   "template": "base/templates/oneTimeTask",
   "buttonLabel": "Add new task"

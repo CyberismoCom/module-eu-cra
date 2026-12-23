@@ -1,0 +1,9 @@
+{
+    "title": "Asset management",
+    "cardType": "ismsa/cardTypes/areaPage",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|c",
+    "lastUpdated": "2026-12-09T21:48:27.830Z",
+    "base/fieldTypes/identifier": "ismsa_area_assets"
+}

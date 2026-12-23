@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/reports/recordImprovement",
+    "displayName": "Record an improvement",
+    "description": "A button that records an improvement in the Improvements list of the same governance programme",
+    "category": "ISMS report"
+}

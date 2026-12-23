@@ -1,1 +1,21 @@
+== Task description
 
+Review the asset management process.
+
+[NOTE]
+.Review instructions
+====
+* Check that the process describes how the organisation works, and that the Assets list follows it.
+* Check that the classification scales suit the organisation, and that the availability scale agrees with the maximum outages in the business continuity and recovery plan.
+* Check that the rules for the disposal of assets are named.
+* Check that the process criteria can be checked, and that they were met.
+* Check that the references to other documents and requirements are up to date.
+====
+
+To review the document, set the reviewer in the *Owner* field of this card. If the document is ready to be approved, transition this task to *Closed as done*. If the document needs changes, transition this task to *Changes required*.
+
+NOTE: The reviewer cannot be the same person as the owner or the approver of the document.
+
+== Review notes
+
+#TODO: Add the review notes here.#

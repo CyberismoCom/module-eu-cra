@@ -1,6 +1,6 @@
 {
     "name": "ismsa/templates/managementReview",
-    "displayName": "Management review",
-    "description": "A yearly review of the information security management system by the management",
+    "displayName": "Annual security review",
+    "description": "A yearly security review of the information security management system, with the top management. A programme with the ISO/IEC 27001 library holds the management review of the ISMS pro module in its place",
     "category": "Governance programme evidence"
 }

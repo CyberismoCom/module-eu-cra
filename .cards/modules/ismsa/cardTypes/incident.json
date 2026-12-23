@@ -12,6 +12,14 @@
             "isCalculated": false
         },
         {
+            "name": "ismsa/fieldTypes/incidentDetectedDateTime",
+            "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/incidentReportableDateTime",
+            "isCalculated": false
+        },
+        {
             "name": "ismsa/fieldTypes/incidentStartDateTime",
             "isCalculated": false
         },
@@ -27,6 +35,8 @@
     "alwaysVisibleFields": [
         "base/fieldTypes/owner",
         "base/fieldTypes/informationClassification",
+        "ismsa/fieldTypes/incidentDetectedDateTime",
+        "ismsa/fieldTypes/incidentReportableDateTime",
         "ismsa/fieldTypes/incidentStartDateTime",
         "ismsa/fieldTypes/incidentEndDateTime",
         "ismsa/fieldTypes/incidentSeverity"

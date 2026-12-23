@@ -1,0 +1,32 @@
+{
+    "name": "ismsa/fieldTypes/improvementSource",
+    "displayName": "Source",
+    "dataType": "enum",
+    "enumValues": [
+        {
+            "enumValue": "internalAudit",
+            "enumDisplayValue": "Internal audit"
+        },
+        {
+            "enumValue": "externalAudit",
+            "enumDisplayValue": "External audit"
+        },
+        {
+            "enumValue": "incident",
+            "enumDisplayValue": "Incident"
+        },
+        {
+            "enumValue": "review",
+            "enumDisplayValue": "Review"
+        },
+        {
+            "enumValue": "test",
+            "enumDisplayValue": "Test"
+        },
+        {
+            "enumValue": "other",
+            "enumDisplayValue": "Other"
+        }
+    ],
+    "description": "Where the improvement comes from: an internal audit, an external audit, an incident, a review, a test, or another source"
+}

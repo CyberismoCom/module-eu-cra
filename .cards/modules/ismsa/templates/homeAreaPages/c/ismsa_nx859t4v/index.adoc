@@ -1,0 +1,5 @@
+This area checks whether the security work reaches its targets, and improves it: the security metrics, the yearly targets, the annual wheel (in the activity "Plan and review the ISMS"), the annual security review, and the nonconformities and improvements.
+
+{{#report}}
+  "name": "ismsa/reports/areaPage"
+{{/report}}

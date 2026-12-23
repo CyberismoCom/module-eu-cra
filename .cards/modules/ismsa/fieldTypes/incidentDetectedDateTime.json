@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/fieldTypes/incidentDetectedDateTime",
+    "displayName": "Detected at",
+    "dataType": "dateTime",
+    "description": "When the organisation first became aware of the event"
+}

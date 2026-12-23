@@ -14,27 +14,38 @@
 %    3. A review asks for changes: not OK.
 %    4. No review role has answered: not started.
 %    5. Some review roles have answered, but not all: review in progress.
-%    6. A verification is failing or has failed policy checks: not OK.
+%    6. A verification or a part is failing or has failed policy checks: not
+%       OK.
 %    7. Implementation work is open: implementation in progress.
-%    8. A verification is not ready: verification in progress.
+%    8. A verification or a part is not ready: verification in progress.
 %    9. A verification is complete: OK.
-%   10. The implementation work is done: to be verified.
-%   11. Everything that verifies the requirement is not applicable: content
+%   10. A part is done, but nothing verifies the requirement itself: to be
+%       verified.
+%   11. The implementation work is done: to be verified.
+%   12. Everything that verifies the requirement is not applicable: content
 %       ready.
-%   12. Nothing implements or verifies the requirement, or the only work on it
+%   13. Nothing implements or verifies the requirement, or the only work on it
 %       is not applicable: content ready.
 %
 % The rules of the stage below have the same numbers.
 %
 % The review of a requirement is optional, and it is not in use by default. See
 % "The requirement review is optional" below. Without the reviews, steps 3 to 5 do
-% not apply, and steps 11 and 12 give "not started" and not "content ready": a new
+% not apply, and steps 12 and 13 give "not started" and not "content ready": a new
 % requirement that nobody has worked on is not in progress.
 %
 % Open implementation work comes before the verifications. A requirement is not OK
 % while work that implements it is still open, even when its tests pass. A
-% verification counts only when its card passes its own policy checks, but work
-% counts by its state alone.
+% verification or a part counts only when its card passes its own policy checks,
+% but work counts by its state alone.
+%
+% A verification and a part are both conditions of the requirement: the
+% requirement is not OK while one of them is open or fails. Only a verification
+% makes the requirement OK. Parts that are done do not verify the requirement,
+% because nothing says that the parts cover it in full. Where they do, a person
+% links a verification to the requirement itself, for example a review that
+% says so. Step 10 comes before step 11, so a requirement with done parts and
+% done implementation work gets the explanation of step 10.
 %
 % The stage is the only status that a person overrides. The assessment follows
 % from it through ismsa_securityRequirementStageAssessment, so an overridden stage moves the
@@ -53,10 +64,10 @@
 %   - "implements": implementation work, for example a task or an issue in an
 %     issue tracker. Only the state of the work counts: open or done.
 %   - "evidences": a verification, for example a review, a document, or a test.
-%   - "refines": a detailed security requirement that refines this one, for
-%     example an own component capability that refines an essential security
-%     requirement. A refinement verifies the requirement, so the requirement is
-%     OK only when its refinements are OK or not applicable.
+%   - "partOfRequirement": a detailed security requirement that is a part of
+%     this one, for example an own component capability that is a part of an
+%     essential security requirement. A part that is open or that fails holds
+%     the requirement back. A part that is OK does not verify the requirement.
 %
 % A person or an AI agent creates the links. A module or a connector can also
 % emit them as calculated links, for example from mapping facts by identifier,
@@ -69,16 +80,17 @@
 %
 % A linked card or external item counts by these fields:
 %
-%   - base/fieldTypes/assessment: "ok" is done work or a complete verification,
-%     "notOk" is a failing verification, and "notApplicable" is excluded. A
+%   - base/fieldTypes/assessment: "ok" is done work, a complete verification,
+%     or a done part, "notOk" is a failing verification or part, and
+%     "notApplicable" is excluded. A
 %     connector that reads test results gives each test the assessment of its
 %     latest result.
-%   - workflowStateCategory, when there is no assessment: "closed" is done work
-%     or a complete verification, unless closedNotApplicable holds for the item.
-%     Then it is excluded.
+%   - workflowStateCategory, when there is no assessment: "closed" is done
+%     work, a complete verification, or a done part, unless closedNotApplicable
+%     holds for the item. Then it is excluded.
 %
-% An item without either field is open work or a verification that is not
-% ready, for example a test that has not run yet.
+% An item without either field is open work, or a verification or a part that
+% is not ready, for example a test that has not run yet.
 %
 
 ismsa_securityRequirement(Requirement) :-
@@ -207,8 +219,8 @@ ismsa_securityRequirementReviewChangesNeeded(Requirement) :-
 %
 % A security requirement that is linked to another one with "implements" is not
 % implementation work, and these rules ignore the link. A detailed requirement
-% refines a general one with "refines" instead, and it counts as a
-% verification.
+% is a part of a general one with "partOfRequirement" instead, and it counts
+% as a part.
 %
 ismsa_securityRequirementWork(Requirement, Item) :-
   ismsa_securityRequirement(Requirement),
@@ -216,9 +228,8 @@ ismsa_securityRequirementWork(Requirement, Item) :-
   not ismsa_securityRequirement(Item).
 
 %
-% Verifications: cards and external items that verify or refine the
-% requirement. A superseded review does not count (see
-% ismsa/calculations/supersededReview).
+% Verifications: cards and external items that verify the requirement. A
+% superseded review does not count (see ismsa/calculations/supersededReview).
 %
 
 ismsa_securityRequirementVerification(Requirement, Item) :-
@@ -226,15 +237,54 @@ ismsa_securityRequirementVerification(Requirement, Item) :-
   link(Item, Requirement, "ismsa/linkTypes/evidences"),
   not ismsa_supersededReview(Requirement, Item).
 
-ismsa_securityRequirementVerification(Requirement, Item) :-
+%
+% Parts: detailed requirements that are a part of the requirement
+%
+
+ismsa_securityRequirementPart(Requirement, Item) :-
   ismsa_securityRequirement(Requirement),
-  link(Item, Requirement, "ismsa/linkTypes/refines").
+  link(Item, Requirement, "ismsa/linkTypes/partOfRequirement").
+
+% A requirement must not be a part of itself, directly or through other
+% requirements. In such a cycle the stage of each requirement would depend on
+% itself. ismsa_securityRequirementPartBelow(Requirement, Item) holds when Item
+% is a part of Requirement at any depth. Each requirement of a cycle fails a
+% policy check that names its part in the cycle, so each of them is not OK
+% until a person removes one of the links.
+
+ismsa_securityRequirementPartBelow(Requirement, Item) :-
+  ismsa_securityRequirementPart(Requirement, Item).
+
+ismsa_securityRequirementPartBelow(Requirement, Item) :-
+  ismsa_securityRequirementPartBelow(Requirement, Between),
+  ismsa_securityRequirementPart(Between, Item).
+
+policyCheckFailure(
+  Requirement,
+  "Security requirement",
+  "Requirement is a part of itself",
+  @concatenate("The requirement is a part of itself through its part \"", Title, "\". Remove one of the links \"is part of requirement\" between these requirements.")
+) :-
+  ismsa_securityRequirementPart(Requirement, Item),
+  ismsa_securityRequirementPartBelow(Item, Requirement),
+  field(Item, "title", Title).
+
+%
+% Conditions: the verifications and the parts. The requirement is not OK while
+% a condition is open or fails.
+%
+
+ismsa_securityRequirementCondition(Requirement, Item) :-
+  ismsa_securityRequirementVerification(Requirement, Item).
+
+ismsa_securityRequirementCondition(Requirement, Item) :-
+  ismsa_securityRequirementPart(Requirement, Item).
 
 %
 % The state of a linked item: done, excluded, or failing
 %
-% Work and verifications count in the same way. Done is done work or a complete
-% verification. A card or an external item without an assessment counts by its
+% Work, verifications, and parts count in the same way. Done is done work, a
+% complete verification, or a done part. A card or an external item without an assessment counts by its
 % workflow state category. A closed one is not applicable when
 % closedNotApplicable holds for it: it is excluded, and it is not done. Base
 % derives closedNotApplicable for its cards in "Closed as not applicable", and
@@ -244,7 +294,7 @@ ismsa_securityRequirementLinkedItem(Item) :-
   ismsa_securityRequirementWork(_, Item).
 
 ismsa_securityRequirementLinkedItem(Item) :-
-  ismsa_securityRequirementVerification(_, Item).
+  ismsa_securityRequirementCondition(_, Item).
 
 ismsa_securityRequirementItemDone(Item) :-
   ismsa_securityRequirementLinkedItem(Item),
@@ -265,15 +315,15 @@ ismsa_securityRequirementItemExcluded(Item) :-
   not field(Item, "base/fieldTypes/assessment", _),
   closedNotApplicable(Item).
 
-% A failing verification is not OK, or its card has failed its own policy
-% checks. Only verifications fail: work counts by its state alone.
+% A failing condition is not OK, or its card has failed its own policy checks.
+% Only verifications and parts fail: work counts by its state alone.
 
-ismsa_securityRequirementVerificationFailing(Requirement, Item) :-
-  ismsa_securityRequirementVerification(Requirement, Item),
+ismsa_securityRequirementConditionFailing(Requirement, Item) :-
+  ismsa_securityRequirementCondition(Requirement, Item),
   field(Item, "base/fieldTypes/assessment", "notOk").
 
-ismsa_securityRequirementVerificationFailing(Requirement, Item) :-
-  ismsa_securityRequirementVerification(Requirement, Item),
+ismsa_securityRequirementConditionFailing(Requirement, Item) :-
+  ismsa_securityRequirementCondition(Requirement, Item),
   base_policyCheckFailure(Item, _, _, _).
 
 %
@@ -292,22 +342,29 @@ ismsa_securityRequirementHasOpenWork(Requirement) :-
 ismsa_securityRequirementHasVerification(Requirement) :-
   ismsa_securityRequirementVerification(Requirement, _).
 
-ismsa_securityRequirementHasFailingVerification(Requirement) :-
-  ismsa_securityRequirementVerificationFailing(Requirement, _).
+ismsa_securityRequirementHasFailingCondition(Requirement) :-
+  ismsa_securityRequirementConditionFailing(Requirement, _).
 
-ismsa_securityRequirementHasPendingVerification(Requirement) :-
-  ismsa_securityRequirementVerification(Requirement, Item),
+ismsa_securityRequirementHasPendingCondition(Requirement) :-
+  ismsa_securityRequirementCondition(Requirement, Item),
   not ismsa_securityRequirementItemDone(Item),
   not ismsa_securityRequirementItemExcluded(Item),
-  not ismsa_securityRequirementVerificationFailing(Requirement, Item).
+  not ismsa_securityRequirementConditionFailing(Requirement, Item).
 
 ismsa_securityRequirementHasCompleteVerification(Requirement) :-
   ismsa_securityRequirementVerification(Requirement, Item),
   ismsa_securityRequirementItemDone(Item).
 
+% A done part does not verify the requirement. It only says that work on the
+% requirement has come as far as its parts go.
+
+ismsa_securityRequirementHasDonePart(Requirement) :-
+  ismsa_securityRequirementPart(Requirement, Item),
+  ismsa_securityRequirementItemDone(Item).
+
 % The requirement is in scope, has no policy check failures, and its reviews are
 % done without requests for changes, or the reviews are not in use. Only then do
-% the links decide: the implementation work and the verifications.
+% the links decide: the implementation work, the verifications, and the parts.
 
 ismsa_securityRequirementLinksDecide(Requirement) :-
   ismsa_securityRequirementInScope(Requirement),
@@ -356,52 +413,68 @@ ismsa_securityRequirementStageCase(Requirement, "partlyReviewed") :-
   ismsa_securityRequirementReviewStarted(Requirement).
 
 % Step 6
-ismsa_securityRequirementStageCase(Requirement, "verificationFailing") :-
+ismsa_securityRequirementStageCase(Requirement, "conditionFailing") :-
   ismsa_securityRequirementLinksDecide(Requirement),
-  ismsa_securityRequirementHasFailingVerification(Requirement).
+  ismsa_securityRequirementHasFailingCondition(Requirement).
 
 % Step 7
 ismsa_securityRequirementStageCase(Requirement, "implementationOpen") :-
   ismsa_securityRequirementLinksDecide(Requirement),
-  not ismsa_securityRequirementHasFailingVerification(Requirement),
+  not ismsa_securityRequirementHasFailingCondition(Requirement),
   ismsa_securityRequirementHasOpenWork(Requirement).
 
 % Step 8
-ismsa_securityRequirementStageCase(Requirement, "verificationPending") :-
+ismsa_securityRequirementStageCase(Requirement, "conditionPending") :-
   ismsa_securityRequirementLinksDecide(Requirement),
-  not ismsa_securityRequirementHasFailingVerification(Requirement),
+  not ismsa_securityRequirementHasFailingCondition(Requirement),
   not ismsa_securityRequirementHasOpenWork(Requirement),
-  ismsa_securityRequirementHasPendingVerification(Requirement).
+  ismsa_securityRequirementHasPendingCondition(Requirement).
 
 % Step 9
 ismsa_securityRequirementStageCase(Requirement, "verified") :-
   ismsa_securityRequirementLinksDecide(Requirement),
-  not ismsa_securityRequirementHasFailingVerification(Requirement),
+  not ismsa_securityRequirementHasFailingCondition(Requirement),
   not ismsa_securityRequirementHasOpenWork(Requirement),
-  not ismsa_securityRequirementHasPendingVerification(Requirement),
+  not ismsa_securityRequirementHasPendingCondition(Requirement),
   ismsa_securityRequirementHasCompleteVerification(Requirement).
 
 % Step 10
-ismsa_securityRequirementStageCase(Requirement, "implementationDone") :-
+ismsa_securityRequirementStageCase(Requirement, "partsDone") :-
   ismsa_securityRequirementLinksDecide(Requirement),
-  not ismsa_securityRequirementHasFailingVerification(Requirement),
+  not ismsa_securityRequirementHasFailingCondition(Requirement),
   not ismsa_securityRequirementHasOpenWork(Requirement),
-  not ismsa_securityRequirementHasPendingVerification(Requirement),
+  not ismsa_securityRequirementHasPendingCondition(Requirement),
   not ismsa_securityRequirementHasCompleteVerification(Requirement),
-  ismsa_securityRequirementHasWork(Requirement).
+  ismsa_securityRequirementHasDonePart(Requirement).
 
 % Step 11
+ismsa_securityRequirementStageCase(Requirement, "implementationDone") :-
+  ismsa_securityRequirementLinksDecide(Requirement),
+  not ismsa_securityRequirementHasFailingCondition(Requirement),
+  not ismsa_securityRequirementHasOpenWork(Requirement),
+  not ismsa_securityRequirementHasPendingCondition(Requirement),
+  not ismsa_securityRequirementHasCompleteVerification(Requirement),
+  not ismsa_securityRequirementHasDonePart(Requirement),
+  ismsa_securityRequirementHasWork(Requirement).
+
+% Step 12
 ismsa_securityRequirementStageCase(Requirement, "verificationNotApplicable") :-
   ismsa_securityRequirementLinksDecide(Requirement),
-  not ismsa_securityRequirementHasFailingVerification(Requirement),
-  not ismsa_securityRequirementHasPendingVerification(Requirement),
+  not ismsa_securityRequirementHasFailingCondition(Requirement),
+  not ismsa_securityRequirementHasPendingCondition(Requirement),
   not ismsa_securityRequirementHasCompleteVerification(Requirement),
+  not ismsa_securityRequirementHasDonePart(Requirement),
   not ismsa_securityRequirementHasWork(Requirement),
   ismsa_securityRequirementHasVerification(Requirement).
 
-% Step 12
+% Step 13. A requirement without a verification can still have parts, so the
+% conditions on the parts keep this case apart from steps 6, 8, and 10. A part
+% that is not applicable is ignored.
 ismsa_securityRequirementStageCase(Requirement, "nothingYet") :-
   ismsa_securityRequirementLinksDecide(Requirement),
+  not ismsa_securityRequirementHasFailingCondition(Requirement),
+  not ismsa_securityRequirementHasPendingCondition(Requirement),
+  not ismsa_securityRequirementHasDonePart(Requirement),
   not ismsa_securityRequirementHasWork(Requirement),
   not ismsa_securityRequirementHasVerification(Requirement).
 
@@ -417,17 +490,19 @@ ismsa_securityRequirementStageText("changesNeeded", "on", "notOk", "A review of 
 ismsa_securityRequirementStageText("notReviewed", "on", "notStarted", "The requirement is needed, but no review role has answered yet").
 ismsa_securityRequirementStageText("partlyReviewed", "on", "reviewInProgress", "The requirement is under review, but the review roles have not all answered yet").
 
-ismsa_securityRequirementStageText("verificationFailing", "on", "notOk", "The requirement has been reviewed, but a verification is failing or has failed policy checks").
-ismsa_securityRequirementStageText("verificationFailing", "off", "notOk", "A verification of the requirement is failing or has failed policy checks").
+ismsa_securityRequirementStageText("conditionFailing", "on", "notOk", "The requirement has been reviewed, but a verification or a part is failing or has failed policy checks").
+ismsa_securityRequirementStageText("conditionFailing", "off", "notOk", "A verification or a part of the requirement is failing or has failed policy checks").
 
 ismsa_securityRequirementStageText("implementationOpen", "on", "implementationInProgress", "The requirement has been reviewed, and the implementation work is under way").
 ismsa_securityRequirementStageText("implementationOpen", "off", "implementationInProgress", "The implementation work is under way").
 
-ismsa_securityRequirementStageText("verificationPending", "on", "verificationInProgress", "The requirement has been reviewed, but a verification is not ready yet").
-ismsa_securityRequirementStageText("verificationPending", "off", "verificationInProgress", "A verification of the requirement is not ready yet").
+ismsa_securityRequirementStageText("conditionPending", "on", "verificationInProgress", "The requirement has been reviewed, but a verification or a part is not ready yet").
+ismsa_securityRequirementStageText("conditionPending", "off", "verificationInProgress", "A verification or a part of the requirement is not ready yet").
 
 ismsa_securityRequirementStageText("verified", "on", "ok", "The requirement has been reviewed and verified").
 ismsa_securityRequirementStageText("verified", "off", "ok", "The requirement has been verified").
+
+ismsa_securityRequirementStageText("partsDone", ("on"; "off"), "toBeVerified", "The parts of the requirement are done, but nothing verifies the requirement itself yet").
 
 ismsa_securityRequirementStageText("implementationDone", ("on"; "off"), "toBeVerified", "The implementation work is done, but nothing verifies the requirement yet").
 
@@ -444,25 +519,25 @@ ismsa_securityRequirementReviewMode(Requirement, "off") :-
   ismsa_securityRequirement(Requirement),
   not ismsa_securityRequirementReviewsOn(Requirement).
 
-% A failing verification is named in the explanation, so that the reader finds
-% it. One verification can verify many requirements, and then each of them
-% names it. With more than one failing verification, the explanation names the
-% first by title and counts the others.
+% A failing verification or part is named in the explanation, so that the
+% reader finds it. One verification can verify many requirements, and then each
+% of them names it. With more than one failing verification or part, the
+% explanation names the first by title and counts the others.
 
 ismsa_securityRequirementFailingName(Requirement, Name) :-
-  ismsa_securityRequirementHasFailingVerification(Requirement),
-  Name = #min { Title : ismsa_securityRequirementVerificationFailing(Requirement, Item), field(Item, "title", Title) },
+  ismsa_securityRequirementHasFailingCondition(Requirement),
+  Name = #min { Title : ismsa_securityRequirementConditionFailing(Requirement, Item), field(Item, "title", Title) },
   Name != #sup.
 
 ismsa_securityRequirementStageDetail(Requirement, @concatenate(": ", Name)) :-
-  ismsa_securityRequirementStageCase(Requirement, "verificationFailing"),
+  ismsa_securityRequirementStageCase(Requirement, "conditionFailing"),
   ismsa_securityRequirementFailingName(Requirement, Name),
-  #count { Item : ismsa_securityRequirementVerificationFailing(Requirement, Item) } = 1.
+  #count { Item : ismsa_securityRequirementConditionFailing(Requirement, Item) } = 1.
 
 ismsa_securityRequirementStageDetail(Requirement, @concatenate(": ", Name, " and ", Others, " more")) :-
-  ismsa_securityRequirementStageCase(Requirement, "verificationFailing"),
+  ismsa_securityRequirementStageCase(Requirement, "conditionFailing"),
   ismsa_securityRequirementFailingName(Requirement, Name),
-  Count = #count { Item : ismsa_securityRequirementVerificationFailing(Requirement, Item) },
+  Count = #count { Item : ismsa_securityRequirementConditionFailing(Requirement, Item) },
   Count > 1,
   Others = Count - 1.
 

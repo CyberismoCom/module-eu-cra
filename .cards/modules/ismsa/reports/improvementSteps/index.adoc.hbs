@@ -1,0 +1,29 @@
+{{#each results}}
+{{#if this.nonconformity}}
+== Handling of the nonconformity
+
+Set the due date. Record each step when it is done. Close the nonconformity after the effectiveness review. If the review shows that the actions did not remove the cause, use "Return to actions", and take more actions.
+
+{{#field}}
+  "field": "ismsa/fieldTypes/immediateCorrection"
+{{/field}}
+
+{{#field}}
+  "field": "ismsa/fieldTypes/rootCause"
+{{/field}}
+
+{{#field}}
+  "field": "ismsa/fieldTypes/correctiveAction"
+{{/field}}
+
+{{#field}}
+  "field": "ismsa/fieldTypes/effectivenessReview"
+{{/field}}
+{{else if this.kindChosen}}
+== Handling
+
+Decide what to do with the observation or the improvement idea, for example in the next security review. Create a task for the work, if needed. Close the card when it is handled.
+{{else}}
+NOTE: Choose the kind of the improvement. A nonconformity then shows its steps: the immediate correction, the root cause, the corrective action, and the effectiveness review.
+{{/if}}
+{{/each}}

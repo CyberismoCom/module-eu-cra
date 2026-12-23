@@ -8,5 +8,6 @@
     "base/fieldTypes/informationClassification": "internal",
     "ismsa/fieldTypes/adoptionStep": "step2",
     "ismsa/fieldTypes/progress": "asset-progress",
-    "base/fieldTypes/identifier": "ismsa_register_assets"
+    "base/fieldTypes/identifier": "ismsa_register_assets",
+    "ismsa/fieldTypes/assetCriticalityRequirement": "overallRequired"
 }

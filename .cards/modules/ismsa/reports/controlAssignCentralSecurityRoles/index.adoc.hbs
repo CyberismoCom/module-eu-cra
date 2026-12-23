@@ -1,4 +1,8 @@
 {{#each results}}
+{{#report}}
+  "name": "ismsa/reports/activityStatus"
+{{/report}}
+
 People are assigned to the security roles of the organisation, and they know their responsibilities. The roles of a single security project are assigned in that project.
 
 == How to decide if this activity is needed
@@ -7,28 +11,15 @@ This activity is always needed. The other shared activities need people who do t
 
 == How to implement
 
-Create the security role assignments. The template has the roles that the other shared activities need. Each role says its responsibilities, its authority, and the competence that it needs. Set the assignee and the deputy of each role. When a library needs another role, the role assignments offer a button for it. For example, the AI use basics library needs an AI responsible, who owns the AI policy and approves new AI tools. Then the management approves the assignments, and you review them.
+{{#if this.roleList}}The security roles are in the list xref:{{this.roleList}}.adoc[Security roles].{{else}}The security roles are in the list Security roles. If the programme does not have the list yet, add it with the button of the security response and compliance basics library on the start page.{{/if}} It has the roles that the other shared activities need. Each role says its responsibilities, its authority, and the competence that it needs. Set the assignee and the deputy of each role. When a library needs another role, the list offers a button for it. For example, the AI use basics library needs an AI responsible, who owns the AI policy and approves new AI tools. Then the management approves the assignments. Create a review of the security roles, and repeat it every year with a new review. The roles stay in the list.
 
-{{#report}}
-  "name": "ismsa/reports/createEvidence",
-  "identifier": "ismsa_review_central-role-assignments",
-  "template": "ismsa/templates/centralRoleAssignments",
-  "buttonLabel": "Create the security role assignments"
-{{/report}}
-
-Check that each role has an assignee and a deputy, that the assignees have confirmed their roles, that the management has approved the assignments, and that nobody approves or reviews their own work.
+Check that each role has an assignee and a deputy, that the assignees have confirmed their roles, that the management has approved the assignments, and that nobody reviews their own work.
 
 {{#if this.craGuidance}}
 == EU Cyber Resilience Act
 
 The deadlines of 24 hours in Article 14 of the CRA (Regulation (EU) 2024/2847) apply on every day of the year. Name a deputy for the product security operations responsible and for the incident response lead.
 {{/if}}
-
-== Assessment
-
-{{#report}}
-  "name": "ismsa/reports/internalControlAssessment"
-{{/report}}
 
 == References
 

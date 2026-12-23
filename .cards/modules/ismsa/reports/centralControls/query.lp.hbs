@@ -36,5 +36,11 @@ resultField(result, "severalRegisters", "yes", "shortText") :-
     ismsa_ccRegister(Register2),
     Register1 < Register2.
 
+% With area pages, the controls are on the pages of their areas, and the column is "Area".
+
+resultField(result, "areaPages", "yes", "shortText") :-
+    ismsa_ccRegister(Page),
+    base_projectCardType(Page, "ismsa/cardTypes/areaPage").
+
 order(2, "registers", 1, "rank", "ASC").
 order(3, "controls", 1, "rank", "ASC").

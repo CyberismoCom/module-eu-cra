@@ -16,5 +16,5 @@
             "enumDisplayValue": "Low"
         }
     ],
-    "description": "The overall criticality of this asset, taking into account the criticality of its confidentiality, integrity and availability, and its criticality for health, safety and environment."
+    "description": "The overall criticality of this asset, taking into account the criticality of its confidentiality, integrity, and availability, its criticality for health, safety, and environment, and its criticality for compliance."
 }

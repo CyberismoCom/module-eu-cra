@@ -1,0 +1,1 @@
+For the same incidents and vulnerabilities as the early warning. Send the notification of the incident or the vulnerability without undue delay, and within 72 hours of becoming aware. The deadline starts at the time in the field *Reportable at* of the incident.

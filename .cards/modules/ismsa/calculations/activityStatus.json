@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/calculations/activityStatus",
+    "displayName": "Activity status",
+    "description": "Explains why an activity of a governance programme has its assessment: the status of its evidence, the missing planned evidence, and the buttons that create it",
+    "calculation": "calculation.lp"
+}

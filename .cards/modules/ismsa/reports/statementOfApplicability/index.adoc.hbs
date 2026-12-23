@@ -1,20 +1,75 @@
-{{#if results}}
-
-[cols="6,4,6,8"]
-|===
-| Title | Status | Justification | Implementation summary
-
 {{#each results}}
+== ISO/IEC 27001 Annex A controls
+
+{{#if this.annexA}}
+{{#if this.hasAuditTargets}}
+[cols="5,3,5,6,5,4"]
+|===
+| Control | Status | Justification | Implementation summary | Implemented by | Audit targets
+{{else}}
+[cols="5,3,5,6,5"]
+|===
+| Control | Status | Justification | Implementation summary | Implemented by
+{{/if}}
+
+{{#each this.annexA}}
 |xref:{{this.key}}.adoc[{{this.title}}]
 {{#if this.[ismsa/fieldTypes/controlStatus]}}
 |{{this.[ismsa/fieldTypes/controlStatus].displayValue}}
 {{else}}
-|In evaluation
+|Not assessed
 {{/if}}
 |{{this.[ismsa/fieldTypes/controlJustification]}}
 |{{this.[ismsa/fieldTypes/controlSummary]}}
+a|
+{{#each this.activities}}
+* xref:{{this.activityKey}}.adoc[{{this.activityTitle}}]
 {{/each}}
-
-|===
-
+{{#if this.showAuditTargets}}
+a|
+{{#each this.auditTargets}}
+* xref:{{this.targetKey}}.adoc[{{this.targetTitle}}]
+{{/each}}
 {{/if}}
+{{/each}}
+|===
+{{else}}
+The programme has no Annex A controls.
+{{/if}}
+
+== Own controls
+
+To leave an own control out of the statement, set its field "Statement of Applicability" to "Left out".
+
+{{#if this.own}}
+{{#if this.hasAuditTargets}}
+[cols="5,3,5,6,4"]
+|===
+| Control | Status | Justification | Implementation summary | Audit targets
+{{else}}
+[cols="5,3,5,6"]
+|===
+| Control | Status | Justification | Implementation summary
+{{/if}}
+
+{{#each this.own}}
+|xref:{{this.key}}.adoc[{{this.title}}]
+{{#if this.[ismsa/fieldTypes/controlStatus]}}
+|{{this.[ismsa/fieldTypes/controlStatus].displayValue}}
+{{else}}
+|Not assessed
+{{/if}}
+|{{this.[ismsa/fieldTypes/controlJustification]}}
+|{{this.[ismsa/fieldTypes/controlSummary]}}
+{{#if this.showAuditTargets}}
+a|
+{{#each this.auditTargets}}
+* xref:{{this.targetKey}}.adoc[{{this.targetTitle}}]
+{{/each}}
+{{/if}}
+{{/each}}
+|===
+{{else}}
+The programme has no own controls in the Statement of Applicability.
+{{/if}}
+{{/each}}

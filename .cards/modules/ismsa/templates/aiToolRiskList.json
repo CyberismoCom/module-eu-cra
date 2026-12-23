@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/templates/aiToolRiskList",
+    "displayName": "Risks related to AI tools",
+    "description": "A list for the risks of the AI tools, under the supporting asset risks. Part of the AI use basics library",
+    "category": "Governance programme libraries"
+}

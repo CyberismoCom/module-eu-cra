@@ -1,7 +1,15 @@
+% Deprecated since 1.17.0: ismsa/reports/homeContent has this block itself, so that the home card needs
+% one solve only. The report stays until the next major version, for cards that use it.
+
 % The state of the library choice of the home: open until every question is answered and every
 % required library is added. The rules are in ismsa/calculations/libraryChoice.
 
 result(result).
+
+% A PDF export shows the source code of the diagram when the Mermaid command-line tool is not
+% installed. The set-up is work in the app, so an exported document has only the table.
+resultField(result, "diagram", "yes", "shortText") :-
+    not exportedDocument.
 
 {{#if collapsed}}
 resultField(result, "collapsed", "yes", "shortText").
@@ -53,15 +61,26 @@ resultField(result, Flag, "yes", "shortText") :-
     ismsa_hlsDefaultFlag(Question, Flag),
     ismsa_answerIsDefault({{cardKey}}, Question).
 
-% A question that another "yes" already covers: the asset risks in the ISMS or in AI use basics
+% A question that another "yes" already covers: the asset risks in the ISMS or in AI use basics,
+% and the security response and compliance basics in the ISMS
 
 resultField(result, "assetRisksIncluded", In, "shortText") :-
     ismsa_questionIncluded({{cardKey}}, "assetRisks", In).
+
+resultField(result, "centralWorkIncluded", In, "shortText") :-
+    ismsa_questionIncluded({{cardKey}}, "centralWork", In).
 
 % The libraries of other modules that the framework questions add (ismsa_frameworkLibrary/3)
 
 ismsa_hlsFramework("cra", "craLibraries").
 ismsa_hlsFramework("nis2", "nis2Libraries").
+ismsa_hlsFramework("iso27001", "isoLibraries").
+
+% The question about ISO/IEC 27001 shows only when a module gives it a library
+% (ismsa_homeQuestion/2 in ismsa/calculations/libraryChoice).
+
+resultField(result, "isoQuestion", "yes", "shortText") :-
+    ismsa_homeQuestion("iso27001", _).
 
 childResult(result, ("framework", Library), Collection) :-
     ismsa_hlsFramework(Framework, Collection),

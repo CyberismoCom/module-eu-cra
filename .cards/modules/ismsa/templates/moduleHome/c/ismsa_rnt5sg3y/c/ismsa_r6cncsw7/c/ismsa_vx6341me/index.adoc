@@ -6,7 +6,7 @@ Risk management is the core of an information security management system.
 Its purpose is to prevent or minimise the effect of incidents on operations,
 business continuity, recipients of services, and other services.
 It supports business continuity by identifying the key risks and prioritising
-the mitigation efforts by starting with the controls the matter the most.
+the mitigation efforts by starting with the controls that matter the most.
 
 == Roles and responsibilities
 
@@ -196,13 +196,13 @@ where likelihood represent the assessment of the likelihood that a particular th
 
 *Risk* =  *Impact* x *Likelihood*
 
-[cols="3,21,3,3,3,3,5"]
+[cols="5,10,5,5,5,5,5"]
 |=========================================================
-2.2+| {set:cellbgcolor:white}
-5+^| Impact {set:cellbgcolor:lightblue}
+2.2+| {set:cellbgcolor:#FFFFFF}
+5+^| Impact {set:cellbgcolor:#ADD8E6}
 | Very Low:
 
-Negligible {set:cellbgcolor:lightgray}
+Negligible {set:cellbgcolor:#D3D3D3}
 | Low:
 
 Minor
@@ -215,37 +215,37 @@ Significant
 | Very High:
 
 Severe
-.5+.^| Likelihood {set:cellbgcolor:lightblue}
-| Very High: A threat event is highly likely to occur {set:cellbgcolor:lightgray}
-| Moderate {set:cellbgcolor:yellow}
-| Moderate {set:cellbgcolor:yellow}
-| High {set:cellbgcolor:red}
-| Very High {set:cellbgcolor:darkred}
-| Very High {set:cellbgcolor:darkred}
-| High: A threat event is likely to occur {set:cellbgcolor:lightgray}
-| Low {set:cellbgcolor:orange}
-| Moderate {set:cellbgcolor:yellow}
-| High {set:cellbgcolor:red}
-| High {set:cellbgcolor:red}
-| Very High {set:cellbgcolor:darkred}
-| Moderate: A threat event is possible to occur {set:cellbgcolor:lightgray}
-| Low {set:cellbgcolor:orange}
-| Moderate {set:cellbgcolor:yellow}
-| Moderate {set:cellbgcolor:yellow}
-| High {set:cellbgcolor:red}
-| High {set:cellbgcolor:red}
-| Low: A threat event is unlikely to occur {set:cellbgcolor:lightgray}
-| Very Low {set:cellbgcolor:green}
-| Low {set:cellbgcolor:orange}
-| Moderate {set:cellbgcolor:yellow}
-| Moderate {set:cellbgcolor:yellow}
-| Moderate {set:cellbgcolor:yellow}
-| Very Low: A threat event is highly unlikely to {set:cellbgcolor:lightgray}
-| Very Low {set:cellbgcolor:green}
-| Very Low {set:cellbgcolor:green}
-| Low {set:cellbgcolor:orange}
-| Low {set:cellbgcolor:orange}
-| Moderate {set:cellbgcolor:yellow}
+.5+.^| Likelihood {set:cellbgcolor:#ADD8E6}
+| Very High: A threat event is highly likely to occur {set:cellbgcolor:#D3D3D3}
+| Moderate {set:cellbgcolor:#FFFF00}
+| Moderate {set:cellbgcolor:#FFFF00}
+| High {set:cellbgcolor:#FF6666}
+| Very High {set:cellbgcolor:#E00000}
+| Very High {set:cellbgcolor:#E00000}
+| High: A threat event is likely to occur {set:cellbgcolor:#D3D3D3}
+| Low {set:cellbgcolor:#FFA500}
+| Moderate {set:cellbgcolor:#FFFF00}
+| High {set:cellbgcolor:#FF6666}
+| High {set:cellbgcolor:#FF6666}
+| Very High {set:cellbgcolor:#E00000}
+| Moderate: A threat event is possible to occur {set:cellbgcolor:#D3D3D3}
+| Low {set:cellbgcolor:#FFA500}
+| Moderate {set:cellbgcolor:#FFFF00}
+| Moderate {set:cellbgcolor:#FFFF00}
+| High {set:cellbgcolor:#FF6666}
+| High {set:cellbgcolor:#FF6666}
+| Low: A threat event is unlikely to occur {set:cellbgcolor:#D3D3D3}
+| Very Low {set:cellbgcolor:#4CAF50}
+| Low {set:cellbgcolor:#FFA500}
+| Moderate {set:cellbgcolor:#FFFF00}
+| Moderate {set:cellbgcolor:#FFFF00}
+| Moderate {set:cellbgcolor:#FFFF00}
+| Very Low: A threat event is highly unlikely to occur {set:cellbgcolor:#D3D3D3}
+| Very Low {set:cellbgcolor:#4CAF50}
+| Very Low {set:cellbgcolor:#4CAF50}
+| Low {set:cellbgcolor:#FFA500}
+| Low {set:cellbgcolor:#FFA500}
+| Moderate {set:cellbgcolor:#FFFF00}
 |=========================================================
 
 Currently risk is on acceptable level if it is Low or Very Low. Risks above this criterion can be accepted only in exceptional cases with documented management decisions.
@@ -326,13 +326,15 @@ Most relevant ISO27001 requirements are:
 
 [cols="1,1,3"]
 |===============
-|Version {set:cellbgcolor:F4F4F4} | Date | Changes/Author
+|Version {set:cellbgcolor:#F4F4F4} | Date | Changes/Author
 
-| 1.0 {set:cellbgcolor:white}
+| 1.0 {set:cellbgcolor:#FFFFFF}
 | #TODO <add date>#
 | First version created by #N.N#
 
 |===============
+
+:cellbgcolor!:
 
 == Reviews
 

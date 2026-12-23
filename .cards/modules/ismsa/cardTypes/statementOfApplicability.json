@@ -26,6 +26,12 @@
         {
             "name": "base/fieldTypes/approvalDate",
             "isCalculated": false
+        },
+        {
+            "name": "base/fieldTypes/identifier",
+            "displayName": "",
+            "isCalculated": false,
+            "enableOverride": false
         }
     ],
     "alwaysVisibleFields": [
@@ -36,7 +42,9 @@
         "base/fieldTypes/approver",
         "base/fieldTypes/approvalDate"
     ],
-    "optionallyVisibleFields": [],
+    "optionallyVisibleFields": [
+        "base/fieldTypes/identifier"
+    ],
     "displayName": "Statement of applicability",
     "description": "A formal document listing applicable cybersecurity controls"
 }

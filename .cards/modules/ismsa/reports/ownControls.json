@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/reports/ownControls",
+    "displayName": "Own controls",
+    "description": "A table of the controls in a list, with their status and the risks that they mitigate",
+    "category": "ISMS report"
+}

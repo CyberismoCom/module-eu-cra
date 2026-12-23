@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/reports/cardLinkButtons",
+    "displayName": "Link buttons of a card",
+    "description": "The createLinks buttons that modules declare for a card type with ismsa_linkButton/5. Each button links cards of one card type in the same governance programme, except the cards of ismsa_linkButtonHidden/1",
+    "category": "Governance programme"
+}

@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/reports/areaContentSummary",
+    "displayName": "Area content summary",
+    "category": "Shared activities",
+    "description": "A summary of the assets on the card Asset management, or of the risks on the card Risk management, of a governance programme: the share that is done, the risks over the acceptable level, and what needs work"
+}

@@ -1,4 +1,7 @@
-{{#each results}}
+{{#report}}
+  "name": "ismsa/reports/activityStatus"
+{{/report}}
+
 The organisation knows its assets that need protection: the business processes, the information, the information systems, the devices, the AI tools, the suppliers, and the security projects. Each asset has an owner and a classification.
 
 == How to decide if this activity is needed
@@ -9,33 +12,12 @@ This activity is needed when the organisation runs an ISMS, or when NIS2 applies
 
 Document the asset management process. Identify the assets, and record them in the Assets list of this governance programme. Evaluate each asset, and set its criticality. Record the AI tools as AI assets, and assess them. The AI use basics library adds the AI tools list for them. Review the list at least once a year.
 
-{{#report}}
-  "name": "ismsa/reports/createEvidence",
-  "identifier": "ismsa_document_asset-management-process",
-  "template": "ismsa/templates/assetManagementProcess",
-  "buttonLabel": "Create the asset management process"
-{{/report}}
-
-{{#report}}
-  "name": "ismsa/reports/createEvidence",
-  "identifier": "ismsa_review_asset-register",
-  "template": "ismsa/templates/assetRegisterReview",
-  "buttonLabel": "Create a review of the Assets list"
-{{/report}}
-
 Check that the process is approved, and that the review of the Assets list has passed.
 
-The activity also checks the Assets list of the programme. The activity needs attention while the list has no assets, while an asset has no overall asset criticality, or while an AI asset is not assessed.
-
-== Assessment
-
-{{#report}}
-  "name": "ismsa/reports/internalControlAssessment"
-{{/report}}
+The activity also checks the Assets list of this governance programme. While the list has no assets, the activity is not started until its planned evidence is ready, and then it needs attention. It also needs attention while an asset has no overall asset criticality, or while an AI asset is not assessed.
 
 == References
 
 * ISO/IEC 27001:2022 Annex A 5.9 to 5.14
 * NIS2 (Directive (EU) 2022/2555) Article 21(2)(i)
 
-{{/each}}

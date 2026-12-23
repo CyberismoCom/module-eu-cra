@@ -1,4 +1,7 @@
-{{#each results}}
+{{#report}}
+  "name": "ismsa/reports/activityStatus"
+{{/report}}
+
 Only the people who need access to the critical systems have it, and privileged access is protected with multi-factor authentication.
 
 == How to decide if this activity is needed
@@ -7,26 +10,14 @@ This activity is needed when the organisation runs IT or cloud services itself, 
 
 == How to implement
 
+Write the access control and acceptable use policy. It says who approves access, how access is removed, and how the IT of the organisation is used. Add it to the topic-specific policies of the information security policy.
+
 Review the user accounts and the access rights of the critical systems at least once a year, and the privileged rights more often. Remove the access of people who have left. Include the accounts of the AI tools, the API keys, and the permissions of the AI agents and integrations, for example MCP servers. Make sure that multi-factor authentication is on for remote and privileged access.
 
-{{#report}}
-  "name": "ismsa/reports/createEvidence",
-  "identifier": "ismsa_review_access-rights",
-  "template": "ismsa/templates/accessRightsReview",
-  "buttonLabel": "Create an access rights review"
-{{/report}}
-
-Check that the access rights review of the year has passed.
-
-== Assessment
-
-{{#report}}
-  "name": "ismsa/reports/internalControlAssessment"
-{{/report}}
+Check that the policy is approved and that the access rights review of the year has passed.
 
 == References
 
-* ISO/IEC 27001:2022 Annex A 5.15, 5.18, and 8.2
+* ISO/IEC 27001:2022 Annex A 5.10, 5.15, 5.16, 5.17, 5.18, 8.2, and 8.5
 * NIS2 (Directive (EU) 2022/2555) Article 21(2)(i) and (j)
 
-{{/each}}

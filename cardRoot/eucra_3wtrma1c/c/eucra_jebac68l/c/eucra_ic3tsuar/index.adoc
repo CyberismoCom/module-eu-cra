@@ -28,10 +28,11 @@ The calculation `eucra/calculations/legacyInstallableExtensions` registers the d
 The calculation `eucra/calculations/craBasicsLibrary` adds the library to the governance programme of the ISMS essentials module. It gives these facts:
 
 * `ismsa_installableExtension` and `ismsa_libraryForNewHomes`: the three parts of "the CRA basics library".
+* `ismsa_listArea` and `ismsa_homeRegisterOrder`: the area card and the place of the register "CRA product portfolio".
 * `ismsa_frameworkLibrary` and `ismsa_libraryCoverage`: the CRA question of the set-up, and the description of the library.
 * `ismsa_plannedImplementation`: the activities that implement each CRA requirement of the organisation.
 * `ismsa_libraryControl` and `ismsa_centralEvidence`: the activity for the product portfolio and its evidence.
-* `ismsa_homeStepGroup`, `ismsa_homeStep`, `ismsa_homeArea`, and `ismsa_homeRequirementsTile`: the step and the tile on the dashboard.
+* `ismsa_homeStepGroup`, `ismsa_homeStep`, `ismsa_homeStepGroupArea`, and `ismsa_homeRequirementsTile`: the step and the tile on the dashboard.
 
 The fact `eucra_craScoreCard(Identifier)` names the cards that hold the CRA score of a security project. The card must have the progress label "compliance-score". This module gives the fact for `eucra_register_cra-requirements`.
 

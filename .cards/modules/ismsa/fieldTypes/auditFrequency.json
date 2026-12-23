@@ -1,0 +1,20 @@
+{
+    "name": "ismsa/fieldTypes/auditFrequency",
+    "displayName": "Audit frequency",
+    "dataType": "enum",
+    "enumValues": [
+        {
+            "enumValue": "everyYear",
+            "enumDisplayValue": "Every year"
+        },
+        {
+            "enumValue": "every2Years",
+            "enumDisplayValue": "Every 2 years"
+        },
+        {
+            "enumValue": "oncePerCycle",
+            "enumDisplayValue": "Once in the audit cycle"
+        }
+    ],
+    "description": "How often the internal audits cover this control, requirement, or audit target. An empty value means once in the audit cycle"
+}

@@ -1,6 +1,6 @@
 {
-    "displayName": "Register for ISO27001 controls",
-    "description": "A register or ISO27001 controls",
+    "displayName": "ISO/IEC 27001 Annex A controls",
+    "description": "A list of the Annex A controls of ISO/IEC 27001",
     "category": "Register management",
     "name": "ismsa/templates/controlRegisterISO"
 }

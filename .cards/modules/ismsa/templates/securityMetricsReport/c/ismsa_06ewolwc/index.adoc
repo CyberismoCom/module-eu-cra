@@ -6,7 +6,7 @@ Measure three to five metrics that show whether the most important security meas
 |===
 | Metric | Target | Result | Previous result | Comment
 
-| Share of the activities of the governance programme with the assessment "OK"
+| Share of the security incidents that the monitoring detected, and not a user, a customer, or an outsider
 | #TODO#
 | #TODO#
 | #TODO#
@@ -24,7 +24,7 @@ Measure three to five metrics that show whether the most important security meas
 | #TODO#
 | #TODO#
 
-| #TODO: Your own metric, for example the share of the people who completed the security training#
+| #TODO: Your own metric, for example the share of the people who reported the phishing test message, or the median time to install a critical update#
 | #TODO#
 | #TODO#
 | #TODO#
@@ -44,4 +44,4 @@ Measure three to five metrics that show whether the most important security meas
   "name": "base/reports/childrenTable"
 {{/report}}
 
-Take the results to the management review. Mark the report as *Passed* when the metrics are measured and the results are in the management review. Otherwise, mark it as *Failed*. Both transitions set the *Last reviewed* field to the current date.
+Take the results to the annual security review, or to the management review in a programme with the ISO/IEC 27001 library. Mark the report as *Passed* when the metrics are measured and the results are in the review. Otherwise, mark it as *Failed*. Both transitions set the *Last reviewed* field to the current date.

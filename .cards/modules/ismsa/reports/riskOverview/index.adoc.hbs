@@ -92,7 +92,11 @@ The acceptable risk level is {{this.acceptableRiskLevel}}. The current risk leve
 
 |===
 {{else}}
+{{#if this.unassessedCount}}
+NOTE: No assessed risk is above the acceptable risk level ({{this.acceptableRiskLevel}}). Risks that have not been assessed yet: {{this.unassessedCount}}.
+{{else}}
 NOTE: No risk is above the acceptable risk level ({{this.acceptableRiskLevel}}).
+{{/if}}
 {{/if}}
 {{else}}
 NOTE: Set the acceptable risk level of the Risks list to list the risks above it.

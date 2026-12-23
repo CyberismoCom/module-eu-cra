@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/templates/quarterlySecurityReview",
+    "displayName": "Quarterly security review",
+    "description": "A security review that the security lead holds once a quarter: the status of the activities, the incidents, the risks, and the security metrics. It measures and monitors the ISMS between the annual security reviews",
+    "category": "Governance programme evidence"
+}

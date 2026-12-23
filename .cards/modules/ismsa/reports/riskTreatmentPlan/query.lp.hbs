@@ -1,0 +1,30 @@
+% The treatment plan of a risk: the cards under the risk, for example its tasks, and the cards that
+% are linked to it with "mitigates", for example the controls in the list Own controls.
+
+select("title"; "workflowState"; "base/fieldTypes/owner").
+
+result(result).
+
+childResultCollection(result, "parts").
+
+childResult(result, Card, "parts") :-
+    parent(Card, {{cardKey}}).
+
+childResult(result, Card, "parts") :-
+    link(Card, {{cardKey}}, "ismsa/linkTypes/mitigates").
+
+resultField(Card, "typeName", TypeName, "shortText") :-
+    childResult(result, Card, "parts"),
+    field(Card, "cardType", CardType),
+    field(CardType, "displayName", TypeName).
+
+order(2, "parts", 1, "typeName", "ASC").
+order(2, "parts", 2, "title", "ASC").
+
+% The list for the new controls (ismsa/calculations/riskLists)
+
+resultFields(result,
+    "list", List, "shortText",
+    "listTitle", Title, "shortText") :-
+    ismsa_ownControlList({{cardKey}}, List),
+    field(List, "title", Title).

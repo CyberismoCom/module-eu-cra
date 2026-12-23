@@ -1,8 +1,86 @@
-selectAll.
-result(Card) :-
-   ancestor({{cardKey}}, Ancestor),
-   ancestor(Card, Ancestor),
-   field(Ancestor, "cardType", "ismsa/cardTypes/moduleHome"),
-   field(Card, "cardType", "ismsa/cardTypes/control").
+select("title";"ismsa/fieldTypes/controlStatus";"ismsa/fieldTypes/controlJustification";"ismsa/fieldTypes/controlSummary").
 
-orderBy("rank", "ASC").
+% The controls of the governance programme of the statement. The Annex A controls are in one
+% table, with the activities that implement them (ismsa/calculations/controlImplementation). The
+% own controls of the organisation are in a second table, unless the field "Statement of
+% Applicability" of the control says "Left out".
+
+ismsa_soaHome(Home) :-
+    ancestor({{cardKey}}, Home),
+    field(Home, "cardType", "ismsa/cardTypes/moduleHome").
+
+ismsa_soaControl(Control) :-
+    ismsa_soaHome(Home),
+    ancestor(Control, Home),
+    field(Control, "cardType", "ismsa/cardTypes/control").
+
+ismsa_soaAnnexA(Control) :-
+    ismsa_soaControl(Control),
+    field(Control, "ismsa/fieldTypes/controlOrigin", "iso27001y2022Control").
+
+ismsa_soaOwn(Control) :-
+    ismsa_soaControl(Control),
+    not ismsa_soaAnnexA(Control),
+    not field(Control, "ismsa/fieldTypes/controlSoaScope", "leftOut").
+
+result(result).
+childResultCollection(result, "annexA").
+childResultCollection(result, "own").
+
+childResult(result, Control, "annexA") :- ismsa_soaAnnexA(Control).
+childResult(result, Control, "own") :- ismsa_soaOwn(Control).
+
+childResult(Control, ("activity", Control, Activity), "activities") :-
+    ismsa_soaAnnexA(Control),
+    ismsa_annexAControlActivity(Control, Activity).
+
+resultField(("activity", Control, Activity), "activityKey", Activity, "shortText") :-
+    ismsa_soaAnnexA(Control),
+    ismsa_annexAControlActivity(Control, Activity).
+
+resultField(("activity", Control, Activity), "activityTitle", Title, "shortText") :-
+    ismsa_soaAnnexA(Control),
+    ismsa_annexAControlActivity(Control, Activity),
+    field(Activity, "title", Title).
+
+% The audit targets of each control. A module that plans audits declares
+% ismsa_controlAuditTarget(Control, Target), for example ISMS pro from its links "in audit scope".
+% The tables show the column "Audit targets" only when a control of the programme has a target.
+
+% A control that is left out of the tables does not show the column.
+
+ismsa_soaAuditTarget(Control, Target) :-
+    ismsa_soaControl(Control),
+    1 { ismsa_soaAnnexA(Control); ismsa_soaOwn(Control) },
+    ismsa_controlAuditTarget(Control, Target).
+
+resultField(result, "hasAuditTargets", "yes", "shortText") :- ismsa_soaAuditTarget(_, _).
+resultField(Control, "showAuditTargets", "yes", "shortText") :-
+    ismsa_soaControl(Control),
+    ismsa_soaAuditTarget(_, _).
+
+childResult(Control, ("target", Control, Target), "auditTargets") :-
+    ismsa_soaAuditTarget(Control, Target),
+    1 { ismsa_soaAnnexA(Control); ismsa_soaOwn(Control) }.
+
+resultField(("target", Control, Target), "targetKey", Target, "shortText") :-
+    ismsa_soaAuditTarget(Control, Target).
+
+resultField(("target", Control, Target), "targetTitle", Title, "shortText") :-
+    ismsa_soaAuditTarget(Control, Target),
+    field(Target, "title", Title).
+
+% The controls are in several lists, and a rank orders only the cards of one list. The order key
+% is the rank of the list and the rank of the control, so the controls are in the order of the
+% tree.
+
+resultField(Control, "order", @concatenate(ListRank, " - ", Rank), "shortText") :-
+    ismsa_soaControl(Control),
+    parent(Control, List),
+    field(List, "rank", ListRank),
+    field(Control, "rank", Rank).
+
+order(2, "annexA", 1, "order", "ASC").
+order(2, "own", 1, "order", "ASC").
+order(3, "activities", 1, "activityTitle", "ASC").
+order(3, "auditTargets", 1, "targetTitle", "ASC").

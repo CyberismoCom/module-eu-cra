@@ -18,6 +18,11 @@ This document lists the authorities that the organisation must or can contact, w
 |#TODO#
 |#TODO#
 
+|ENISA Single Reporting Platform (CRA)
+|An actively exploited vulnerability in a product, or a severe incident that has an impact on the security of a product. One notification on the platform goes to the CSIRT that is the coordinator and to ENISA. #TODO: Delete this row if the CRA does not apply#
+|link:https://www.enisa.europa.eu/topics/product-security/single-reporting-platform-srp[ENISA: Single Reporting Platform (SRP)] #TODO: Record the account of the organisation#
+|#TODO#
+
 |Data protection authority
 |A personal data breach
 |#TODO#
@@ -41,7 +46,7 @@ This document lists the authorities that the organisation must or can contact, w
 
 == Registrations
 
-Some regulations require that the organisation registers with an authority before anything happens. For example, an entity under NIS2 gives its information to the competent authority (NIS2 Directive, Article 3(4)). The national law sets the authority and the deadline, for example section 41 of the Cybersecurity Act in Finland.
+Some regulations require that the organisation registers with an authority before anything happens. For example, an entity under NIS2 gives its information to the competent authority (NIS2 Directive, Article 3(4)). The national law sets the authority and the deadline, for example the Cybersecurity Act (124/2025) in Finland. Traficom keeps the list of the entities under the Finnish act.
 
 [width="100%",cols="25%,25%,25%,25%",options="header"]
 |===
@@ -62,18 +67,7 @@ Check the registrations in the review of this document. Update the information w
 
 == Reporting deadlines
 
-[width="100%",cols="30%,40%,30%",options="header"]
-|===
-|Regulation |Event |Deadline
-
-|GDPR (Regulation (EU) 2016/679), Article 33
-|A personal data breach
-|Without undue delay and, where feasible, within 72 hours
-
-|#TODO: Add the other regulations in the Compliance requirements list#
-|
-|
-|===
+The reporting deadlines of NIS2, the CRA, and the GDPR are in the table of step 3.2 of the incident management process. Add the deadlines of other regulations to that table.
 
 == Reviews
 

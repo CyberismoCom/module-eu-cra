@@ -1,0 +1,22 @@
+{{#if results}}
+[cols="5,3,3,3,5"]
+|===
+| Control | Owner | State | Status | Mitigates
+
+{{#each results}}
+|{{#xref}}"cardKey": "{{this.key}}"{{/xref}}
+|{{this.[base/fieldTypes/owner]}}
+|{{this.workflowState}}
+|{{this.[ismsa/fieldTypes/controlStatus].displayValue}}
+a|
+{{#each this.risks}}
+* {{#xref}}"cardKey": "{{this.riskKey}}"{{/xref}}
+{{else}}
+No linked risk
+{{/each}}
+{{/each}}
+
+|===
+{{else}}
+The list has no controls yet.
+{{/if}}

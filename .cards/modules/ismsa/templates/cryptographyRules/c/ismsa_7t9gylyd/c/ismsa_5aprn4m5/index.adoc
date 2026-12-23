@@ -6,7 +6,7 @@ Review the cryptography rules.
 .Review instructions
 ====
 * Check that the rules refer to the newest version of ACM on the EUCC Guidelines on Cryptography page.
-* Check that no legacy mechanism in use has passed its ACM deadline, from the CBOMs.
+* Check from the CBOMs that no mechanism in use is deprecated or has passed its ACM deadline.
 * Check that each exception has a reason, a risk, and an end date, and that expired exceptions are closed.
 * Check that the plan for the move to post-quantum cryptography is up to date, if "harvest now, decrypt later" is relevant.
 ====

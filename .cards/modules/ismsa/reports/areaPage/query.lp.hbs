@@ -1,0 +1,239 @@
+selectAll.
+
+result(result).
+
+% The template has the buttons "Mark as needed" and "Mark as not needed" of an open activity.
+% ismsa/reports/activityStatus has a copy of this block, because each nested report with a query is
+% one more solve. Change the block in both places. tests/need-buttons.py compares them.
+
+% The area of this page (ismsa_homeAreaCard/3 in ismsa/calculations/homeSteps)
+
+ismsa_apArea(Home, Area) :-
+    ismsa_homeAreaCard(Home, Area, {{cardKey}}).
+
+% The activities of the area: ismsa_apActivity(Card, Assessment, Group, StepKey). They are the
+% activities of the steps of the area, in the order of the steps. An activity is done when it is
+% OK or not needed, as on the dashboard. The page lists the active activities first, and the
+% done ones in a collapsed list.
+
+ismsa_apStep(Home, Card, Group, Ordinal, Key) :-
+    ismsa_apArea(Home, Area),
+    ismsa_homeStepControl(Home, Group, Ordinal, Card),
+    ismsa_homeStepArea(Group, Ordinal, Area),
+    ismsa_homeStepKey(Group, Ordinal, Key).
+
+ismsa_apActivity(Card, Assessment, "done", Key) :-
+    ismsa_apStep(Home, Card, Group, Ordinal, Key),
+    field(Card, "base/fieldTypes/assessment", Assessment),
+    ismsa_homeStepDone(Home, Group, Ordinal).
+ismsa_apActivity(Card, Assessment, "active", Key) :-
+    ismsa_apStep(Home, Card, Group, Ordinal, Key),
+    field(Card, "base/fieldTypes/assessment", Assessment),
+    not ismsa_homeStepDone(Home, Group, Ordinal).
+
+% In a home with area cards, the Activities list of the card can also hold activities that are in
+% no step, for example an activity that a user added. The tree hides the list, so the card shows
+% them after the step activities (E20-D12).
+
+ismsa_apOwnActivity(Card) :-
+    ismsa_areaActivityList({{cardKey}}, List),
+    ancestor(Card, List),
+    ismsa_activity(Card),
+    ismsa_closestHome(Card, Home),
+    not ismsa_homeStepControl(Home, _, _, Card).
+
+ismsa_apActivity(Card, Assessment, "done", 9999) :-
+    ismsa_apOwnActivity(Card),
+    field(Card, "base/fieldTypes/assessment", Assessment),
+    ismsa_homeStepDoneValue(Assessment).
+ismsa_apActivity(Card, Assessment, "active", 9999) :-
+    ismsa_apOwnActivity(Card),
+    field(Card, "base/fieldTypes/assessment", Assessment),
+    not ismsa_homeStepDoneValue(Assessment).
+
+% The button "Add an activity" creates an activity in the Activities list of the card
+
+resultField(result, "activityList", List, "shortText") :-
+    List = #min { L : ismsa_areaActivityList({{cardKey}}, L) },
+    ismsa_areaActivityList({{cardKey}}, _).
+
+childResultCollection(result, "active").
+childResultCollection(result, "done").
+
+childResult(result, Card, Group) :-
+    ismsa_apActivity(Card, _, Group, _).
+
+resultFields(Card,
+    "tone", Tone, "shortText",
+    "stepKey", Key, "integer") :-
+    ismsa_apActivity(Card, Assessment, _, Key),
+    ismsa_assessmentTone(Assessment, Tone).
+
+% The step text of the dashboard says what to do in the activity
+
+resultField(Card, "stepText", Text, "shortText") :-
+    ismsa_apStep(_, Card, Group, Ordinal, _),
+    ismsa_homeStep(Group, Ordinal, _, Text).
+
+% The first open step of the home gets a marker when it is in this area
+
+resultField(Card, "nextStep", "true", "shortText") :-
+    ismsa_apStep(Home, Card, Group, Ordinal, _),
+    ismsa_homeNextStep(Home, 1, Group, Ordinal).
+
+order(2, "active", 1, "stepKey", "ASC").
+order(2, "active", 2, "title", "ASC").
+order(2, "done", 1, "stepKey", "ASC").
+order(2, "done", 2, "title", "ASC").
+
+% The counts for the summary widget, and the labels of the assessment values
+
+resultField(result, "total", N, "integer") :-
+    N = #count { Card : ismsa_apActivity(Card, _, _, _) }.
+resultField(result, "doneCount", N, "integer") :-
+    N = #count { Card : ismsa_apActivity(Card, _, "done", _) }.
+resultField(result, @concatenate("count_", Assessment), N, "integer") :-
+    field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", _),
+    N = #count { Card : ismsa_apActivity(Card, Assessment, _, _) }.
+resultField(result, @concatenate("label_", Assessment), Label, "shortText") :-
+    field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", Label).
+
+% A page whose area has no activities in the home links to the libraries of the home page
+
+resultFields(result,
+    "noActivities", "true", "shortText",
+    "home", Home, "shortText") :-
+    ismsa_apArea(Home, _),
+    not ismsa_apStep(Home, _, _, _, _),
+    not ismsa_apOwnActivity(_).
+
+resultField(result, "homeTitle", Title, "shortText") :-
+    ismsa_apArea(Home, _),
+    field(Home, "title", Title).
+
+% What needs attention in an active activity: its own policy check failures, with a neutral chip for
+% the check of an empty list (ismsa_activityFailureAssessment), the evidence that is
+% not done (order 2), and the evidence that is done but fails policy checks (order 3), with the
+% number of its failed checks. The keys are tuples, so that they do not collide with the keys of the
+% activities or with each other.
+
+childResultCollection(Card, "items") :- ismsa_apActivity(Card, _, "active", _).
+
+ismsa_apItem(Card, ("own", Card, Title, Message), 1, Card, Assessment, Message) :-
+    ismsa_apActivity(Card, _, "active", _),
+    ismsa_activityFailureAssessment(Card, Title, Message, Assessment).
+
+ismsa_apItem(Card, ("evidence", Card, Evidence), 2, Evidence, Assessment, Explanation) :-
+    ismsa_apActivity(Card, _, "active", _),
+    ismsa_activityEvidence(Card, Evidence, Assessment, Explanation),
+    not ismsa_homeStepDoneValue(Assessment).
+
+ismsa_apItem(Card, ("evidence", Card, Evidence), 3, Evidence, "notOk", "") :-
+    ismsa_apActivity(Card, _, "active", _),
+    ismsa_activityEvidence(Card, Evidence, Assessment, _),
+    ismsa_homeStepDoneValue(Assessment),
+    base_policyCheckFailure(Evidence, _, _, _).
+
+resultField(("evidence", Card, Evidence), "failures", Failures, "integer") :-
+    ismsa_apItem(Card, ("evidence", Card, Evidence), 3, _, _, _),
+    Failures = #count {
+        Category, Title, Message : base_policyCheckFailure(Evidence, Category, Title, Message)
+    }.
+
+childResult(Card, Key, "items") :-
+    ismsa_apItem(Card, Key, _, _, _, _).
+
+resultFields(Key,
+    "order", Order, "integer",
+    "card", Target, "shortText",
+    "explanation", Explanation, "shortText") :-
+    ismsa_apItem(_, Key, Order, Target, _, Explanation).
+resultField(Key, "title", Title, "shortText") :-
+    ismsa_apItem(_, Key, _, Target, _, _),
+    field(Target, "title", Title).
+resultField(Key, "own", "true", "shortText") :-
+    ismsa_apItem(_, Key, 1, _, _, _).
+resultFields(Key,
+    "label", Label, "shortText",
+    "tone", Tone, "shortText") :-
+    ismsa_apItem(_, Key, _, _, Assessment, _),
+    field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", Label),
+    ismsa_assessmentTone(Assessment, Tone).
+resultField(Key, "nextAction", Text, "shortText") :-
+    ismsa_apItem(_, Key, 2, Evidence, _, _),
+    ismsa_evidenceNextAction(Evidence, Text).
+
+order(3, "items", 1, "order", "ASC").
+order(3, "items", 2, "title", "ASC").
+
+% The planned evidence that is missing, with a button to create it. Only an activity that is
+% needed has missing evidence.
+
+childResultCollection(Card, "missing") :- ismsa_apActivity(Card, _, "active", _).
+
+childResult(Card, ("missing", Card, Identifier), "missing") :-
+    ismsa_apActivity(Card, _, "active", _),
+    field(Card, "workflowState", "Needed"),
+    ismsa_activityMissingEvidence(Card, Identifier, _).
+
+resultField(("missing", Card, Identifier), "title", Title, "shortText") :-
+    childResult(Card, ("missing", Card, Identifier), "missing"),
+    ismsa_activityMissingEvidence(Card, Identifier, Title).
+
+% A card made from the template of the evidence without its identifier
+% (ismsa_activityUnidentifiedEvidence) replaces the button. The status block of the activity
+% lists the cards, and has the button in a collapsible block.
+
+ismsa_apUnidentified(Card, Identifier) :-
+    childResult(Card, ("missing", Card, Identifier), "missing"),
+    ismsa_activityUnidentifiedEvidence(Card, Identifier, _).
+
+resultField(("missing", Card, Identifier), "unidentified", "true", "shortText") :-
+    ismsa_apUnidentified(Card, Identifier).
+
+resultFields(("missing", Card, Identifier),
+    "template", Template, "shortText",
+    "buttonLabel", ButtonLabel, "shortText",
+    "parent", Target, "shortText") :-
+    childResult(Card, ("missing", Card, Identifier), "missing"),
+    not ismsa_apUnidentified(Card, Identifier),
+    ismsa_activityCreate(Card, Identifier, Template, ButtonLabel, Target).
+
+order(3, "missing", 1, "title", "ASC").
+
+resultField(Card, "canCreate", "true", "shortText") :-
+    childResult(Card, ("missing", Card, Identifier), "missing"),
+    not ismsa_apUnidentified(Card, Identifier),
+    ismsa_activityCreate(Card, Identifier, _, _, _).
+
+% The current documents of the area (ismsa_documentAreaCard in ismsa/calculations/homeStructure,
+% E20-D41). The documents are under the list "Documents" of the programme, and the card links them.
+% The key "areaDocument" keeps them apart from the evidence of the activities, which has the same
+% cards.
+
+ismsa_apDocument(Document) :-
+    ismsa_apArea(Home, _),
+    ismsa_documentAreaCard(Home, Document, {{cardKey}}).
+
+childResultCollection(result, "documents") :-
+    ismsa_apDocument(_).
+
+childResult(result, ("areaDocument", Document), "documents") :-
+    ismsa_apDocument(Document).
+
+resultFields(("areaDocument", Document),
+    "card", Document, "shortText",
+    "state", State, "shortText",
+    "order", Title, "shortText") :-
+    ismsa_apDocument(Document),
+    field(Document, "workflowState", State),
+    field(Document, "title", Title).
+
+order(2, "documents", 1, "order", "ASC").
+
+% The list "Documents" of the programme, for the buttons that create other documents
+
+resultField(result, "documentList", List, "shortText") :-
+    ismsa_apArea(Home, _),
+    List = #min { L : ismsa_homeDocumentList(Home, L) },
+    ismsa_homeDocumentList(Home, _).

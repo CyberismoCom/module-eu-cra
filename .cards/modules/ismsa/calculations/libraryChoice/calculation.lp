@@ -1,8 +1,9 @@
 %
 % Choosing the libraries of an ISMS home
 %
-% The home card asks seven yes or no questions. The answers are hidden fields of the home card
-% type, edited with field macros in the section "Libraries" (ismsa/reports/homeLibrarySection).
+% The home card asks seven yes or no questions, and an eighth when a module gives a library for
+% ISO/IEC 27001. The answers are hidden fields of the home card
+% type, edited with field macros in the section "Libraries" (ismsa/reports/homeContent).
 % These rules decide which libraries the home needs, and why the other libraries are not needed.
 %
 % A "yes" always adds and a "no" always removes (E10-D11, 2026-11-23):
@@ -19,6 +20,12 @@
 %   risks.
 % - The checklist of a framework can come from another module. That module declares
 %   ismsa_frameworkLibrary/3 (see below), for example eucra for the CRA.
+% - The question about ISO/IEC 27001 certification is a framework question too. Only another
+%   module gives it a library: ismsb gives the ISO/IEC 27001 library (E20-D22). Without such a
+%   library the answer changes nothing, so the home asks the question only when a module gives
+%   it a library. Without such a library, the homes made before the question do not get an open
+%   question. When a module gives the library, every home that is set up gets the open question,
+%   and its dashboard shows the notice of open steps until the question is answered.
 %
 
 % ismsa_homeQuestion(Question, Field)
@@ -30,6 +37,8 @@ ismsa_homeQuestion("assetRisks", "ismsa/fieldTypes/homeAssetRisks").
 ismsa_homeQuestion("ownServices", "ismsa/fieldTypes/homeOwnServices").
 ismsa_homeQuestion("nis2", "ismsa/fieldTypes/homeNis2").
 ismsa_homeQuestion("aiUse", "ismsa/fieldTypes/homeAiUse").
+ismsa_homeQuestion("iso27001", "ismsa/fieldTypes/homeIso27001") :-
+    ismsa_frameworkLibrary("iso27001", _, _).
 
 % ismsa_homeAnswer(Home, Question, Answer)
 %
@@ -63,15 +72,24 @@ ismsa_homeAnswer(Home, "nis2", Answer) :-
 ismsa_homeAnswer(Home, "aiUse", Answer) :-
     base_projectCardType(Home, "ismsa/cardTypes/moduleHome"),
     field(Home, "ismsa/fieldTypes/homeAiUse", Answer).
+ismsa_homeAnswer(Home, "iso27001", Answer) :-
+    base_projectCardType(Home, "ismsa/cardTypes/moduleHome"),
+    field(Home, "ismsa/fieldTypes/homeIso27001", Answer).
 
 % A question is included in another question when a "yes" to the other question already adds
 % its libraries. The home card shows "Yes, included in ..." in place of the answer, and the
 % question needs no answer. A "yes" to the ISMS question or to the AI question adds the asset
-% and risk management library. A question has one text, and the ISMS comes first.
+% and risk management library. A "yes" to the ISMS question also adds the security response and
+% compliance basics library, because the information security management basics library
+% includes it (ismsa/calculations/homeLibraries). A question has one text, and the ISMS comes
+% first.
 %
 % ismsa_questionIncluded(Home, Question, In): In completes the sentence "Yes, included in ...".
 
 ismsa_questionIncluded(Home, "assetRisks", "the ISMS") :-
+    ismsa_homeAnswer(Home, "fullIsms", "yes").
+
+ismsa_questionIncluded(Home, "centralWork", "the ISMS") :-
     ismsa_homeAnswer(Home, "fullIsms", "yes").
 
 ismsa_questionIncluded(Home, "assetRisks", "AI use basics") :-
@@ -101,26 +119,30 @@ ismsa_choiceLibrary("the AI use basics library", "AI use basics").
 %
 % What a "yes" adds
 %
-% ismsa_questionAdds(Question, Library, Reason): a "yes" to the question adds the library. The
-% reason completes the sentence "Needed because ..." on the home card.
+% ismsa_questionAddsDirectly(Question, Library, Reason): a "yes" to the question adds the library,
+% and not only through a library that includes it. The reason completes the sentence "Needed because ..." on the home card.
 %
 
-ismsa_questionAdds("centralWork", "the security response and compliance basics library",
+ismsa_questionAddsDirectly("centralWork", "the security response and compliance basics library",
         "you do the shared work in this programme").
-ismsa_questionAdds("fullIsms", "the information security management basics library",
+ismsa_questionAddsDirectly("fullIsms", "the information security management basics library",
         "you want an ISMS in this programme").
-ismsa_questionAdds("fullIsms", "the asset and risk management library",
+ismsa_questionAddsDirectly("fullIsms", "the asset and risk management library",
         "you want an ISMS in this programme").
-ismsa_questionAdds("assetRisks", "the asset and risk management library",
+ismsa_questionAddsDirectly("assetRisks", "the asset and risk management library",
         "you manage the risks of your assets in this programme").
-ismsa_questionAdds("ownServices", "the security operations basics library",
+ismsa_questionAddsDirectly("ownServices", "the security operations basics library",
         "you manage the security of your own IT or cloud services in this programme").
-ismsa_questionAdds("nis2", "the NIS2 basics library", "you follow NIS2").
-ismsa_questionAdds("aiUse", "the AI use basics library", "you use AI tools in your work").
+ismsa_questionAddsDirectly("nis2", "the NIS2 basics library", "you follow NIS2").
+ismsa_questionAddsDirectly("aiUse", "the AI use basics library", "you use AI tools in your work").
 
-% A question that adds a library also adds the libraries that it includes
+% ismsa_questionAdds(Question, Library, Reason): a "yes" to the question adds the library. A
+% question that adds a library also adds the libraries that it includes
 % (ismsa_libraryIncludes/2 in ismsa/calculations/extensions). So a "yes" to the AI question adds
 % the asset and risk management library.
+
+ismsa_questionAdds(Question, Library, Reason) :-
+    ismsa_questionAddsDirectly(Question, Library, Reason).
 
 ismsa_questionAdds(Question, Included, Reason) :-
     ismsa_questionAdds(Question, Library, Reason),
@@ -130,7 +152,7 @@ ismsa_questionAdds(Question, Included, Reason) :-
 % Framework libraries of other modules
 %
 % ismsa_frameworkLibrary(Framework, Library, Title): a "yes" to the framework question adds the
-% library of another module. Framework is "cra" or "nis2". Library is the library name in the
+% library of another module. Framework is "cra", "nis2", or "iso27001". Library is the library name in the
 % ismsa_installableExtension facts of the module, and Title is the name on the home card. The
 % module also declares ismsa_libraryRank/2 and ismsa_libraryCoverage/3 for the library.
 % Example, from eucra:
@@ -141,6 +163,8 @@ ismsa_questionAdds(Question, Included, Reason) :-
 
 ismsa_frameworkApplies("cra", "the CRA applies", "The CRA does not apply.").
 ismsa_frameworkApplies("nis2", "you follow NIS2", "You do not follow NIS2.").
+ismsa_frameworkApplies("iso27001", "you aim for ISO/IEC 27001 certification",
+        "You do not aim for ISO/IEC 27001 certification.").
 
 ismsa_choiceLibrary(Library, Title) :-
     ismsa_frameworkLibrary(_, Library, Title).
@@ -165,7 +189,7 @@ ismsa_libraryTitle(Library, Library) :-
     ismsa_libraryIncludes(_, Library),
     not ismsa_choiceLibrary(Library, _).
 
-ismsa_questionAdds(Framework, Library, Reason) :-
+ismsa_questionAddsDirectly(Framework, Library, Reason) :-
     ismsa_frameworkLibrary(Framework, Library, _),
     ismsa_frameworkApplies(Framework, Reason, _).
 
@@ -177,6 +201,25 @@ ismsa_libraryRequirement(Home, Library, Reason) :-
 
 ismsa_libraryRequired(Home, Library) :-
     ismsa_libraryRequirement(Home, Library, _).
+
+% ismsa_libraryRequiredDirectly(Home, Library): a "yes" of the programme adds the library directly
+% (ismsa_questionAddsDirectly/3).
+
+ismsa_libraryRequiredDirectly(Home, Library) :-
+    ismsa_homeAnswer(Home, Question, "yes"),
+    ismsa_questionAddsDirectly(Question, Library, _).
+
+% ismsa_libraryNeededBy(Home, Library, Title): the programme requires the library only because
+% required libraries include it (ismsa_libraryIncludes/2). Title is the title of one including
+% library, and each including library gives one reason. Step 5 of the guided set-up shows the
+% reasons, for example "(needed by AI use basics and ISO/IEC 27001)", because the answer to the
+% question of the library can be "no".
+
+ismsa_libraryNeededBy(Home, Library, Title) :-
+    ismsa_libraryRequired(Home, Including),
+    ismsa_libraryIncludes(Including, Library),
+    not ismsa_libraryRequiredDirectly(Home, Library),
+    ismsa_libraryTitle(Including, Title).
 
 %
 % Recommendations of the frameworks
@@ -281,7 +324,8 @@ ismsa_libraryUndecided(Home, Library) :-
 % The state of each library in a home
 %
 % A library is added when all its parts are in the home (see ismsa_libraryPart/4 in
-% ismsa/calculations/extensions), and every library that it includes is added
+% ismsa/calculations/extensions), every list that its activities plan as evidence is in the home
+% (ismsa_libraryListToAdd/3), and every library that it includes is added
 % (ismsa_libraryIncludes/2). It is partly added when the home has only some of this.
 %
 
@@ -290,6 +334,7 @@ ismsa_libraryInHome(Home, Library) :-
 
 ismsa_libraryAdded(Home, Library) :-
     ismsa_libraryInHome(Home, Library),
+    not ismsa_libraryListToAdd(Home, Library, _),
     ismsa_libraryPartInstalled(Home, Template) : ismsa_libraryPart(Home, Library, Template, _);
     ismsa_libraryAdded(Home, Included) : ismsa_libraryIncludes(Library, Included).
 

@@ -2,5 +2,5 @@
     "name": "ismsa/fieldTypes/incidentStartDateTime",
     "displayName": "Start date and time",
     "dataType": "dateTime",
-    "description": "When the incident started"
+    "description": "When the incident started, if it is known. It can be earlier than Detected at"
 }

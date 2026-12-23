@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/fieldTypes/effectivenessReview",
+    "displayName": "Effectiveness review",
+    "dataType": "longText",
+    "description": "The review of the corrective action: when it was reviewed, by whom, and whether it removed the root cause"
+}

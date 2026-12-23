@@ -381,20 +381,26 @@ result(("FAIL CRA steps in the wrong place", Rank)) :-
     ismsa_homeStepGroup("assets", Assets, _),
     Rank >= Assets.
 
-% The step counts in the tile "Shared work".
+% The step counts in the tile "Foundation", and in no other tile.
 
-result(("FAIL CRA step not in the central tile", Home)) :-
+result(("FAIL CRA step not in the foundation tile", Home)) :-
+    eucra_testHome(Home),
+    not eucra_testCraStepArea(Home, "foundation").
+
+result(("FAIL CRA step in another tile", Home, Area)) :-
+    eucra_testCraStepArea(Home, Area),
+    Area != "foundation".
+
+eucra_testCraStepArea(Home, Area) :-
     eucra_testHome(Home),
     ismsa_homeStepKey("cra", 1, Key),
-    not ismsa_homeAreaStep(Home, "central", Key).
+    ismsa_homeAreaStep(Home, Area, Key).
 
-% The CRA group uses the same label for the area "central" as ismsa, so the dashboard shows one tile.
+% The area of the CRA group is one of the areas of ismsa, so the dashboard shows its tile.
 
-result(("FAIL two labels for the central tile", Label)) :-
-    eucra_testHome(_),
-    ismsa_homeArea(_, "central", _, Label),
-    ismsa_homeArea(_, "central", _, Other),
-    Label != Other.
+result(("FAIL CRA group in an unknown area", Area)) :-
+    ismsa_homeStepGroupArea("cra", Area),
+    not ismsa_area(Area, _, _).
 
 % The tile "CRA requirements": in home A, 1 of the 10 requirements is OK, and in home B none.
 

@@ -1,6 +1,8 @@
 The changes in each version, newest first.
 
-== Unreleased
+== 1.5.0
+
+Needs the same versions as 1.4.0. Existing content needs no migration.
 
 *New*
 

@@ -11,6 +11,14 @@ Needs ISMS essentials 1.17.0, and the version of the secure development essentia
 * The dashboard of the governance programme has a step for the product portfolio and the tile "CRA requirements".
 * The product portfolio shows the CRA score of each security project.
 
+== 1.5.1
+
+Needs the same versions as 1.5.0. Existing content needs no migration.
+
+*Changed*
+
+* The project description is shorter, so that the project picker shows it in full.
+
 == 1.5.0
 
 Needs the same versions as 1.4.0. Existing content needs no migration.

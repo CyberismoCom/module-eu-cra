@@ -1,6 +1,6 @@
 The EU CRA module helps a manufacturer to show that a product with digital elements meets the EU Cyber Resilience Act (CRA). It builds on the secure development essentials module, and it works in the security projects of that module and in the governance programme of the ISMS essentials module.
 
-The module adds the EU CRA library to a security project. The library has four activities for the CRA obligations of a manufacturer, an importer, and a distributor. It also has the register "CRA requirements", with 70 requirements of the CRA. The rules assess each requirement from the activities and the security requirements that implement it, and calculate a CRA compliance score for the project.
+The module adds the EU CRA library to a security project. The library has four activities for the CRA obligations of a manufacturer, an importer, and a distributor. It also has the register "CRA requirements", with 71 requirements of the CRA. The rules assess each requirement from the activities and the security requirements that implement it, and calculate a CRA compliance score for the project.
 
 The module adds the CRA basics library to a governance programme. The library has the CRA work of the organisation: the CRA requirements of the organisation, the product portfolio with the CRA scope of each product, and the activity to analyse the portfolio.
 

@@ -11,6 +11,15 @@ Needs ISMS essentials 1.17.0, and the version of the secure development essentia
 * The dashboard of the governance programme has a step for the product portfolio and the tile "CRA requirements".
 * The product portfolio shows the CRA score of each security project.
 
+== 1.5.0
+
+Needs the same versions as 1.4.0. Existing content needs no migration.
+
+*New*
+
+* The register "CRA requirements" (`eucra/templates/craRequirements`) has Article 13 (10), the option to address and remediate vulnerabilities (Annex I Part II (2)) only in the version of a software product that was placed on the market last. A new card is "Not needed", and its justification says when to mark it as needed. Existing projects do not get the card. Add it by hand if you need it.
+* The calculation `eucra/calculations/craScopeDefaults`: the CRA requirements that are marked as not needed when they are created (`eucra_requirementNotNeededByDefault/1`).
+
 == 1.4.0
 
 Needs Cyberismo 1.7.0 (schema version 10), base 1.17.0, ISMS essentials 1.16.0, and secure development essentials 1.18.0 or later. Existing content needs no migration.

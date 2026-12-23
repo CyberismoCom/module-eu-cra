@@ -12,6 +12,8 @@
 % Annex I Part I (2) (a) to (m) map to the essential security requirements of
 % secdeva later. Articles 13(11), 13(15), 13(16), 13(21), 13(23), 28, 29, and
 % 30 have no control yet. Until then, a team links its own cards to them.
+% Article 13(10) is an option that is not needed by default, and it has no
+% control. A team that uses the option links its own cards to it.
 
 secdeva_implements("secdeva_control_high-level-risks", "eucra_compliance-requirement_article-6", "The risk assessment decides which essential requirements apply").
 secdeva_implements("secdeva_control_security-requirements", "eucra_compliance-requirement_article-6", "The security requirements state how the product meets them").

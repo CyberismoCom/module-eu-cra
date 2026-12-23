@@ -5,7 +5,7 @@ node(X, toplevelGraph) :- ismsa_asset(X, _), visible(X).
 node(X, toplevelGraph) :- field(X, "cardType", "ismsa/cardTypes/risk"), visible(X).
 node(X, toplevelGraph) :- field(X, "cardType", "ismsa/cardTypes/control"), visible(X).
 node(X, toplevelGraph) :- field(X, "cardType", "ismsa/cardTypes/internalControl"), visible(X).
-node(X, toplevelGraph) :- field(X, "cardType", "secdeva/cardTypes/requirement"), visible(X).
+node(X, toplevelGraph) :- secdeva_securityRequirementCard(X), visible(X).
 node(X, toplevelGraph) :- base_recurringTask(X), visible(X).
 
 attr(node, X, label, @concatenate("<<font point-size='32'> <b>", @wrap(Title), "</b> </font> <br/> <font point-size='19'>", Type, "</font>>")) :-
@@ -29,7 +29,7 @@ attr(node, X, label, @concatenate("<<font point-size='32'> <b>", @wrap(Title), "
     visible(X).
 
 attr(node, X, label, @concatenate("<<font point-size='32'> <b>", @wrap(Title), "</b> </font> <br/><font point-size='19'>Requirement</font>>")) :-
-    field(X, "cardType", "secdeva/cardTypes/requirement"),
+    secdeva_securityRequirementCard(X),
     field(X, "title", Title),
     visible(X).
 

@@ -1,0 +1,21 @@
+result({{cardKey}}).
+
+% The section shows only when the project has the baseline requirements
+resultField({{cardKey}}, "baselineRequirements", "yes", "shortText") :-
+    secdeva_closestProject({{cardKey}}, Project),
+    secdeva_projectHasBaselineRequirements(Project).
+
+resultField({{cardKey}}, "typeDevice", "yes", "shortText") :-
+    field({{cardKey}}, "secdeva/fieldTypes/productTypes", "device").
+
+resultField({{cardKey}}, "typeCloud", "yes", "shortText") :-
+    field({{cardKey}}, "secdeva/fieldTypes/productTypes", "cloudService").
+
+resultField({{cardKey}}, "typeMobile", "yes", "shortText") :-
+    field({{cardKey}}, "secdeva/fieldTypes/productTypes", "mobileApp").
+
+resultField({{cardKey}}, "typeDesktop", "yes", "shortText") :-
+    field({{cardKey}}, "secdeva/fieldTypes/productTypes", "desktopApp").
+
+resultField({{cardKey}}, "typeOt", "yes", "shortText") :-
+    field({{cardKey}}, "secdeva/fieldTypes/productTypes", "otSolution").

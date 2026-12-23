@@ -8,11 +8,11 @@
 %
 % secdeva_partOf(PartIdentifier, RequirementIdentifier)
 %   A detailed security requirement is a part of a more general one, for example
-%   an own component capability is a part of an essential security requirement.
+%   an own component capability is a part of a baseline security requirement.
 %
 % secdeva_implements(ImplementationIdentifier, RequirementIdentifier, Description)
 %   A control or a security requirement implements a compliance requirement, for
-%   example an essential security requirement implements an ENISA playbook.
+%   example a baseline security requirement implements an ENISA playbook.
 %   Description says which part of the requirement it implements. It can be "".
 %
 

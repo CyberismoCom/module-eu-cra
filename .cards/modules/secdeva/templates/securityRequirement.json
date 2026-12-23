@@ -1,6 +1,6 @@
 {
     "name": "secdeva/templates/securityRequirement",
-    "displayName": "Security requirement",
-    "description": "A technical security requirement",
-    "category": "Security issues"
+    "displayName": "Security requirement (deprecated)",
+    "description": "A technical security requirement. Included for backward compatibility. Use the assessed security requirement of ismsa (ismsa/templates/assessedSecurityRequirement)",
+    "category": "Deprecated"
 }

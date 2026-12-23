@@ -1,0 +1,14 @@
+{
+    "title": "Integrity of data, commands, software, and configuration",
+    "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|m",
+    "lastUpdated": "2026-12-22T15:39:59.489Z",
+    "base/fieldTypes/identifier": "secdeva_security-requirement_integrity-of-data",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/architectureReview": "open",
+    "ismsa/fieldTypes/testReview": "open",
+    "ismsa/fieldTypes/securityReview": "open",
+    "ismsa/fieldTypes/productOwnerReview": "open"
+}

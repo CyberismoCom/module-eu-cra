@@ -56,7 +56,7 @@ childResult(Asset, Risk, "assetRisks") :-
 childResult(Asset, Requirement, "assetSecurityRequirements") :-
     childResult(result, Asset, "assets"),
     link(Requirement, Asset, "secdeva/linkTypes/appliesTo"),
-    field(Requirement, "cardType", "secdeva/cardTypes/requirement").
+    secdeva_securityRequirementCard(Requirement).
 
 % ----------------------------------------------------------------------------
 % Security context documents

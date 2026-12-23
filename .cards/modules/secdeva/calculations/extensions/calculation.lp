@@ -60,6 +60,19 @@ secdeva_installableExtension(
     "Add the activity Manage development tools"
 ).
 
+% The baseline security requirements: one card for each baseline requirement, with the
+% identifiers that compliance modules (for example eucra and the ENISA
+% playbooks) map their requirements to. The register shows the button until a
+% card with the identifier of the first baseline requirement is below it.
+
+secdeva_installableExtension(
+    "secdeva_register_security-requirements",
+    "the baseline security requirements",
+    "secdeva/templates/baselineSecurityRequirements",
+    "Add the baseline security requirements",
+    "secdeva_security-requirement_no-known-exploitable-vulnerabilities"
+).
+
 %
 % Extensions in a project (the format with four arguments)
 %

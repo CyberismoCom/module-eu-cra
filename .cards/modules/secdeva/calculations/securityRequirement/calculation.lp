@@ -1,16 +1,33 @@
+% secdeva_securityRequirementCard(Card) means that Card is a security
+% requirement: an assessed security requirement of ismsa, or a requirement of
+% the deprecated card type secdeva/cardTypes/requirement. Reports and graph
+% models read security requirements through this predicate, so that they show
+% both card types. It reads field/3, so it holds for template cards too. Rules
+% that must see only project cards use base_projectCardType/2 with
+% secdeva_securityRequirementType/1.
+
+secdeva_securityRequirementType("secdeva/cardTypes/requirement").
+secdeva_securityRequirementType("ismsa/cardTypes/assessedSecurityRequirement").
+
+secdeva_securityRequirementCard(Card) :-
+  secdeva_securityRequirementType(CardType),
+  field(Card, "cardType", CardType).
+
 onTransitionExecuteTransition(Requirement, "Reopen", ReviewTask, "Reopen") :-
   base_projectCardType(Requirement, "secdeva/cardTypes/requirement"),
   parent(ReviewTask, Requirement),
   base_projectCardType(ReviewTask, "base/cardTypes/task").
 
 link(Requirement, Asset, "secdeva/linkTypes/appliesTo") :-
-  base_projectCardType(Requirement, "secdeva/cardTypes/requirement"),
+  secdeva_securityRequirementType(CardType),
+  base_projectCardType(Requirement, CardType),
   link(Asset, Risk, "ismsa/linkTypes/presentsRisk"),
   link(Requirement, Risk, "ismsa/linkTypes/mitigates").
 
 link(Requirement, Risk, "ismsa/linkTypes/mitigates") :-
   base_projectCardType(Risk, "ismsa/cardTypes/risk"),
-  base_projectCardType(Requirement, "secdeva/cardTypes/requirement"),
+  secdeva_securityRequirementType(CardType),
+  base_projectCardType(Requirement, CardType),
   parent(Requirement, Risk).
 
 % A rejected requirement is closed, but it was not done. Other rules, for

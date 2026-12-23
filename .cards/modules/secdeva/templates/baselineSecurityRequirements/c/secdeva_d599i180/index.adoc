@@ -1,0 +1,22 @@
+{{#report}}
+  "name": "secdeva/reports/baselineSecurityRequirement",
+  "requirement": "minimal-default-functionality"
+{{/report}}
+
+== Decisions for this product
+
+#TODO: record the decisions about this requirement for this product, with their reasons. For example: the answers to the questions above, how the requirement applies to the essential functions, interfaces, or roles of the product, or an accepted deviation and who accepted it.#
+
+== Verification
+
+#TODO: describe how to verify the requirement for this product, for example with a test, an analysis, or an inspection.#
+
+== Sources
+
+{{#report}}
+  "name": "secdeva/reports/requirementSources"
+{{/report}}
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}

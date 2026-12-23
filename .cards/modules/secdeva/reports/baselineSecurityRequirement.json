@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/reports/baselineSecurityRequirement",
+    "displayName": "Text of the baseline security requirements",
+    "description": "The text of a baseline security requirement: a plain summary, the outcome, the description, examples, notes for the product types of the project, the basis, and the guidance. The parameter \"requirement\" selects the baseline requirement. The text updates when secdeva updates",
+    "category": "Secure development specifications"
+}

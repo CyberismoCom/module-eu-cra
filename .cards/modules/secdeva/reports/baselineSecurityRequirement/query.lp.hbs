@@ -1,0 +1,32 @@
+% The text does not depend on the card. The notes for the product types do:
+% they show for the product types of the project of the card.
+
+result({{cardKey}}).
+
+resultField({{cardKey}}, "register", Register, "shortText") :-
+    secdeva_closestProject({{cardKey}}, Project),
+    secdeva_productTypeRegister(Project, Register).
+
+resultField({{cardKey}}, "anyType", "yes", "shortText") :-
+    secdeva_closestProject({{cardKey}}, Project),
+    secdeva_projectProductType(Project, _).
+
+resultField({{cardKey}}, "typeDevice", "yes", "shortText") :-
+    secdeva_closestProject({{cardKey}}, Project),
+    secdeva_projectProductType(Project, "device").
+
+resultField({{cardKey}}, "typeCloud", "yes", "shortText") :-
+    secdeva_closestProject({{cardKey}}, Project),
+    secdeva_projectProductType(Project, "cloudService").
+
+resultField({{cardKey}}, "typeMobile", "yes", "shortText") :-
+    secdeva_closestProject({{cardKey}}, Project),
+    secdeva_projectProductType(Project, "mobileApp").
+
+resultField({{cardKey}}, "typeDesktop", "yes", "shortText") :-
+    secdeva_closestProject({{cardKey}}, Project),
+    secdeva_projectProductType(Project, "desktopApp").
+
+resultField({{cardKey}}, "typeOt", "yes", "shortText") :-
+    secdeva_closestProject({{cardKey}}, Project),
+    secdeva_projectProductType(Project, "otSolution").

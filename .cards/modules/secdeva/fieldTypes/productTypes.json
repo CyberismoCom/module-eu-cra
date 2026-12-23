@@ -1,0 +1,34 @@
+{
+    "name": "secdeva/fieldTypes/productTypes",
+    "displayName": "Product types",
+    "dataType": "list",
+    "enumValues": [
+        {
+            "enumValue": "device",
+            "enumDisplayValue": "Device",
+            "enumDescription": "Hardware with its firmware or embedded software, for example a sensor, a controller, a gateway, or a consumer device"
+        },
+        {
+            "enumValue": "cloudService",
+            "enumDisplayValue": "Cloud service",
+            "enumDescription": "A service that the organisation operates for its customers, for example software as a service or the back end of a device or an app"
+        },
+        {
+            "enumValue": "mobileApp",
+            "enumDisplayValue": "Mobile app",
+            "enumDescription": "An app that users install on a phone or a tablet from an app store"
+        },
+        {
+            "enumValue": "desktopApp",
+            "enumDisplayValue": "Desktop app",
+            "enumDescription": "Software that users or administrators install on a computer or a server"
+        },
+        {
+            "enumValue": "otSolution",
+            "enumDisplayValue": "OT solution",
+            "enumDescription": "An integrated automation or control solution that the organisation delivers to a site, with its own components and third-party products"
+        }
+    ],
+    "description": "The kinds of product that the project makes. The baseline security requirements show the notes for these product types",
+    "category": "Secure development"
+}

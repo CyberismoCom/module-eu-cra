@@ -1,0 +1,26 @@
+{{#each results}}
+{{#if this.baselineRequirements}}
+== Product types
+
+The baseline security requirements have the same text for every product. Select the product types of the project here. Each baseline requirement then shows how it applies to these product types.
+
+Product types of the project: {{#field}}"field": "secdeva/fieldTypes/productTypes", "display": "inline"{{/field}}
+
+[cols="2,7"]
+|===
+| Product type | What it is
+
+| Device{{#if this.typeDevice}} (selected){{/if}}
+| Hardware with its firmware or embedded software, for example a sensor, a controller, a gateway, or a consumer device.
+| Cloud service{{#if this.typeCloud}} (selected){{/if}}
+| A service that the organisation operates for its customers, for example software as a service or the back end of a device or an app.
+| Mobile app{{#if this.typeMobile}} (selected){{/if}}
+| An app that users install on a phone or a tablet from an app store.
+| Desktop app{{#if this.typeDesktop}} (selected){{/if}}
+| Software that users or administrators install on a computer or a server.
+| OT solution{{#if this.typeOt}} (selected){{/if}}
+| An integrated automation or control solution that the organisation delivers to a site, with its own components and third-party products.
+|===
+
+{{/if}}
+{{/each}}

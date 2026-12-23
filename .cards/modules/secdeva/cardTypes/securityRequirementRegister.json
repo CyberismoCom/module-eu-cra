@@ -33,6 +33,11 @@
             "name": "ismsa/fieldTypes/requirementReview",
             "displayName": "",
             "isCalculated": false
+        },
+        {
+            "name": "secdeva/fieldTypes/productTypes",
+            "displayName": "",
+            "isCalculated": false
         }
     ],
     "alwaysVisibleFields": [
@@ -40,7 +45,8 @@
         "base/fieldTypes/assessment",
         "base/fieldTypes/assessmentExplanation",
         "base/fieldTypes/informationClassification",
-        "ismsa/fieldTypes/requirementReview"
+        "ismsa/fieldTypes/requirementReview",
+        "secdeva/fieldTypes/productTypes"
     ],
     "optionallyVisibleFields": [
         "base/fieldTypes/identifier"

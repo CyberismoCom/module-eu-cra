@@ -33,6 +33,6 @@ childResult(Asset, Risk, "risks") :-
 childResult(Asset, Requirement, "securityRequirements") :-
   childResult(result, Asset, "assets"),
   link(Requirement, Asset, "secdeva/linkTypes/appliesTo"),
-  field(Requirement, "cardType", "secdeva/cardTypes/requirement").
+  secdeva_securityRequirementCard(Requirement).
 
 orderBy("title", "ASC").

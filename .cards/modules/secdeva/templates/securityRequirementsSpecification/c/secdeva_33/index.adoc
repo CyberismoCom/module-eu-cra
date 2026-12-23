@@ -36,7 +36,7 @@ When reviewing the list of security requirements, check that
 Note that individual security requirements do not need to be ready and reviewed in order to approve the security requirement specification.
 
 {{#createCards}}
-  "template": "secdeva/templates/securityRequirement",
+  "template": "ismsa/templates/assessedSecurityRequirement",
   "buttonLabel": "Create a requirement"
 {{/createCards}}
 

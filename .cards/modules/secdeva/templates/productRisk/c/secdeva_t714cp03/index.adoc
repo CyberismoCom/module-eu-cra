@@ -63,7 +63,7 @@ order(1, "results", 1, "title", "ASC").
   "linkType": "ismsa/linkTypes/mitigates",
   "direction": "inbound",
   "query": {{#quoted}}
-result(X) :- secdeva_closestProject({{{@root.cardKey}}}, Project), secdeva_closestProject(X, Project), base_projectCardType(X, ("secdeva/cardTypes/requirement"; "base/cardTypes/task"; "base/cardTypes/monthlyTask"; "base/cardTypes/quarterlyTask"; "base/cardTypes/annualTask"; "ismsa/cardTypes/internalControl")).
+result(X) :- secdeva_closestProject({{{@root.cardKey}}}, Project), secdeva_closestProject(X, Project), base_projectCardType(X, ("secdeva/cardTypes/requirement"; "ismsa/cardTypes/assessedSecurityRequirement"; "base/cardTypes/task"; "base/cardTypes/monthlyTask"; "base/cardTypes/quarterlyTask"; "base/cardTypes/annualTask"; "ismsa/cardTypes/internalControl")).
 select(1, "results", "title").
 select(1, "results", "cardType").
 order(1, "results", 1, "title", "ASC").
@@ -87,7 +87,7 @@ You can create security requirements as children of this risk. You can also link
   "linkType": "ismsa/linkTypes/mitigates",
   "direction": "inbound",
   "query": {{#quoted}}
-result(X) :- secdeva_closestProject({{{@root.cardKey}}}, Project), secdeva_closestProject(X, Project), base_projectCardType(X, "secdeva/cardTypes/requirement").
+result(X) :- secdeva_closestProject({{{@root.cardKey}}}, Project), secdeva_closestProject(X, Project), secdeva_securityRequirementCard(X).
 select(1, "results", "title").
 select(1, "results", "cardType").
 order(1, "results", 1, "title", "ASC").
@@ -95,7 +95,7 @@ order(1, "results", 1, "title", "ASC").
 {{/createLinks}}
 
 {{#createCards}}
-  "template": "secdeva/templates/securityRequirement",
+  "template": "ismsa/templates/assessedSecurityRequirement",
   "buttonLabel": "Add a new security requirement to treatment plan"
 {{/createCards}}
 

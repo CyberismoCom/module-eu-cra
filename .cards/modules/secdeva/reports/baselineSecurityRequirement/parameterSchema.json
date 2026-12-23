@@ -1,0 +1,49 @@
+{
+  "$id": "reportMacroDefaultSchema",
+  "additionalProperties": false,
+  "description": "A report object provides supplemental information about a report",
+  "properties": {
+    "name": {
+      "description": "The name of the report",
+      "type": "string"
+    },
+    "cardKey": {
+      "description": "Used to override the default cardKey, which is the cardKey of the card, in which the report macro is used",
+      "type": "string"
+    },
+    "requirement": {
+      "description": "The baseline security requirement whose text is shown: the last part of its identifier",
+      "type": "string",
+      "enum": [
+        "no-known-exploitable-vulnerabilities",
+        "secure-by-default",
+        "minimal-default-functionality",
+        "secure-initial-access",
+        "security-updates",
+        "authentic-and-safe-updates",
+        "identification-and-authentication",
+        "access-control",
+        "unique-instance-identity-and-secrets",
+        "confidentiality-of-data",
+        "secure-communication",
+        "integrity-of-data",
+        "data-minimisation",
+        "availability-of-essential-functions",
+        "minimise-negative-impact",
+        "limit-attack-surfaces",
+        "reduce-the-impact-of-incidents",
+        "monitoring",
+        "visible-security-status",
+        "secure-deletion-recovery-and-transfer",
+        "notification-about-end-of-support",
+        "component-inventory"
+      ]
+    }
+  },
+  "required": [
+    "name",
+    "requirement"
+  ],
+  "title": "Report",
+  "type": "object"
+}

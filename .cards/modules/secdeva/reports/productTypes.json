@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/reports/productTypes",
+    "displayName": "Product types",
+    "description": "The section of the security requirement register where the team selects the product types of the project. It shows only when the project has the baseline security requirements",
+    "category": "Secure development specifications"
+}

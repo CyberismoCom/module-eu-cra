@@ -1,0 +1,14 @@
+{
+    "title": "Minimal functionality by default, with explicit opt-in",
+    "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|d",
+    "lastUpdated": "2026-12-22T15:39:59.489Z",
+    "base/fieldTypes/identifier": "secdeva_security-requirement_minimal-default-functionality",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/architectureReview": "open",
+    "ismsa/fieldTypes/testReview": "open",
+    "ismsa/fieldTypes/securityReview": "open",
+    "ismsa/fieldTypes/productOwnerReview": "open"
+}

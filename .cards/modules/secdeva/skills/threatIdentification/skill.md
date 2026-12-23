@@ -93,7 +93,7 @@ Record each finding as the right kind of card. The buttons on the element's page
 |---|---|---|---|
 | A **threat**: something that can cause harm by exploiting weaknesses | Risk | `secdeva/templates/productRisk2` in the Risks register | element → risk: `ismsa/linkTypes/presentsRisk`, from each affected element |
 | A **weakness** or vulnerability in the design or in a component | Security issue | `secdeva/templates/securityIssue` in the Security issues register | element → issue: `ismsa/linkTypes/presentsRisk`; issue → risk: `secdeva/linkTypes/increasesRisk` |
-| A **countermeasure** to build or enforce | Security requirement | `secdeva/templates/securityRequirement` in the Security requirements list | requirement → element: `secdeva/linkTypes/appliesTo`; requirement → risk or issue: `ismsa/linkTypes/mitigates` |
+| A **countermeasure** to build or enforce | Security requirement | `ismsa/templates/assessedSecurityRequirement` in the Security requirements list | requirement → element: `secdeva/linkTypes/appliesTo`; requirement → risk or issue: `ismsa/linkTypes/mitigates` |
 | A **product** that implements an element | Product | `secdeva/templates/thirdPartyProduct` or `secdeva/templates/ownProduct` in the solution structure | element → product: `secdeva/linkTypes/implementedBy` |
 | A **design decision**, such as accepting a risk | Decision | `base/templates/decision` in the Decisions register | element → decision: `base/linkTypes/relatesTo` |
 
@@ -147,12 +147,12 @@ Describe the issue in the content: what it is, how it could be exploited, which 
 ### Security requirement
 
 ```
-create_card(template="secdeva/templates/securityRequirement", parentKey="<Security requirements list>")
+create_card(template="ismsa/templates/assessedSecurityRequirement", parentKey="<Security requirements list>")
 create_link(sourceKey="<requirement>", destinationKey="<element>", linkType="secdeva/linkTypes/appliesTo")
 create_link(sourceKey="<requirement>", destinationKey="<risk or issue>", linkType="ismsa/linkTypes/mitigates")
 ```
 
-Write the requirement in the content in EARS form, such as "The plant shall allow remote access of vendors to the control zones only through the remote access VPN gateway and the OT DMZ jump host." Add references (such as IEC 62443-3-3 SR 1.13) and the justification. Set `secdeva/fieldTypes/testingToBypassMitigation` to `required` when testing should try to bypass the requirement.
+Write the requirement in the content in EARS form, such as "The plant shall allow remote access of vendors to the control zones only through the remote access VPN gateway and the OT DMZ jump host." Add references (such as IEC 62443-3-3 SR 1.13) and the justification. Say in the content whether testing must try to bypass the requirement.
 
 ### Products in the solution structure
 

@@ -30,7 +30,7 @@ childResult(Risk, Asset, "affectedAssets") :-
 childResult(Risk, Requirement, "securityRequirements") :-
   secdeva_riskResult(Risk),
   link(Requirement, Risk, "ismsa/linkTypes/mitigates"),
-  field(Requirement, "cardType", "secdeva/cardTypes/requirement").
+  secdeva_securityRequirementCard(Requirement).
 
 % Current risk level: residual once assessed, otherwise initial
 secdeva_currentRisk(Risk, Level) :-

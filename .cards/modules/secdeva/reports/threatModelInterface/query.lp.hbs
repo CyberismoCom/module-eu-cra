@@ -114,7 +114,7 @@ childObject(result, Register, "securityIssueRegister") :-
 
 childResult(result, Requirement, "requirements") :-
     link(Requirement, {{cardKey}}, "secdeva/linkTypes/appliesTo"),
-    field(Requirement, "cardType", "secdeva/cardTypes/requirement").
+    secdeva_securityRequirementCard(Requirement).
 
 childObject(result, Register, "securityRequirementRegister") :-
     secdeva_closestProject({{cardKey}}, Project),

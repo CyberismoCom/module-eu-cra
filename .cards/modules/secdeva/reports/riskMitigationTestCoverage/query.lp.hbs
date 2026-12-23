@@ -7,6 +7,8 @@ result(result).
 childResult(result, Requirement, "requirements") :-
     secdeva_closestProject({{cardKey}}, Project),
     secdeva_closestProject(Requirement, Project),
+    % Only the deprecated requirement type has the field
+    % secdeva/fieldTypes/testingToBypassMitigation and accepts tests links.
     field(Requirement, "cardType", "secdeva/cardTypes/requirement"),
     field(Risk, "cardType", "ismsa/cardTypes/risk"),
     link(Requirement, Risk, "ismsa/linkTypes/mitigates").

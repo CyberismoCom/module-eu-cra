@@ -1,5 +1,12 @@
 = Cyberismo EU Cyber Resilience Act module
 
+[IMPORTANT]
+====
+This branch is only for a review. It is never merged or released.
+
+It combines two open pull requests: the CRA programme (module-eu-cra pull request 19) and the baseline security requirements (module-secure-development-essentials pull request 127, together with secdeva 1.19.0). The combined secdeva is in `.cards/modules/secdeva`. Do not run `cyberismo module update` or `cyberismo module install` in this folder, because they can replace it with the released secdeva 1.19.0.
+====
+
 == Copyright
 
 Copyright © Cyberismo Ltd and contributors 2025

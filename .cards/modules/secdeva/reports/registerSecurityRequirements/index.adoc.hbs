@@ -26,10 +26,14 @@ If the product or system is targeted to meet IEC 62443 requirements on a certain
 * [ ] The required IEC 62443 SL-C is 3.
 * [ ] The required IEC 62443 SL-C is 4.
 
+{{#report}}
+  "name": "secdeva/reports/productTypes"
+{{/report}}
+
 == List of requirements
 
 {{#createCards}}
-  "template": "secdeva/templates/securityRequirement",
+  "template": "ismsa/templates/assessedSecurityRequirement",
   "buttonLabel": "Create a security requirement"
 {{/createCards}}
 

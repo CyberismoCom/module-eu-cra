@@ -26,11 +26,11 @@ attr(node, Task, label, @concatenate("<<font point-size='32'> <b>", @wrap(Title)
     visible(Task).
 
 % security requirement
-drawableCard(Requirement) :- field(Requirement, "cardType", "secdeva/cardTypes/requirement").
-node(Requirement, toplevelGraph) :- field(Requirement, "cardType", "secdeva/cardTypes/requirement"), visible(Requirement).
+drawableCard(Requirement) :- secdeva_securityRequirementCard(Requirement).
+node(Requirement, toplevelGraph) :- secdeva_securityRequirementCard(Requirement), visible(Requirement).
 
 attr(node, Requirement, label, @concatenate("<<font point-size='32'> <b>", @wrap(Title), "</b> </font> <br/> <font point-size='19'>Security requirement</font>>")) :-
-    field(Requirement, "cardType", "secdeva/cardTypes/requirement"),
+    secdeva_securityRequirementCard(Requirement),
     field(Requirement, "title", Title),
     visible(Requirement).
 
@@ -173,7 +173,7 @@ attr(node, X, style, rounded) :- node(X, _), secdeva_complianceRequirement(X).
 attr(node, X, shape, rectangle) :- node(X, _), internalControl(X).
 attr(node, X, style, rounded) :- node(X, _), internalControl(X).
 attr(node, X, shape, note) :- node(X, _), evidence(X).
-attr(node, X, shape, note) :- node(X, _), field(X, "cardType", "secdeva/cardTypes/requirement").
+attr(node, X, shape, note) :- node(X, _), secdeva_securityRequirementCard(X).
 attr(node, X, shape, note) :- node(X, _), evidencePlaceholder(X).
 attr(node, X, style, dashed) :- node(X, _), evidencePlaceholder(X).
 

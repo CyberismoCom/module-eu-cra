@@ -1,5 +1,13 @@
 The changes in each version, newest first.
 
+== 1.5.1
+
+Needs the same versions as 1.5.0. Existing content needs no migration.
+
+*Changed*
+
+* The project description is shorter, so that the project picker shows it in full.
+
 == 1.5.0
 
 Needs the same versions as 1.4.0. Existing content needs no migration.

@@ -12,7 +12,7 @@
         "Reporting obligations only"
     ],
     "reject": [
-        "Create a security project",
+        "Create a project",
         "by product category"
     ]
 }

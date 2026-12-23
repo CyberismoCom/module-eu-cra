@@ -145,7 +145,7 @@ secdeva_registerMember(Item, Register) :-
 % that has a project. The score is the progress of a card of the project that has the progress
 % label "compliance-score" of ismsa and one of the identifiers below. The register "CRA
 % requirements" (eucra/templates/craRequirements) is such a card. A project without the register,
-% or in its guided set-up, has no score, and the portfolio shows "No score yet".
+% or in its guided set-up, has no score, and the portfolio shows "No CRA score yet".
 %
 % eucra_craScoreCard(Identifier): the identifiers of the cards that hold the CRA score of a project
 

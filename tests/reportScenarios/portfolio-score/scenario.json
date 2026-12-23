@@ -6,9 +6,9 @@
     },
     "expect": [
         "In the CRA scope with a security project: *1* of *1*",
-        "[CRA test project]\n| 1%"
+        "[CRA test project] +\nCRA score: 1%"
     ],
     "reject": [
-        "No score yet"
+        "No CRA score yet"
     ]
 }

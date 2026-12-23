@@ -30,6 +30,6 @@ For an item in the CRA scope with all obligations, a button creates a security p
 == What you see
 
 * The register "CRA product portfolio" shows the items by CRA scope, the items in the scope by supply chain role and by product category, and the number of items in the scope that have a security project.
-* The table of the register shows the CRA score of each security project. It is the score of the register "CRA requirements" of the project. See xref:eucra_2d6azed0.adoc[CRA requirements and the compliance score]. A project without that register, or in its guided set-up, shows "No score yet".
+* The table of the register shows the security project of each item, with its CRA score. It is the score of the register "CRA requirements" of the project. See xref:eucra_2d6azed0.adoc[CRA requirements and the compliance score]. A project without that register, or in its guided set-up, shows "No CRA score yet".
 * The dashboard of the programme has the step "Analyse the product portfolio for the CRA" after the steps of the shared activities. The step counts in the tile "Foundation".
 * The tile "CRA requirements" of the dashboard shows the share of the CRA requirements of the organisation in scope that are OK.

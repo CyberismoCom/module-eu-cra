@@ -54,9 +54,9 @@ In the table, you can edit the delivery model, the supply chain role, the first 
 {{/if}}
 
 {{#if this.rows}}
-[cols="3,2,2,1,1,1,2,2,2,1"]
+[cols="88,82,107,78,78,64,57,88,99"]
 |===
-| Product | Delivery model | Supply chain role | Digital elements | Excluded | EU market | CRA scope | Product category | Security project | CRA score
+| Product | Delivery model | Supply chain role | Digital elements | Excluded | EU market | CRA scope | Product category | Security project
 
 {{#each this.rows}}
 | xref:{{this.key}}.adoc[{{this.title}}]
@@ -67,10 +67,11 @@ In the table, you can edit the delivery model, the supply chain role, the first 
 | {{#field}}"field": "secdeva/fieldTypes/craEuMarket", "cardKey": "{{this.key}}", "display": "inline"{{/field}}
 | {{#field}}"field": "secdeva/fieldTypes/craScope", "cardKey": "{{this.key}}", "display": "inline"{{/field}}
 | {{#field}}"field": "secdeva/fieldTypes/craProductCategory", "cardKey": "{{this.key}}", "display": "inline"{{/field}}
-a| {{#if this.projectKey}}xref:{{this.projectKey}}.adoc[{{this.projectTitle}}]{{else}}{{#if this.createProject}}
+a| {{#if this.projectKey}}xref:{{this.projectKey}}.adoc[{{this.projectTitle}}] +
+{{#if this.noScore}}No CRA score yet{{else}}CRA score: {{this.score}}%{{/if}}{{else}}{{#if this.createProject}}
 {{#createCards}}
   "template": "secdeva/templates/project2",
-  "buttonLabel": "Create a security project",
+  "buttonLabel": "Create a project",
   "cardKey": "root",
   "link": {
     "linkType": "secdeva/linkTypes/developedIn",
@@ -79,7 +80,6 @@ a| {{#if this.projectKey}}xref:{{this.projectKey}}.adoc[{{this.projectTitle}}]{{
   }
 {{/createCards}}
 {{/if}}{{/if}}
-| {{#if this.noScore}}No score yet{{else}}{{#if this.projectKey}}{{this.score}}%{{/if}}{{/if}}
 {{/each}}
 |===
 {{/if}}

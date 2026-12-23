@@ -61,7 +61,7 @@ resultField(Item, "createProject", "yes", "shortText") :-
     not eucra_cppHasProject(Item).
 
 % The CRA compliance score of the project (eucra_projectCraScore/2 in
-% eucra/calculations/craBasicsLibrary), or "No score yet"
+% eucra/calculations/craBasicsLibrary), or "No CRA score yet"
 
 resultField(Item, "score", Value, "integer") :-
     eucra_cppItem(Item),

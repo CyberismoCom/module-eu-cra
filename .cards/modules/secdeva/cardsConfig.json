@@ -3,7 +3,7 @@
     "cardKeyPrefix": "secdeva",
     "name": "Secure Development Essentials",
     "description": "Secure development for product teams",
-    "version": "1.18.0",
+    "version": "1.19.0",
     "modules": [
         {
             "name": "base",

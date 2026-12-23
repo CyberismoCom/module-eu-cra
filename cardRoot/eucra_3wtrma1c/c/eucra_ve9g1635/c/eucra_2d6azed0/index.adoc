@@ -23,10 +23,18 @@ These requirements do not have a mapping yet:
 
 * Annex I Part I (2) (a) to (m). These will map to the essential security requirements of the secure development essentials module.
 * Articles 13 (11), 13 (15), 13 (16), 13 (21), 13 (23), 28, 29, and 30. These need new activities.
+* Article 13 (10). It needs an implementation only if your team uses the option that is described below.
 
 Until then, link your own cards to them.
 
-Article 13 (10) is an option of the manufacturer: it may handle vulnerabilities only in the version of a software product that it placed on the market last, if the users of earlier versions get that version free of charge. The requirement is in the register, but it is "Not needed" when it is created. If your team uses the option, mark the requirement as needed.
+Article 13 (10) is an option for a manufacturer that has placed subsequent substantially modified versions of a software product on the market. The manufacturer may then comply with Annex I Part II (2), to address and remediate vulnerabilities, only for the version that it placed on the market last. Two conditions apply:
+
+* The users of the earlier versions have access to the last version free of charge.
+* These users do not have additional costs to adjust the hardware and software environment in which they use the product.
+
+The option covers only Annex I Part II (2). The other requirements of Annex I Part II still apply to the earlier versions during the support period (see recital 40 of the CRA).
+
+The requirement is in the register, but it is "Not needed" when it is created. If your team uses the option, mark the requirement as needed, and link your own cards to it.
 
 These items of the CRA are not in the register, because they do not oblige the manufacturer, or because they are voluntary: Articles 13 (24), 13 (25), 14 (9), 14 (10), 15 (1), 15 (2), 21, 22, and 31 (5).
 

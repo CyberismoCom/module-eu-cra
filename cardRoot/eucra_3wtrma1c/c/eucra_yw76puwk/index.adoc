@@ -4,7 +4,7 @@ The changes in each version, newest first.
 
 *New*
 
-* The register "CRA requirements" (`eucra/templates/craRequirements`) has Article 13 (10), the option to handle vulnerabilities only in the latest version of a software product. A new card is "Not needed", and its justification says when to mark it as needed. Existing projects do not get the card. Add it by hand if you need it.
+* The register "CRA requirements" (`eucra/templates/craRequirements`) has Article 13 (10), the option to address and remediate vulnerabilities (Annex I Part II (2)) only in the version of a software product that was placed on the market last. A new card is "Not needed", and its justification says when to mark it as needed. Existing projects do not get the card. Add it by hand if you need it.
 * The calculation `eucra/calculations/craScopeDefaults`: the CRA requirements that are marked as not needed when they are created (`eucra_requirementNotNeededByDefault/1`).
 
 == 1.4.0

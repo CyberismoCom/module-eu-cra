@@ -1,0 +1,15 @@
+{
+    "rank": "0|jn",
+    "workflowState": "Not needed",
+    "createdAt": "2026-12-21T22:24:21.453Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "title": "Article 13 (10) Compliance of the latest version only",
+    "templateCardKey": "eucra_suzfouj1",
+    "base/fieldTypes/identifier": "eucra_compliance-requirement_article-13-10",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/justification": "Article 13 (10) is an option of the manufacturer, not an obligation. It is for a manufacturer that has placed subsequent substantially modified versions of a software product on the market. If the team addresses and remediates vulnerabilities (Annex I Part II (2)) only in the version that it placed on the market last, mark this requirement as needed. Then the users of the earlier versions must have access to the last version free of charge, with no additional costs to adjust their hardware and software environment. The other requirements of Annex I Part II still apply to the earlier versions during the support period.",
+    "lastUpdated": "2026-12-23T10:15:50.000Z",
+    "lastTransitioned": "2026-12-21T22:24:22.263Z"
+}

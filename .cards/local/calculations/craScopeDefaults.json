@@ -1,0 +1,5 @@
+{
+    "name": "eucra/calculations/craScopeDefaults",
+    "displayName": "CRA requirements not needed by default",
+    "calculation": "calculation.lp"
+}

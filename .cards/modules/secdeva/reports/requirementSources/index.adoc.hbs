@@ -9,22 +9,22 @@ This requirement implements these compliance requirements:
 No compliance requirement in this project is linked to this requirement.
 {{/if}}
 
-{{#if refinedRequirements}}
-This requirement refines:
+{{#if includingRequirements}}
+This requirement is a part of:
 
-{{#each refinedRequirements}}
+{{#each includingRequirements}}
 * xref:{{this.key}}.adoc[{{this.title}}]
 {{/each}}
 {{/if}}
 
-{{#if refinements}}
-These requirements refine this requirement:
+{{#if parts}}
+This requirement includes these requirements:
 
 [cols="3,1"]
 |===
 | Requirement | Assessment or state
 
-{{#each refinements}}
+{{#each parts}}
 | xref:{{this.key}}.adoc[{{this.title}}]
 | {{#if this.[base/fieldTypes/assessment]}}{{this.[base/fieldTypes/assessment].displayValue}}{{else}}{{this.workflowState}}{{/if}}
 {{/each}}

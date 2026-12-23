@@ -228,7 +228,7 @@ secdeva_evidenceNextAction(Register, "Analyse the open risks, and complete the t
 
 secdeva_evidenceNextAction(Register, "Open the list, and do the work on the risks that need attention.") :-
   secdeva_registerAssessment(Register, "notOk", _),
-  not secdeva_registerCheckFailure(Register).
+  not secdeva_registerHasFailedItem(Register).
 
 %
 % Tones for the content styles

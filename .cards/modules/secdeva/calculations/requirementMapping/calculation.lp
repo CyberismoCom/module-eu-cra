@@ -6,9 +6,9 @@
 % project, so that the cards of one project are linked to each other and not to
 % the cards of another project.
 %
-% secdeva_refines(RefinementIdentifier, RequirementIdentifier)
-%   A detailed security requirement refines a more general one, for example an own
-%   component capability refines an essential security requirement.
+% secdeva_partOf(PartIdentifier, RequirementIdentifier)
+%   A detailed security requirement is a part of a more general one, for example
+%   an own component capability is a part of an essential security requirement.
 %
 % secdeva_implements(ImplementationIdentifier, RequirementIdentifier, Description)
 %   A control or a security requirement implements a compliance requirement, for
@@ -17,16 +17,19 @@
 %
 
 %
-% Refinements
+% Parts of requirements
 %
-% The link type is ismsa/linkTypes/refines. ismsa counts a refinement as a
-% verification of the requirement that it refines.
+% The link type is ismsa/linkTypes/partOfRequirement. In ismsa, a part is a
+% condition of the requirement that it is a part of, and not a verification. A
+% part that is open or failing holds the general requirement back. A part that
+% is OK does not verify it: the general requirement needs a verification of its
+% own.
 
-link(Refinement, Requirement, "ismsa/linkTypes/refines") :-
-  secdeva_refines(RefinementIdentifier, RequirementIdentifier),
-  field(Refinement, "base/fieldTypes/identifier", RefinementIdentifier),
+link(Part, Requirement, "ismsa/linkTypes/partOfRequirement") :-
+  secdeva_partOf(PartIdentifier, RequirementIdentifier),
+  field(Part, "base/fieldTypes/identifier", PartIdentifier),
   field(Requirement, "base/fieldTypes/identifier", RequirementIdentifier),
-  secdeva_closestProject(Refinement, Project),
+  secdeva_closestProject(Part, Project),
   secdeva_closestProject(Requirement, Project).
 
 %

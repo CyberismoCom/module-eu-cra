@@ -463,7 +463,55 @@ result(("FAIL project score missing")) :-
 result(("FAIL score without a compliance score card", Value)) :-
     eucra_projectCraScore(eucra_testProjectNotScored, Value).
 
+% A security project inside another project has its own score. The score does not count for the
+% project above it. The outer project and the project inside it can have different card types,
+% because the older card type of the project still works. The key of the inner score card comes
+% first in the order of the keys, so a wrong rule would also pick it in place of the card of the
+% outer project.
+%
+% eucra_testNesting(Outer, OuterType, Inner, InnerType, InnerCard)
+
+eucra_testNesting(eucra_testOuterA, "project2", eucra_testInnerA, "project2", eucra_testInnerCardA).
+eucra_testNesting(eucra_testOuterB, "project", eucra_testInnerB, "project2", eucra_testInnerCardB).
+eucra_testNesting(eucra_testOuterC, "project2", eucra_testInnerC, "project", eucra_testInnerCardC).
+eucra_testNesting(eucra_testOuterD, "project2", eucra_testInnerD, "project2", eucra_testInnerCardD).
+
+base_projectCardType(Outer, @concatenate("secdeva/cardTypes/", Type)) :- eucra_testNesting(Outer, Type, _, _, _).
+base_projectCardType(Inner, @concatenate("secdeva/cardTypes/", Type)) :- eucra_testNesting(_, _, Inner, Type, _).
+ancestor(Inner, Outer) :- eucra_testNesting(Outer, _, Inner, _, _).
+ancestor(Card, Outer) :- eucra_testNesting(Outer, _, _, _, Card).
+ancestor(Card, Inner) :- eucra_testNesting(_, _, Inner, _, Card).
+field(Card, "base/fieldTypes/identifier", "eucra_register_cra-requirements") :- eucra_testNesting(_, _, _, _, Card).
+field(Card, "ismsa/fieldTypes/progress", "compliance-score") :- eucra_testNesting(_, _, _, _, Card).
+field(Card, "base/fieldTypes/progress", 25) :- eucra_testNesting(_, _, _, _, Card).
+
+secdeva_portfolioItem((eucra_testItem, Project)) :- eucra_testNesting(Project, _, _, _, _).
+secdeva_portfolioItem((eucra_testItem, Project)) :- eucra_testNesting(_, _, Project, _, _).
+link((eucra_testItem, Project), Project, "secdeva/linkTypes/developedIn") :-
+    secdeva_portfolioItem((eucra_testItem, Project)).
+
+% The outer project D has its own score card.
+
+ancestor(eucra_testOwnCardD, eucra_testOuterD).
+field(eucra_testOwnCardD, "base/fieldTypes/identifier", "eucra_register_cra-requirements").
+field(eucra_testOwnCardD, "ismsa/fieldTypes/progress", "compliance-score").
+field(eucra_testOwnCardD, "base/fieldTypes/progress", 60).
+
+result(("FAIL the inner project has not its own CRA score", Inner)) :-
+    eucra_testNesting(_, _, Inner, _, _),
+    not eucra_projectCraScore(Inner, 25).
+
+result(("FAIL the outer project has the CRA score of the project inside it", Outer, Value)) :-
+    eucra_testNesting(Outer, _, _, _, _),
+    eucra_projectCraScore(Outer, Value),
+    Value != 60.
+
+result(("FAIL the outer project has not its own CRA score")) :-
+    not eucra_projectCraScore(eucra_testOuterD, 60).
+
 result(("FAIL a project has a CRA score", Project, Value)) :-
     eucra_projectCraScore(Project, Value),
+    not eucra_testNesting(_, _, Project, _, _),
+    Project != eucra_testOuterD,
     Project != eucra_testProjectScored,
     Project != eucra_9fjvpzlc.

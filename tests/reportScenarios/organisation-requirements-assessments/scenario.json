@@ -1,0 +1,19 @@
+{
+    "description": "The register \"CRA requirements of the organisation\" with a requirement for each assessment value. The column \"Assessment\" shows the display value of the field, and no cell is empty.",
+    "report": {
+        "name": "eucra/reports/craOrganisationRequirementContent",
+        "cardKey": "eucra_wmx7kbtz",
+        "requirement": "register"
+    },
+    "expect": [
+        "Coordinated vulnerability disclosure policy]\n|In progress\n",
+        "Single point of contact]\n|Open\n",
+        "Contact address for vulnerability reports]\n|OK\n",
+        "Report vulnerabilities to component maintainers]\n|Not needed\n",
+        "Notify severe incidents]\n|Not started\n",
+        "Know the CRA scope, role, and category of each product]\n|Needs attention\n"
+    ],
+    "reject": [
+        "]\n|\n|"
+    ]
+}

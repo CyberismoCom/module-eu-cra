@@ -16,15 +16,10 @@ resultField(Requirement, "title", Title, "shortText") :-
     eucra_corRequirement(Requirement),
     field(Requirement, "title", Title).
 
-eucra_corAssessmentName("open", "Open").
-eucra_corAssessmentName("ok", "OK").
-eucra_corAssessmentName("notOk", "Not OK").
-eucra_corAssessmentName("notApplicable", "Not applicable").
-
 resultField(Requirement, "assessment", Name, "shortText") :-
     eucra_corRequirement(Requirement),
     field(Requirement, "base/fieldTypes/assessment", Assessment),
-    eucra_corAssessmentName(Assessment, Name).
+    field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", Name).
 
 resultField(Requirement, "explanation", Explanation, "shortText") :-
     eucra_corRequirement(Requirement),

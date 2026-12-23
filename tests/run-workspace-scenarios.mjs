@@ -44,9 +44,16 @@ function cardFolders(root) {
 }
 
 const wanted = process.argv.slice(2);
-const files = readdirSync(casesFolder)
+const allCases = readdirSync(casesFolder)
   .filter((file) => file.endsWith('.lp'))
-  .filter((file) => wanted.length === 0 || wanted.includes(basename(file, '.lp')));
+  .map((file) => basename(file, '.lp'));
+const unknown = wanted.filter((name) => !allCases.includes(name));
+if (unknown.length > 0) {
+  console.error(`Unknown test case: ${unknown.join(', ')}`);
+  console.error(`Known test cases: ${allCases.join(', ')}`);
+  process.exit(1);
+}
+const files = allCases.filter((name) => wanted.length === 0 || wanted.includes(name)).map((name) => `${name}.lp`);
 
 let failed = 0;
 for (const file of files) {

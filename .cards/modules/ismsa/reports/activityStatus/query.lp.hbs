@@ -1,0 +1,154 @@
+selectAll.
+
+% The status block of an activity of a governance programme (ismsa/calculations/activityStatus)
+
+% The template has the buttons "Mark as needed" and "Mark as not needed" of an open activity.
+% ismsa/reports/areaPage has a copy of this block, because each nested report with a query is
+% one more solve. Change the block in both places. tests/need-buttons.py compares them.
+
+result({{cardKey}}) :- ismsa_activity({{cardKey}}).
+
+resultField({{cardKey}}, "tone", Tone, "shortText") :-
+    ismsa_activity({{cardKey}}),
+    field({{cardKey}}, "base/fieldTypes/assessment", Assessment),
+    ismsa_assessmentTone(Assessment, Tone).
+
+% An activity that is needed and not done yet gets a line on how to finish it
+
+resultField({{cardKey}}, "notDone", "true", "shortText") :-
+    ismsa_activity({{cardKey}}),
+    field({{cardKey}}, "workflowState", "Needed"),
+    field({{cardKey}}, "base/fieldTypes/assessment", Assessment),
+    not ismsa_homeStepDoneValue(Assessment).
+
+resultField({{cardKey}}, "done", "true", "shortText") :-
+    ismsa_activity({{cardKey}}),
+    field({{cardKey}}, "workflowState", "Needed"),
+    field({{cardKey}}, "base/fieldTypes/assessment", "ok").
+
+% The status of each piece of counted evidence. Evidence that needs attention comes first.
+
+childResultCollection({{cardKey}}, "evidence") :- ismsa_activity({{cardKey}}).
+
+childResult({{cardKey}}, Evidence, "evidence") :-
+    ismsa_activityEvidence({{cardKey}}, Evidence, _, _).
+
+resultField(Evidence, "tone", Tone, "shortText") :-
+    ismsa_activityEvidence({{cardKey}}, Evidence, Assessment, _),
+    ismsa_assessmentTone(Assessment, Tone).
+
+resultField(Evidence, "nextAction", Text, "shortText") :-
+    ismsa_activityEvidence({{cardKey}}, Evidence, _, _),
+    ismsa_evidenceNextAction(Evidence, Text).
+
+resultField(Evidence, "order", Order, "integer") :-
+    ismsa_activityEvidence({{cardKey}}, Evidence, Assessment, _),
+    ismsa_assessmentOrder(Assessment, Order).
+
+resultField(Evidence, "order", 7, "integer") :-
+    ismsa_activityEvidence({{cardKey}}, Evidence, "", _).
+
+order(2, "evidence", 1, "order", "ASC").
+order(2, "evidence", 2, "title", "ASC").
+
+% The policy check failures of the activity itself, for example the checks of the lists
+% (ismsa/calculations/libraryControlChecks)
+
+childResultCollection({{cardKey}}, "ownFailures") :- ismsa_activity({{cardKey}}).
+
+childResult({{cardKey}}, ("ownFailure", Title, Message), "ownFailures") :-
+    ismsa_activity({{cardKey}}),
+    base_policyCheckFailure({{cardKey}}, _, Title, Message).
+
+% A check of an empty list has a neutral chip, and other checks a red one
+% (ismsa_activityFailureAssessment in ismsa/calculations/internalControl).
+
+resultFields(("ownFailure", Title, Message),
+    "message", Message, "shortText",
+    "label", Label, "shortText",
+    "tone", Tone, "shortText") :-
+    childResult({{cardKey}}, ("ownFailure", Title, Message), "ownFailures"),
+    ismsa_activityFailureAssessment({{cardKey}}, Title, Message, Assessment),
+    field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", Label),
+    ismsa_assessmentTone(Assessment, Tone).
+
+order(2, "ownFailures", 1, "message", "ASC").
+
+% Evidence that no longer counts, such as an archived document or a superseded review
+
+childResultCollection({{cardKey}}, "earlier") :- ismsa_activity({{cardKey}}).
+
+childResult({{cardKey}}, Evidence, "earlier") :-
+    ismsa_activityEarlierEvidence({{cardKey}}, Evidence).
+
+order(2, "earlier", 1, "title", "ASC").
+
+% The planned evidence that is missing
+
+childResultCollection({{cardKey}}, "missing") :- ismsa_activity({{cardKey}}).
+
+childResult({{cardKey}}, ("missing", Identifier), "missing") :-
+    ismsa_activityMissingEvidence({{cardKey}}, Identifier, _).
+
+resultField(("missing", Identifier), "title", Title, "shortText") :-
+    ismsa_activityMissingEvidence({{cardKey}}, Identifier, Title).
+
+resultFields(("missing", Identifier),
+    "target", Target, "shortText",
+    "targetTitle", TargetTitle, "shortText") :-
+    ismsa_activityMissingEvidence({{cardKey}}, Identifier, _),
+    ismsa_activityCreate({{cardKey}}, Identifier, _, _, Target),
+    field(Target, "title", TargetTitle).
+
+order(2, "missing", 1, "title", "ASC").
+
+% The cards made from the template of the missing evidence without its identifier
+% (ismsa_activityUnidentifiedEvidence). The block points to them, and the button goes to a
+% collapsible block, so that nobody creates a second card by mistake.
+
+childResultCollection(("missing", Identifier), "unidentified") :-
+    childResult({{cardKey}}, ("missing", Identifier), "missing").
+
+childResult(("missing", Identifier), Card, "unidentified") :-
+    ismsa_activityUnidentifiedEvidence({{cardKey}}, Identifier, Card).
+
+order(3, "unidentified", 1, "title", "ASC").
+
+% A button for each piece of planned evidence. The page shows the buttons for missing
+% evidence and for expired reviews (ismsa_activityReviewExpired) first, and the buttons that replace existing evidence apart, so that the user
+% does not create a duplicate by mistake. A programme has one list of each kind (ismsa_listArea in
+% ismsa/calculations/homeStructure), so a list that exists has no button.
+
+childResultCollection({{cardKey}}, "create") :- ismsa_activity({{cardKey}}).
+childResultCollection({{cardKey}}, "createAnyway") :- ismsa_activity({{cardKey}}).
+childResultCollection({{cardKey}}, "replace") :- ismsa_activity({{cardKey}}).
+
+ismsa_asCreateGroup(Identifier, "create") :-
+    ismsa_activityCreate({{cardKey}}, Identifier, _, _, _),
+    ismsa_activityMissingEvidence({{cardKey}}, Identifier, _),
+    not ismsa_activityUnidentifiedEvidence({{cardKey}}, Identifier, _).
+ismsa_asCreateGroup(Identifier, "create") :-
+    ismsa_activityCreate({{cardKey}}, Identifier, _, _, _),
+    ismsa_activityReviewExpired({{cardKey}}, Identifier).
+ismsa_asCreateGroup(Identifier, "createAnyway") :-
+    ismsa_activityCreate({{cardKey}}, Identifier, _, _, _),
+    ismsa_activityUnidentifiedEvidence({{cardKey}}, Identifier, _).
+ismsa_asCreateGroup(Identifier, "replace") :-
+    ismsa_activityCreate({{cardKey}}, Identifier, _, _, _),
+    not ismsa_activityMissingEvidence({{cardKey}}, Identifier, _),
+    not ismsa_activityReviewExpired({{cardKey}}, Identifier),
+    not ismsa_listArea(Identifier, _).
+
+childResult({{cardKey}}, (Group, Identifier), Group) :-
+    ismsa_asCreateGroup(Identifier, Group).
+
+resultFields((Group, Identifier),
+    "template", Template, "shortText",
+    "buttonLabel", ButtonLabel, "shortText",
+    "parent", Target, "shortText") :-
+    ismsa_asCreateGroup(Identifier, Group),
+    ismsa_activityCreate({{cardKey}}, Identifier, Template, ButtonLabel, Target).
+
+order(2, "create", 1, "buttonLabel", "ASC").
+order(2, "createAnyway", 1, "buttonLabel", "ASC").
+order(2, "replace", 1, "buttonLabel", "ASC").

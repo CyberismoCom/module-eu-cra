@@ -1,4 +1,7 @@
-{{#each results}}
+{{#report}}
+  "name": "ismsa/reports/activityStatus"
+{{/report}}
+
 The people who work for the organisation are suitable for their roles and know their security duties. They lose their access when they change roles or leave.
 
 == How to decide if this activity is needed
@@ -17,24 +20,10 @@ Agree with the people who handle HR how security is part of the employment:
 
 Check once a year that this works, for example with a sample of the people who joined, changed roles, or left during the year.
 
-{{#report}}
-  "name": "ismsa/reports/createEvidence",
-  "identifier": "ismsa_review_human-resources-security",
-  "template": "ismsa/templates/humanResourcesSecurityReview",
-  "buttonLabel": "Create a human resources security review"
-{{/report}}
-
 Check that the review of the year has passed, and that the access of the leavers was removed in time.
-
-== Assessment
-
-{{#report}}
-  "name": "ismsa/reports/internalControlAssessment"
-{{/report}}
 
 == References
 
 * NIS2 (Directive (EU) 2022/2555) Article 21(2)(i)
 * ISO/IEC 27001:2022 Annex A 5.11, 6.1, 6.2, 6.4, 6.5, and 6.6
 
-{{/each}}

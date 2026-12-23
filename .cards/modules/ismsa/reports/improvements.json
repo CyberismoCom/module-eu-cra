@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/reports/improvements",
+    "displayName": "Improvements",
+    "description": "A table of the improvements of a list, with their kind, source, owner, due date, and state",
+    "category": "ISMS report"
+}

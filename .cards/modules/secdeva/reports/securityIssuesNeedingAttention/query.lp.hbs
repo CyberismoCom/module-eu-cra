@@ -34,4 +34,23 @@ childResult(Issue, Asset, "affectedAssets") :-
     childResult(result, Issue, _),
     link(Asset, Issue, "ismsa/linkTypes/presentsRisk").
 
-orderBy("rank", "ASC").
+% The issues can be below any card of the project, and a rank orders only the
+% children of one card. The compound rank gives the order of the navigation tree.
+
+field(Card, "compoundRank", Rank) :-
+    card(Card),
+    not parent(Card, _),
+    field(Card, "rank", Rank).
+
+field(Card, "compoundRank", @concatenate(ParentRank, " - ", Rank)) :-
+    card(Card),
+    parent(Card, Parent),
+    field(Card, "rank", Rank),
+    field(Parent, "compoundRank", ParentRank).
+
+% orderBy sorts only the default collection "results", so each collection has its own order.
+
+order(2, "issuesNeedingAttention", 1, "compoundRank", "ASC").
+order(2, "deferredIssues", 1, "compoundRank", "ASC").
+order(2, "closedIssues", 1, "compoundRank", "ASC").
+order(3, "affectedAssets", 1, "rank", "ASC").

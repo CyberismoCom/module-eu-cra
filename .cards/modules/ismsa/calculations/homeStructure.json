@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/calculations/homeStructure",
+    "displayName": "Structure of a governance programme",
+    "description": "Places the activities of a governance programme in the lists of their area cards (or under the area pages of a development version), and the lists under their area cards. Finds the cards that the buttons move, the current documents of the programme for the list Documents, and hides the empty list Security reviews",
+    "calculation": "calculation.lp"
+}

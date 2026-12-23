@@ -1,0 +1,13 @@
+This area finds the risks to the assets, analyses them, and plans how to treat them. The list Risks under this card holds them, and the list Own controls holds the controls of the organisation that mitigate them. A library can add other lists here, for example the Annex A controls and the Statement of Applicability of ISO/IEC 27001, and the opportunities.
+
+== Risks
+
+{{#report}}
+  "name": "ismsa/reports/areaContentSummary"
+{{/report}}
+
+== Activities
+
+{{#report}}
+  "name": "ismsa/reports/areaPage"
+{{/report}}

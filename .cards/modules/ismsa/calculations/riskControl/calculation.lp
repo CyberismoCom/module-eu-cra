@@ -118,3 +118,17 @@ transitionDenied(Card, "Accept residual risk", "Fill Residual likelihood, impact
 transitionDenied(Card, "Accept residual risk", "Fill Residual likelihood, impact and risk level for this risk before accepting residual risk" ):-
     base_projectCardType(Card, "ismsa/cardTypes/risk"),
     not field(Card, "ismsa/fieldTypes/riskResidualRisk", _).
+
+% An open risk in the Risks list of a governance programme that no asset is linked to
+% (2026-12-22, review of Suvi). It is a notification and not a failed check, because the asset can be
+% in an external register, and some risks concern the whole organisation. The risks of a security
+% project are not in the Risks list, so they do not get it.
+
+notification(Risk, "ISMS", "No asset is linked to this risk",
+    "Link the risk to the assets that it affects, with the link type 'affects asset'. If the asset is in another register, add a link to it in the section 'Related assets'.") :-
+    base_projectCardType(Risk, "ismsa/cardTypes/risk"),
+    not field(Risk, "workflowStateCategory", "closed"),
+    ismsa_inNewHome(Risk),
+    base_projectCardType(List, "ismsa/cardTypes/riskRegister"),
+    ancestor(Risk, List),
+    not link(_, Risk, "ismsa/linkTypes/presentsRisk").

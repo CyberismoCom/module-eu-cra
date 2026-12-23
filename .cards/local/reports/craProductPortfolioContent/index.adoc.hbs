@@ -1,0 +1,86 @@
+{{#each results}}
+This register holds the product portfolio of the organisation. An item covers one product, or several products that have the same answers. For each item, it shows whether the EU Cyber Resilience Act (CRA) applies, in which supply chain role, and in which product category. It is the evidence of the activity "Analyse the product portfolio for the CRA".
+
+For each item, record the origin and the delivery model, and answer the questions about the CRA scope. The supply chain role and the scope are calculated. When the CRA applies, record whether the product includes a remote data processing solution. When the organisation is the manufacturer and all obligations apply, also choose the product category, and record the status of the support period. When the CRA does not apply, write the justification.
+
+Most CRA obligations start on 11 December 2027. If no units of a product are placed on the EU market on or after that date, and no older units get a substantial modification on or after that date, only the reporting obligations of the manufacturer apply. The item has a question about this. You must answer it for a retired product.
+
+In the table, you can edit the delivery model, the supply chain role, the first three answers about the scope, and the product category. Record the other values in the item.
+
+{{#createCards}}
+  "template": "secdeva/templates/portfolioItem",
+  "buttonLabel": "Add a product",
+  "cardKey": "{{this.registerKey}}"
+{{/createCards}}
+
+* Items in the register: *{{this.items}}*
+* In the CRA scope: *{{this.inScope}}*
+* With the reporting obligations only: *{{this.reportingOnly}}*
+* Out of the CRA scope: *{{this.outOfScope}}*
+* CRA scope not known yet: *{{this.toAnalyse}}*
+{{#if this.inScope}}
+* In the CRA scope with a security project: *{{this.withProject}}* of *{{this.inScope}}*
+{{/if}}
+
+{{#if this.items}}
+{{#report}}
+  "name": "base/reports/pieWidget",
+  "title": "CRA scope",
+  "legend": "The items of the register by CRA scope.",
+  "slices": [
+    {"label": "In scope", "value": {{this.inScope}}, "colour": "blue"},
+    {"label": "Reporting obligations only", "value": {{this.reportingOnly}}, "colour": "purple"},
+    {"label": "Out of scope", "value": {{this.outOfScope}}, "colour": "green"},
+    {"label": "Not known yet", "value": {{this.toAnalyse}}, "colour": "yellow"}
+  ]
+{{/report}}
+
+{{/if}}
+{{#if this.roles}}
+{{#report}}
+  "name": "base/reports/barWidget",
+  "title": "In the CRA scope, by supply chain role",
+  "bars": [{{#each this.roles}}{"label": "{{{jsonEscape this.label}}}", "value": {{this.count}} }{{#unless @last}}, {{/unless}}{{/each}}]
+{{/report}}
+
+{{/if}}
+{{#if this.categories}}
+{{#report}}
+  "name": "base/reports/barWidget",
+  "title": "In the CRA scope, by product category",
+  "bars": [{{#each this.categories}}{"label": "{{{jsonEscape this.label}}}", "value": {{this.count}} }{{#unless @last}}, {{/unless}}{{/each}}]
+{{/report}}
+
+{{/if}}
+
+{{#if this.rows}}
+[cols="88,84,107,152,88,101"]
+|===
+| Product | Delivery model | Supply chain role | CRA scope | Product category | Security project
+
+{{#each this.rows}}
+| xref:{{this.key}}.adoc[{{this.title}}]
+| {{#field}}"field": "secdeva/fieldTypes/deliveryModel", "cardKey": "{{this.key}}", "display": "inline"{{/field}}
+| {{#field}}"field": "secdeva/fieldTypes/supplyChainRole", "cardKey": "{{this.key}}", "display": "inline"{{/field}}
+a| *{{#field}}"field": "secdeva/fieldTypes/craScope", "cardKey": "{{this.key}}", "display": "inline"{{/field}}* +
+Digital elements: {{#field}}"field": "secdeva/fieldTypes/craProductWithDigitalElements", "cardKey": "{{this.key}}", "display": "inline"{{/field}} +
+Excluded: {{#field}}"field": "secdeva/fieldTypes/craExclusion", "cardKey": "{{this.key}}", "display": "inline"{{/field}} +
+EU market: {{#field}}"field": "secdeva/fieldTypes/craEuMarket", "cardKey": "{{this.key}}", "display": "inline"{{/field}}
+| {{#field}}"field": "secdeva/fieldTypes/craProductCategory", "cardKey": "{{this.key}}", "display": "inline"{{/field}}
+a| {{#if this.projectKey}}xref:{{this.projectKey}}.adoc[{{this.projectTitle}}] +
+{{#if this.noScore}}No CRA score yet{{else}}CRA score: {{this.score}}%{{/if}}{{else}}{{#if this.createProject}}
+{{#createCards}}
+  "template": "secdeva/templates/project2",
+  "buttonLabel": "Create a project",
+  "cardKey": "root",
+  "link": {
+    "linkType": "secdeva/linkTypes/developedIn",
+    "direction": "outbound",
+    "cardKey": "{{this.key}}"
+  }
+{{/createCards}}
+{{/if}}{{/if}}
+{{/each}}
+|===
+{{/if}}
+{{/each}}

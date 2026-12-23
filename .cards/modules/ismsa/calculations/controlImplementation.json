@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/calculations/controlImplementation",
+    "displayName": "Control implementation",
+    "description": "Links each ISO/IEC 27001 Annex A control to the activities of its governance programme that implement it",
+    "calculation": "calculation.lp"
+}

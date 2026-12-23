@@ -1,3 +1,6 @@
+% Deprecated since 1.17.0: ismsa/reports/homeContent has this block itself, so that the home card needs
+% one solve only. The report stays until the next major version, for cards that use it.
+
 % What each library of the home covers. The facts are in ismsa/calculations/homeLibraries.
 
 result(result).
@@ -15,8 +18,11 @@ resultField(("coverage", Library), "title", Title, "shortText") :-
 resultField(("coverage", Library), "covers", Covers, "shortText") :-
     ismsa_libraryCoverage(Library, Covers, _).
 
+% The text "Does not cover" depends on the libraries of the programme
+% (ismsa_homeLibraryNotCovered in ismsa/calculations/homeLibraries).
+
 resultField(("coverage", Library), "notCovered", NotCovered, "shortText") :-
-    ismsa_libraryCoverage(Library, _, NotCovered).
+    ismsa_homeLibraryNotCovered({{cardKey}}, Library, NotCovered).
 
 resultField(("coverage", Library), "rank", Rank, "integer") :-
     ismsa_libraryCoverage(Library, _, _),

@@ -1,4 +1,18 @@
+% The dashboard shows the content of several reports. Each nested report with a
+% query runs the whole logic program one more time, so this query also gives
+% the facts for the security issues, the policy checks, the periodic reviews,
+% and the libraries. Only the notice of an old project is a nested report. The
+% reports secdeva/reports/securityIssuesNeedingAttention, projectPolicyChecks,
+% periodicReviews, and projectExtensions show the same content on other pages.
+% Change them together: the cases dashboard-* in tests/reportCases compare them.
+
 selectAll.
+select(2, "issuesNeedingAttention", "policyChecks").
+select(2, "deferredIssues", "policyChecks").
+select(2, "closedIssues", "policyChecks").
+select(2, "failures", "policyChecks").
+select(2, "successes", "policyChecks").
+select(2, "reviews", "policyChecks").
 
 result(result).
 
@@ -135,8 +149,140 @@ resultField(Control, "dashboardOrder", Index, "integer") :-
   secdeva_dashboardProject(Project),
   secdeva_projectStepIndex(Project, Index, Control).
 
+% The phase of each activity, as the governance programme of ismsa shows the
+% area of each step (E20-D31)
+
+field(Control, "dashboardPhase", PhaseTitle) :-
+  secdeva_dashboardProject(Project),
+  secdeva_projectStepIndex(Project, _, Control),
+  secdeva_projectControlPhase(Project, Control, Phase, _),
+  field(Phase, "title", PhaseTitle).
+
 field(Control, "dashboardDone", "true") :-
   secdeva_dashboardProject(Project),
   secdeva_projectStepDone(Project, Control).
 
 order(2, "allSteps", 1, "dashboardOrder", "ASC").
+
+% The notice of a project from an earlier version of the template
+
+resultField(result, "needsUpdate", "true", "shortText") :-
+  secdeva_dashboardProject(Project),
+  not secdeva_outerProject({{cardKey}}, Project),
+  secdeva_projectNeedsUpdate(Project).
+
+% The security issues, as in secdeva/reports/securityIssuesNeedingAttention
+
+secdeva_dashboardIssue(Issue) :-
+  secdeva_dashboardProject(Project),
+  field(Issue, "cardType", "secdeva/cardTypes/securityIssue"),
+  secdeva_closestProject(Issue, Project).
+
+childResult(result, Issue, "issuesNeedingAttention") :-
+  secdeva_dashboardIssue(Issue),
+  not field(Issue, "workflowStateCategory", "closed"),
+  not field(Issue, "workflowState", "Fix deferred").
+
+childResult(result, Issue, "deferredIssues") :-
+  secdeva_dashboardIssue(Issue),
+  field(Issue, "workflowState", "Fix deferred").
+
+childResult(result, Issue, "closedIssues") :-
+  secdeva_dashboardIssue(Issue),
+  field(Issue, "workflowStateCategory", "closed").
+
+resultField(result, "deferredIssueCount", N, "integer") :-
+  N = #count { Issue : childResult(result, Issue, "deferredIssues") }.
+
+resultField(result, "closedIssueCount", N, "integer") :-
+  N = #count { Issue : childResult(result, Issue, "closedIssues") }.
+
+childResult(Issue, Asset, "affectedAssets") :-
+  secdeva_dashboardIssue(Issue),
+  link(Asset, Issue, "ismsa/linkTypes/presentsRisk").
+
+order(2, "issuesNeedingAttention", 1, "dashboardTreeRank", "ASC").
+order(2, "deferredIssues", 1, "dashboardTreeRank", "ASC").
+order(2, "closedIssues", 1, "dashboardTreeRank", "ASC").
+order(3, "affectedAssets", 1, "rank", "ASC").
+
+% The policy checks, as in secdeva/reports/projectPolicyChecks, in the order of
+% the navigation tree. The project card comes first.
+
+childResult(result, Card, "failures") :-
+  secdeva_dashboardProject(Project),
+  base_policyCheckFailure(Card, _, _, _),
+  secdeva_closestProject(Card, Project).
+
+childResult(result, Card, "successes") :-
+  secdeva_dashboardProject(Project),
+  policyCheckSuccess(Card, _, _),
+  secdeva_closestProject(Card, Project).
+
+resultField(Project, "dashboardTreeRank", "", "shortText") :-
+  secdeva_dashboardProject(Project).
+
+resultField(Card, "dashboardTreeRank", Rank, "shortText") :-
+  secdeva_dashboardProject(Project),
+  secdeva_projectTreeRank(Project, Card, Rank).
+
+order(2, "failures", 1, "dashboardTreeRank", "ASC").
+order(2, "successes", 1, "dashboardTreeRank", "ASC").
+
+% The periodic reviews, as in secdeva/reports/periodicReviews
+
+childObject(result, Register, "register") :-
+  secdeva_dashboardReviewRegister(Register).
+
+childResult(result, Review, "reviews") :-
+  secdeva_dashboardProject(Project),
+  secdeva_closestProject(Review, Project),
+  field(Review, "base/fieldTypes/identifier", "secdeva_review_periodic").
+
+order(2, "reviews", 1, "title", "DESC").
+
+% The libraries, as in secdeva/reports/projectExtensions
+
+secdeva_dashboardLibrary(Library) :-
+  secdeva_dashboardProject(Project),
+  secdeva_installableExtension(_, Library, Template, _),
+  secdeva_extensionPoint(Project, Template, _).
+
+secdeva_dashboardLibrary(Library) :-
+  secdeva_dashboardProject(Project),
+  secdeva_projectLibraryRequired(Project, Library).
+
+secdeva_dashboardLibraryOpen(Library) :-
+  secdeva_dashboardProject(Project),
+  secdeva_dashboardLibrary(Library),
+  secdeva_libraryPartToAdd(Project, Library, _, _).
+
+secdeva_dashboardLibraryBlocked(Library) :-
+  secdeva_dashboardProject(Project),
+  secdeva_dashboardLibrary(Library),
+  secdeva_installableExtension(_, Library, Template, _),
+  not secdeva_extensionPoint(Project, Template, _).
+
+childResult(result, ("library", Library), "librariesToAdd") :-
+  secdeva_dashboardLibraryOpen(Library).
+
+childResult(result, ("library", Library), "librariesBlocked") :-
+  secdeva_dashboardLibraryBlocked(Library).
+
+childResult(result, ("library", Library), "librariesInProject") :-
+  secdeva_dashboardLibrary(Library),
+  not secdeva_dashboardLibraryOpen(Library),
+  not secdeva_dashboardLibraryBlocked(Library).
+
+resultField(("library", Library), "name", Library, "shortText") :-
+  secdeva_dashboardLibrary(Library).
+
+resultField(("library", Library), "partly", "true", "shortText") :-
+  secdeva_dashboardProject(Project),
+  secdeva_dashboardLibraryOpen(Library),
+  secdeva_installableExtension(_, Library, Template, _),
+  secdeva_extensionAdded(Project, Template).
+
+order(2, "librariesToAdd", 1, "name", "ASC").
+order(2, "librariesBlocked", 1, "name", "ASC").
+order(2, "librariesInProject", 1, "name", "ASC").

@@ -1,0 +1,33 @@
+result(result).
+
+{{#if (eq requirement "register")}}
+% The requirements of the register, with their assessments
+
+childResultCollection(result, "requirements").
+
+eucra_corRequirement(Requirement) :-
+    parent(Requirement, {{cardKey}}),
+    base_projectCardType(Requirement, "ismsa/cardTypes/assessedComplianceRequirement").
+
+childResult(result, Requirement, "requirements") :-
+    eucra_corRequirement(Requirement).
+
+resultField(Requirement, "title", Title, "shortText") :-
+    eucra_corRequirement(Requirement),
+    field(Requirement, "title", Title).
+
+resultField(Requirement, "assessment", Name, "shortText") :-
+    eucra_corRequirement(Requirement),
+    field(Requirement, "base/fieldTypes/assessment", Assessment),
+    field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", Name).
+
+resultField(Requirement, "explanation", Explanation, "shortText") :-
+    eucra_corRequirement(Requirement),
+    field(Requirement, "base/fieldTypes/assessmentExplanation", Explanation).
+
+order(2, "requirements", 1, "rank", "ASC").
+
+resultField(Requirement, "rank", Rank, "shortText") :-
+    eucra_corRequirement(Requirement),
+    field(Requirement, "rank", Rank).
+{{/if}}

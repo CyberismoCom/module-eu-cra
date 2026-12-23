@@ -1,0 +1,3 @@
+When the incident affects the information or the services of a customer. Check the customer contracts for the deadline, the event that starts it, and the contact person.
+
+When the organisation processes personal data for a customer, tell the customer about a personal data breach without undue delay (GDPR Article 33(2)).

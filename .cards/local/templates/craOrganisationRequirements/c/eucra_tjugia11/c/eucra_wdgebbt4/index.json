@@ -1,0 +1,12 @@
+{
+    "title": "Article 14(1): Notify actively exploited vulnerabilities",
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|b",
+    "lastUpdated": "2026-11-23T15:58:09.158Z",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "eucra_organisation_art-14-1",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/adoptionStep": "step2"
+}

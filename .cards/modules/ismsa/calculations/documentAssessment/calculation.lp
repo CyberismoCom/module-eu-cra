@@ -1,22 +1,37 @@
+% The assessment of a document
+%
+% ismsa_assessedDocumentType(CardType): the cards of this type are documents, and the rules below
+% assess them. The Statement of Applicability has a card type of its own. It has an assessment, so
+% that it can be the planned evidence of an activity (E20-D30). The other rules of ismsa that read
+% documents use ismsa_assessedDocument too: the documents of the programme and their summary, the
+% evidence that moves, the archived records, and the conflicts of duties.
+
+ismsa_assessedDocumentType("base/cardTypes/controlledDocument").
+ismsa_assessedDocumentType("ismsa/cardTypes/statementOfApplicability").
+
+ismsa_assessedDocument(Document) :-
+    ismsa_assessedDocumentType(CardType),
+    base_projectCardType(Document, CardType).
+
 % Helper: true when a document has an open review task with policy check failures
 ismsa_reviewTaskPolicyFailure(Document) :-
     parent(ReviewTask, Document),
-    base_projectCardType(Document, "base/cardTypes/controlledDocument"),
+    ismsa_assessedDocument(Document),
     base_projectCardType(ReviewTask, "base/cardTypes/reviewTask"),
     base_policyCheckFailure(ReviewTask, _, _, _).
 
 % Assessment: "open" when the document is in initial state or not yet approved without policy failures
 
 field(Document, "base/fieldTypes/assessment", "open") :-
-    base_projectCardType(Document, "base/cardTypes/controlledDocument"),
+    ismsa_assessedDocument(Document),
     field(Document, "workflowStateCategory", "initial").
 
 field(Document, "base/fieldTypes/assessmentExplanation", "The document has not yet been submitted for approval") :-
-    base_projectCardType(Document, "base/cardTypes/controlledDocument"),
+    ismsa_assessedDocument(Document),
     field(Document, "workflowStateCategory", "initial").
 
 field(Document, "base/fieldTypes/assessment", "open") :-
-    base_projectCardType(Document, "base/cardTypes/controlledDocument"),
+    ismsa_assessedDocument(Document),
     not field(Document, "workflowStateCategory", "initial"),
     not field(Document, "workflowState", "Approved"),
     not field(Document, "workflowState", "Archived"),
@@ -24,7 +39,7 @@ field(Document, "base/fieldTypes/assessment", "open") :-
     not ismsa_reviewTaskPolicyFailure(Document).
 
 field(Document, "base/fieldTypes/assessmentExplanation", "The document is being prepared or reviewed") :-
-    base_projectCardType(Document, "base/cardTypes/controlledDocument"),
+    ismsa_assessedDocument(Document),
     not field(Document, "workflowStateCategory", "initial"),
     not field(Document, "workflowState", "Approved"),
     not field(Document, "workflowState", "Archived"),
@@ -34,19 +49,19 @@ field(Document, "base/fieldTypes/assessmentExplanation", "The document is being 
 % Assessment: "notOk" when the document has policy check failures
 
 field(Document, "base/fieldTypes/assessment", "notOk") :-
-    base_projectCardType(Document, "base/cardTypes/controlledDocument"),
+    ismsa_assessedDocument(Document),
     not field(Document, "workflowStateCategory", "initial"),
     not field(Document, "workflowState", "Archived"),
     base_policyCheckFailure(Document, _, _, _).
 
 field(Document, "base/fieldTypes/assessmentExplanation", "The document has policy check failures") :-
-    base_projectCardType(Document, "base/cardTypes/controlledDocument"),
+    ismsa_assessedDocument(Document),
     not field(Document, "workflowStateCategory", "initial"),
     not field(Document, "workflowState", "Archived"),
     base_policyCheckFailure(Document, _, _, _).
 
 field(Document, "base/fieldTypes/assessment", "notOk") :-
-    base_projectCardType(Document, "base/cardTypes/controlledDocument"),
+    ismsa_assessedDocument(Document),
     not field(Document, "workflowStateCategory", "initial"),
     not field(Document, "workflowState", "Approved"),
     not field(Document, "workflowState", "Archived"),
@@ -54,7 +69,7 @@ field(Document, "base/fieldTypes/assessment", "notOk") :-
     ismsa_reviewTaskPolicyFailure(Document).
 
 field(Document, "base/fieldTypes/assessmentExplanation", "One or more review tasks have policy check failures") :-
-    base_projectCardType(Document, "base/cardTypes/controlledDocument"),
+    ismsa_assessedDocument(Document),
     not field(Document, "workflowStateCategory", "initial"),
     not field(Document, "workflowState", "Approved"),
     not field(Document, "workflowState", "Archived"),
@@ -64,12 +79,12 @@ field(Document, "base/fieldTypes/assessmentExplanation", "One or more review tas
 % Assessment: "ok" when the document is approved and has no policy check failures
 
 field(Document, "base/fieldTypes/assessment", "ok") :-
-    base_projectCardType(Document, "base/cardTypes/controlledDocument"),
+    ismsa_assessedDocument(Document),
     field(Document, "workflowState", "Approved"),
     not base_policyCheckFailure(Document, _, _, _).
 
 field(Document, "base/fieldTypes/assessmentExplanation", "The document is approved and has no policy check failures") :-
-    base_projectCardType(Document, "base/cardTypes/controlledDocument"),
+    ismsa_assessedDocument(Document),
     field(Document, "workflowState", "Approved"),
     not base_policyCheckFailure(Document, _, _, _).
 
@@ -85,9 +100,9 @@ field(Document, "base/fieldTypes/assessmentExplanation", "The document is approv
 % out, so that each document gets exactly one assessment.
 
 field(Document, "base/fieldTypes/assessment", "notApplicable") :-
-    base_projectCardType(Document, "base/cardTypes/controlledDocument"),
+    ismsa_assessedDocument(Document),
     field(Document, "workflowState", "Archived").
 
 field(Document, "base/fieldTypes/assessmentExplanation", "The document has been archived") :-
-    base_projectCardType(Document, "base/cardTypes/controlledDocument"),
+    ismsa_assessedDocument(Document),
     field(Document, "workflowState", "Archived").

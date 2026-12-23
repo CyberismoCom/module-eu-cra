@@ -81,6 +81,10 @@
             "displayName": "",
             "isCalculated": false,
             "enableOverride": false
+        },
+        {
+            "name": "ismsa/fieldTypes/assetContinuityTesting",
+            "isCalculated": false
         }
     ],
     "alwaysVisibleFields": [
@@ -96,7 +100,8 @@
         "ismsa/fieldTypes/assetAccessControl",
         "ismsa/fieldTypes/assetUpdates",
         "ismsa/fieldTypes/assetBackups",
-        "ismsa/fieldTypes/assetLoggingAndMonitoring"
+        "ismsa/fieldTypes/assetLoggingAndMonitoring",
+        "ismsa/fieldTypes/assetContinuityTesting"
     ],
     "optionallyVisibleFields": [
         "ismsa/fieldTypes/assetPublisher",

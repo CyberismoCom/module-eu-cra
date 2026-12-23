@@ -1,0 +1,12 @@
+{
+    "title": "Activities",
+    "cardType": "ismsa/cardTypes/register",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|b",
+    "lastUpdated": "2026-12-17T14:50:19.205Z",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/adoptionStep": "step1",
+    "ismsa/fieldTypes/progress": "internal-control-progress",
+    "base/fieldTypes/identifier": "ismsa_register_area-activities"
+}

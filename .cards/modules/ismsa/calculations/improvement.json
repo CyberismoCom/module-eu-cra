@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/calculations/improvement",
+    "displayName": "Improvements",
+    "calculation": "calculation.lp",
+    "description": "The checks of the improvements and the assessment of the Improvements list"
+}

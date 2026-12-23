@@ -1,0 +1,12 @@
+{
+    "title": "Article 13(22): Cooperate with market surveillance authorities",
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|j",
+    "lastUpdated": "2026-11-23T15:58:44.362Z",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "eucra_organisation_art-13-22",
+    "ismsa/fieldTypes/requirementOrigin": "EU Cyber Resilience Act (Regulation (EU) 2024/2847)",
+    "base/fieldTypes/adoptionStep": "step2"
+}

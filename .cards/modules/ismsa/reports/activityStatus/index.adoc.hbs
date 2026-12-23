@@ -1,0 +1,147 @@
+{{#each results}}
+[.{{this.tone}}]
+====
+[.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* {{#if this.[base/fieldTypes/assessmentExplanation]}}{{{this.[base/fieldTypes/assessmentExplanation]}}}.{{/if}}
+
+{{#if this.notDone}}
+The activity is done when it has all its planned evidence, all the evidence that counts is OK, and neither the activity nor that evidence fails a policy check.
+
+{{/if}}
+{{#if this.done}}
+When the organisation, its products, or the regulation change, check whether the evidence needs an update.
+
+{{/if}}
+{{#each this.ownFailures}}
+* [.badge.{{this.tone}}]*{{this.label}}* {{{this.message}}}
+{{/each}}
+
+{{#if (eq this.workflowState "Open")}}
+Decide whether the governance programme needs this activity.
+
+[.actions]
+--
+{{#action}}
+  "buttonLabel": "Mark as needed",
+  "actions": [
+    {{#quoted}}
+    transition({{this.key}}, "Mark as needed").
+    {{/quoted}}
+  ]
+{{/action}}
+
+--
+
+If the programme does not need it, write why: {{#field}}"cardKey": "{{this.key}}", "field": "base/fieldTypes/justification", "display": "inline"{{/field}}
+
+{{#if this.[base/fieldTypes/justification]}}
+[.actions]
+--
+{{#action}}
+  "buttonLabel": "Mark as not needed",
+  "variant": "outlined",
+  "actions": [
+    {{#quoted}}
+    transition({{this.key}}, "Mark as not needed").
+    {{/quoted}}
+  ]
+{{/action}}
+
+--
+{{else}}
+After you write the reason, a button to mark the activity as not needed appears here.
+{{/if}}
+{{/if}}
+
+{{#each this.evidence}}
+* {{#if this.[base/fieldTypes/assessment]}}[.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* {{/if}}xref:{{this.key}}.adoc[{{{this.title}}}]{{#if this.[base/fieldTypes/assessmentExplanation]}}: {{{this.[base/fieldTypes/assessmentExplanation]}}}{{/if}}
+{{#if this.nextAction}}
+** _Next:_ {{this.nextAction}}
+{{/if}}
+{{/each}}
+
+{{#if (eq this.workflowState "Needed")}}
+{{#each this.missing}}
+{{#if this.unidentified}}
+* [.badge.neutral]*Missing* {{{this.title}}}: a card made from its template without an identifier does not count. If a card below is the {{{this.title}}}, set its identifier as the notification of the card tells.
+{{#each this.unidentified}}
+** xref:{{this.key}}.adoc[{{{this.title}}}]
+{{/each}}
+{{else}}
+* [.badge.neutral]*Missing* {{{this.title}}}{{#if this.target}}: the button creates it in xref:{{this.target}}.adoc[{{{this.targetTitle}}}]{{/if}}
+{{/if}}
+{{/each}}
+
+{{#if this.create}}
+[.actions]
+--
+{{#each this.create}}
+{{#createCards}}
+  "template": "{{this.template}}",
+  "buttonLabel": "{{this.buttonLabel}}",
+  "cardKey": "{{this.parent}}",
+  "variant": "outlined"
+{{/createCards}}
+
+{{/each}}
+--
+{{/if}}
+
+{{#if this.createAnyway}}
+.Create new evidence
+[%collapsible]
+=====
+Create a new card only when no card above is the evidence.
+
+[.actions]
+--
+{{#each this.createAnyway}}
+{{#createCards}}
+  "template": "{{this.template}}",
+  "buttonLabel": "{{this.buttonLabel}}",
+  "cardKey": "{{this.parent}}",
+  "variant": "outlined"
+{{/createCards}}
+
+{{/each}}
+--
+=====
+{{/if}}
+
+{{#if this.replace}}
+.Replace evidence
+[%collapsible]
+=====
+The activity already has this evidence. Create a new card only when the existing one is out of date.
+
+[.actions]
+--
+{{#each this.replace}}
+{{#createCards}}
+  "template": "{{this.template}}",
+  "buttonLabel": "{{this.buttonLabel}}",
+  "cardKey": "{{this.parent}}",
+  "variant": "outlined"
+{{/createCards}}
+
+{{/each}}
+--
+=====
+{{/if}}
+{{/if}}
+
+{{#if this.earlier}}
+.Evidence that does not count
+[%collapsible]
+=====
+{{#each this.earlier}}
+* xref:{{this.key}}.adoc[{{{this.title}}}] ({{this.workflowState}})
+{{/each}}
+=====
+{{/if}}
+====
+{{else}}
+{{#report}}
+  "name": "ismsa/reports/internalControlAssessment",
+  "cardKey": "{{cardKey}}"
+{{/report}}
+{{/each}}

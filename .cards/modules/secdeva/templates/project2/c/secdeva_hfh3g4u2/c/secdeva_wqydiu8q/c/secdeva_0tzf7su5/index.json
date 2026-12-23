@@ -2,7 +2,7 @@
     "title": "Security issues",
     "cardType": "secdeva/cardTypes/securityIssueRegister",
     "workflowState": "",
-    "rank": "0|bw",
+    "rank": "0|d",
     "lastUpdated": "2026-08-28T21:35:55.240Z",
     "links": [],
     "base/fieldTypes/identifier": "secdeva_register_security-issues",

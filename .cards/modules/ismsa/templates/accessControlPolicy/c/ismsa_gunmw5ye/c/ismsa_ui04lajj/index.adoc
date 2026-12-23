@@ -1,0 +1,22 @@
+== Task description
+
+Review the access control and acceptable use policy.
+
+[NOTE]
+.Review instructions
+====
+* Check that the policy covers the systems and the services in use, including the AI tools and the integrations.
+* Check that the approvers and the owners of access are named and still correct.
+* Check that the classification levels and handling rules suit the information of the organisation.
+* Check that the rules for remote work and removable media match how people work.
+* Check the findings of the access rights reviews of the year, and change the policy if they show a gap.
+* Check that each exception has a reason, a risk, and an end date, and that expired exceptions are closed.
+====
+
+To review the document, set the reviewer in the *Owner* field of this card. If the document is ready to be approved, transition this task to *Closed as done*. If the document needs changes, transition this task to *Changes required*.
+
+NOTE: The reviewer cannot be the same person as the owner or the approver of the document.
+
+== Review notes
+
+#TODO: Add the review notes here.#

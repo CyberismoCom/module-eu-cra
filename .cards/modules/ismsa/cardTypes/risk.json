@@ -9,6 +9,16 @@
             "enableOverride": true
         },
         {
+            "name": "base/fieldTypes/assessment",
+            "isCalculated": true,
+            "enableOverride": true
+        },
+        {
+            "name": "base/fieldTypes/assessmentExplanation",
+            "isCalculated": true,
+            "enableOverride": true
+        },
+        {
             "name": "base/fieldTypes/identifier",
             "isCalculated": false
         },
@@ -50,6 +60,8 @@
     ],
     "alwaysVisibleFields": [
         "base/fieldTypes/owner",
+        "base/fieldTypes/assessment",
+        "base/fieldTypes/assessmentExplanation",
         "base/fieldTypes/informationClassification",
         "ismsa/fieldTypes/riskInitialLikelihood",
         "ismsa/fieldTypes/riskInitialImpact",

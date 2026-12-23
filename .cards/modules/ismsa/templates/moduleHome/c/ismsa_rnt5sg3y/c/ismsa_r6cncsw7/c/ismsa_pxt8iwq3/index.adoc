@@ -2,7 +2,7 @@ This document describes how assets are managed at #Company#.
 
 == Introduction
 
-An asset in anything that has value to the organisation and therefore requires protection.
+An asset is anything that has value to the organisation and therefore requires protection.
 Asset can be divided into two categories:
 
 * *Primary Assets*: Core business processes, functions and services;

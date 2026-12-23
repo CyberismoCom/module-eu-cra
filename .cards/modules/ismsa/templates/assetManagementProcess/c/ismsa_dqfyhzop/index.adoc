@@ -2,114 +2,140 @@ This document describes how the organisation manages its assets in the scope of 
 
 == Introduction
 
-An asset is anything that has value to the organisation and therefore requires protection.
-Assets can be divided into two categories:
+An asset is anything that has value to the organisation and that needs protection. The assets are in three groups:
 
-* *Primary Assets*: Core business processes, functions and services;
-Information and Data servicing business processes and/or activities of the organisation
-
-* *Supporting Assets*: Hardware, devices and equipment, software and applications, roles,
-locations and utilities, organisational infrastructure (e.g. policies, procedures and supporting ICT services)
+* *Primary assets*: the business processes, functions, and services.
+* *Data assets*: the information and data. They are a group of their own, because the same data can be a primary asset in one organisation and a supporting asset in another.
+* *Supporting assets*: the assets that the primary assets and the data assets depend on. Examples are information systems, suppliers, devices and equipment, AI tools, locations, and the people in their roles.
 
 == Roles and responsibilities
 
 [width="100%",cols="5,7,15",options="header"]
-|=========================================================
+|===
 |Role |Person |Responsibilities
 
-|Business Process Owner
+|Business process owner
 |The owner of each business process in the primary assets of the Assets list
 a|
-* Ensures critical assets with their dependencies are identified and recorded in the Assets list
+* Makes sure that the critical assets and their dependencies are identified and recorded in the Assets list.
 
-|Asset Owner  |Defined for each asset in the Assets list
+|Asset owner
+|The owner of each asset in the Assets list
 a|
-* Determines the value of an asset to the organisation.
-
-* Ensures assets are sufficiently protected regardless of their location by identifying and mitigating information security risks related to asset
-
-|=========================================================
+* Decides the value of the asset to the organisation.
+* Makes sure that the asset is protected wherever it is, and that the information security risks of the asset are identified and treated.
+|===
 
 == Process description
 
-Assets are recorded in the Assets list. If assets (with relevant details) for some categories are already recorded in some other tool, it is enough to add link for reference.
+The assets are recorded in the Assets list. If the details of some assets are already in another tool, a link to that tool is enough.
 
+=== Step 1: Identify the primary assets and the data assets, their owners, and their locations
 
-=== STEP 1: Identify primary assets, asset owners and locations (incl. backups)
+* The core business processes, functions, and services. Record them in the list Primary assets.
+* The critical information and data in all forms, for example in storage and in transmission, with their locations and backups. Record them in the list Data assets, with the template "Data asset".
 
-. Core Business Processes, Functions and Services
+=== Step 2: Identify the supporting assets, their owners, and their locations
 
-. Critical Information/Data (including locations and backups) in all forms (storage, transmission etc) that is of value
+* Information systems.
+* Suppliers.
+* Devices and equipment.
+* AI tools and services, and the AI features of other services. They are recorded in the AI tools list when the programme has the AI use basics library.
 
+Record in each supporting asset the primary assets and the data assets that depend on it.
 
-=== STEP 2: Identify supporting assets, asset owners and locations
+=== Step 3: Classify the assets
 
-. Information systems
+Each asset has an owner and these fields:
 
-. Suppliers
+* *Overall asset criticality*: High, Medium, or Low.
+* *Risk evaluation needed*: Yes or No.
 
-. Information/Data (including locations and backups) in all forms (storage, transmission etc) that is of value
+The other criticality fields give the details behind the overall criticality:
 
-. Hardware, devices and equipment
+* *Criticality of confidentiality*: High (disclosure has significant business impacts), Medium (disclosure is not wanted, but it can be tolerated), Low (the asset is public, or disclosure causes no harm), or Not applicable.
+* *Criticality of integrity*: High (unauthorised changes have significant business impacts), Medium (some changes can be tolerated), Low (integrity does not matter for decisions or for the business), or Not applicable.
+* *Criticality of availability*: High (an outage of hours has significant business impacts), Medium (days), Low (weeks or longer), or Not applicable. Use the same limits as the maximum outage in the business continuity and recovery plan.
+* *Criticality for health, safety and environment (HSE)*: High, Medium, Low, or Not applicable.
+* *Criticality for compliance*: High, Medium, Low, or Not applicable. It says how much the asset matters for meeting laws, regulations, and contracts.
 
-. AI tools and services, and the AI features of other services. They are recorded in the AI tools list when the programme has the AI use basics library
+The overall asset criticality summarises the other criticalities. It is usually at least as high as the highest of them.
 
-=== STEP 3: Classify assets
+The field *Asset criticality requirement* of the Assets list says which criticality fields are required:
 
-Each asset category has their own classification/valuation scheme. All assets are classified at least from the following perspectives:
+* *Overall criticality required*: each asset needs only the overall criticality. This is a light start. Data assets also need the criticality of confidentiality, integrity, and availability.
+* *All criticality fields required*: each asset needs all the criticality fields above. AI assets have only the overall criticality.
 
-* *Overall asset criticality*: High, Medium, Low
+A risk evaluation is required for each asset that is critical for the operations (Overall asset criticality: High). It can also be made for other assets when there is a reason, for example the protection of the brand.
 
-* *Criticality of confidentiality*: High (disclosure would have significant business impacts), Medium (disclosure would be undesirable but tolerable), Low (the asset is public, or disclosure would be harmless), Not Applicable
-
-* *Criticality of integrity*: High (unauthorised changes have significant business impacts), Medium (some changes are tolerable), Low (integrity not relevant for decisions/business), Not Applicable
-
-* *Criticality of availability*: High (days), Medium (weeks), Low (months), Not Applicable
-
-* *Criticality for health, safety and environment (HSE)*: High, Medium, Low, Not Applicable
-
-* *Risk evaluation needed*: Yes, No
-
-Overall asset criticality summarises the four criticality dimensions above, and it should usually be at least as high as the highest of them.
-
-Risk evaluation is mandatory for assets that are critical for operations (Overall asset criticality: High), but can also be conducted for non-critical assets, if justifiable (e.g. from brand-protection perspective).
+When the overall criticality of a supporting asset is High, set the field *Continuity testing* too. It says whether the organisation or the supplier tests the continuity and the recovery of the asset, or that nobody tests them. AI assets do not have this field.
 
 [NOTE]
 ====
-*Criticality of confidentiality is not the same thing as information classification.*
+*Criticality of confidentiality is not the same as information classification.*
 
-The *Classification of this card* field (public, internal, confidential) states how sensitive the asset *card* is, i.e. who is allowed to read this description of the asset. It says nothing about how sensitive the asset itself is.
+The field *Classification of this card* (public, internal, or confidential) says how sensitive the asset *card* is, that is, who can read this description of the asset. It says nothing about how sensitive the asset itself is.
 
 How sensitive the *asset* is, is recorded in *Criticality of confidentiality*.
 ====
 
-Additionally, information/Data and Information systems are classified at least against the following aspect:
+Each type of asset also has required fields of its own:
 
-* *Data categories*: for example Personal data, Sensitive personal data, Credentials, and Operational data
+[cols="1,3",options="header"]
+|===
+|Type of asset |Required fields
 
-Additional attributes can be specified in the Assets list for each asset type as needed.
+|Data asset
+|Data categories (for example personal data, sensitive personal data, credentials, and operational data) and location
 
-*Note*: If personal data is involved, related processing activities shall be documented into Records of Processing Activities (ROPA).
+|Information system
+|Access control, security updates, backups, and logging and monitoring
 
-=== STEP 4: Protect and maintain assets
+|Device
+|Access control, security updates, and backups
 
-Asset owner is responsible for ensuring that risks related to their asset are identified as needed and their assets are sufficiently protected and maintained.
+|Supplier
+|Provided services and contact details
 
-Risks related to most important assets are managed in accordance with the Risk Management process.
+|AI asset
+|Information allowed, training data use, EU AI Act risk category, and human oversight
+|===
 
-=== STEP 5: Asset disposal
+The field *Data categories* is optional for the other types of assets. Set it when the asset processes personal data or other sensitive data.
 
-When assets are no longer needed, they are disposed-off in a secure manner. More detailed device asset disposal principles are covered in IT documentation.
+More fields can be added in the Assets list for each type of asset when they are needed.
 
-== Document/Process Maintenance and enforcement
+NOTE: If an asset includes personal data, record the processing activities in the record of processing activities (GDPR Article 30).
+
+=== Step 4: Protect and maintain the assets
+
+The asset owner makes sure that the risks of the asset are identified when needed, and that the asset is protected and maintained.
+
+The risks of the most important assets are managed in the risk management process.
+
+=== Step 5: Dispose of the assets
+
+When an asset is no longer needed, it is disposed of in a secure way. #TODO: Name the document that gives the rules for the disposal of devices, for example the IT instructions.#
+
+== Process criteria
+
+The process is followed when:
+
+* #TODO: Name the criteria that show that the process works, for example the deadlines of the steps, the approvals, and the records that each step leaves.#
+
+The owner of the process checks the criteria at least once a year, and when something has changed. When the programme has the Security reviews list, the quarterly security reviews in that list also check them.
+
+== Maintenance
 
 The asset owners review the Assets list at least once a year, in the review of the Assets list.
 
-== Related documents/processes
+== Related documents
 
 * Risk management process
+* Access control and acceptable use policy, when the programme has the security operations basics library
 
-== Relevant requirements/controls
+== Relevant requirements
+
 
 The most relevant references in ISO/IEC 27001:2022 are:
 
@@ -120,7 +146,7 @@ The most relevant references in ISO/IEC 27001:2022 are:
 * ISO/IEC 27001:2022 Annex A 7.14
 
 
-Other controls related to asset management, but not directly covered in this document:
+Other controls that are related to asset management, but that this document does not cover directly:
 
 * ISO/IEC 27001:2022 Annex A 5.10
 
@@ -160,7 +186,7 @@ Other controls related to asset management, but not directly covered in this doc
 
 {{#createCards}}
     "template": "base/templates/reviewTask",
-    "buttonLabel": "Add new review task"
+    "buttonLabel": "Add a new review task"
 {{/createCards}}
 
 {{#report}}

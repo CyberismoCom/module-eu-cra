@@ -1,0 +1,12 @@
+select("title";"workflowState";"base/fieldTypes/owner";"base/fieldTypes/dueDate";"ismsa/fieldTypes/improvementKind";"ismsa/fieldTypes/improvementSource").
+
+% The improvements of the list (ismsa/calculations/improvement), in the order of their due dates
+
+result(Card) :-
+    ismsa_improvementListItem({{cardKey}}, Card).
+
+resultField(Card, "overdue", "yes", "shortText") :-
+    ismsa_improvementListItem({{cardKey}}, Card),
+    ismsa_overdueNonconformity(Card).
+
+orderBy("base/fieldTypes/dueDate", "ASC").

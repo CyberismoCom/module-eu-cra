@@ -1,6 +1,6 @@
 {{#each results}}
 {{#if this.inHome}}
-These are the steps to set up the governance programme. After the first steps, each step is done with an activity, and its box is ticked when the activity is OK or not needed. The list has the steps of the libraries that have been added to the programme.
+These are the steps to set up the governance programme. After the first steps, each step is done with an activity, and its box is ticked when the activity is OK or not needed. The list has the steps of the libraries that have been added to the programme. The groups follow the order of the work, and each step names the area card of its activity.
 
 *Set up the governance programme*
 
@@ -14,7 +14,7 @@ These are the steps to set up the governance programme. After the first steps, e
 *{{this.heading}}*
 
 {{#each this.steps}}
-* {{this.checkbox}} {{this.step}}: xref:{{this.controlKey}}.adoc[{{this.controlTitle}}] ({{this.status}})
+* {{this.checkbox}} {{this.step}}: xref:{{this.controlKey}}.adoc[{{this.controlTitle}}] ({{this.status}}{{#if this.area}}, area {{this.area}}{{/if}})
 {{/each}}
 
 {{/each}}

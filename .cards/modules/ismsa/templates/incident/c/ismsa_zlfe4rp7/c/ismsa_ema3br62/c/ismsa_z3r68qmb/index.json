@@ -1,8 +1,9 @@
 {
     "title": "Others",
-    "cardType": "base/cardTypes/task",
+    "cardType": "base/cardTypes/checklistItem",
     "workflowState": "",
-    "rank": "0|f",
     "links": [],
-    "lastUpdated": "2026-08-25T07:26:30.229Z"
+    "rank": "0|g",
+    "lastUpdated": "2026-12-22T15:20:00.000Z",
+    "base/fieldTypes/checklistResult": "open"
 }

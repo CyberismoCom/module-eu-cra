@@ -1,0 +1,9 @@
+{
+    "title": "CRA: notification (72 hours)",
+    "cardType": "base/cardTypes/checklistItem",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|ae",
+    "lastUpdated": "2026-12-23T06:40:00.000Z",
+    "base/fieldTypes/checklistResult": "open"
+}

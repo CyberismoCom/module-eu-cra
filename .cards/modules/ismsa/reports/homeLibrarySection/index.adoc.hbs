@@ -24,8 +24,9 @@
 {{/if}}
 {{/if}}
 ====
-A library adds activities, lists, and requirements to the governance programme. The diagram shows the libraries and their state in this programme. To change the libraries, click an answer below the diagram.
+A library adds activities, lists, and requirements to the governance programme.{{#if this.diagram}} The diagram shows the libraries and their state in this programme. To change the libraries, click an answer below the diagram.{{/if}}
 
+{{#if this.diagram}}
 [mermaid]
 ----
 %%{init: { "flowchart": { "wrappingWidth": 150 } } }%%
@@ -44,6 +45,10 @@ flowchart TB
         The NIS2 requirements as a checklist`"]:::{{this.stateNis2}}
 {{#each this.nis2Libraries}}
         nis2Other{{@index}}["`**{{this.title}}**`"]:::{{this.state}}
+{{/each}}
+{{#each this.isoLibraries}}
+        iso{{@index}}["`**{{this.title}}**
+        The ISO/IEC 27001 requirements and the work for certification`"]:::{{this.state}}
 {{/each}}
         aiUse["`**AI use basics**
         AI policy, AI tools, and the EU AI Act`"]:::{{this.stateAiUse}}
@@ -79,6 +84,7 @@ flowchart TB
 ----
 
 Green: in the programme. Orange: chosen, and not added in full. Grey: not chosen. An arrow goes from a framework to the work that it recommends. AI use basics always comes with asset and risk management.{{#if this.craBox}} No module of this project has a library for the CRA. The box of the CRA has a solid outline when the CRA applies.{{/if}}
+{{/if}}
 
 [cols="6,3"]
 |===
@@ -94,8 +100,8 @@ Green: in the programme. Orange: chosen, and not added in full. Grey: not chosen
 | {{#field}}"field": "ismsa/fieldTypes/homeAiUse", "display": "inline", "showLabel": false{{/field}}
 
 | Do you want to do the shared work in this governance programme, for example security roles, vulnerability reports, and incident notifications?
-| {{#field}}"field": "ismsa/fieldTypes/homeCentralWork", "display": "inline", "showLabel": false{{/field}}{{#if this.defaultCentralWork}} (recommended){{/if}}{{#if this.againstCentralWork}} +
-Recommended: yes, because {{#each this.recCentralWork}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}. If another ISMS does this work, check that it covers these duties.{{/if}}
+| {{#if this.centralWorkIncluded}}Yes, included in {{this.centralWorkIncluded}}{{else}}{{#field}}"field": "ismsa/fieldTypes/homeCentralWork", "display": "inline", "showLabel": false{{/field}}{{#if this.defaultCentralWork}} (recommended){{/if}}{{#if this.againstCentralWork}} +
+Recommended: yes, because {{#each this.recCentralWork}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}. If another ISMS does this work, check that it covers these duties.{{/if}}{{/if}}
 
 | Do you want an information security management system (ISMS) in this governance programme, as a foundation for ISO/IEC 27001?
 | {{#field}}"field": "ismsa/fieldTypes/homeFullIsms", "display": "inline", "showLabel": false{{/field}}{{#if this.defaultFullIsms}} (recommended){{/if}}{{#if this.againstFullIsms}} +
@@ -108,6 +114,11 @@ Recommended: yes, because {{#each this.recAssetRisks}}{{this.text}}{{#unless @la
 | Do you want to manage the security of your own IT or cloud services in this governance programme?
 | {{#field}}"field": "ismsa/fieldTypes/homeOwnServices", "display": "inline", "showLabel": false{{/field}}{{#if this.defaultOwnServices}} (recommended){{/if}}{{#if this.againstOwnServices}} +
 Recommended: yes, because {{#each this.recOwnServices}}{{this.text}}{{#unless @last}}, and {{/unless}}{{/each}}. The NIS2 requirements show what is missing.{{/if}}
+{{#if this.isoQuestion}}
+
+| Do you aim for ISO/IEC 27001 certification of the ISMS of this governance programme?
+| {{#field}}"field": "ismsa/fieldTypes/homeIso27001", "display": "inline", "showLabel": false{{/field}}
+{{/if}}
 |===
 
 {{#report}}

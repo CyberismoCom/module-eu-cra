@@ -37,10 +37,9 @@ While the card is a draft, the tool is a request and is not approved. Activate t
 
 A risk is needed only when "Risk evaluation needed" is "Yes". A high-risk use always needs one. The risk card lists the typical threats of AI tools.
 
-{{#createCards}}
-  "template": "ismsa/templates/aiRisk",
-  "buttonLabel": "Add an AI risk"
-{{/createCards}}
+{{#report}}
+  "name": "ismsa/reports/createAssetRisk"
+{{/report}}
 
 {{#report}}
   "name": "ismsa/reports/relatedRisks"

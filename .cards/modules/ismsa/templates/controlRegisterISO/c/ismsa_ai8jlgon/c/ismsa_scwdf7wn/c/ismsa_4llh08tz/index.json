@@ -1,10 +1,12 @@
 {
-    "title": "8.34 Protection of information systems during audit testing",
+    "title": "8.34 Protection of information systems during audit testing",
     "cardType": "ismsa/cardTypes/control",
     "workflowState": "Open",
     "rank": "0|adzv",
     "base/fieldTypes/informationClassification": "internal",
     "ismsa/fieldTypes/controlOrigin": "iso27001y2022Control",
+    "base/fieldTypes/identifier": "ismsa_iso27001-annex-a_8-34",
+    "ismsa/fieldTypes/auditFrequency": "oncePerCycle",
     "links": [],
     "lastUpdated": "2026-08-16T20:13:38.648Z"
 }

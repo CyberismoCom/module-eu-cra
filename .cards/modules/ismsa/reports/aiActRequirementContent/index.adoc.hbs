@@ -1,12 +1,11 @@
-{{#each results}}
-{{#if (eq ../requirement "art-4")}}
+{{#if (eq requirement "art-4")}}
 == Requirement
 
-The providers and the deployers of AI systems take measures so that their staff, and the other people who use AI systems on their behalf, have a sufficient level of AI literacy. The measures take into account the technical knowledge, the experience, the education, and the training of the people, and the context in which the AI systems are used.
+The providers and the deployers of AI systems take measures to support the AI literacy of their staff, and of the other people who use AI systems on their behalf. The measures take into account the technical knowledge, the experience, the education, and the training of the people, and the context in which the AI systems are used.
 
-The obligation applies from 2 February 2025, to every organisation that uses AI systems in its work.
+The obligation applies from 2 February 2025, to every organisation that uses AI systems in its work. The Digital Omnibus on AI (Regulation (EU) 2026/1744) replaced the article from 27 July 2026. The article no longer requires a sufficient level of AI literacy for each person. The organisation still takes measures that suit its use of AI, and the activity "Give AI literacy training" records them.
 
-This is a summary. See the regulation for the exact text, and check whether it has been amended.
+This is a summary. See the regulation, as amended by Regulation (EU) 2026/1744, for the exact text.
 
 == Implementation
 
@@ -14,7 +13,7 @@ This is a summary. See the regulation for the exact text, and check whether it h
   "name": "ismsa/reports/plannedImplementation"
 {{/report}}
 {{/if}}
-{{#if (eq ../requirement "art-5")}}
+{{#if (eq requirement "art-5")}}
 == Requirement
 
 The organisation does not place on the market, put into service, or use AI systems for the prohibited practices. Examples are:
@@ -26,9 +25,11 @@ The organisation does not place on the market, put into service, or use AI syste
 * the untargeted scraping of facial images to build facial recognition databases
 * emotion recognition at the workplace or in education, except for medical or safety reasons
 * biometric categorisation that infers sensitive characteristics, for example race, political opinions, or sexual orientation
-* real-time remote biometric identification in public spaces for law enforcement, except in the cases that the regulation allows.
+* real-time remote biometric identification in public spaces for law enforcement, except in the cases that the regulation allows
+* AI systems that generate intimate images or videos of an identifiable person without the consent of the person
+* AI systems that generate child sexual abuse material.
 
-The prohibitions apply from 2 February 2025.
+The prohibitions apply from 2 February 2025. The two prohibitions on intimate images and on child sexual abuse material were added by the Digital Omnibus on AI (Regulation (EU) 2026/1744), and they apply from 2 December 2026.
 
 This is a summary. See the regulation and the guidelines of the European Commission on prohibited AI practices for the exact text.
 
@@ -38,7 +39,7 @@ This is a summary. See the regulation and the guidelines of the European Commiss
   "name": "ismsa/reports/plannedImplementation"
 {{/report}}
 {{/if}}
-{{#if (eq ../requirement "art-26")}}
+{{#if (eq requirement "art-26")}}
 == Requirement
 
 A deployer of a high-risk AI system:
@@ -53,7 +54,7 @@ A deployer of a high-risk AI system:
 
 The high-risk uses are listed in Article 6 and Annex III, for example in recruitment, in the evaluation of employees, and in creditworthiness. Most small organisations have no high-risk use of AI. If the organisation has none, mark this requirement as not needed: write the reason in the field "Justification of the need", and then use the transition "Mark as not needed". The requirement is then not open any more. The activity "Manage the AI tools in use" checks the high-risk uses every year, and this card shows a failed check if an AI tool of the governance programme has the risk category "High risk" while the requirement is not needed.
 
-The obligations for high-risk AI systems apply later than Articles 4 and 5. Check the current dates, because the European Commission proposed in 2025 to postpone them.
+The obligations for high-risk AI systems apply from 2 December 2027 for the uses in Annex III, and from 2 August 2028 for the AI systems in the products of Annex I. The Digital Omnibus on AI (Regulation (EU) 2026/1744) set these dates.
 
 This is a summary. See the regulation for the exact text, and Article 27 for the fundamental rights impact assessment of some deployers.
 
@@ -63,7 +64,7 @@ This is a summary. See the regulation for the exact text, and Article 27 for the
   "name": "ismsa/reports/plannedImplementation"
 {{/report}}
 {{/if}}
-{{#if (eq ../requirement "art-50")}}
+{{#if (eq requirement "art-50")}}
 == Requirement
 
 A deployer of AI systems:
@@ -84,4 +85,3 @@ This is a summary. See the regulation and the code of practice on the transparen
   "name": "ismsa/reports/plannedImplementation"
 {{/report}}
 {{/if}}
-{{/each}}

@@ -9,10 +9,9 @@
 
 == Related risks
 
-{{#createCards}}
-  "template": "ismsa/templates/risk",
-  "buttonLabel": "Add new risk"
-{{/createCards}}
+{{#report}}
+  "name": "ismsa/reports/createAssetRisk"
+{{/report}}
 
 {{#report}}
   "name": "ismsa/reports/relatedRisks"

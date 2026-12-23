@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/fieldTypes/craScopeExplanation",
+    "displayName": "CRA scope explanation",
+    "dataType": "shortText",
+    "description": "Why the product is in the CRA scope or out of it. It is calculated from the answers."
+}

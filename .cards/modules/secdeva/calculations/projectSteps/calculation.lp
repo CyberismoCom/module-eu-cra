@@ -113,9 +113,13 @@ secdeva_projectQuestionAdds("secdeva/fieldTypes/projectWritesSoftware",
 % - secdeva/fieldTypes/projectCra: "Must the product meet the EU CRA?" The
 %   eu-cra module adds the question and its library "the EU CRA library".
 %
-% The field has no default from ismsa/fieldTypes/homeCra of the ISMS home. The
-% answer of the home is about all products of the governance programme, and
-% a field value that the logic derives cannot be edited by the user.
+% - secdeva/fieldTypes/projectCommonCriteria: "Will the product be evaluated
+%   under Common Criteria?" The common-criteria module adds the question and
+%   its library "the Common Criteria library".
+%
+% The field projectCra has no default from ismsa/fieldTypes/homeCra of the ISMS
+% home. The answer of the home is about all products of the governance programme,
+% and a field value that the logic derives cannot be edited by the user.
 
 % A project made before the split has the library and no answer, so a part of
 % the library counts as the answer.

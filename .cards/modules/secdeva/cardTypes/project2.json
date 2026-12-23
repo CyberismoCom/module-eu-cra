@@ -60,6 +60,11 @@
             "displayName": "Governance programme"
         },
         {
+            "name": "secdeva/fieldTypes/projectCommonCriteria",
+            "isCalculated": false,
+            "displayName": "Evaluated under Common Criteria"
+        },
+        {
             "name": "base/fieldTypes/assessment",
             "displayName": "Security check",
             "isCalculated": true
@@ -84,6 +89,7 @@
         "secdeva/fieldTypes/guidedSetUp",
         "secdeva/fieldTypes/projectWritesSoftware",
         "secdeva/fieldTypes/projectCra",
+        "secdeva/fieldTypes/projectCommonCriteria",
         "base/fieldTypes/assessment",
         "base/fieldTypes/assessmentExplanation"
     ],

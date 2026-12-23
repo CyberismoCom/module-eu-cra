@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/fieldTypes/shortDescription",
+    "displayName": "Short description",
+    "dataType": "longText",
+    "description": "What the product is and who uses it, in one or two sentences"
+}

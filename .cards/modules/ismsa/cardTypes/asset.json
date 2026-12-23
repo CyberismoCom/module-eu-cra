@@ -65,6 +65,10 @@
             "displayName": "",
             "isCalculated": false,
             "enableOverride": false
+        },
+        {
+            "name": "ismsa/fieldTypes/assetContinuityTesting",
+            "isCalculated": false
         }
     ],
     "alwaysVisibleFields": [
@@ -76,7 +80,8 @@
         "ismsa/fieldTypes/assetAvailability",
         "ismsa/fieldTypes/assetHse",
         "ismsa/fieldTypes/assetCompliance",
-        "ismsa/fieldTypes/assetRiskEvaluationNeeded"
+        "ismsa/fieldTypes/assetRiskEvaluationNeeded",
+        "ismsa/fieldTypes/assetContinuityTesting"
     ],
     "optionallyVisibleFields": [
         "ismsa/fieldTypes/dataCategories",

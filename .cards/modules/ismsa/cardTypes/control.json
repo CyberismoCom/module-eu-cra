@@ -25,7 +25,24 @@
             "isCalculated": false
         },
         {
+            "name": "base/fieldTypes/dueDate",
+            "displayName": "Target date",
+            "isCalculated": false
+        },
+        {
             "name": "ismsa/fieldTypes/controlOrigin",
+            "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/controlSoaScope",
+            "isCalculated": false
+        },
+        {
+            "name": "base/fieldTypes/identifier",
+            "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/auditFrequency",
             "isCalculated": false
         }
     ],
@@ -33,11 +50,15 @@
         "base/fieldTypes/owner",
         "base/fieldTypes/informationClassification",
         "ismsa/fieldTypes/controlStatus",
+        "base/fieldTypes/dueDate",
         "ismsa/fieldTypes/controlJustification",
         "ismsa/fieldTypes/controlSummary"
     ],
     "optionallyVisibleFields": [
-        "ismsa/fieldTypes/controlOrigin"
+        "ismsa/fieldTypes/controlOrigin",
+        "ismsa/fieldTypes/controlSoaScope",
+        "base/fieldTypes/identifier",
+        "ismsa/fieldTypes/auditFrequency"
     ],
     "displayName": "Control",
     "description": "A cybersecurity control or mitigation measure"

@@ -1,4 +1,8 @@
 {{#each results}}
+{{#report}}
+  "name": "ismsa/reports/activityStatus"
+{{/report}}
+
 The management has approved an AI policy, and the people who use AI in their work know it and have confirmed it.
 
 == How to decide if this activity is needed
@@ -18,7 +22,10 @@ The button creates the role in xref:{{this.roleTarget}}.adoc[{{this.roleTargetTi
   "cardKey": "{{this.roleTarget}}"
 {{/createCards}}
 {{else}}
-{{#if this.hasRoleAssignments}}
+{{#if this.roleList}}
+
+The role is in the list xref:{{this.roleList}}.adoc[Security roles]. If it is not there yet, add it with the button in the list.
+{{else if this.hasRoleAssignments}}
 
 The role is in the security role assignments of the governance programme. If it is not there yet, add it with the button in the role assignments.
 {{/if}}
@@ -28,20 +35,7 @@ The policy template has places for the things that a programme can have or not h
 
 Add the AI policy to the table of topic-specific policies in the information security policy, if the programme has one. Communicate the AI policy to the employees and to the relevant contractors, and record their confirmations.
 
-{{#report}}
-  "name": "ismsa/reports/createEvidence",
-  "identifier": "ismsa_document_ai-policy",
-  "template": "ismsa/templates/aiPolicy",
-  "buttonLabel": "Create the AI policy"
-{{/report}}
-
 Check that the policy is approved, up to date, communicated, and confirmed.
-
-== Assessment
-
-{{#report}}
-  "name": "ismsa/reports/internalControlAssessment"
-{{/report}}
 
 == References
 

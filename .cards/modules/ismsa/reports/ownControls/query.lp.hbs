@@ -1,0 +1,27 @@
+% The controls in the list, also in the lists under it, with the risks that they mitigate.
+
+select("title"; "workflowState"; "base/fieldTypes/owner"; "ismsa/fieldTypes/controlStatus").
+
+ismsa_ocControl(Control) :-
+    ancestor(Control, {{cardKey}}),
+    base_projectCardType(Control, "ismsa/cardTypes/control").
+
+result(Control) :- ismsa_ocControl(Control).
+
+childResultCollection(Control, "risks") :- ismsa_ocControl(Control).
+
+childResult(Control, ("risk", Control, Risk), "risks") :-
+    ismsa_ocControl(Control),
+    link(Control, Risk, "ismsa/linkTypes/mitigates").
+
+resultField(("risk", Control, Risk), "riskKey", Risk, "shortText") :-
+    ismsa_ocControl(Control),
+    link(Control, Risk, "ismsa/linkTypes/mitigates").
+
+resultField(("risk", Control, Risk), "riskTitle", Title, "shortText") :-
+    ismsa_ocControl(Control),
+    link(Control, Risk, "ismsa/linkTypes/mitigates"),
+    field(Risk, "title", Title).
+
+orderBy("title", "ASC").
+order(2, "risks", 1, "riskTitle", "ASC").

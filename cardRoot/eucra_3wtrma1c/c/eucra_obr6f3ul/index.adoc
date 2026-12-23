@@ -8,6 +8,12 @@ cyberismo module install https://github.com/CyberismoCom/module-eu-cra.git
 
 The base module, the ISMS essentials module, and the secure development essentials module come with it.
 
+== Find the products that the CRA applies to
+
+In the set-up of your governance programme, answer "Yes" to the question about the CRA. The set-up then adds the CRA basics library. Record your products in the register "CRA product portfolio" under Foundation, and create a security project for each product in the CRA scope. See xref:eucra_r06tlgze.adoc[The CRA basics library].
+
+If you already know that the CRA applies to a product, you can start with its security project.
+
 == Add the EU CRA library to a security project
 
 Make one security project for each product. The documentation of the secure development essentials module says how to create a security project.

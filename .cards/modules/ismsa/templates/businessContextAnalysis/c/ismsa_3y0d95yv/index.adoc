@@ -1,6 +1,8 @@
 
 This document describes the business context for #add scope#.
 
+The template serves both an information security management system (ISMS) and a product or an OT system. For an ISMS, the sections marked "optional for an ISMS" are optional. They are written for a product or an OT system, for example for IEC 62443 or the EU Cyber Resilience Act.
+
 == Introduction
 :icons: font
 
@@ -15,16 +17,16 @@ It is useful to analyse and document the business context for the following aspe
 * Damage scenarios and optionally, an analysis of threat agents
 * Conclusions about the choice of cybersecurity work and recommended next steps
 
-== Target of evaluation
+== Scope
 
 .Review instructions
 [%collapsible]
 ====
-Target of evaluation(ToE) is the company, system or product subject to the business context analysis. Definition of the ToE should cover at least the following:
+The scope is the company, the part of the company, the system, or the product that the business context analysis covers. For an ISMS, it is the organisation or the part of it that the ISMS covers. For a product, it is the target of evaluation (ToE). Definition of the scope should cover at least the following:
 
 * the purpose of the company, system or product
-* high level system architecture
-* users, stake holders and collaborators
+* high level system architecture (for a system or a product), or the main locations and functions (for an organisation)
+* users, stakeholders, and collaborators
 * main use cases
 ====
 
@@ -32,62 +34,76 @@ This cybersecurity business context analysis concerns the #add scope#.
 
 The goal of the #add company, system or product# is to #add goal or purpose#. 
 
-The main services/uses cases of the #add company, system or product# are:
+The main services/use cases of the #add company, system or product# are:
 
 * #add services/use cases#
 
-The stakeholders of the #add company, system or product# with there needs and expectation are listed in the following table.
+The following table lists the stakeholders of the #add company, system or product#, their needs and expectations, and the expectations of the organisation towards each stakeholder. #TODO: The rows are examples. Change them, and add or delete stakeholders. Split a group when its members have different needs, for example the customers of each service.#
 
-[cols="1,2"]
+[cols="1,2,2",options="header"]
 |===
-|Stakeholder | Needs and expectations
+|Stakeholder
+|Needs and expectations
+|Expectations towards the stakeholder
 
-| #Add stakeholder 1#
-a| * #Add needs and expectations#
+|Customers
+a|
+* Protection of the customer information
+* Reliable and secure products and services
+* Fast information about incidents and vulnerabilities
+a|
+* Clear security requirements
+* Fast reports of suspected incidents and security issues
+* Protection of their own user accounts
+
+|Employees
+a|
+* Protection of the personal data of employees
+* Clear security guidelines and training
+a|
+* Compliance with the policies and the guidelines
+* Reports of security events without delay
+* Completion of the security training
+
+|Subcontractors
+a|
+* Clear security requirements and guidelines
+* Protection of the subcontractor information
+a|
+* Compliance with the security requirements of the organisation and its customers
+* Confidentiality of the information that they get
+* Reports of incidents without delay
+
+|Suppliers and service providers
+a|
+* Clear requirements
+* Compliance with the agreement and the payment terms
+a|
+* Compliance with the agreed security requirements and service levels
+* Fast notifications of incidents and vulnerabilities
+* Processing of personal data according to the GDPR and the agreement
+
+|Shareholders
+a|
+* Compliance with laws and regulations
+* Management of the business risks
+a|
+* Resources and decisions for information security
+
+|Authorities
+a|
+* Compliance with laws and regulations
+* Reports of incidents, vulnerabilities, and personal data breaches within the deadlines
+a|
+* Clear guidance on the obligations
+* Information about threats and vulnerabilities
+
+|#Add stakeholder#
+a|
 * #Add needs and expectations#
-* #Add needs and expectations#
-
-| #Add stakeholder 2#
-a| * #Add needs and expectations#
-* #Add needs and expectations#
-* #Add needs and expectations#
-
-| Customers 
-a| 
-
-| Employees
-a| 
-
-| Subcontractors
-a| 
-
-
-| Suppliers
-a| 
-
-
-| Shareholders
-a| 
-
-
-| Authorities
-a| 
-
-
-|
-a| 
-
-
-|
-a| 
-
-
-|
-a| 
-
+a|
+* #Add expectations towards the stakeholder#
 |===
-
-
 
 == Motivation
 
@@ -172,7 +188,7 @@ The most important requirements for #add scope# are
 [%collapsible]
 ====
 
-This section should describe the most suppliers for company, system or product. 
+This section should describe the most important suppliers for the company, system, or product.
 Include also considerations about the security posture of the key suppliers.
 ====
 
@@ -180,7 +196,7 @@ The most important suppliers for #add scope# are
 
 * #TODO#
 
-=== Delivery chain and lifecycle (for products and services)
+=== Delivery chain and lifecycle (optional for an ISMS)
 
 .Review instructions
 [%collapsible]
@@ -205,12 +221,12 @@ This section should also describe the lifecycle phases of this product or soluti
 
 
 
-=== Security context
+=== Security context (optional for an ISMS)
 
 .Review instructions
 [%collapsible]
 ====
-Security context defines the security provided by the environment, where the target of evaluation is intended to be used.
+Security context defines the security provided by the environment, where the product or the system is intended to be used.
 
 Check that the assumptions about the product security context have been documented.
 
@@ -297,7 +313,7 @@ This section should describe how the geopolitical situation could affect the com
 .Review instructions
 [%collapsible]
 ====
-This section should lists the most important assets categories that need protection. Assets may include
+This section should list the most important asset categories that need protection. Assets may include
 
 * information assets
 * connected systems
@@ -313,6 +329,10 @@ Preferably, assets should be prioritized or the most critical assets should be i
 ====
 
 The primary assets are:
+
+* #TODO#
+
+The data assets are:
 
 * #TODO#
 
@@ -352,19 +372,23 @@ The planned development efforts related to #add scope# are:
 [%collapsible]
 ====
 
-NIST SP800-82 based possible damage scenarios
+Possible damage scenarios for any organisation:
 
-* Impact on national security — resist an act of terrorism
-* Injury or death of employees or persons in the community
-* Release, diversion, or theft of hazardous materials
-* Environmental damage, Product contamination
 * Own or customer’s monetary loss
 * Loss of own or customer brand image
 * Loss of confidence of customers or customer’s customers
 * Violation of regulatory requirements, legal issues
+* Interruption of services or operations
+* Loss of proprietary or confidential information, or of personal data
+
+Additional damage scenarios for an OT system, based on NIST SP 800-82 (optional for an ISMS):
+
+* Impact on national security: resist an act of terrorism
+* Injury or death of employees or persons in the community
+* Release, diversion, or theft of hazardous materials
+* Environmental damage, Product contamination
 * Reduction or loss of production
 * Damage to equipment
-* Loss of proprietary or confidential information
 ====
 
 The most important damage scenarios for the #add scope# are:
@@ -376,7 +400,7 @@ The most important damage scenarios for the #add scope# are:
 .Review instructions
 [%collapsible]
 ====
-What kinds of threats intelligence sources are relevant for the company, system or product.
+What kinds of threat intelligence sources are relevant for the company, system or product.
 
 What kinds of threat are most relevant for the company, system or product, see for example https://www.enisa.europa.eu/publications/interoperable-eu-risk-management-toolbox
 ====
@@ -396,7 +420,7 @@ The most relevant threat categories for the #add scope# are:
 ====
 Identifying possible threat agents is an OPTIONAL step in business context analysis.
 
-You may identify potential attacker to understand their motivations and capabilities. Consider the following aspects
+You can identify potential attackers to understand their motivations and capabilities. Consider the following aspects:
 
 * Targeted - Untargeted
 * Authenticated - Unauthenticated

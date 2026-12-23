@@ -2,7 +2,7 @@
     "title": "Technology assessments",
     "cardType": "secdeva/cardTypes/technologyAssessmentRegister",
     "workflowState": "",
-    "rank": "0|cq",
+    "rank": "0|bw",
     "base/fieldTypes/identifier": "secdeva_register_technology-assessments",
     "lastUpdated": "2026-08-16T20:28:21.159Z",
     "links": []

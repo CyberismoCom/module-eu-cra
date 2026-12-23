@@ -1,3 +1,7 @@
 == Description
 
 // TODO: Add description if copyright allows it.
+
+{{#report}}
+  "name": "ismsa/reports/cardLinkButtons"
+{{/report}}

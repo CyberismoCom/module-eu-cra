@@ -1,0 +1,159 @@
+== Product
+
+An item can cover one product, or several products that have the same answers. If the answers differ, create a separate item for each set of answers.
+
+{{#field}}
+  "field": "secdeva/fieldTypes/shortDescription"
+{{/field}}
+
+{{#field}}
+  "field": "secdeva/fieldTypes/productCount"
+{{/field}}
+
+{{#field}}
+  "field": "base/fieldTypes/owner"
+{{/field}}
+
+Set the workflow state of the product:
+
+* *Planned*: the product is not on the market or in use yet.
+* *Active*: the product is on the market or in use.
+* *Retired*: the product is no longer sold or operated. Keep the item, because obligations can continue after the product is retired.
+
+{{#field}}
+  "field": "workflowState"
+{{/field}}
+
+== Supply chain role
+
+Is the product our own, or does it come from a third party? What do we do with it? The supply chain role follows from the answers, with the same rules as for a product in the solution structure.
+
+{{#field}}
+  "field": "secdeva/fieldTypes/productOrigin"
+{{/field}}
+
+{{#field}}
+  "field": "secdeva/fieldTypes/deliveryModel"
+{{/field}}
+
+{{#field}}
+  "field": "secdeva/fieldTypes/supplyChainRole"
+{{/field}}
+
+{{#field}}
+  "field": "secdeva/fieldTypes/supplyChainRoleJustification"
+{{/field}}
+
+== CRA scope
+
+Answer the questions. The CRA scope is calculated from the answers and the supply chain role.
+
+{{#field}}
+  "field": "secdeva/fieldTypes/craProductWithDigitalElements"
+{{/field}}
+
+{{#field}}
+  "field": "secdeva/fieldTypes/craExclusion"
+{{/field}}
+
+{{#field}}
+  "field": "secdeva/fieldTypes/craEuMarket"
+{{/field}}
+
+Most CRA obligations start on 11 December 2027. Are units of the product placed on the EU market on or after that date?
+
+* *Yes*: all obligations apply.
+* *No*: only the reporting obligations of the manufacturer apply.
+
+If the product is retired, you must answer. Otherwise, you can leave the answer empty, and all obligations apply.
+
+.What does "placed on the market" mean?
+[%collapsible]
+====
+A unit is one copy of the product, for example one device. It is placed on the EU market when it is supplied there for the first time, for example to a distributor. The date when the end user gets the unit does not matter.
+
+Each unit counts separately. For example, a manufacturer sells a router from 2025 to 2029:
+
+* Units placed on the market before 11 December 2027: only the reporting obligations apply.
+* Units placed on the market on or after 11 December 2027: all obligations apply. The answer for the product is "Yes".
+
+Also answer "Yes" if older units get a substantial modification on or after 11 December 2027. An example is a software update that lets a television control the smart devices of a home. An update that only fixes errors is usually not a substantial modification.
+
+The reporting obligations are to report actively exploited vulnerabilities and severe incidents. They start on 11 September 2026.
+====
+
+{{#field}}
+  "field": "secdeva/fieldTypes/craPlacedFrom2027"
+{{/field}}
+
+{{#field}}
+  "field": "secdeva/fieldTypes/craScope"
+{{/field}}
+
+{{#field}}
+  "field": "secdeva/fieldTypes/craScopeExplanation"
+{{/field}}
+
+When the product is out of scope, write the reasons for the answers.
+
+{{#field}}
+  "field": "secdeva/fieldTypes/craScopeJustification"
+{{/field}}
+
+== Remote data processing
+
+Some products need a remote service to work, for example a cloud service. If the manufacturer is responsible for the software of the service, the CRA calls it a remote data processing solution. It is then part of the product, and the CRA obligations cover it too.
+
+.How do I know if the product has a remote data processing solution?
+[%collapsible]
+====
+The answer is "Yes" if both of these are true for a remote service:
+
+* Without the service, the product cannot perform one of its functions.
+* The manufacturer develops the software of the service, or another company develops it under the responsibility of the manufacturer.
+
+[cols="3,1,3"]
+|===
+| Example | Answer | Why
+
+| Users control a thermostat with a cloud service of its manufacturer.
+| Yes
+| Remote control does not work without the service.
+
+| A mobile app stores its data in a service that the manufacturer of the app develops.
+| Yes
+| The app cannot store data without the service.
+
+| The website of the manufacturer has the user manual and marketing material.
+| No
+| The product works without the website.
+
+| An app shows maps from a map service that another company offers to everyone.
+| No
+| The manufacturer of the app is not responsible for the software of the map service.
+|===
+====
+
+{{#field}}
+  "field": "secdeva/fieldTypes/craRemoteDataProcessing"
+{{/field}}
+
+== Product category and support period
+
+If we are the manufacturer and all CRA obligations apply, answer the questions in this section. An importer or a distributor can leave them empty.
+
+Choose the product category. Annex III of the CRA lists the important products, and Annex IV lists the critical products. The category decides the conformity assessment.
+
+{{#field}}
+  "field": "secdeva/fieldTypes/craProductCategory"
+{{/field}}
+
+The manufacturer must also decide the support period of the product. The end date can be different for each product instance, so record whether the period is decided, and give the details.
+
+{{#field}}
+  "field": "secdeva/fieldTypes/supportPeriodStatus"
+{{/field}}
+
+{{#field}}
+  "field": "secdeva/fieldTypes/supportPeriodDetails"
+{{/field}}

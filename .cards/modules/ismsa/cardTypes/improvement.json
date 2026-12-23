@@ -1,0 +1,58 @@
+{
+    "name": "ismsa/cardTypes/improvement",
+    "displayName": "Improvement",
+    "description": "A nonconformity, an observation, or an improvement idea, with its correction and corrective action",
+    "workflow": "ismsa/workflows/improvement",
+    "customFields": [
+        {
+            "name": "base/fieldTypes/owner",
+            "isCalculated": true,
+            "enableOverride": true
+        },
+        {
+            "name": "base/fieldTypes/informationClassification",
+            "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/improvementKind",
+            "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/improvementSource",
+            "isCalculated": false
+        },
+        {
+            "name": "base/fieldTypes/dueDate",
+            "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/immediateCorrection",
+            "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/rootCause",
+            "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/correctiveAction",
+            "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/effectivenessReview",
+            "isCalculated": false
+        }
+    ],
+    "alwaysVisibleFields": [
+        "base/fieldTypes/owner",
+        "ismsa/fieldTypes/improvementKind",
+        "ismsa/fieldTypes/improvementSource",
+        "base/fieldTypes/dueDate",
+        "base/fieldTypes/informationClassification"
+    ],
+    "optionallyVisibleFields": [
+        "ismsa/fieldTypes/immediateCorrection",
+        "ismsa/fieldTypes/rootCause",
+        "ismsa/fieldTypes/correctiveAction",
+        "ismsa/fieldTypes/effectivenessReview"
+    ]
+}

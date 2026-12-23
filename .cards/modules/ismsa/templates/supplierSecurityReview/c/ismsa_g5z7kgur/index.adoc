@@ -21,11 +21,17 @@ For each critical supplier, check that:
 * the supplier was assessed, for example with a questionnaire, a certificate, or an audit report
 * the access of the supplier to the systems and the data is limited to what it needs
 * the risks of the supplier are in the Risks list
+* for an asset whose field "Continuity testing" is "The supplier tests": the supplier tests the continuity and the recovery of the service at least once a year, for example as the agreement or a test report shows
 * for an AI supplier: the data of the organisation is not used for training without approval, the location of the data is known, and the current terms of use agree with the assessment of the AI asset.
 
 == Findings
 
 #TODO: Record the findings. Create a task for each change.#
+
+{{#report}}
+  "name": "ismsa/reports/recordImprovement",
+  "source": "review"
+{{/report}}
 
 {{#createCards}}
   "template": "base/templates/oneTimeTask",

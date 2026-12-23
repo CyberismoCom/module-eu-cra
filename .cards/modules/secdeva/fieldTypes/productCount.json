@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/fieldTypes/productCount",
+    "displayName": "Number of products",
+    "dataType": "integer",
+    "description": "The number of products that the portfolio item covers."
+}

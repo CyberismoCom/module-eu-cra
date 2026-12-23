@@ -7,7 +7,7 @@ This policy states the commitment of the management to information security, and
 == High-level objectives
 
 * The organisation protects the confidentiality, integrity, and availability of customer information and of its own information.
-* Information is classified and protected according to its classification, for example with access control and encryption. Access is given only when the work needs it. The cryptography rules give the details of encryption.
+* Information is classified and protected according to its classification, for example with access control and encryption. The levels are Public, Internal, and Confidential. Information without a label is handled as Internal. The access control and acceptable use policy tells how to handle each level, when the organisation has that policy. Access is given only when the work needs it. The cryptography rules give the details of encryption.
 * Information security management is risk based. Risks are assessed and treated according to the risk management process. Security-aware people, documented processes, and suitable security technologies manage the risks.
 * Incidents and weaknesses are reported without undue delay, according to the incident management process.
 * The organisation uses AI systems in a controlled way. Information is given to an AI service only when the service is approved for that classification. People check the results of AI before they use them. The AI policy gives the details.
@@ -33,18 +33,21 @@ Topic-specific policies give the direction for specific topics. The management a
 |Policy
 |Topic
 
+|Access control and acceptable use policy
+|Who gets access to the information and the systems, how access is approved, changed, and removed, how information is classified and handled, and how the IT of the organisation is used, also in remote work. Delete this row if the organisation does not use the security operations basics library
+
 |#TODO#
-|#For example, access control, acceptable use, supplier security, and backup#
+|#Other topics, for example supplier security and backup#
 
 |AI policy
 |The safe use of AI tools: the approved tools, the information allowed in each tool, training data, human checks of AI results, AI agents, and AI literacy. AI in the products is in the secure development process
 |===
 
-Rules and procedures give the practical details, for example the cryptography rules. The owner of each document approves it and keeps it up to date.
+Rules and procedures give the practical details, for example the cryptography rules. The owner of each document keeps it up to date. The person in the field *Approver* approves it. The owner can also be the approver. The reviewer must be another person than the owner and the approver.
 
 == Responsibilities
 
-The management approves this policy and gives the resources for information security. The security roles are listed in the security role assignments. Each employee and contractor follows this policy and reports deviations from it.
+The management approves this policy and gives the resources for information security. The security roles are in the list Security roles of the governance programme. Each employee and contractor follows this policy and reports deviations from it.
 
 == Communication and acknowledgement
 
@@ -52,6 +55,12 @@ The management approves this policy and gives the resources for information secu
 * Each employee and contractor reads this policy and confirms it when they start, and again after each significant change. #TODO: State where the confirmations are recorded.#
 * #TODO: Decide whether the policy, or a public version of it, is given to customers, suppliers, or other interested parties, and how.#
 * If there is a public version, update it each time this policy changes.
+
+After each approval, the owner of the policy:
+
+. tells the employees and the relevant contractors about the policy
+. asks them to confirm it
+. checks that the confirmations are recorded.
 
 == Compliance and exceptions
 

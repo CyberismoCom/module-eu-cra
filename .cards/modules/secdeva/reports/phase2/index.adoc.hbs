@@ -1,5 +1,11 @@
 {{#each results}}
 
+{{#if this.needsUpdate}}
+{{#report}}
+  "name": "secdeva/reports/projectUpdate"
+{{/report}}
+{{/if}}
+
 {{#if this.noControls}}
 
 This project has no activities in this phase yet.{{#if this.extensions}} In the app, each button below adds the activities of a library to this phase.{{/if}}
@@ -57,17 +63,54 @@ _The next step of the project._
 {{{this.[base/fieldTypes/assessmentExplanation]}}}
 
 {{#if (eq this.workflowState "Open")}}
-{{#report}}
-  "name": "secdeva/reports/activityScoping",
-  "cardKey": "{{this.key}}"
-{{/report}}
+Decide whether the project needs this activity.
+
+[.actions]
+--
+{{#action}}
+  "buttonLabel": "Mark as needed",
+  "actions": [
+    {{#quoted}}
+    transition({{this.key}}, "Mark as needed").
+    {{/quoted}}
+  ]
+{{/action}}
+
+--
+
+If the project does not need it, write why: {{#field}}"cardKey": "{{this.key}}", "field": "base/fieldTypes/justification", "display": "inline"{{/field}}
+
+{{#if this.[base/fieldTypes/justification]}}
+[.actions]
+--
+{{#action}}
+  "buttonLabel": "Mark as not needed",
+  "variant": "outlined",
+  "actions": [
+    {{#quoted}}
+    transition({{this.key}}, "Mark as not needed").
+    {{/quoted}}
+  ]
+{{/action}}
+
+--
+{{else}}
+After you write the reason, a button to mark the activity as not needed appears here.
+{{/if}}
 {{/if}}
 
 {{#each this.items}}
 {{#if this.own}}
 * [.badge.{{this.tone}}]*{{this.label}}* {{{this.explanation}}}
-{{else if this.more}}
-* xref:{{this.card}}.adoc[and {{this.more}} more]
+{{else if this.failedItems}}
+{{#each this.failedItems}}
+{{#if (eq (min @index 4) @index)}}
+* [.badge.{{../tone}}]*{{../label}}* xref:{{this.card}}.adoc[{{{this.title}}}]: {{this.failures}} failed {{#if (eq this.failures 1)}}check{{else}}checks{{/if}}
+{{/if}}
+{{/each}}
+{{#if (ne (min this.failedItems.length 5) this.failedItems.length)}}
+* xref:{{this.card}}.adoc[and {{subtract this.failedItems.length 5}} more]
+{{/if}}
 {{else}}
 * {{#if this.missing}}[.badge.neutral]*Missing* {{else if this.label}}[.badge.{{this.tone}}]*{{this.label}}* {{/if}}xref:{{this.card}}.adoc[{{{this.title}}}]{{#if this.explanation}}: {{{this.explanation}}}{{/if}}{{#if this.failures}}: {{this.failures}} failed {{#if (eq this.failures 1)}}check{{else}}checks{{/if}}{{/if}}
 {{#if this.nextAction}}
@@ -119,6 +162,56 @@ The project does not need these activities on its adoption step. To add them, se
 * {{#xref}} "cardKey": "{{this.key}}" {{/xref}} ({{this.[base/fieldTypes/adoptionStep].displayValue}})
 {{/each}}
 ====
+{{/if}}
+
+{{#if this.registers}}
+== Registers of this phase
+
+The registers of the project are under "Registers". This phase uses these:
+
+{{#each this.registers}}
+[.neutral]
+====
+[discrete]
+=== {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
+
+{{#if this.text}}
+{{this.text}}
+
+{{/if}}
+{{#if this.itemCount}}
+{{#if (eq this.itemCount 1)}}One item{{else}}{{this.itemCount}} items{{/if}}, {{#if (eq this.openCount this.itemCount)}}all open{{else if this.openCount}}{{this.openCount}} open{{else}}none open{{/if}}.
+{{else}}
+The register has no items that apply yet.
+{{/if}}
+
+{{#if this.failedItems}}
+Items that fail policy checks:
+
+{{#each this.failedItems}}
+{{#if (eq (min @index 4) @index)}}
+* xref:{{this.item}}.adoc[{{{this.itemTitle}}}]: {{this.failures}} failed {{#if (eq this.failures 1)}}check{{else}}checks{{/if}}
+{{/if}}
+{{/each}}
+{{#if (ne (min this.failedItems.length 5) this.failedItems.length)}}
+* xref:{{this.key}}.adoc[and {{subtract this.failedItems.length 5}} more]
+{{/if}}
+
+{{/if}}
+{{#if this.template}}
+[.actions]
+--
+{{#createCards}}
+  "template": "{{this.template}}",
+  "buttonLabel": "{{this.buttonLabel}}",
+  "cardKey": "{{this.key}}",
+  "variant": "outlined"
+{{/createCards}}
+--
+{{/if}}
+====
+
+{{/each}}
 {{/if}}
 
 {{/each}}

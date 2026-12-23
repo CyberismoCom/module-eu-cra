@@ -1,0 +1,12 @@
+{
+    "rank": "0|e",
+    "workflowState": "None",
+    "createdAt": "2026-11-23T19:21:43.768Z",
+    "links": [],
+    "cardType": "secdeva/cardTypes/register",
+    "title": "CRA product portfolio",
+    "templateCardKey": "eucra_rczx9x0i",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "eucra_register_cra-portfolio",
+    "lastUpdated": "2026-11-23T19:21:43.769Z"
+}

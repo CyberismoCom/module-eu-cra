@@ -1,0 +1,20 @@
+== Task description
+
+Review the Statement of Applicability.
+
+[NOTE]
+.Review instructions
+====
+* Check that each control has a status, and that no control is "Not assessed".
+* Check that each control that is left out has a justification.
+* Check that the activities that implement each control are linked to it.
+* Check that the controls agree with the risk treatment plans in the Risks list.
+====
+
+To review the document, set the reviewer in the *Owner* field of this card. If the document is ready to be approved, transition this task to *Closed as done*. If the document needs changes, transition this task to *Changes required*.
+
+NOTE: The reviewer cannot be the same person as the owner or the approver of the document.
+
+== Review notes
+
+#TODO: Add the review notes here.#

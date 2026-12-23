@@ -1,0 +1,22 @@
+{{#each results}}
+{{#if this.list}}
+The button creates the risk in the list xref:{{this.list}}.adoc[{{{this.listTitle}}}], and links it to this asset.
+
+{{#createCards}}
+  "template": "{{this.template}}",
+  "buttonLabel": "{{this.buttonLabel}}",
+  "cardKey": "{{this.list}}",
+  "link": {
+    "linkType": "ismsa/linkTypes/presentsRisk",
+    "direction": "outbound",
+    "cardKey": "{{this.key}}"
+  }
+{{/createCards}}
+{{else}}
+{{#createCards}}
+  "template": "{{this.template}}",
+  "buttonLabel": "{{this.buttonLabel}}",
+  "cardKey": "{{this.key}}"
+{{/createCards}}
+{{/if}}
+{{/each}}

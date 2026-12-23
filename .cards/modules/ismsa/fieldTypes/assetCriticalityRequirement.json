@@ -1,0 +1,18 @@
+{
+    "name": "ismsa/fieldTypes/assetCriticalityRequirement",
+    "displayName": "Asset criticality requirement",
+    "dataType": "enum",
+    "enumValues": [
+        {
+            "enumValue": "overallRequired",
+            "enumDisplayValue": "Overall criticality required",
+            "enumDescription": "The overall criticality is required for each asset. Data assets also need the criticality of confidentiality, integrity, and availability"
+        },
+        {
+            "enumValue": "allRequired",
+            "enumDisplayValue": "All criticality fields required",
+            "enumDescription": "All criticality fields are required for each asset. An AI asset has only the overall criticality"
+        }
+    ],
+    "description": "Defines which criticality fields are required for the assets of the Assets list"
+}

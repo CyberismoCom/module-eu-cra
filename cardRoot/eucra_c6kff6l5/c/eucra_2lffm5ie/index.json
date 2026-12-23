@@ -1,0 +1,14 @@
+{
+    "rank": "0|v",
+    "workflowState": "Draft",
+    "createdAt": "2026-11-23T15:59:50.400Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/moduleHome",
+    "title": "CRA test home B: CRA requirements without the basics library",
+    "templateCardKey": "ismsa_xtkwa8qe",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/adoptionStep": "step1",
+    "base/fieldTypes/identifier": "ismsa_home",
+    "lastUpdated": "2026-11-23T15:59:50.402Z",
+    "base/fieldTypes/owner": "a@example.com"
+}

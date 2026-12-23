@@ -1,0 +1,58 @@
+{
+    "name": "secdeva/workflows/portfolioItem",
+    "displayName": "Portfolio item",
+    "description": "Planned → Active → Retired lifecycle for the products in the product portfolio",
+    "states": [
+        {
+            "name": "Planned",
+            "category": "initial"
+        },
+        {
+            "name": "Active",
+            "category": "closed"
+        },
+        {
+            "name": "Retired",
+            "category": "closed"
+        }
+    ],
+    "transitions": [
+        {
+            "name": "Create",
+            "fromState": [
+                ""
+            ],
+            "toState": "Planned"
+        },
+        {
+            "name": "Activate",
+            "fromState": [
+                "Planned"
+            ],
+            "toState": "Active"
+        },
+        {
+            "name": "Retire",
+            "fromState": [
+                "Planned",
+                "Active"
+            ],
+            "toState": "Retired"
+        },
+        {
+            "name": "Reactivate",
+            "fromState": [
+                "Retired"
+            ],
+            "toState": "Active"
+        },
+        {
+            "name": "Return to planned",
+            "fromState": [
+                "Active",
+                "Retired"
+            ],
+            "toState": "Planned"
+        }
+    ]
+}

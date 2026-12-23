@@ -1,0 +1,4 @@
+{{#report}}
+  "name": "eucra/reports/craOrganisationRequirementContent",
+  "requirement": "annex-I-2-5"
+{{/report}}

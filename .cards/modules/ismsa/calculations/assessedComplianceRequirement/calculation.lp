@@ -72,6 +72,26 @@ ismsa_assessedRequirementMissingPlannedControl(Requirement) :-
   ismsa_missingPlannedControl(Requirement, _).
 
 %
+% Partial planned implementation
+%
+% ismsa_plannedImplementationPartial(RequirementIdentifier) declares that the planned
+% controls cover only a part of the requirement. The requirement is not OK until something
+% else that implements it is linked. When the programme is in another workspace, no
+% planned control is here. Anything that is linked here is then from the organisation, so the
+% fact has no effect.
+%
+
+ismsa_assessedRequirementPartlyCovered(Requirement) :-
+  ismsa_assessedRequirement(Requirement),
+  field(Requirement, "base/fieldTypes/identifier", RequirementIdentifier),
+  ismsa_plannedImplementationPartial(RequirementIdentifier),
+  not ismsa_requirementOwnImplementation(Requirement).
+
+ismsa_requirementOwnImplementation(Requirement) :-
+  ismsa_requirementImplementationIncluded(Requirement, Card),
+  not ismsa_plannedControlInHome(Requirement, _, Card).
+
+%
 % Missing implementation
 %
 % ismsa_missingImplementation(Requirement, Identifier) says that the card with the
@@ -360,6 +380,18 @@ ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement 
   not ismsa_assessedRequirementMissingImplementation(Requirement),
   not ismsa_assessedRequirementWhollyExternal(Requirement).
 
+% In progress, because everything that was linked is ready, but the planned controls
+% cover only a part of the requirement
+
+ismsa_assessedRequirementAssessment(Requirement, "inProgress", "The requirement is needed, but the planned activities cover only a part of it. Link the activity or the process that covers the rest") :-
+  ismsa_assessedRequirementInScope(Requirement),
+  not base_policyCheckFailure(Requirement, _, _, _),
+  not ismsa_requirementImplementationFailing(Requirement, _),
+  not ismsa_requirementImplementationPending(Requirement, _),
+  ismsa_requirementImplementationComplete(Requirement, _),
+  not ismsa_assessedRequirementMissingImplementation(Requirement),
+  ismsa_assessedRequirementPartlyCovered(Requirement).
+
 % OK, because the requirement is in scope and everything that implements it is ready
 
 ismsa_assessedRequirementAssessment(Requirement, "ok", "The requirement is needed, and the linked implementation is acceptable") :-
@@ -368,7 +400,8 @@ ismsa_assessedRequirementAssessment(Requirement, "ok", "The requirement is neede
   not ismsa_requirementImplementationFailing(Requirement, _),
   not ismsa_requirementImplementationPending(Requirement, _),
   ismsa_requirementImplementationComplete(Requirement, _),
-  not ismsa_assessedRequirementMissingImplementation(Requirement).
+  not ismsa_assessedRequirementMissingImplementation(Requirement),
+  not ismsa_assessedRequirementPartlyCovered(Requirement).
 
 %
 % The calculated fields

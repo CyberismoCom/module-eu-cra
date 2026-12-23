@@ -1,0 +1,47 @@
+{{#each results}}
+{{#if this.parts}}
+[cols="5,2,4,2"]
+|===
+| Title | Type | Owner | State
+
+{{#each this.parts}}
+|{{#xref}}"cardKey": "{{this.key}}"{{/xref}}
+|{{this.typeName}}
+|{{this.[base/fieldTypes/owner]}}
+|{{this.workflowState}}
+{{/each}}
+
+|===
+{{else}}
+The treatment plan has no tasks or controls yet.
+{{/if}}
+
+{{#if this.list}}
+A new task is created under this risk. A new control is created in the list xref:{{this.list}}.adoc[{{{this.listTitle}}}], and linked to this risk. To use a control that is already there, link it to this risk with "is mitigated by".
+{{/if}}
+
+{{#createCards}}
+  "template": "base/templates/oneTimeTask",
+  "buttonLabel": "Add a task",
+  "cardKey": "{{{../cardKey}}}"
+{{/createCards}}
+
+{{#if this.list}}
+{{#createCards}}
+  "template": "ismsa/templates/control",
+  "buttonLabel": "Add a control",
+  "cardKey": "{{this.list}}",
+  "link": {
+    "linkType": "ismsa/linkTypes/mitigates",
+    "direction": "inbound",
+    "cardKey": "{{{../cardKey}}}"
+  }
+{{/createCards}}
+{{else}}
+{{#createCards}}
+  "template": "ismsa/templates/control",
+  "buttonLabel": "Add a control",
+  "cardKey": "{{{../cardKey}}}"
+{{/createCards}}
+{{/if}}
+{{/each}}

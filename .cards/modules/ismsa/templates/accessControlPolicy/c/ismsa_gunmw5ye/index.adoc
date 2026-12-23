@@ -1,0 +1,117 @@
+== Purpose
+
+This policy says who gets access to the information and the systems of the organisation, how the information is classified and handled, and how the people use the information and the systems, also in remote work (ISO/IEC 27001 A 5.10, 5.12 to 5.18, 6.7, 7.10, and 8.5, NIS2 Article 21(2)(i) and (j)). It supports the information security policy.
+
+== Access control
+
+* Access is given on the basis of need. Each person gets only the access that their work needs, and no more (least privilege).
+* Each person has their own user account. Shared accounts are not used, except for service accounts that have an owner.
+* #TODO: Name the role that approves access to each critical system, for example the owner of the system in the Assets list.# The approver records each access request and its approval.
+* Access is changed when a person changes roles, and removed on the last day of work. #TODO: Name who removes the access, for example the IT responsible on a notice from the human resources.#
+* Administrator and other privileged rights are given only to the people who need them, with separate accounts where the system allows it.
+* Multi-factor authentication is on for remote access, for privileged accounts, and for the cloud services that hold confidential information.
+* Passwords are long and unique, and they are kept in the approved password manager #TODO: name#. Passwords and keys are never shared by email or chat.
+* Service accounts, API keys, AI agents, and integrations, for example MCP servers, each have an owner and only the access that their task needs.
+* The access rights of the critical systems are reviewed at least once a year in the access rights review, and the privileged rights more often.
+
+== Information classification and handling
+
+The owner of the information decides its classification. Documents show their classification in the document or in its metadata. Information without a label is handled as Internal. Customer information is Confidential, unless the customer agreement says otherwise.
+
+[cols="2,3,3,4",options="header"]
+|===
+|
+|Public
+|Internal
+|Confidential
+
+|What it is
+|Information that is approved for publication
+|Information for employees and contractors
+|Information that can cause significant harm if it is disclosed, for example customer information, sensitive personal data, and credentials
+
+|Who gets access
+|Everyone
+|Employees and contractors. Others only with a confidentiality agreement
+|Only the named people who need it
+
+|Storage
+|No restrictions
+|Approved services and devices
+|Approved services with limited access. Encrypted
+
+|Sharing
+|No restrictions
+|Approved services
+|Encrypted, and only to people who have the right to it. Not as a normal email attachment
+
+|AI tools
+|Approved tools
+|Tools that are approved for Internal
+|Tools that are approved for Confidential
+
+|Paper and removable media
+|No restrictions
+|Not left unattended. Removable media is encrypted
+|Only when necessary. Locked away. Removable media is encrypted
+
+|Disposal
+|No restrictions
+|Deleted when it is no longer needed
+|Deleted securely, or shredded
+|===
+
+Passwords, keys, and other secrets are kept only in the approved password manager or key vault. They are never given to an AI tool.
+
+#TODO: Change the levels if the organisation uses others, for example a level for information that is shared with customers and partners. If the programme has the document "Information classification and labelling rules" of the ISO/IEC 27001 library, replace the table with a reference to that document.#
+
+== Acceptable use
+
+* The IT of the organisation is used for work. #TODO: State whether limited personal use is allowed.#
+* Only approved software and cloud services are used for work. AI tools follow the AI policy.
+* Devices are locked when they are left unattended.
+* Removable media, for example USB sticks, holds Internal or Confidential information only when there is no approved service for the need. Such media is encrypted, and it is erased after use. Removable media from an unknown source is never connected to a device.
+* Lost or stolen devices, removable media, and confidential papers are reported at once to #TODO: the incident reporting channel#. Suspicious messages and other security events are reported in the same way.
+* Security controls, for example the antivirus, the updates, and the disk encryption, are not turned off.
+* At the end of the work, the person returns the devices and the information of the organisation.
+
+== Remote work
+
+* The same rules apply in each place of work, for example at home, in an office, and on a journey.
+* Other people, also family members, do not use the work devices, and they do not see or hear confidential information.
+* In public places, the screen is protected, devices are not left unattended, and confidential matters are not discussed.
+* The home network is protected. The wireless network is encrypted with WPA2 or WPA3 and has a strong password. The default administrator password of the router is changed, and the router is kept up to date.
+* A mobile hotspot is used in place of a public wireless network when possible. #TODO: State whether a VPN is required.#
+* Confidential paper is printed or carried only when necessary, and it is locked away. It is not put in household waste.
+* #TODO: State from which countries remote work is allowed, or who approves work from abroad.#
+
+#TODO: If the programme has the employee security handbook of the ISO/IEC 27001 library, replace the sections "Acceptable use" and "Remote work" with a reference to it.#
+
+== Responsibilities
+
+The management approves this policy. #TODO: Name the role that owns this policy.# Each employee and contractor reads this policy and confirms it when they start, and again after each significant change. #TODO: State where the confirmations are recorded.#
+
+After each approval, the owner of the policy:
+
+. tells the employees and the relevant contractors about the policy
+. asks them to confirm it
+. checks that the confirmations are recorded.
+
+== Compliance and exceptions
+
+The access rights review and the basic security practices review check once a year that this policy is followed.
+
+#TODO: Name the role that approves exceptions.# The approver records each exception with its reason, risk, and end date.
+
+== Review
+
+The owner reviews this policy at least once a year, and when the organisation, its systems, or the requirements change.
+
+{{#createCards}}
+    "template": "base/templates/reviewTask",
+    "buttonLabel": "Add a new review task"
+{{/createCards}}
+
+{{#report}}
+  "name": "base/reports/childrenTable"
+{{/report}}

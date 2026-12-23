@@ -1,3 +1,6 @@
+% Deprecated since 1.17.0: ismsa/reports/homeContent has this block itself, so that the home card needs
+% one solve only. The report stays until the next major version, for cards that use it.
+
 % The set-up of a home card, as one checklist with the action of each step in place (E10, set-up
 % in place, 2026-11-26). The steps and the library parts to add are in ismsa/calculations/homeSteps,
 % and the answers in ismsa/calculations/libraryChoice.
@@ -42,6 +45,9 @@ resultField(result, Flag, "yes", "shortText") :-
 % The questions, with the same texts as in the section "Libraries" of the home card and in the
 % descriptions of the answer fields. The section "Libraries" also has the diagram of the libraries.
 %
+% The question about ISO/IEC 27001 shows only when a module gives it a library
+% (ismsa_homeQuestion/2 in ismsa/calculations/libraryChoice).
+%
 % ismsa_hsQuestion(Rank, Question, Label, Text)
 
 ismsa_hsQuestion(1, "cra", "CRA", "Must the products in the scope of this governance programme meet the EU Cyber Resilience Act (CRA)?").
@@ -51,24 +57,29 @@ ismsa_hsQuestion(4, "centralWork", "shared work", "Do you want to do the shared 
 ismsa_hsQuestion(5, "fullIsms", "ISMS", "Do you want an information security management system (ISMS) in this governance programme, as a foundation for ISO/IEC 27001?").
 ismsa_hsQuestion(6, "assetRisks", "asset risks", "Do you want to manage the risks of your assets in this governance programme?").
 ismsa_hsQuestion(7, "ownServices", "own services", "Do you want to manage the security of your own IT or cloud services in this governance programme?").
+ismsa_hsQuestion(8, "iso27001", "ISO/IEC 27001", "Do you aim for ISO/IEC 27001 certification of the ISMS of this governance programme?").
 
 childResultCollection(result, "questions").
 
 childResult(result, ("question", Q), "questions") :-
     ismsa_hsHome(_),
-    ismsa_hsQuestion(_, Q, _, _).
+    ismsa_hsQuestion(_, Q, _, _),
+    ismsa_homeQuestion(Q, _).
 
 resultField(("question", Q), "rank", N, "integer") :-
     ismsa_hsHome(_),
-    ismsa_hsQuestion(N, Q, _, _).
+    ismsa_hsQuestion(N, Q, _, _),
+    ismsa_homeQuestion(Q, _).
 
 resultField(("question", Q), "label", Label, "shortText") :-
     ismsa_hsHome(_),
-    ismsa_hsQuestion(_, Q, Label, _).
+    ismsa_hsQuestion(_, Q, Label, _),
+    ismsa_homeQuestion(Q, _).
 
 resultField(("question", Q), "text", Text, "shortText") :-
     ismsa_hsHome(_),
-    ismsa_hsQuestion(_, Q, _, Text).
+    ismsa_hsQuestion(_, Q, _, Text),
+    ismsa_homeQuestion(Q, _).
 
 resultField(("question", Q), "field", Field, "shortText") :-
     ismsa_hsHome(_),
@@ -102,6 +113,39 @@ resultField(("library", L), "title", Title, "shortText") :-
     ismsa_libraryRequired(Home, L),
     ismsa_libraryTitle(L, Title).
 
+% A library that is added only because other libraries include it names them
+% (ismsa_libraryNeededBy in ismsa/calculations/libraryChoice). The titles are a list, because one
+% key can have only one value of a field. The separator goes after a title: ", " in a list of three
+% or more, ", and " before the last title of such a list, and " and " between two titles.
+
+childResult(("library", L), ("neededBy", L, Title), "neededBy") :-
+    ismsa_hsHome(Home),
+    ismsa_libraryNeededBy(Home, L, Title).
+
+resultField(("neededBy", L, Title), "title", Title, "shortText") :-
+    childResult(("library", L), ("neededBy", L, Title), "neededBy").
+
+ismsa_hsNeededByPlace(L, Title, Place, Count) :-
+    ismsa_hsHome(Home),
+    ismsa_libraryNeededBy(Home, L, Title),
+    Place = #count { T : ismsa_libraryNeededBy(Home, L, T), T <= Title },
+    Count = #count { T : ismsa_libraryNeededBy(Home, L, T) }.
+
+ismsa_hsSeparator(1, 2, " and ").
+
+ismsa_hsSeparator(Place, Count, ", and ") :-
+    ismsa_hsNeededByPlace(_, _, Place, Count),
+    Count > 2,
+    Place = Count - 1.
+
+ismsa_hsSeparator(Place, Count, ", ") :-
+    ismsa_hsNeededByPlace(_, _, Place, Count),
+    Place < Count - 1.
+
+resultField(("neededBy", L, Title), "separator", Separator, "shortText") :-
+    ismsa_hsNeededByPlace(L, Title, Place, Count),
+    ismsa_hsSeparator(Place, Count, Separator).
+
 % A library without a rank comes last, as in the order of the parts that the button creates.
 
 ismsa_hsRank(L, Rank) :-
@@ -128,6 +172,35 @@ resultField(("missing", L), "title", Title, "shortText") :-
 resultField(("missing", L), "rank", Rank, "integer") :-
     childResult(result, ("missing", L), "missingLibraries"),
     ismsa_hsRank(L, Rank).
+
+% The cards that the button adds to the chosen libraries that are not added in full, for example the
+% list Improvements. A part gives the top cards of its template.
+
+childResultCollection(result, "missingCards").
+
+childResult(result, ("missingCard", Title), "missingCards") :-
+    ismsa_hsHome(Home),
+    childResult(result, ("missing", L), "missingLibraries"),
+    ismsa_libraryButtonPartToAdd(Home, L, Template, _, _),
+    parent(TopCard, Template),
+    field(TopCard, "title", Title).
+
+resultField(("missingCard", Title), "title", Title, "shortText") :-
+    childResult(result, ("missingCard", Title), "missingCards").
+
+% The notice names up to five cards. With more, it gives their number.
+
+ismsa_hsMissingCardCount(N) :-
+    N = #count { Title : childResult(result, ("missingCard", Title), "missingCards") }.
+
+resultField(result, "fewMissingCards", "yes", "shortText") :-
+    ismsa_hsMissingCardCount(N),
+    N > 0,
+    N <= 5.
+
+resultField(result, "missingCardCount", N, "integer") :-
+    ismsa_hsMissingCardCount(N),
+    N > 5.
 
 ismsa_hsMissingCount(N) :-
     N = #count { L : childResult(result, ("missing", L), "missingLibraries") }.
@@ -223,3 +296,5 @@ order(2, "questions", 1, "rank", "ASC").
 order(2, "libraries", 1, "rank", "ASC").
 order(2, "missingLibraries", 1, "rank", "ASC").
 order(2, "blockedLibraries", 1, "rank", "ASC").
+order(2, "missingCards", 1, "title", "ASC").
+order(3, "neededBy", 1, "title", "ASC").

@@ -7,6 +7,13 @@ Other modules and the rules of this module find cards by the field "Identifier" 
 
 The requirements have the identifiers of the deprecated template `eucra/templates/compliance`, so one mapping serves the cards of both templates.
 
+== The CRA basics library
+
+* `eucra_register_cra-organisation`: the register "CRA requirements of the organisation".
+* `eucra_organisation_` and the item of the CRA: the requirements of the organisation, for example `eucra_organisation_art-14-1`. The requirement `eucra_organisation_portfolio` is the analysis of the product portfolio.
+* `eucra_register_cra-portfolio`: the register "CRA product portfolio".
+* `eucra_control_analyse-product-portfolio`: "Analyse the product portfolio for the CRA".
+
 == Activities and evidence
 
 * `eucra_control_support-period`: "Determine the support period".

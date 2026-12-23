@@ -1,4 +1,8 @@
 {{#each results}}
+{{#report}}
+  "name": "ismsa/reports/activityStatus"
+{{/report}}
+
 The organisation notifies authorities, users, and other stakeholders about vulnerabilities and incidents in time. The coordinated vulnerability disclosure policy and the incident management process set the rules for this.
 
 == How to decide if this activity is needed
@@ -15,23 +19,7 @@ Prepare and maintain the capability to notify:
 
 For example, NIS2 (Directive (EU) 2022/2555, Article 23) requires an early warning within 24 hours, an incident notification within 72 hours, and a final report within one month after the incident notification of a significant incident.
 
-Record the notification types, the responsibilities, and the internal deadlines in the coordinated vulnerability disclosure policy.
-
-{{#report}}
-  "name": "ismsa/reports/createEvidence",
-  "identifier": "ismsa_document_cvd-policy",
-  "template": "ismsa/templates/coordinatedVulnerabilityDisclosurePolicy",
-  "buttonLabel": "Create a coordinated vulnerability disclosure policy"
-{{/report}}
-
-Record the steps for incident reporting in the incident management process. Problems with AI are incidents too, for example information given to a wrong AI tool, wrong results that were used, or unexpected actions of an AI agent. The incident management process is in the Documents list of this governance programme.
-
-{{#report}}
-  "name": "ismsa/reports/createEvidence",
-  "identifier": "ismsa_document_incident-management-process",
-  "template": "ismsa/templates/incidentManagementProcess",
-  "buttonLabel": "Create the incident management process"
-{{/report}}
+Record the notifications to authorities, with their responsibilities and deadlines, in the incident management process. Record the notifications to the users and to the maintainers in the coordinated vulnerability disclosure policy. Problems with AI are incidents too, for example information given to a wrong AI tool, wrong results that were used, or unexpected actions of an AI agent. The incident management process is in the Documents list of this governance programme.
 
 NOTE: A security advisory about one product is a document of that product. Write it in the security project of the product.
 
@@ -61,16 +49,10 @@ When the manufacturer finds a vulnerability in a component of the product, inclu
 Write the security advisories of a product with the security advisory template of the EU CRA module, in the security project of the product.
 {{/if}}
 
-== Assessment
-
-{{#report}}
-  "name": "ismsa/reports/internalControlAssessment"
-{{/report}}
-
 == References
 
 * IEC 62443-4-1 DM-5 and SUM-4
-* ISO/IEC 27001:2022 Annex A 5.5 and 5.26
+* ISO/IEC 27001:2022 Annex A 5.5, 5.24, 5.25, 5.26, 5.27, 5.28, and 6.8
 * NIS2 (Directive (EU) 2022/2555) Article 23
 * CRA (Regulation (EU) 2024/2847) Article 13(6), Article 14, and Article 16
 

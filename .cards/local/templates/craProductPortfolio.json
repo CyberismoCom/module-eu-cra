@@ -1,0 +1,6 @@
+{
+    "name": "eucra/templates/craProductPortfolio",
+    "displayName": "CRA product portfolio",
+    "description": "A library part of the governance programme: the register of the product portfolio, with the CRA scope of each product. Add it with its button on the start page of the programme",
+    "category": "Governance programme libraries"
+}

@@ -1,4 +1,8 @@
 {{#each results}}
+{{#report}}
+  "name": "ismsa/reports/activityStatus"
+{{/report}}
+
 The organisation receives reports about security issues from internal and external reporters. A coordinated vulnerability disclosure policy sets the rules for this.
 
 == How to decide if this activity is needed
@@ -16,13 +20,6 @@ This activity is needed when other people use the products or services of the or
 
 Record these decisions in the coordinated vulnerability disclosure policy.
 
-{{#report}}
-  "name": "ismsa/reports/createEvidence",
-  "identifier": "ismsa_document_cvd-policy",
-  "template": "ismsa/templates/coordinatedVulnerabilityDisclosurePolicy",
-  "buttonLabel": "Create a coordinated vulnerability disclosure policy"
-{{/report}}
-
 Check that the public reporting channel is published, that the product documentation tells customers how to report security issues, and that the internal channel is published. Also check that people are named to monitor the shared channels and to route the reports, and that each report from a shared channel has been given to a team.
 
 {{#if this.craGuidance}}
@@ -36,12 +33,6 @@ The CRA (Regulation (EU) 2024/2847) requires that the manufacturer of a product 
 
 Give the contact address and the single point of contact in the user information of each product.
 {{/if}}
-
-== Assessment
-
-{{#report}}
-  "name": "ismsa/reports/internalControlAssessment"
-{{/report}}
 
 == References
 

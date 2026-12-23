@@ -1,6 +1,6 @@
 {
     "name": "ismsa/reports/homeLibraryCoverage",
-    "displayName": "What the libraries of the governance programme cover",
-    "description": "A table of the libraries of the governance programme, with what each library covers and does not cover",
+    "displayName": "What the libraries of the governance programme cover (deprecated)",
+    "description": "Deprecated: the start page of a governance programme has this content itself (ismsa/reports/homeContent). A table of the libraries of the governance programme, with what each library covers and does not cover",
     "category": "Governance programme"
 }

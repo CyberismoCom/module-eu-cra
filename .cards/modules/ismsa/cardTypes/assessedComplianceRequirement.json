@@ -56,6 +56,10 @@
             "displayName": "",
             "isCalculated": false,
             "enableOverride": false
+        },
+        {
+            "name": "ismsa/fieldTypes/auditFrequency",
+            "isCalculated": false
         }
     ],
     "alwaysVisibleFields": [
@@ -69,7 +73,8 @@
         "base/fieldTypes/informationClassification",
         "ismsa/fieldTypes/requirementOrigin",
         "base/fieldTypes/identifier",
-        "base/fieldTypes/adoptionStep"
+        "base/fieldTypes/adoptionStep",
+        "ismsa/fieldTypes/auditFrequency"
     ],
     "description": "An external compliance requirement from regulations or standards with automatic assessment"
 }

@@ -1,4 +1,8 @@
 {{#each results}}
+{{#report}}
+  "name": "ismsa/reports/activityStatus"
+{{/report}}
+
 The organisation keeps the records that laws, contracts, and its own processes require. It protects the records against loss, unauthorised access, and unauthorised change, and it deletes them when the retention period ends.
 
 == How to decide if this activity is needed
@@ -15,13 +19,6 @@ This activity is always needed. Every organisation must keep some records, for e
 
 NOTE: A Cyberismo project is a git repository. Its version history shows each change to the cards. The repository still needs backups and access control.
 
-{{#report}}
-  "name": "ismsa/reports/createEvidence",
-  "identifier": "ismsa_document_records-retention-plan",
-  "template": "ismsa/templates/recordsRetentionPlan",
-  "buttonLabel": "Create a records retention plan"
-{{/report}}
-
 Check that the plan covers the regulations in the Compliance requirements list, that each type of record has an owner, and that a sample of the records exists and can be read.
 
 {{#if this.craGuidance}}
@@ -29,12 +26,6 @@ Check that the plan covers the regulations in the Compliance requirements list, 
 
 The manufacturer of a product with digital elements keeps the technical documentation and the EU declaration of conformity at the disposal of the market surveillance authorities for at least ten years after the product has been placed on the market, or for the support period, whichever is longer (Regulation (EU) 2024/2847, Article 13(13)). Add these records of each product to the plan. Also keep the records of the notifications under Article 14.
 {{/if}}
-
-== Assessment
-
-{{#report}}
-  "name": "ismsa/reports/internalControlAssessment"
-{{/report}}
 
 == References
 

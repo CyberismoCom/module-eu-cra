@@ -15,13 +15,13 @@
             "name": "ismsa",
             "location": "https://github.com/CyberismoCom/module-isms-essentials.git",
             "private": false,
-            "version": "^1.16.0"
+            "version": "^1.17.0"
         },
         {
             "name": "secdeva",
             "location": "https://github.com/CyberismoCom/module-secure-development-essentials.git",
             "private": false,
-            "version": "^1.18.0"
+            "version": "^1.19.0"
         }
     ],
     "hubs": []

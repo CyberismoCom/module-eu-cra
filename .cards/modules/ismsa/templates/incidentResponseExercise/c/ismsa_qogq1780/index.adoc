@@ -16,7 +16,12 @@
 
 == Actions
 
-Create a task for each improvement.
+Record each deviation and lesson learned as an improvement. Create a task for other work.
+
+{{#report}}
+  "name": "ismsa/reports/recordImprovement",
+  "source": "test"
+{{/report}}
 
 {{#createCards}}
   "template": "base/templates/oneTimeTask",

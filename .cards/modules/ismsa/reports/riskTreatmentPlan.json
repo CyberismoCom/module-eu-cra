@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/reports/riskTreatmentPlan",
+    "displayName": "Risk treatment plan",
+    "description": "The treatment plan of a risk: the cards under the risk and the cards that mitigate it, with buttons that add a task or a control. A control is created in the list Own controls of the programme, and linked to the risk",
+    "category": "ISMS report"
+}

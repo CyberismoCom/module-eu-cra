@@ -1,1 +1,22 @@
+== Task description
 
+Review the risk management process.
+
+[NOTE]
+.Review instructions
+====
+* Check that the process describes how the organisation works, and that the Risks list follows it.
+* Check that the top management is named, and that each role in the process has a person.
+* Check that the impact scale suits the size of the organisation, for example the limits of the financial loss.
+* Check that the risk acceptance criteria are set, and that they agree with the field *Acceptable risk level* of the Risks list.
+* Check that the process criteria can be checked, and that they were met.
+* Check that the references to other documents and requirements are up to date.
+====
+
+To review the document, set the reviewer in the *Owner* field of this card. If the document is ready to be approved, transition this task to *Closed as done*. If the document needs changes, transition this task to *Changes required*.
+
+NOTE: The reviewer cannot be the same person as the owner or the approver of the document.
+
+== Review notes
+
+#TODO: Add the review notes here.#

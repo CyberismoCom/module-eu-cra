@@ -10,6 +10,13 @@
 
 #TODO: Add links to related reports and other content#
 
+== Improvements
+
+{{#report}}
+  "name": "ismsa/reports/recordImprovement",
+  "source": "incident"
+{{/report}}
+
 == Tasks
 
 {{#report}}

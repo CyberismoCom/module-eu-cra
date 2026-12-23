@@ -1,4 +1,7 @@
-{{#each results}}
+{{#report}}
+  "name": "ismsa/reports/activityStatus"
+{{/report}}
+
 The organisation applies the basic security practices in the IT and the cloud services that it runs: multi-factor authentication, updates, secure configuration, malware protection, network segmentation, separate administrator accounts, logging, backups, encryption, and secured communications.
 
 == How to decide if this activity is needed
@@ -7,27 +10,13 @@ This activity is needed when the organisation runs IT or cloud services itself, 
 
 == How to implement
 
-Check the practices once a year with the checklist in the evidence. The checklist follows the basic hygiene practices that Traficom recommends for NIS2 entities. The checklist also covers the safe use of AI tools. Fix the gaps, or create a task for each gap. The cryptography rules are evidence of the activity "Set the information security policy".
-
-{{#report}}
-  "name": "ismsa/reports/createEvidence",
-  "identifier": "ismsa_review_basic-security-practices",
-  "template": "ismsa/templates/basicSecurityPracticesReview",
-  "buttonLabel": "Create a basic security practices review"
-{{/report}}
+Check the practices once a year with the checklist in the evidence. The checklist follows, as an example, the basic hygiene practices that Traficom, the NIS2 authority of Finland, recommends. In other countries, compare it with the guidance of the national authority. The checklist also covers the safe use of AI tools. Fix the gaps, or create a task for each gap. The cryptography rules are evidence of the activity "Set the information security policy".
 
 Check that the review of the year has passed, and that each gap has a task.
-
-== Assessment
-
-{{#report}}
-  "name": "ismsa/reports/internalControlAssessment"
-{{/report}}
 
 == References
 
 * NIS2 (Directive (EU) 2022/2555) Article 21(2)(g), (h), and (j)
-* Traficom, basic hygiene practices for NIS2 entities (11.1 to 11.13)
+* Traficom (Finland), basic hygiene practices for NIS2 entities (11.1 to 11.13), as an example of national guidance
 * ISO/IEC 27001:2022 Annex A 5.17, 8.5, 8.7, 8.9, 8.13, 8.15, 8.20, 8.22, and 8.24
 
-{{/each}}

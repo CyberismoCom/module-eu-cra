@@ -4,9 +4,123 @@
 {{#report}}
   "name": "base/reports/progressTilesWidget",
   "title": "Progress",
-  "legend": "{{#if this.anyStep}}Activities that are OK or not needed, in each area. Click a tile to open the next activity.{{else}}Requirements that are OK, of the requirements that are needed. Click the tile to open the requirements.{{/if}}",
-  "tiles": [{{#each this.tiles}}{"value": {{this.value}}, "label": "{{{jsonEscape this.label}}}", "cardKey": "{{this.cardKey}}"}{{#unless @last}}, {{/unless}}{{/each}}]
+  "legend": "{{#if this.anyStep}}Work done in each area. {{#if this.areaPages}}Click a tile to open the area.{{else}}Click a tile to open the next activity.{{/if}}{{else}}Requirements that are OK, of the requirements that are needed. Click the tile to open the requirements.{{/if}}",
+  "tiles": [{{#each this.tiles}}{"value": {{this.value}}, "label": "{{{jsonEscape this.label}}}", {{#if this.text}}"text": "{{{jsonEscape this.text}}}", {{/if}}{{#if this.overAcceptable}}"text": "{{this.value}}%, {{this.overAcceptable}} too high", "colour": "red", {{/if}}"cardKey": "{{this.cardKey}}"}{{#unless @last}}, {{/unless}}{{/each}}]
 {{/report}}
+
+{{/if}}
+{{#if this.addAreaCards}}
+.New structure: area cards
+[.neutral]
+====
+{{#if this.oldAreaPages}}The area cards replace the area pages of this programme. {{else}}Each area of work gets its own card at the top of the programme. {{/if}}An area card shows the status of the activities of its area, and holds its documents and lists. A click on a tile then opens the area card. The button adds the area cards. It moves xref:{{this.activities}}.adoc[{{{this.activitiesTitle}}}] under Foundation, each activity of a step to the list of its area, each list under its area card, and the planned evidence of each activity to its area card or to its list. Other documents stay where they are.
+
+{{#action}}
+  "buttonLabel": "Add the area cards",
+  "variant": "outlined",
+  "actions": [
+    {{#quoted}}
+    create({{{cardKey}}}, "ismsa/templates/homeAreaPages") :- ismsa_homeNeedsTopAreaCards({{{cardKey}}}).
+    {{/quoted}},
+    {{#quoted}}
+    move(Card, Target) :- ismsa_centralListToMove({{{cardKey}}}, Card, Target).
+    move(Card, Target) :- ismsa_listToMove({{{cardKey}}}, Card, Target).
+    {{/quoted}},
+    {{#quoted}}
+    move(Card, List) :- ismsa_activityToMove({{{cardKey}}}, Card, List).
+    move(Card, Target) :- ismsa_evidenceToMove({{{cardKey}}}, Card, Target).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}}
+  ]
+{{/action}}
+
+====
+
+{{/if}}
+{{#if this.moveCards}}
+[.neutral]
+====
+The activities of an area are in the list of its area card. The planned documents are in the list Documents, and the other planned evidence is under the area card of its activity. {{#if this.activitiesToMove}}{{this.activitiesToMove}} {{#if (eq this.activitiesToMove 1)}}activity is{{else}}activities are{{/if}} not in the {{#if (eq this.activitiesToMove 1)}}list of its area{{else}}lists of their areas{{/if}} yet. {{/if}}{{#if this.listsToMove}}{{this.listsToMove}} {{#if (eq this.listsToMove 1)}}list is{{else}}lists are{{/if}} not under {{#if (eq this.listsToMove 1)}}its area card{{else}}their area cards{{/if}} yet. {{/if}}{{#if this.evidenceToMove}}{{this.evidenceToMove}} {{#if (eq this.evidenceToMove 1)}}card of evidence is{{else}}cards of evidence are{{/if}} not in {{#if (eq this.evidenceToMove 1)}}its place{{else}}their places{{/if}} yet. {{/if}}{{#if this.rolesToMove}}{{this.rolesToMove}} {{#if (eq this.rolesToMove 1)}}security role is{{else}}security roles are{{/if}} not in the list Security roles yet. {{/if}}{{#if this.rankPending}}Some cards at the top of the programme or under the area cards are not in order yet. {{/if}}The button moves {{#if this.rankPending}}and orders {{/if}}them. Other documents stay where they are.
+
+{{#action}}
+  "buttonLabel": "Move the cards",
+  "variant": "outlined",
+  "actions": [
+    {{#quoted}}
+    move(Card, Target) :- ismsa_centralListToMove({{{cardKey}}}, Card, Target).
+    move(Card, Target) :- ismsa_listToMove({{{cardKey}}}, Card, Target).
+    {{/quoted}},
+    {{#quoted}}
+    move(Card, List) :- ismsa_activityToMove({{{cardKey}}}, Card, List).
+    move(Card, Target) :- ismsa_evidenceToMove({{{cardKey}}}, Card, Target).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}},
+    {{#quoted}}
+    rank(Card, After) :- ismsa_homeRegisterRank({{{cardKey}}}, Card, After).
+    rankFirst(Card) :- ismsa_homeRegisterRankFirst({{{cardKey}}}, Card).
+    {{/quoted}}
+  ]
+{{/action}}
+
+====
 
 {{/if}}
 {{#if this.anyStep}}
@@ -19,7 +133,7 @@
   "steps": [{{#each this.next}}{"label": "{{{jsonEscape this.label}}}", "status": "{{this.status}}", "cardKey": "{{this.cardKey}}"}{{#unless @last}}, {{/unless}}{{/each}}]
 {{/report}}
 {{else}}
-All steps are done. Keep the activities OK: the section "Owners and status" below shows what needs attention.
+All steps are done. Keep the activities OK: the block "Needs attention" below shows what needs attention.
 {{/if}}
 {{else}}
 The governance programme has no activities yet. Add a library in the section "Libraries" below.

@@ -1,6 +1,6 @@
 {
     "name": "ismsa/reports/homeDashboard",
-    "displayName": "Dashboard of the governance programme",
-    "description": "The top of the start page of a governance programme when the programme is set up or has a library: the progress of each area of work, and the next steps. The steps are in ismsa/calculations/homeSteps",
+    "displayName": "Dashboard of the governance programme (deprecated)",
+    "description": "Deprecated: the start page of a governance programme has this content itself (ismsa/reports/homeContent). The top of the start page of a governance programme when the programme is set up or has a library: the progress of each area of work, and the next steps. The steps are in ismsa/calculations/homeSteps",
     "category": "Governance programme"
 }

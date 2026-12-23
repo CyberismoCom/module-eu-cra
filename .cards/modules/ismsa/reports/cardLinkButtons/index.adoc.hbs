@@ -1,0 +1,16 @@
+{{#each results}}
+{{#each this.buttons}}
+{{#createLinks}}
+  "buttonLabel": "{{this.label}}",
+  "linkType": "{{this.linkType}}",
+  "direction": "{{this.direction}}",
+  "cardKey": "{{@root.cardKey}}",
+  "query": {{#quoted}}
+result(X) :- ismsa_closestHome({{{@root.cardKey}}}, Home), ismsa_closestHome(X, Home), base_projectCardType(X, "{{{this.itemCardType}}}"), not ismsa_linkButtonHidden(X).
+select(1, "results", "title").
+select(1, "results", "cardType").
+order(1, "results", 1, "title", "ASC").
+{{/quoted}}
+{{/createLinks}}
+{{/each}}
+{{/each}}

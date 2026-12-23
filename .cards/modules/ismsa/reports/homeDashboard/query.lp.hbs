@@ -1,3 +1,6 @@
+% Deprecated since 1.17.0: ismsa/reports/homeContent has this block itself, so that the home card needs
+% one solve only. The report stays until the next major version, for cards that use it.
+
 % The dashboard of a home card (E10-D14 and E10-D15). The home card shows it when the set-up is
 % done or the home has a library (ismsa_homeDashboardView/1). The set-up is in
 % ismsa/reports/homeSetUp. The steps, the areas of work, and the view of the home card are in
@@ -18,23 +21,97 @@ childResultCollection(result, "tiles").
 
 childResult(result, ("tile", Area), "tiles") :-
     ismsa_hdHome(Home),
-    ismsa_homeAreaProgress(Home, Area, _, _, _).
+    ismsa_homeAreaProgress(Home, Area, _).
 
-resultField(("tile", Area), "rank", Rank, "integer") :-
+resultFields(("tile", Area),
+    "rank", Rank, "integer",
+    "label", Label, "shortText",
+    "value", Value, "integer") :-
     ismsa_hdHome(Home),
-    ismsa_homeAreaProgress(Home, Area, Rank, _, _).
+    ismsa_homeAreaProgress(Home, Area, Value),
+    ismsa_area(Area, Rank, Label).
 
-resultField(("tile", Area), "label", Label, "shortText") :-
+resultField(("tile", Area), "cardKey", Card, "shortText") :-
     ismsa_hdHome(Home),
-    ismsa_homeAreaProgress(Home, Area, _, Label, _).
+    ismsa_homeAreaTarget(Home, Area, Card).
 
-resultField(("tile", Area), "value", Value, "integer") :-
-    ismsa_hdHome(Home),
-    ismsa_homeAreaProgress(Home, Area, _, _, Value).
+% The tiles of Asset management and Risk management show content measures (ismsa_measuredArea in
+% ismsa/calculations/homeSteps). Such a tile has a text when the home has nothing to measure. The
+% tile of Risks also counts the open risks over the acceptable level
+% (ismsa/calculations/homeAttention).
 
-resultField(("tile", Area), "cardKey", Control, "shortText") :-
+resultField(("tile", Area), "text", Text, "shortText") :-
     ismsa_hdHome(Home),
-    ismsa_homeAreaControl(Home, Area, Control).
+    ismsa_homeAreaProgress(Home, Area, _),
+    ismsa_homeAreaEmpty(Home, Area),
+    ismsa_measuredArea(Area, Text).
+
+resultField(("tile", "risks"), "overAcceptable", N, "integer") :-
+    ismsa_hdHome(Home),
+    ismsa_homeAreaProgress(Home, "risks", _),
+    N = #count { Risk : ismsa_homeRiskOverAcceptable(Home, Risk, _, _) },
+    N > 0.
+
+resultField(result, "areaPages", "yes", "shortText") :-
+    ismsa_hdHome(Home),
+    ismsa_homeHasAreaCards(Home).
+
+% A home without area cards gets a button that adds them (ismsa_homeNeedsTopAreaCards in
+% ismsa/calculations/homeSteps). The text says whether the home has the area pages of an earlier
+% version.
+
+resultFields(result,
+    "addAreaCards", "yes", "shortText",
+    "activities", Register, "shortText",
+    "activitiesTitle", Title, "shortText") :-
+    ismsa_hdHome(Home),
+    ismsa_homeNeedsTopAreaCards(Home),
+    Register = #min { L : ismsa_homeCentralList(Home, L) },
+    field(Register, "title", Title).
+
+resultField(result, "oldAreaPages", "yes", "shortText") :-
+    ismsa_hdHome(Home),
+    ismsa_homeNeedsTopAreaCards(Home),
+    ismsa_homeHasAreaCards(Home).
+
+% A home with area cards that still has activities, lists, or evidence in the old places gets a
+% button that moves them (ismsa/calculations/homeStructure)
+
+% The button also finishes the order of the cards at the top of the programme, for example when
+% the button "Add the area cards" stopped before its last program (ismsa/calculations/
+% homeRegisterOrder). resultFields takes at most three fields, so the count of the lists has a
+% rule of its own.
+
+ismsa_hdRankPending(Home) :- ismsa_hdHome(Home), ismsa_homeRegisterRank(Home, _, _).
+ismsa_hdRankPending(Home) :- ismsa_hdHome(Home), ismsa_homeRegisterRankFirst(Home, _).
+
+ismsa_hdMoveCounts(Activities, Lists, Evidence) :-
+    ismsa_hdHome(Home),
+    ismsa_homeHasTopAreaCards(Home),
+    Activities = #count { Control : ismsa_activityToMove(Home, Control, _) },
+    Lists = #count { List : ismsa_listToMove(Home, List, _), not ismsa_roleToMove(Home, List, _); List : ismsa_centralListToMove(Home, List, _) },
+    Evidence = #count { Card : ismsa_evidenceToMove(Home, Card, _) },
+    Ranks = #count { 1 : ismsa_hdRankPending(Home) },
+    Roles = #count { Role : ismsa_roleToMove(Home, Role, _) },
+    Activities + Lists + Evidence + Ranks + Roles > 0.
+
+resultField(result, "rolesToMove", Roles, "integer") :-
+    ismsa_hdMoveCounts(_, _, _),
+    ismsa_hdHome(Home),
+    Roles = #count { Role : ismsa_roleToMove(Home, Role, _) }.
+
+resultField(result, "rankPending", "yes", "shortText") :-
+    ismsa_hdMoveCounts(_, _, _),
+    ismsa_hdRankPending(_).
+
+resultFields(result,
+    "moveCards", "yes", "shortText",
+    "activitiesToMove", Activities, "integer",
+    "evidenceToMove", Evidence, "integer") :-
+    ismsa_hdMoveCounts(Activities, _, Evidence).
+
+resultField(result, "listsToMove", Lists, "integer") :-
+    ismsa_hdMoveCounts(_, Lists, _).
 
 % The requirement tiles (ismsa_homeRequirementsTile/3 in ismsa/calculations/homeSteps)
 

@@ -2,6 +2,8 @@
 
 #TODO: List the systems and the data that were restored in this test.#
 
+Link the assets that this test covers with the link type "tests". An asset whose field "Continuity testing" is "We test" needs a passed test from the last 365 days.
+
 == Results
 
 [width="100%",cols="30%,25%,25%,20%",options="header"]
@@ -19,7 +21,12 @@
 
 == Actions
 
-Create a task for each improvement.
+Record each deviation and lesson learned as an improvement. Create a task for other work.
+
+{{#report}}
+  "name": "ismsa/reports/recordImprovement",
+  "source": "test"
+{{/report}}
 
 {{#createCards}}
   "template": "base/templates/oneTimeTask",

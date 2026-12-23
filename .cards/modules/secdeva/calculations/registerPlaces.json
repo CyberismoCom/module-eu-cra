@@ -1,0 +1,7 @@
+{
+    "name": "secdeva/calculations/registerPlaces",
+    "displayName": "Places of the registers",
+    "description": "The registers that each phase page shows, and the order of the registers in the tree",
+    "calculation": "calculation.lp",
+    "category": "Secure development"
+}

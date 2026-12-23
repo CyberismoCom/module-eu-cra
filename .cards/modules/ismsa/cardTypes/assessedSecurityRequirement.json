@@ -135,5 +135,5 @@
         "base/fieldTypes/informationClassification",
         "ismsa/fieldTypes/requirementReview"
     ],
-    "description": "A technical security requirement for a product, solution, or service, with an automatic lifecycle stage and assessment from its reviews, implementation work, and verifications"
+    "description": "A technical security requirement for a product, solution, or service, with an automatic lifecycle stage and assessment from its reviews, implementation work, verifications, and parts"
 }

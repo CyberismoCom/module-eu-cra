@@ -1,5 +1,16 @@
 The changes in each version, newest first.
 
+== Next version
+
+Needs ISMS essentials 1.17.0 and secure development essentials 1.19.0 or later. Existing content needs no migration.
+
+*New*
+
+* The CRA basics library for the governance programme: the CRA requirements of the organisation (`eucra/templates/craOrganisationRequirements`), the product portfolio (`eucra/templates/craProductPortfolio`), and the activity "Analyse the product portfolio for the CRA" (`eucra/templates/craPortfolioControl`). See xref:eucra_r06tlgze.adoc[The CRA basics library].
+* The set-up of a governance programme asks whether the CRA applies. A "yes" adds the CRA basics library.
+* The dashboard of the governance programme has a step for the product portfolio and the tile "CRA requirements".
+* The product portfolio shows the CRA score of each security project.
+
 == 1.5.1
 
 Needs the same versions as 1.5.0. Existing content needs no migration.

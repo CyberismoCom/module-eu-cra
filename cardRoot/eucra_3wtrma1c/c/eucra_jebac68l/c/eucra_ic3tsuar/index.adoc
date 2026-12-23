@@ -1,4 +1,4 @@
-The EU CRA module offers no extension points of its own, and it has no shared predicates. It gives facts to the extension points of the secure development essentials module and the ISMS essentials module. The documentation of the secure development essentials module describes those extension points.
+The EU CRA module offers one extension point of its own: the fact `eucra_craScoreCard`. It has no other shared predicates. It gives facts to the extension points of the secure development essentials module and the ISMS essentials module. The documentation of the secure development essentials module describes those extension points.
 
 == The EU CRA library
 
@@ -23,6 +23,19 @@ The field "Must meet the EU CRA" (`secdeva/fieldTypes/projectCra`) is in the sec
 
 The calculation `eucra/calculations/legacyInstallableExtensions` registers the deprecated templates in the deprecated project (`secdeva/cardTypes/project`), with facts with five arguments.
 
+== The CRA basics library
+
+The calculation `eucra/calculations/craBasicsLibrary` adds the library to the governance programme of the ISMS essentials module. It gives these facts:
+
+* `ismsa_installableExtension` and `ismsa_libraryForNewHomes`: the three parts of "the CRA basics library".
+* `ismsa_listArea` and `ismsa_homeRegisterOrder`: the area card and the place of the register "CRA product portfolio".
+* `ismsa_frameworkLibrary` and `ismsa_libraryCoverage`: the CRA question of the set-up, and the description of the library.
+* `ismsa_plannedImplementation`: the activities that implement each CRA requirement of the organisation.
+* `ismsa_libraryControl` and `ismsa_centralEvidence`: the activity for the product portfolio and its evidence.
+* `ismsa_homeStepGroup`, `ismsa_homeStep`, `ismsa_homeStepGroupArea`, and `ismsa_homeRequirementsTile`: the step and the tile on the dashboard.
+
+The fact `eucra_craScoreCard(Identifier)` names the cards that hold the CRA score of a security project. The card must have the progress label "compliance-score". This module gives the fact for `eucra_register_cra-requirements`.
+
 == Activities and evidence
 
 The calculation `eucra/calculations/evidence` gives these facts:
@@ -46,4 +59,4 @@ The calculation `eucra/calculations/economicOperatorObligations` reads the field
 
 == CRA guidance in the ISMS essentials module
 
-The ISMS essentials module declares `ismsa_craGuidance` when one of the templates `eucra/templates/design2`, `eucra/templates/implementation2`, `eucra/templates/securityAdvisory`, or `eucra/templates/supportPeriod` exists. Its central controls then show their CRA guidance. Keep these templates, or declare the fact `ismsa_craGuidance` in this module.
+The ISMS essentials module declares `ismsa_craGuidance` when one of the templates `eucra/templates/design2`, `eucra/templates/implementation2`, `eucra/templates/securityAdvisory`, or `eucra/templates/supportPeriod` exists. Its central controls then show their CRA guidance. This module also declares the fact in `eucra/calculations/craBasicsLibrary`.

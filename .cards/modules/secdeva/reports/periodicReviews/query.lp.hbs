@@ -34,4 +34,6 @@ childResult(result, Card, "reviews") :-
   secdeva_closestProject({{cardKey}}, Project),
   field(Card, "base/fieldTypes/identifier", "secdeva_review_periodic").
 
-orderBy("title", "DESC").
+% orderBy sorts only the default collection "results", so each collection has its own order.
+
+order(2, "reviews", 1, "title", "DESC").

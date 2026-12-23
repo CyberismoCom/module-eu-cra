@@ -1,0 +1,4 @@
+For the same incidents and vulnerabilities as the early warning. Send the final report:
+
+* for a severe incident, within one month after the notification
+* for a vulnerability, within 14 days after a corrective or mitigating measure is available.

@@ -14,6 +14,15 @@ result(Card) :-
    {{#if onlyWithContent}}ismsa_dashboardHasContent(Card),{{/if}}
    #true.
 
+% In a programme with area cards, the area cards are rows too (E20-D12)
+
+result(Card) :-
+   parent(Card, {{cardKey}}),
+   field(Card, "cardType", "ismsa/cardTypes/areaPage"),
+   not hiddenInTreeView(Card),
+   {{#if onlyWithContent}}ismsa_dashboardHasContent(Card),{{/if}}
+   #true.
+
 orderBy("rank", "ASC").
 
 % A register that has nothing to count has no progress value. The report then shows
@@ -23,42 +32,55 @@ resultField(Card, "hasProgress", "yes", "shortText") :-
     result(Card),
     field(Card, "progress", _).
 
-% With the parameter onlyWithContent, a register is shown only when it has a card under it that
-% is not a register.
+% ismsa_dashboardCard(Card, Register): the counts of the list Register include the card. These
+% are the list itself and the cards under it. In a programme with area pages, the policies are
+% under their activities. The list "Documents" then includes the current documents
+% (ismsa_homeCurrentDocument in ismsa/calculations/homeStructure) and the cards under them
+% (ismsa_dashboardDocumentCard), and the list that holds them does not. In a programme with area
+% cards, an area card is a row, and it counts the cards under it, also its lists. So each card
+% counts in one row, and the failure counts of the rows add up to the failures of the programme.
+
+ismsa_dashboardList(Register) :- field(Register, "cardType", "ismsa/cardTypes/register").
+ismsa_dashboardList(Register) :- field(Register, "cardType", "ismsa/cardTypes/riskRegister").
+ismsa_dashboardList(Register) :- field(Register, "cardType", "ismsa/cardTypes/areaPage").
+
+ismsa_dashboardDocumentCard(Document, Register) :-
+    ismsa_homeDocumentList(Home, Register),
+    ismsa_homeCurrentDocument(Home, Document).
+
+ismsa_dashboardDocumentCard(Card, Register) :-
+    ismsa_homeDocumentList(Home, Register),
+    ismsa_homeCurrentDocument(Home, Document),
+    ancestor(Card, Document).
+
+ismsa_dashboardCard(Register, Register) :-
+    ismsa_dashboardList(Register).
+
+ismsa_dashboardCard(Card, Register) :-
+    ismsa_dashboardList(Register),
+    ancestor(Card, Register),
+    not ismsa_dashboardDocumentCard(Card, _).
+
+ismsa_dashboardCard(Card, Register) :-
+    ismsa_dashboardDocumentCard(Card, Register).
+
+% With the parameter onlyWithContent, a list is shown only when it includes a card that is not
+% a list. The cards that the tree hides for the area cards and area pages are content too
+% (ismsa_countedCard in ismsa/calculations/activityStatus).
 
 ismsa_dashboardHasContent(Register) :-
     parent(Register, {{cardKey}}),
-    ancestor(Card, Register),
+    ismsa_dashboardCard(Card, Register),
     not base_projectCardType(Card, "ismsa/cardTypes/register"),
     not base_projectCardType(Card, "ismsa/cardTypes/riskRegister"),
-    not hiddenInTreeView(Card).
+    not base_projectCardType(Card, "ismsa/cardTypes/areaPage"),
+    ismsa_countedCard(Card).
 
-field(Register, "ismsa/fieldTypes/failureCount", Count + Count2) :-
-    field(Register, "cardType", "ismsa/cardTypes/register"),
+field(Register, "ismsa/fieldTypes/failureCount", Count) :-
+    ismsa_dashboardList(Register),
     Count = #count {
         (Card, Category, Title, Message) :
         base_policyCheckFailure(Card, Category, Title, Message),
-        ancestor(Card, Register),
-        not hiddenInTreeView(Card)
-    },
-    Count2 = #count {
-        (Card, Category, Title, Message) :
-        base_policyCheckFailure(Card, Category, Title, Message),
-        Card = Register,
-        not hiddenInTreeView(Card)
-    }.
-
-field(Register, "ismsa/fieldTypes/failureCount", Count + Count2) :-
-    field(Register, "cardType", "ismsa/cardTypes/riskRegister"),
-    Count = #count {
-        (Card, Category, Title, Message) :
-        base_policyCheckFailure(Card, Category, Title, Message),
-        ancestor(Card, Register),
-        not hiddenInTreeView(Card)
-    },
-    Count2 = #count {
-        (Card, Category, Title, Message) :
-        base_policyCheckFailure(Card, Category, Title, Message),
-        Card = Register,
-        not hiddenInTreeView(Card)
+        ismsa_dashboardCard(Card, Register),
+        ismsa_countedCard(Card)
     }.

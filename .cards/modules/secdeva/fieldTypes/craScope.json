@@ -1,0 +1,28 @@
+{
+    "name": "secdeva/fieldTypes/craScope",
+    "displayName": "CRA scope",
+    "dataType": "enum",
+    "enumValues": [
+        {
+            "enumValue": "toAnalyse",
+            "enumDisplayValue": "Not known yet",
+            "enumDescription": "Some answers are missing or contradict each other, so the scope cannot be calculated yet."
+        },
+        {
+            "enumValue": "inScope",
+            "enumDisplayValue": "In scope",
+            "enumDescription": "All CRA obligations of our supply chain role apply."
+        },
+        {
+            "enumValue": "reportingOnly",
+            "enumDisplayValue": "Reporting obligations only",
+            "enumDescription": "All units were placed on the market before 11 December 2027, so only the reporting obligations of the manufacturer (Article 14) apply."
+        },
+        {
+            "enumValue": "outOfScope",
+            "enumDisplayValue": "Out of scope",
+            "enumDescription": "The CRA gives us no obligations for the product."
+        }
+    ],
+    "description": "Which CRA obligations we have for the product. It is calculated from the supply chain role and the CRA questions."
+}

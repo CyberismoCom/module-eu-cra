@@ -1,3 +1,6 @@
+% Deprecated since 1.17.0: ismsa/reports/homeContent has this block itself, so that the home card needs
+% one solve only. The report stays until the next major version, for cards that use it.
+
 % The checklist of the home: the set-up steps, and then the steps of the controls in the home,
 % grouped. The steps and their state are in ismsa/calculations/homeSteps, which the dashboard of
 % the home card (ismsa/reports/homeDashboard) uses too.
@@ -80,6 +83,15 @@ resultField((Group, Ordinal), "status", Status, "shortText") :-
     ismsa_gsShown(Group, Ordinal, Control),
     field(Control, "base/fieldTypes/assessment", Assessment),
     ismsa_gsStatus(Assessment, Status).
+
+% The area of each step (E20-D31). The groups follow the order of the work, and a group can have
+% steps of more than one area, so each step names its area (ismsa_homeStepArea in
+% ismsa/calculations/homeSteps).
+
+resultField((Group, Ordinal), "area", Label, "shortText") :-
+    ismsa_gsShown(Group, Ordinal, _),
+    ismsa_homeStepArea(Group, Ordinal, Area),
+    ismsa_area(Area, _, Label).
 
 resultField(result, "anyStep", "yes", "shortText") :-
     ismsa_gsShown(_, _, _).

@@ -1,0 +1,31 @@
+{{#each results}}
+.Owners and status
+[%collapsible]
+======
+The lists, activities, and records of the programme get the owner of the programme, until someone changes it. A card under a list gets the owner of the list. To give a list another owner, click its owner in the table below. The security roles are not inherited: each role has its own assignee.
+
+{{#report}}
+  "name": "ismsa/reports/homeRegisters",
+  "cardKey": "{{this.home}}"
+{{/report}}
+
+{{#if this.areaCards}}
+This table shows the area cards and the lists at the top of the programme. The row of an area card counts the activities, the documents, and the lists of the area.
+{{else}}
+This table shows the lists that have content. The Activities list has all activities of the programme with their assessments.
+{{/if}}
+
+{{#report}}
+  "name": "ismsa/reports/dashboard",
+  "cardKey": "{{this.home}}",
+  "onlyWithContent": true
+{{/report}}
+
+The open compliance requirements of the programme, with the reason:
+
+{{#report}}
+  "name": "ismsa/reports/openRequirements",
+  "cardKey": "{{this.home}}"
+{{/report}}
+======
+{{/each}}

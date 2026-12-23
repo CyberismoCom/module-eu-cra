@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/templates/securityRoleList",
+    "displayName": "Security roles list",
+    "description": "A part of the security response and compliance basics library: the list \"Security roles\", under the area card Foundation",
+    "category": "Governance programme libraries"
+}

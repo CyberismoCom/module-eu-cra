@@ -12,10 +12,40 @@ The activity is done when it has all its planned evidence, all the evidence that
 {{/each}}
 
 {{#if (eq this.workflowState "Open")}}
-{{#report}}
-  "name": "secdeva/reports/activityScoping",
-  "cardKey": "{{this.key}}"
-{{/report}}
+Decide whether the project needs this activity.
+
+[.actions]
+--
+{{#action}}
+  "buttonLabel": "Mark as needed",
+  "actions": [
+    {{#quoted}}
+    transition({{this.key}}, "Mark as needed").
+    {{/quoted}}
+  ]
+{{/action}}
+
+--
+
+If the project does not need it, write why: {{#field}}"cardKey": "{{this.key}}", "field": "base/fieldTypes/justification", "display": "inline"{{/field}}
+
+{{#if this.[base/fieldTypes/justification]}}
+[.actions]
+--
+{{#action}}
+  "buttonLabel": "Mark as not needed",
+  "variant": "outlined",
+  "actions": [
+    {{#quoted}}
+    transition({{this.key}}, "Mark as not needed").
+    {{/quoted}}
+  ]
+{{/action}}
+
+--
+{{else}}
+After you write the reason, a button to mark the activity as not needed appears here.
+{{/if}}
 {{/if}}
 
 {{#each this.evidence}}
@@ -24,12 +54,15 @@ The activity is done when it has all its planned evidence, all the evidence that
 ** _Next:_ {{this.nextAction}}
 {{/if}}
 {{#each this.failures}}
-{{#if this.more}}
-** xref:{{this.item}}.adoc[and {{this.more}} more]
-{{else}}
+{{#if (eq (min @index 4) @index)}}
 ** xref:{{this.item}}.adoc[{{{this.itemTitle}}}]: {{this.failures}} failed {{#if (eq this.failures 1)}}check{{else}}checks{{/if}}
 {{/if}}
 {{/each}}
+{{#if this.failures}}
+{{#if (ne (min this.failures.length 5) this.failures.length)}}
+** xref:{{this.key}}.adoc[and {{subtract this.failures.length 5}} more]
+{{/if}}
+{{/if}}
 {{/each}}
 
 {{#if (eq this.workflowState "Needed")}}

@@ -2,8 +2,22 @@
 % the dashboard view. A home with the dashboard does not go back to the set-up. Its open set-up
 % steps show as a notice above the dashboard. ismsa_homeDashboardView/1 and ismsa_homeSetUpNotice/1
 % are in ismsa/calculations/homeSteps.
+%
+% The whole card is one report, because each nested report with a query is one more solve of the
+% whole project. The widgets of the base module have no query, so they stay nested.
+%
+% Each block of the card is a node under the result, for example "setUp" or "attention", so that
+% the fields of the blocks do not collide. The keys of the items have a tag that no other block
+% uses.
 
 result(result).
+
+ismsa_hcHome({{cardKey}}) :-
+    ismsa_newHome({{cardKey}}).
+
+ismsa_hcDashboard(Home) :-
+    ismsa_hcHome(Home),
+    ismsa_homeDashboardView(Home).
 
 resultField(result, "dashboard", "yes", "shortText") :-
     ismsa_homeDashboardView({{cardKey}}).
@@ -19,3 +33,1398 @@ resultField(result, "scopeDescription", "yes", "shortText") :-
 
 resultField(result, "owner", "yes", "shortText") :-
     field({{cardKey}}, "base/fieldTypes/owner", _).
+
+% The section "What this governance programme covers" does not ask to add the ISO/IEC 27001 library
+% when the programme has it. Another module gives the library (ismsa_frameworkLibrary/3, and
+% ismsa_homeFrameworkAdded/2 in ismsa/calculations/homeLibraries).
+
+resultField(result, "iso27001Added", "yes", "shortText") :-
+    ismsa_homeFrameworkAdded({{cardKey}}, "iso27001").
+
+%
+% The guided set-up, and its open steps as a notice (node setUp). The steps and the library parts
+% to add are in ismsa/calculations/homeSteps, and the answers in ismsa/calculations/libraryChoice.
+%
+
+childResult(result, setUp, "setUp").
+
+resultField(setUp, "doneCount", N, "integer") :-
+    ismsa_hcHome(Home),
+    N = #count { S : ismsa_homeSetUpStepDone(Home, S) }.
+
+resultField(setUp, "stepCount", N, "integer") :-
+    ismsa_hcHome(_),
+    N = #count { S : ismsa_homeSetUpStep(S, _) }.
+
+% One flag for each step that is done
+
+ismsa_hsDoneFlag(1, "nameDone").
+ismsa_hsDoneFlag(2, "scopeDone").
+ismsa_hsDoneFlag(3, "ownerDone").
+ismsa_hsDoneFlag(4, "answersDone").
+ismsa_hsDoneFlag(5, "librariesDone").
+
+resultField(setUp, Flag, "yes", "shortText") :-
+    ismsa_hcHome(Home),
+    ismsa_hsDoneFlag(Step, Flag),
+    ismsa_homeSetUpStepDone(Home, Step).
+
+% The questions, with the same texts as in the section "Libraries" below and in the
+% descriptions of the answer fields. The section "Libraries" also has the diagram of the libraries.
+%
+% The question about ISO/IEC 27001 shows only when a module gives it a library
+% (ismsa_homeQuestion/2 in ismsa/calculations/libraryChoice).
+%
+% ismsa_hsQuestion(Rank, Question, Label, Text)
+
+ismsa_hsQuestion(1, "cra", "CRA", "Must the products in the scope of this governance programme meet the EU Cyber Resilience Act (CRA)?").
+ismsa_hsQuestion(2, "nis2", "NIS2", "Does NIS2 apply to the organisation, or do you want to follow NIS2 for another reason, for example because customers require it?").
+ismsa_hsQuestion(3, "aiUse", "AI", "Do the people in the scope of this governance programme use AI tools or AI features in their work (EU AI Act)?").
+ismsa_hsQuestion(4, "centralWork", "shared work", "Do you want to do the shared work in this governance programme, for example security roles, vulnerability reports, and incident notifications?").
+ismsa_hsQuestion(5, "fullIsms", "ISMS", "Do you want an information security management system (ISMS) in this governance programme, as a foundation for ISO/IEC 27001?").
+ismsa_hsQuestion(6, "assetRisks", "asset risks", "Do you want to manage the risks of your assets in this governance programme?").
+ismsa_hsQuestion(7, "ownServices", "own services", "Do you want to manage the security of your own IT or cloud services in this governance programme?").
+ismsa_hsQuestion(8, "iso27001", "ISO/IEC 27001", "Do you aim for ISO/IEC 27001 certification of the ISMS of this governance programme?").
+
+childResultCollection(setUp, "questions").
+
+childResult(setUp, ("question", Q), "questions") :-
+    ismsa_hcHome(_),
+    ismsa_hsQuestion(_, Q, _, _),
+    ismsa_homeQuestion(Q, _).
+
+resultField(("question", Q), "rank", N, "integer") :-
+    ismsa_hcHome(_),
+    ismsa_hsQuestion(N, Q, _, _),
+    ismsa_homeQuestion(Q, _).
+
+resultField(("question", Q), "label", Label, "shortText") :-
+    ismsa_hcHome(_),
+    ismsa_hsQuestion(_, Q, Label, _),
+    ismsa_homeQuestion(Q, _).
+
+resultField(("question", Q), "text", Text, "shortText") :-
+    ismsa_hcHome(_),
+    ismsa_hsQuestion(_, Q, _, Text),
+    ismsa_homeQuestion(Q, _).
+
+resultField(("question", Q), "field", Field, "shortText") :-
+    ismsa_hcHome(_),
+    ismsa_hsQuestion(_, Q, _, _),
+    ismsa_homeQuestion(Q, Field).
+
+resultField(("question", Q), "included", In, "shortText") :-
+    ismsa_hcHome(Home),
+    ismsa_questionIncluded(Home, Q, In).
+
+resultField(("question", Q), "recommended", "yes", "shortText") :-
+    ismsa_hcHome(Home),
+    ismsa_answerIsDefault(Home, Q).
+
+% One answer text for each question (ismsa_homeShownAnswer/3 in ismsa/calculations/homeSteps)
+
+resultField(("question", Q), "answer", Text, "shortText") :-
+    ismsa_hcHome(Home),
+    ismsa_homeShownAnswer(Home, Q, Text).
+
+% The libraries that the answers need
+
+childResultCollection(setUp, "libraries").
+
+childResult(setUp, ("library", L), "libraries") :-
+    ismsa_hcHome(Home),
+    ismsa_libraryRequired(Home, L).
+
+resultField(("library", L), "title", Title, "shortText") :-
+    ismsa_hcHome(Home),
+    ismsa_libraryRequired(Home, L),
+    ismsa_libraryTitle(L, Title).
+
+% A library that is added only because other libraries include it names them
+% (ismsa_libraryNeededBy in ismsa/calculations/libraryChoice). The titles are a list, because one
+% key can have only one value of a field. The separator goes after a title: ", " in a list of three
+% or more, ", and " before the last title of such a list, and " and " between two titles.
+
+childResult(("library", L), ("neededBy", L, Title), "neededBy") :-
+    ismsa_hcHome(Home),
+    ismsa_libraryNeededBy(Home, L, Title).
+
+resultField(("neededBy", L, Title), "title", Title, "shortText") :-
+    childResult(("library", L), ("neededBy", L, Title), "neededBy").
+
+ismsa_hsNeededByPlace(L, Title, Place, Count) :-
+    ismsa_hcHome(Home),
+    ismsa_libraryNeededBy(Home, L, Title),
+    Place = #count { T : ismsa_libraryNeededBy(Home, L, T), T <= Title },
+    Count = #count { T : ismsa_libraryNeededBy(Home, L, T) }.
+
+ismsa_hsSeparator(1, 2, " and ").
+
+ismsa_hsSeparator(Place, Count, ", and ") :-
+    ismsa_hsNeededByPlace(_, _, Place, Count),
+    Count > 2,
+    Place = Count - 1.
+
+ismsa_hsSeparator(Place, Count, ", ") :-
+    ismsa_hsNeededByPlace(_, _, Place, Count),
+    Place < Count - 1.
+
+resultField(("neededBy", L, Title), "separator", Separator, "shortText") :-
+    ismsa_hsNeededByPlace(L, Title, Place, Count),
+    ismsa_hsSeparator(Place, Count, Separator).
+
+% A library without a rank comes last, as in the order of the parts that the button creates.
+
+ismsa_hsRank(L, Rank) :-
+    ismsa_hcHome(Home),
+    ismsa_libraryRequired(Home, L),
+    Rank = #min { R : ismsa_libraryRank(L, R); 1000 }.
+
+resultField(("library", L), "rank", Rank, "integer") :-
+    ismsa_hsRank(L, Rank).
+
+% The chosen libraries that are not added in full, for the notice
+
+childResultCollection(setUp, "missingLibraries").
+
+childResult(setUp, ("missing", L), "missingLibraries") :-
+    ismsa_hcHome(Home),
+    ismsa_libraryRequired(Home, L),
+    not ismsa_libraryAdded(Home, L).
+
+resultField(("missing", L), "title", Title, "shortText") :-
+    childResult(setUp, ("missing", L), "missingLibraries"),
+    ismsa_libraryTitle(L, Title).
+
+resultField(("missing", L), "rank", Rank, "integer") :-
+    childResult(setUp, ("missing", L), "missingLibraries"),
+    ismsa_hsRank(L, Rank).
+
+% The cards that the button adds to the chosen libraries that are not added in full, for example the
+% list Improvements. A part gives the top cards of its template.
+
+childResultCollection(setUp, "missingCards").
+
+childResult(setUp, ("missingCard", Title), "missingCards") :-
+    ismsa_hcHome(Home),
+    childResult(setUp, ("missing", L), "missingLibraries"),
+    ismsa_libraryButtonPartToAdd(Home, L, Template, _, _),
+    parent(TopCard, Template),
+    field(TopCard, "title", Title).
+
+resultField(("missingCard", Title), "title", Title, "shortText") :-
+    childResult(setUp, ("missingCard", Title), "missingCards").
+
+% The notice names up to five cards. With more, it gives their number.
+
+ismsa_hsMissingCardCount(N) :-
+    N = #count { Title : childResult(setUp, ("missingCard", Title), "missingCards") }.
+
+resultField(setUp, "fewMissingCards", "yes", "shortText") :-
+    ismsa_hsMissingCardCount(N),
+    N > 0,
+    N <= 5.
+
+resultField(setUp, "missingCardCount", N, "integer") :-
+    ismsa_hsMissingCardCount(N),
+    N > 5.
+
+ismsa_hsMissingCount(N) :-
+    N = #count { L : childResult(setUp, ("missing", L), "missingLibraries") }.
+
+resultField(setUp, "oneMissing", "yes", "shortText") :-
+    ismsa_hsMissingCount(1).
+
+resultField(setUp, "libraryCount", N, "integer") :-
+    ismsa_hcHome(Home),
+    N = #count { L : ismsa_libraryRequired(Home, L) }.
+
+resultField(setUp, "oneLibrary", "yes", "shortText") :-
+    ismsa_hcHome(Home),
+    1 = #count { L : ismsa_libraryRequired(Home, L) }.
+
+resultField(setUp, "twoLibraries", "yes", "shortText") :-
+    ismsa_hcHome(Home),
+    2 = #count { L : ismsa_libraryRequired(Home, L) }.
+
+resultField(setUp, "noLibraries", "yes", "shortText") :-
+    ismsa_hcHome(Home),
+    not ismsa_libraryRequired(Home, _).
+
+% The button that adds the libraries (the action macro in the template). It shows when
+% a part can be added. The label counts the chosen libraries that the button adds
+% (ismsa_requiredLibraryToAdd/2 in ismsa/calculations/homeSteps).
+
+ismsa_hsAddCount(N) :-
+    ismsa_hcHome(Home),
+    N = #count { L : ismsa_requiredLibraryToAdd(Home, L) }.
+
+resultField(setUp, "canAdd", "yes", "shortText") :-
+    ismsa_hsAddCount(N),
+    N > 0.
+
+resultField(setUp, "addLabel", "Add the library", "shortText") :-
+    ismsa_hsAddCount(1).
+
+resultField(setUp, "addLabel", @concatenate("Add the ", N, " libraries"), "shortText") :-
+    ismsa_hsAddCount(N),
+    N > 1.
+
+% The same button in the set-up view. It is the last step, and a click shows the dashboard
+% (ismsa_homeDashboardView/1), so the label says that it finishes the guided set-up. The notice
+% on the dashboard keeps the label "addLabel".
+
+resultField(setUp, "finishLabel", "Add the library and finish the set-up", "shortText") :-
+    ismsa_hsAddCount(1).
+
+resultField(setUp, "finishLabel", @concatenate("Add the ", N, " libraries and finish the set-up"), "shortText") :-
+    ismsa_hsAddCount(N),
+    N > 1.
+
+% A step before the libraries is open. The text of the last step says that the open steps show
+% as a notice on the dashboard.
+
+resultField(setUp, "otherStepsOpen", "yes", "shortText") :-
+    ismsa_hcHome(Home),
+    ismsa_homeSetUpStep(S, _),
+    S < 5,
+    not ismsa_homeSetUpStepDone(Home, S).
+
+% The chosen libraries that the button cannot add, because the home does not have the register
+% that their content goes to (ismsa_requiredLibraryBlocked/2). The template names them in a
+% warning next to the button.
+
+childResultCollection(setUp, "blockedLibraries").
+
+childResult(setUp, ("blocked", L), "blockedLibraries") :-
+    ismsa_hcHome(Home),
+    ismsa_requiredLibraryBlocked(Home, L).
+
+resultField(("blocked", L), "title", Title, "shortText") :-
+    childResult(setUp, ("blocked", L), "blockedLibraries"),
+    ismsa_libraryTitle(L, Title).
+
+resultField(("blocked", L), "rank", Rank, "integer") :-
+    childResult(setUp, ("blocked", L), "blockedLibraries"),
+    ismsa_hsRank(L, Rank).
+
+ismsa_hsBlockedCount(N) :-
+    ismsa_hcHome(Home),
+    N = #count { L : ismsa_requiredLibraryBlocked(Home, L) }.
+
+resultField(setUp, "anyBlocked", "yes", "shortText") :-
+    ismsa_hsBlockedCount(N),
+    N > 0.
+
+resultField(setUp, "oneBlocked", "yes", "shortText") :-
+    ismsa_hsBlockedCount(1).
+
+order(3, "questions", 1, "rank", "ASC").
+order(3, "libraries", 1, "rank", "ASC").
+order(3, "missingLibraries", 1, "rank", "ASC").
+order(3, "blockedLibraries", 1, "rank", "ASC").
+order(3, "missingCards", 1, "title", "ASC").
+order(4, "neededBy", 1, "title", "ASC").
+
+%
+% The progress tiles, the buttons that move the cards, and the next steps (node progress). The steps
+% and the areas of work are in ismsa/calculations/homeSteps.
+%
+
+childResult(result, progress, "progress") :-
+    ismsa_hcDashboard(_).
+
+% One progress tile for each area of work, and one for each register of requirements
+
+childResultCollection(progress, "tiles").
+
+childResult(progress, ("tile", Area), "tiles") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeAreaProgress(Home, Area, _).
+
+resultFields(("tile", Area),
+    "rank", Rank, "integer",
+    "label", Label, "shortText",
+    "value", Value, "integer") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeAreaProgress(Home, Area, Value),
+    ismsa_area(Area, Rank, Label).
+
+resultField(("tile", Area), "cardKey", Card, "shortText") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeAreaTarget(Home, Area, Card).
+
+% The tiles of Asset management and Risk management show content measures (ismsa_measuredArea in
+% ismsa/calculations/homeSteps). Such a tile has a text when the home has nothing to measure. The
+% tile of Risks also counts the open risks over the acceptable level
+% (ismsa/calculations/homeAttention).
+
+resultField(("tile", Area), "text", Text, "shortText") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeAreaProgress(Home, Area, _),
+    ismsa_homeAreaEmpty(Home, Area),
+    ismsa_measuredArea(Area, Text).
+
+resultField(("tile", "risks"), "overAcceptable", N, "integer") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeAreaProgress(Home, "risks", _),
+    N = #count { Risk : ismsa_homeRiskOverAcceptable(Home, Risk, _, _) },
+    N > 0.
+
+resultField(progress, "areaPages", "yes", "shortText") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeHasAreaCards(Home).
+
+% A home without area cards gets a button that adds them (ismsa_homeNeedsTopAreaCards in
+% ismsa/calculations/homeSteps). The text says whether the home has the area pages of an earlier
+% version.
+
+resultFields(progress,
+    "addAreaCards", "yes", "shortText",
+    "activities", Register, "shortText",
+    "activitiesTitle", Title, "shortText") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeNeedsTopAreaCards(Home),
+    Register = #min { L : ismsa_homeCentralList(Home, L) },
+    field(Register, "title", Title).
+
+resultField(progress, "oldAreaPages", "yes", "shortText") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeNeedsTopAreaCards(Home),
+    ismsa_homeHasAreaCards(Home).
+
+% A home with area cards that still has activities, lists, or evidence in the old places gets a
+% button that moves them (ismsa/calculations/homeStructure)
+
+% The button also finishes the order of the cards at the top of the programme, for example when
+% the button "Add the area cards" stopped before its last program (ismsa/calculations/
+% homeRegisterOrder). resultFields takes at most three fields, so the count of the lists has a
+% rule of its own.
+
+ismsa_hdRankPending(Home) :- ismsa_hcDashboard(Home), ismsa_homeRegisterRank(Home, _, _).
+ismsa_hdRankPending(Home) :- ismsa_hcDashboard(Home), ismsa_homeRegisterRankFirst(Home, _).
+
+ismsa_hdMoveCounts(Activities, Lists, Evidence) :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeHasTopAreaCards(Home),
+    Activities = #count { Control : ismsa_activityToMove(Home, Control, _) },
+    Lists = #count { List : ismsa_listToMove(Home, List, _), not ismsa_roleToMove(Home, List, _); List : ismsa_centralListToMove(Home, List, _) },
+    Evidence = #count { Card : ismsa_evidenceToMove(Home, Card, _) },
+    Ranks = #count { 1 : ismsa_hdRankPending(Home) },
+    Roles = #count { Role : ismsa_roleToMove(Home, Role, _) },
+    Activities + Lists + Evidence + Ranks + Roles > 0.
+
+resultField(progress, "rolesToMove", Roles, "integer") :-
+    ismsa_hdMoveCounts(_, _, _),
+    ismsa_hcDashboard(Home),
+    Roles = #count { Role : ismsa_roleToMove(Home, Role, _) }.
+
+resultField(progress, "rankPending", "yes", "shortText") :-
+    ismsa_hdMoveCounts(_, _, _),
+    ismsa_hdRankPending(_).
+
+resultFields(progress,
+    "moveCards", "yes", "shortText",
+    "activitiesToMove", Activities, "integer",
+    "evidenceToMove", Evidence, "integer") :-
+    ismsa_hdMoveCounts(Activities, _, Evidence).
+
+resultField(progress, "listsToMove", Lists, "integer") :-
+    ismsa_hdMoveCounts(_, Lists, _).
+
+% The requirement tiles (ismsa_homeRequirementsTile/3 in ismsa/calculations/homeSteps)
+
+ismsa_hdRequirements(Id, Rank, Label, Value, Register) :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeRequirementsProgress(Home, Id, Value),
+    ismsa_homeRequirementsTile(Id, Rank, Label),
+    ismsa_homeRequirementsRegister(Home, Id, Register).
+
+childResult(progress, ("requirements", Id), "tiles") :-
+    ismsa_hdRequirements(Id, _, _, _, _).
+
+resultField(("requirements", Id), "rank", Rank, "integer") :-
+    ismsa_hdRequirements(Id, Rank, _, _, _).
+
+resultField(("requirements", Id), "label", Label, "shortText") :-
+    ismsa_hdRequirements(Id, _, Label, _, _).
+
+resultField(("requirements", Id), "value", Value, "integer") :-
+    ismsa_hdRequirements(Id, _, _, Value, _).
+
+resultField(("requirements", Id), "cardKey", Register, "shortText") :-
+    ismsa_hdRequirements(Id, _, _, _, Register).
+
+% The next five open steps. The first one is the next step.
+
+ismsa_hdNext(Index, Group, Ordinal) :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeNextStep(Home, Index, Group, Ordinal),
+    Index <= 5.
+
+childResultCollection(progress, "next").
+
+childResult(progress, ("next", Index), "next") :-
+    ismsa_hdNext(Index, _, _).
+
+resultField(("next", Index), "rank", Index, "integer") :-
+    ismsa_hdNext(Index, _, _).
+
+resultField(("next", Index), "label", Text, "shortText") :-
+    ismsa_hdNext(Index, Group, Ordinal),
+    ismsa_homeStep(Group, Ordinal, _, Text).
+
+resultField(("next", 1), "status", "next", "shortText") :-
+    ismsa_hdNext(1, _, _).
+
+resultField(("next", Index), "status", "open", "shortText") :-
+    ismsa_hdNext(Index, _, _),
+    Index > 1.
+
+resultField(("next", Index), "cardKey", Control, "shortText") :-
+    ismsa_hdNext(Index, Group, Ordinal),
+    ismsa_hcDashboard(Home),
+    ismsa_homeStepControl(Home, Group, Ordinal, Control).
+
+resultField(progress, "remaining", N, "integer") :-
+    ismsa_hcDashboard(Home),
+    N = #count { G, O : ismsa_homeStepOpen(Home, G, O) }.
+
+resultField(progress, "oneLeft", "yes", "shortText") :-
+    ismsa_hcDashboard(Home),
+    1 = #count { G, O : ismsa_homeStepOpen(Home, G, O) }.
+
+resultField(progress, "anyStep", "yes", "shortText") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeStepControl(Home, _, _, _).
+
+order(3, "tiles", 1, "rank", "ASC").
+order(3, "next", 1, "rank", "ASC").
+
+%
+% The block "Needs attention" (node attention). The rules are in ismsa/calculations/homeAttention.
+%
+
+childResult(result, attention, "attention") :-
+    ismsa_hcDashboard(_).
+
+% Activities that need attention
+
+childResultCollection(attention, "activities").
+
+childResult(attention, ("activity", Control), "activities") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeActivityAttention(Home, Control).
+
+resultFields(("activity", Control),
+    "card", Control, "shortText",
+    "order", Title, "shortText") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeActivityAttention(Home, Control),
+    field(Control, "title", Title).
+
+resultField(("activity", Control), "explanation", Explanation, "shortText") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeActivityAttention(Home, Control),
+    field(Control, "base/fieldTypes/assessmentExplanation", Explanation).
+
+resultField(attention, "activityCount", N, "integer") :-
+    ismsa_hcDashboard(Home),
+    N = #count { Control : ismsa_homeActivityAttention(Home, Control) }.
+
+% Open incidents
+
+childResultCollection(attention, "incidents").
+
+childResult(attention, ("incident", Incident), "incidents") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeOpenIncident(Home, Incident).
+
+resultFields(("incident", Incident),
+    "card", Incident, "shortText",
+    "state", State, "shortText",
+    "order", Title, "shortText") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeOpenIncident(Home, Incident),
+    field(Incident, "workflowState", State),
+    field(Incident, "title", Title).
+
+resultField(attention, "incidentCount", N, "integer") :-
+    ismsa_hcDashboard(Home),
+    N = #count { Incident : ismsa_homeOpenIncident(Home, Incident) }.
+
+% Risks over the acceptable level
+
+% The levels of ismsa/fieldTypes/riskResidualRisk and ismsa/fieldTypes/acceptableRiskLevel in
+% lower case, for the middle of a sentence.
+
+ismsa_haRiskLabel("veryLow", "very low").
+ismsa_haRiskLabel("low", "low").
+ismsa_haRiskLabel("moderate", "moderate").
+ismsa_haRiskLabel("high", "high").
+ismsa_haRiskLabel("veryHigh", "very high").
+
+childResultCollection(attention, "risks").
+
+childResult(attention, ("risk", Risk), "risks") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeRiskOverAcceptable(Home, Risk, _, _).
+
+resultFields(("risk", Risk),
+    "card", Risk, "shortText",
+    "level", LevelLabel, "shortText",
+    "acceptable", AcceptableLabel, "shortText") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeRiskOverAcceptable(Home, Risk, Level, Acceptable),
+    ismsa_haRiskLabel(Level, LevelLabel),
+    ismsa_haRiskLabel(Acceptable, AcceptableLabel).
+
+resultField(("risk", Risk), "order", Title, "shortText") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeRiskOverAcceptable(Home, Risk, _, _),
+    field(Risk, "title", Title).
+
+resultField(attention, "riskCount", N, "integer") :-
+    ismsa_hcDashboard(Home),
+    N = #count { Risk : ismsa_homeRiskOverAcceptable(Home, Risk, _, _) }.
+
+% Open risks without a risk level
+
+childResultCollection(attention, "unassessedRisks").
+
+childResult(attention, ("unassessedRisk", Risk), "unassessedRisks") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeRiskUnassessed(Home, Risk).
+
+resultField(("unassessedRisk", Risk), "card", Risk, "shortText") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeRiskUnassessed(Home, Risk).
+
+resultField(("unassessedRisk", Risk), "order", Title, "shortText") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeRiskUnassessed(Home, Risk),
+    field(Risk, "title", Title).
+
+resultField(attention, "unassessedRiskCount", N, "integer") :-
+    ismsa_hcDashboard(Home),
+    N = #count { Risk : ismsa_homeRiskUnassessed(Home, Risk) }.
+
+% Failed policy checks
+
+childResultCollection(attention, "failures").
+
+% One row for each card, with its failures under it (2026-12-22). A card can have several failures
+% with the same title and other messages, so a failure shows the message too. The count is the
+% number of failures.
+
+childResult(attention, ("failures", Card), "failures") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homePolicyFailure(Home, Card, _, _, _).
+
+resultFields(("failures", Card),
+    "card", Card, "shortText",
+    "order", CardTitle, "shortText") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homePolicyFailure(Home, Card, _, _, _),
+    field(Card, "title", CardTitle).
+
+childResult(("failures", Card), ("failure", Card, Category, Title, Message), "checks") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homePolicyFailure(Home, Card, Category, Title, Message).
+
+resultField(("failure", Card, Category, Title, Message), "check", Title, "shortText") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homePolicyFailure(Home, Card, Category, Title, Message).
+
+resultField(("failure", Card, Category, Title, Message), "message", Message, "shortText") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homePolicyFailure(Home, Card, Category, Title, Message),
+    Message != Title.
+
+resultField(attention, "failureCount", N, "integer") :-
+    ismsa_hcDashboard(Home),
+    N = #count {
+        Card, Category, Title, Message :
+        ismsa_homePolicyFailure(Home, Card, Category, Title, Message)
+    }.
+
+% Reviews that are due
+
+childResultCollection(attention, "reviews").
+
+childResult(attention, ("review", Review, Control), "reviews") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeReviewDue(Home, Review, Control, _, _).
+
+resultFields(("review", Review, Control),
+    "card", Review, "shortText",
+    "activity", Control, "shortText",
+    "days", Days, "integer") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeReviewDue(Home, Review, Control, Days, _).
+
+resultFields(("review", Review, Control),
+    "period", Period, "integer",
+    "order", Title, "shortText") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeReviewDue(Home, Review, Control, _, Period),
+    field(Review, "title", Title).
+
+resultField(attention, "reviewCount", N, "integer") :-
+    ismsa_hcDashboard(Home),
+    N = #count { Review : ismsa_homeReviewDue(Home, Review, _, _, _) }.
+
+order(3, "activities", 1, "order", "ASC").
+order(3, "incidents", 1, "order", "ASC").
+order(3, "risks", 1, "order", "ASC").
+order(3, "failures", 1, "order", "ASC").
+order(4, "checks", 1, "check", "ASC").
+order(3, "reviews", 1, "order", "ASC").
+
+%
+% The section "All steps" (node allSteps): the set-up steps, and then the steps of the activities in
+% the home, in groups. The steps and their state are in ismsa/calculations/homeSteps.
+%
+
+childResult(result, allSteps, "allSteps") :-
+    ismsa_hcDashboard(_).
+
+ismsa_gsStatus("ok", "OK").
+ismsa_gsStatus("notStarted", "not started").
+ismsa_gsStatus("inProgress", "in progress").
+ismsa_gsStatus("notOk", "needs attention").
+ismsa_gsStatus("open", "not decided yet").
+ismsa_gsStatus("notApplicable", "not needed").
+
+% A step is shown when its control is in the home.
+
+ismsa_gsShown(Group, Ordinal, Control) :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeStepControl(Home, Group, Ordinal, Control).
+
+ismsa_gsDone(Group, Ordinal) :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeStepDone(Home, Group, Ordinal).
+
+% The groups that have a step in the home, in the order of their ranks. Other modules can add
+% groups (ismsa_homeStepGroup/3 in ismsa/calculations/homeSteps), so the template lists the
+% groups and does not name them.
+
+childResultCollection(allSteps, "groups").
+
+childResult(allSteps, ("group", Group), "groups") :-
+    ismsa_gsShown(Group, _, _).
+
+resultField(("group", Group), "rank", Rank, "integer") :-
+    ismsa_gsShown(Group, _, _),
+    ismsa_homeStepGroup(Group, Rank, _).
+
+resultField(("group", Group), "heading", Heading, "shortText") :-
+    ismsa_gsShown(Group, _, _),
+    ismsa_homeStepGroup(Group, _, Heading).
+
+childResultCollection(("group", Group), "steps") :-
+    ismsa_gsShown(Group, _, _).
+
+childResult(("group", Group), ("step", Group, Ordinal), "steps") :-
+    ismsa_gsShown(Group, Ordinal, _).
+
+resultField(("step", Group, Ordinal), "ordinal", Ordinal, "integer") :-
+    ismsa_gsShown(Group, Ordinal, _).
+
+resultField(("step", Group, Ordinal), "step", Text, "shortText") :-
+    ismsa_gsShown(Group, Ordinal, _),
+    ismsa_homeStep(Group, Ordinal, _, Text).
+
+resultField(("step", Group, Ordinal), "checkbox", "[x]", "shortText") :-
+    ismsa_gsShown(Group, Ordinal, _),
+    ismsa_gsDone(Group, Ordinal).
+
+resultField(("step", Group, Ordinal), "checkbox", "[ ]", "shortText") :-
+    ismsa_gsShown(Group, Ordinal, _),
+    not ismsa_gsDone(Group, Ordinal).
+
+resultField(("step", Group, Ordinal), "controlKey", Control, "shortText") :-
+    ismsa_gsShown(Group, Ordinal, Control).
+
+resultField(("step", Group, Ordinal), "controlTitle", Title, "shortText") :-
+    ismsa_gsShown(Group, Ordinal, Control),
+    field(Control, "title", Title).
+
+resultField(("step", Group, Ordinal), "status", Status, "shortText") :-
+    ismsa_gsShown(Group, Ordinal, Control),
+    field(Control, "base/fieldTypes/assessment", Assessment),
+    ismsa_gsStatus(Assessment, Status).
+
+% The area of each step (E20-D31). The groups follow the order of the work, and a group can have
+% steps of more than one area, so each step names its area (ismsa_homeStepArea in
+% ismsa/calculations/homeSteps).
+
+resultField(("step", Group, Ordinal), "area", Label, "shortText") :-
+    ismsa_gsShown(Group, Ordinal, _),
+    ismsa_homeStepArea(Group, Ordinal, Area),
+    ismsa_area(Area, _, Label).
+
+resultField(allSteps, "anyStep", "yes", "shortText") :-
+    ismsa_gsShown(_, _, _).
+
+% The set-up steps of the home
+
+childResultCollection(allSteps, "home").
+
+childResult(allSteps, ("home", Ordinal), "home") :-
+    ismsa_homeSetUpStep(Ordinal, _).
+
+resultField(("home", Ordinal), "ordinal", Ordinal, "integer") :-
+    ismsa_homeSetUpStep(Ordinal, _).
+
+resultField(("home", Ordinal), "step", Text, "shortText") :-
+    ismsa_homeSetUpStep(Ordinal, Text).
+
+resultField(("home", Ordinal), "checkbox", "[x]", "shortText") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeSetUpStepDone(Home, Ordinal).
+
+resultField(("home", Ordinal), "checkbox", "[ ]", "shortText") :-
+    ismsa_homeSetUpStep(Ordinal, _),
+    ismsa_hcDashboard(Home),
+    not ismsa_homeSetUpStepDone(Home, Ordinal).
+
+% The checklist is for the homes made from ismsa/templates/moduleHome2, which have a central
+% control register.
+
+resultField(allSteps, "inHome", "yes", "shortText") :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeWithCentralControls(Home).
+
+order(3, "home", 1, "ordinal", "ASC").
+order(3, "groups", 1, "rank", "ASC").
+order(4, "steps", 1, "ordinal", "ASC").
+
+%
+% The block "Owners and status" of a programme with area cards (node owners). In other programmes,
+% the block is on the list "Activities" (ismsa/reports/homeOwnersAndStatus with the reports
+% homeRegisters, dashboard, and openRequirements). Change the texts and the rules of the block in
+% both places.
+%
+
+ismsa_hcOwners(Home) :-
+    ismsa_hcDashboard(Home),
+    ismsa_homeHasTopAreaCards(Home).
+
+childResult(result, owners, "owners") :-
+    ismsa_hcOwners(_).
+
+% The cards directly under the home that the tree shows: the area cards and the lists
+
+childResultCollection(owners, "lists").
+
+ismsa_hcList(Card) :-
+    ismsa_hcOwners(Home),
+    parent(Card, Home),
+    not hiddenInTreeView(Card).
+
+childResult(owners, ("list", Card), "lists") :-
+    ismsa_hcList(Card).
+
+resultFields(("list", Card),
+    "card", Card, "shortText",
+    "title", Title, "shortText",
+    "rank", Rank, "shortText") :-
+    ismsa_hcList(Card),
+    field(Card, "title", Title),
+    field(Card, "rank", Rank).
+
+resultField(("list", Card), "state", State, "shortText") :-
+    ismsa_hcList(Card),
+    field(Card, "workflowState", State).
+
+% The field macro fails on a card type without the owner field, so the table shows the
+% editable owner only when the card type has the field.
+
+resultField(("list", Card), "hasOwnerField", "yes", "shortText") :-
+    ismsa_hcList(Card),
+    field(Card, "cardType", CardType),
+    customField(CardType, "base/fieldTypes/owner").
+
+order(3, "lists", 1, "rank", "ASC").
+
+% The progress and the failures of the area cards and the lists that have content.
+% ismsa_hcRowCard(Card, Row): the counts of the row include the card. These are the card of the row
+% and the cards under it. The list "Documents" includes the current documents
+% (ismsa_homeCurrentDocument in ismsa/calculations/homeStructure) and the cards under them, and the
+% card that holds them does not. So each card counts in one row, and the failure counts of the rows
+% add up to the failures of the programme.
+
+ismsa_hcRowCardType("ismsa/cardTypes/register").
+ismsa_hcRowCardType("ismsa/cardTypes/riskRegister").
+ismsa_hcRowCardType("ismsa/cardTypes/areaPage").
+
+ismsa_hcRowCandidate(Row) :-
+    ismsa_hcList(Row),
+    field(Row, "cardType", CardType),
+    ismsa_hcRowCardType(CardType).
+
+ismsa_hcDocumentCard(Document, List) :-
+    ismsa_homeDocumentList(Home, List),
+    ismsa_homeCurrentDocument(Home, Document).
+
+ismsa_hcDocumentCard(Card, List) :-
+    ismsa_homeDocumentList(Home, List),
+    ismsa_homeCurrentDocument(Home, Document),
+    ancestor(Card, Document).
+
+ismsa_hcRowCard(Row, Row) :-
+    ismsa_hcRowCandidate(Row).
+
+ismsa_hcRowCard(Card, Row) :-
+    ismsa_hcRowCandidate(Row),
+    ancestor(Card, Row),
+    not ismsa_hcDocumentCard(Card, _).
+
+ismsa_hcRowCard(Card, Row) :-
+    ismsa_hcRowCandidate(Row),
+    ismsa_hcDocumentCard(Card, Row).
+
+% A row shows only when it includes a card that is not a list. The cards that the tree hides for
+% the area cards are content too (ismsa_countedCard in ismsa/calculations/activityStatus).
+
+ismsa_hcRow(Row) :-
+    ismsa_hcRowCard(Card, Row),
+    ismsa_countedCard(Card),
+    field(Card, "cardType", CardType),
+    not ismsa_hcRowCardType(CardType).
+
+childResultCollection(owners, "rows").
+
+childResult(owners, ("row", Row), "rows") :-
+    ismsa_hcRow(Row).
+
+resultFields(("row", Row),
+    "card", Row, "shortText",
+    "rank", Rank, "shortText") :-
+    ismsa_hcRow(Row),
+    field(Row, "rank", Rank).
+
+% A list that has nothing to count has no progress value. The table then shows "Not measured",
+% not 0%.
+
+resultFields(("row", Row),
+    "progress", Progress, "integer",
+    "hasProgress", "yes", "shortText") :-
+    ismsa_hcRow(Row),
+    field(Row, "progress", Progress).
+
+resultField(("row", Row), "failureCount", Count, "integer") :-
+    ismsa_hcRow(Row),
+    Count = #count {
+        (Card, Category, Title, Message) :
+        base_policyCheckFailure(Card, Category, Title, Message),
+        ismsa_hcRowCard(Card, Row),
+        ismsa_countedCard(Card)
+    }.
+
+order(3, "rows", 1, "rank", "ASC").
+
+% The assessed compliance requirements of the home that are in scope and not OK yet. For each
+% one, the planned controls that are not in the home, and the library that brings each of them
+% (ismsa_plannedImplementation and ismsa_libraryControl in ismsa/calculations/homeLibraries).
+
+childResultCollection(owners, "requirements").
+
+ismsa_hcOpenRequirement(Requirement, Assessment) :-
+    ismsa_hcOwners(Home),
+    ismsa_assessedRequirementInScope(Requirement),
+    ismsa_closestHome(Requirement, Home),
+    field(Requirement, "base/fieldTypes/assessment", Assessment),
+    Assessment != "ok",
+    Assessment != "notApplicable".
+
+ismsa_hcMissingControl(Requirement, ControlIdentifier) :-
+    ismsa_hcOpenRequirement(Requirement, _),
+    field(Requirement, "base/fieldTypes/identifier", RequirementIdentifier),
+    ismsa_plannedImplementation(RequirementIdentifier, ControlIdentifier),
+    not ismsa_plannedControlInHome(Requirement, ControlIdentifier, _).
+
+childResult(owners, ("openRequirement", Requirement), "requirements") :-
+    ismsa_hcOpenRequirement(Requirement, _).
+
+resultFields(("openRequirement", Requirement),
+    "card", Requirement, "shortText",
+    "title", Title, "shortText",
+    "rank", Rank, "shortText") :-
+    ismsa_hcOpenRequirement(Requirement, _),
+    field(Requirement, "title", Title),
+    field(Requirement, "rank", Rank).
+
+resultField(("openRequirement", Requirement), "explanation", Explanation, "shortText") :-
+    ismsa_hcOpenRequirement(Requirement, _),
+    field(Requirement, "base/fieldTypes/assessmentExplanation", Explanation).
+
+ismsa_hcOpenLabel("notStarted", "Not started").
+ismsa_hcOpenLabel("inProgress", "In progress").
+ismsa_hcOpenLabel("notOk", "Needs attention").
+ismsa_hcOpenLabel("open", "Open").
+
+resultField(("openRequirement", Requirement), "assessment", Label, "shortText") :-
+    ismsa_hcOpenRequirement(Requirement, Assessment),
+    ismsa_hcOpenLabel(Assessment, Label).
+
+childResult(("openRequirement", Requirement), ("missingControl", Requirement, ControlIdentifier), "missing") :-
+    ismsa_hcMissingControl(Requirement, ControlIdentifier).
+
+resultFields(("missingControl", Requirement, ControlIdentifier),
+    "controlTitle", Title, "shortText",
+    "library", Library, "shortText") :-
+    ismsa_hcMissingControl(Requirement, ControlIdentifier),
+    ismsa_libraryControl(ControlIdentifier, Title, Library).
+
+% An empty compliance register and a register with no open requirements show different texts.
+
+ismsa_hcRequirementCardType("ismsa/cardTypes/assessedComplianceRequirement").
+ismsa_hcRequirementCardType("ismsa/cardTypes/complianceRequirement").
+
+resultField(owners, "anyRequirement", "yes", "shortText") :-
+    ismsa_hcOwners(Home),
+    ismsa_hcRequirementCardType(CardType),
+    base_projectCardType(Requirement, CardType),
+    ismsa_closestHome(Requirement, Home).
+
+% Each requirement shows its register, for example the NIS2 requirements. The requirements are
+% in the order of the tree: by register, and then by their rank in the register.
+
+resultFields(("openRequirement", Requirement),
+    "registerKey", Register, "shortText",
+    "register", Title, "shortText",
+    "registerRank", Rank, "shortText") :-
+    ismsa_hcOpenRequirement(Requirement, _),
+    parent(Requirement, Register),
+    field(Register, "title", Title),
+    field(Register, "rank", Rank).
+
+order(3, "requirements", 1, "registerRank", "ASC").
+order(3, "requirements", 2, "rank", "ASC").
+order(4, "missing", 1, "controlTitle", "ASC").
+
+%
+% The section "Libraries" (node librarySection): the state of the library choice, the diagram, the
+% questions, and the libraries. The section is collapsed, because the set-up view and the notice
+% have the open questions and the buttons. The rules are in ismsa/calculations/libraryChoice.
+%
+
+childResult(result, librarySection, "librarySection").
+
+resultField(librarySection, "complete", "yes", "shortText") :-
+    ismsa_libraryChoiceComplete({{cardKey}}).
+
+% A PDF export shows the source code of the diagram when the Mermaid command-line tool is not
+% installed. The set-up is work in the app, so an exported document has only the table.
+resultField(librarySection, "diagram", "yes", "shortText") :-
+    not exportedDocument.
+
+resultField(librarySection, "requiredCount", N, "integer") :-
+    N = #count { Library : ismsa_libraryRequired({{cardKey}}, Library) }.
+
+resultField(librarySection, "oneRequired", "yes", "shortText") :-
+    1 = #count { Library : ismsa_libraryRequired({{cardKey}}, Library) }.
+
+resultField(librarySection, "twoRequired", "yes", "shortText") :-
+    2 = #count { Library : ismsa_libraryRequired({{cardKey}}, Library) }.
+
+resultField(librarySection, "noneRequired", "yes", "shortText") :-
+    not ismsa_libraryRequired({{cardKey}}, _).
+
+% The recommendations of the frameworks for the questions about the work of the home, and the
+% answers that go against them. Each collection is named after its question. The section shows
+% the reasons of a recommendation only next to an answer that goes against it.
+
+ismsa_hlsCollection("centralWork", "recCentralWork", "againstCentralWork").
+ismsa_hlsCollection("fullIsms", "recFullIsms", "againstFullIsms").
+ismsa_hlsCollection("assetRisks", "recAssetRisks", "againstAssetRisks").
+ismsa_hlsCollection("ownServices", "recOwnServices", "againstOwnServices").
+
+childResult(librarySection, ("rec", Question, Reason), Collection) :-
+    ismsa_hlsCollection(Question, Collection, _),
+    ismsa_questionRecommended({{cardKey}}, Question, Reason).
+
+resultField(("rec", Question, Reason), "text", Reason, "shortText") :-
+    ismsa_questionRecommended({{cardKey}}, Question, Reason).
+
+resultField(librarySection, Field, "yes", "shortText") :-
+    ismsa_hlsCollection(Question, _, Field),
+    ismsa_answerAgainstRecommendation({{cardKey}}, Question).
+
+% An answer that the user has not given is the recommended answer (E10-D17)
+
+ismsa_hlsDefaultFlag("centralWork", "defaultCentralWork").
+ismsa_hlsDefaultFlag("fullIsms", "defaultFullIsms").
+ismsa_hlsDefaultFlag("assetRisks", "defaultAssetRisks").
+ismsa_hlsDefaultFlag("ownServices", "defaultOwnServices").
+
+resultField(librarySection, Flag, "yes", "shortText") :-
+    ismsa_hlsDefaultFlag(Question, Flag),
+    ismsa_answerIsDefault({{cardKey}}, Question).
+
+% A question that another "yes" already covers: the asset risks in the ISMS or in AI use basics,
+% and the security response and compliance basics in the ISMS
+
+resultField(librarySection, "assetRisksIncluded", In, "shortText") :-
+    ismsa_questionIncluded({{cardKey}}, "assetRisks", In).
+
+resultField(librarySection, "centralWorkIncluded", In, "shortText") :-
+    ismsa_questionIncluded({{cardKey}}, "centralWork", In).
+
+% The libraries of other modules that the framework questions add (ismsa_frameworkLibrary/3)
+
+ismsa_hlsFramework("cra", "craLibraries").
+ismsa_hlsFramework("nis2", "nis2Libraries").
+ismsa_hlsFramework("iso27001", "isoLibraries").
+
+% The question about ISO/IEC 27001 shows only when a module gives it a library
+% (ismsa_homeQuestion/2 in ismsa/calculations/libraryChoice).
+
+resultField(librarySection, "isoQuestion", "yes", "shortText") :-
+    ismsa_homeQuestion("iso27001", _).
+
+childResult(librarySection, ("framework", Library), Collection) :-
+    ismsa_hlsFramework(Framework, Collection),
+    ismsa_frameworkLibrary(Framework, Library, _).
+
+resultField(("framework", Library), "title", Title, "shortText") :-
+    ismsa_frameworkLibrary(_, Library, Title).
+
+% The CRA has a box also when no module gives it a library. The box then shows the answer to the
+% CRA question: "applies" for a "yes", and "notChosen" for a "no" or no answer. The arrow to the
+% central security work starts from this box.
+
+ismsa_hlsCraLibrary :-
+    ismsa_frameworkLibrary("cra", _, _).
+
+resultField(librarySection, "craBox", "yes", "shortText") :-
+    not ismsa_hlsCraLibrary.
+
+resultField(librarySection, "stateCra", "applies", "shortText") :-
+    not ismsa_hlsCraLibrary,
+    ismsa_homeAnswer({{cardKey}}, "cra", "yes").
+
+resultField(librarySection, "stateCra", "notChosen", "shortText") :-
+    not ismsa_hlsCraLibrary,
+    not ismsa_homeAnswer({{cardKey}}, "cra", "yes").
+
+% The diagram of the libraries. Each library has one state in this home: "added" (all its parts
+% are in the home), "chosen" (the answers require it, and it is not added in full), or
+% "notChosen". The state is the style class of the box of the library.
+
+ismsa_hlsState(Library, "added") :-
+    ismsa_choiceLibrary(Library, _),
+    ismsa_libraryAdded({{cardKey}}, Library).
+
+ismsa_hlsState(Library, "chosen") :-
+    ismsa_libraryRequired({{cardKey}}, Library),
+    not ismsa_libraryAdded({{cardKey}}, Library).
+
+ismsa_hlsState(Library, "notChosen") :-
+    ismsa_choiceLibrary(Library, _),
+    not ismsa_libraryRequired({{cardKey}}, Library),
+    not ismsa_libraryAdded({{cardKey}}, Library).
+
+% The libraries of this module have fixed boxes in the diagram. A library of another module
+% (ismsa_frameworkLibrary/3) gets a box from its collection.
+
+ismsa_hlsBox("the security response and compliance basics library", "stateCentralWork").
+ismsa_hlsBox("the information security management basics library", "stateFullIsms").
+ismsa_hlsBox("the asset and risk management library", "stateAssetRisks").
+ismsa_hlsBox("the security operations basics library", "stateOwnServices").
+ismsa_hlsBox("the NIS2 basics library", "stateNis2").
+ismsa_hlsBox("the AI use basics library", "stateAiUse").
+
+resultField(librarySection, Field, State, "shortText") :-
+    ismsa_hlsBox(Library, Field),
+    ismsa_hlsState(Library, State).
+
+resultField(("framework", Library), "state", State, "shortText") :-
+    ismsa_frameworkLibrary(_, Library, _),
+    ismsa_hlsState(Library, State).
+
+% The list of the libraries in the same section, with a button for each library that is not in the
+% home in full. The rules are in ismsa/calculations/libraryChoice (which libraries the answers
+% require, and why the others are not needed) and in ismsa/calculations/extensions (the parts of the
+% libraries).
+
+ismsa_ilHome({{cardKey}}) :-
+    base_projectCardType({{cardKey}}, "ismsa/cardTypes/moduleHome").
+
+childResultCollection(librarySection, "required").
+childResultCollection(librarySection, "notNeeded").
+childResultCollection(librarySection, "undecided").
+childResultCollection(librarySection, "others").
+
+% Libraries that the home needs
+
+childResult(librarySection, ("required", Library), "required") :-
+    ismsa_ilHome(Home),
+    ismsa_libraryRequired(Home, Library).
+
+resultField(("required", Library), "title", Title, "shortText") :-
+    ismsa_ilHome(Home),
+    ismsa_libraryRequired(Home, Library),
+    ismsa_libraryTitle(Library, Title).
+
+% A library without a rank comes last.
+
+resultField(("required", Library), "rank", Rank, "integer") :-
+    ismsa_ilHome(Home),
+    ismsa_libraryRequired(Home, Library),
+    Rank = #min { R : ismsa_libraryRank(Library, R); 1000 }.
+
+resultField(("required", Library), "added", "yes", "shortText") :-
+    ismsa_ilHome(Home),
+    ismsa_libraryRequired(Home, Library),
+    ismsa_libraryAdded(Home, Library).
+
+childResult(("required", Library), ("reason", Library, Reason), "reasons") :-
+    ismsa_ilHome(Home),
+    ismsa_libraryRequirement(Home, Library, Reason).
+
+resultField(("reason", Library, Reason), "text", Reason, "shortText") :-
+    ismsa_ilHome(Home),
+    ismsa_libraryRequirement(Home, Library, Reason).
+
+% The parts that are still missing
+
+ismsa_ilMissingPart(Library, Template, Target) :-
+    ismsa_ilHome(Home),
+    ismsa_libraryButtonPartToAdd(Home, Library, Template, Target, _).
+
+ismsa_ilShownLibrary(("required", Library), Library) :-
+    ismsa_ilHome(Home),
+    ismsa_libraryRequired(Home, Library).
+
+ismsa_ilShownLibrary(("other", Library), Library) :-
+    ismsa_ilHome(Home),
+    ismsa_libraryOfOtherModule(Home, Library).
+
+% Each library that is not in the home in full has one button (the action macro in the
+% template). The button adds every missing part of the library and of the libraries that it
+% includes, in the first two runs of ismsa_libraryButtonPartToAdd/5
+% (ismsa/calculations/extensions). Each run also ranks the registers of the home
+% (ismsa/calculations/homeRegisterOrder). The second and third runs move the new activities to
+% the pages of their areas (ismsa/calculations/homeStructure).
+% The list under the library says where the missing parts go, with one line for each kind of
+% part and target. A chosen library can have no part to add, when the home does not have the
+% cards of its extension points. Then the template shows no button.
+
+ismsa_ilLine(Library, Kind, Text, Target) :-
+    ismsa_ilMissingPart(Library, Template, Target),
+    ismsa_ilKind(Template, Kind, Text).
+
+childResult(Node, ("part", Library, Kind, Target), "parts") :-
+    ismsa_ilShownLibrary(Node, Library),
+    ismsa_ilLine(Library, Kind, _, Target).
+
+% The other libraries that the button adds, because the library includes them
+
+childResult(Node, ("also", Library, Other), "also") :-
+    ismsa_ilShownLibrary(Node, Library),
+    ismsa_ilMissingPart(Library, Template, Target),
+    ismsa_ilHome(Home),
+    ismsa_libraryPartToAdd(Home, Other, Template, Target),
+    Other != Library.
+
+resultField(("also", Library, Other), "title", Title, "shortText") :-
+    childResult(_, ("also", Library, Other), "also"),
+    ismsa_libraryTitle(Other, Title).
+
+resultField(Node, "library", Library, "shortText") :-
+    ismsa_ilShownLibrary(Node, Library).
+
+resultField(Node, "partly", "yes", "shortText") :-
+    ismsa_ilShownLibrary(Node, Library),
+    ismsa_ilHome(Home),
+    ismsa_libraryPartlyAdded(Home, Library).
+
+resultField(("part", Library, Kind, Target), "targetKey", Target, "shortText") :-
+    ismsa_ilLine(Library, Kind, _, Target).
+
+resultField(("part", Library, Kind, {{cardKey}}), "targetTitle", "start page of the programme", "shortText") :-
+    ismsa_ilLine(Library, Kind, _, {{cardKey}}).
+
+resultField(("part", Library, Kind, Target), "targetTitle", Title, "shortText") :-
+    ismsa_ilLine(Library, Kind, _, Target),
+    Target != {{cardKey}},
+    field(Target, "title", Title).
+
+% A list is named as "this list: Activities", and not as "the Activities". The words fit also
+% the old titles that existing programmes keep, such as "Control register".
+resultField(("part", Library, Kind, Target), "targetIntro", "this list:", "shortText") :-
+    ismsa_ilLine(Library, Kind, _, Target),
+    field(Target, "cardType", "ismsa/cardTypes/register").
+
+resultField(("part", Library, Kind, Target), "targetIntro", "the", "shortText") :-
+    ismsa_ilLine(Library, Kind, _, Target),
+    not field(Target, "cardType", "ismsa/cardTypes/register").
+
+% The kind of each part. The list shows the controls first, then the registers on the home card,
+% the requirements, and the other parts.
+
+ismsa_ilKind(Template, 1, "The activities go to") :-
+    ismsa_ilMissingPart(_, Template, Target),
+    field(Target, "base/fieldTypes/identifier", "ismsa_register_central-controls"),
+    ismsa_ilHome(Home),
+    not ismsa_homeHasAreaCards(Home).
+
+% In a home with area pages, the button creates the activities in the list and then moves each
+% activity to the page of its area (ismsa/calculations/homeStructure).
+
+ismsa_ilKind(Template, 1, "The activities go to the pages of their areas in") :-
+    ismsa_ilMissingPart(_, Template, Target),
+    field(Target, "base/fieldTypes/identifier", "ismsa_register_central-controls"),
+    ismsa_ilHome(Home),
+    ismsa_homeHasAreaCards(Home),
+    not ismsa_homeHasTopAreaCards(Home).
+
+% In a home with area cards, the button creates the activities in the list of Foundation, and
+% then moves each activity to the list "Activities" of its area card.
+
+ismsa_ilKind(Template, 1, "The activities go to their area cards. The button creates them in") :-
+    ismsa_ilMissingPart(_, Template, Target),
+    field(Target, "base/fieldTypes/identifier", "ismsa_register_central-controls"),
+    ismsa_ilHome(Home),
+    ismsa_homeHasTopAreaCards(Home).
+
+% In a home with area cards, each list goes under its area card
+% (ismsa_listToMove in ismsa/calculations/homeStructure).
+
+ismsa_ilAreaCardLists(Template) :-
+    ismsa_installableExtension(_, _, Template, _, Identifier),
+    ismsa_listArea(Identifier, _),
+    ismsa_ilHome(Home),
+    ismsa_homeHasTopAreaCards(Home).
+
+ismsa_ilKind(Template, 2, "The lists go to") :-
+    ismsa_ilMissingPart(_, Template, {{cardKey}}),
+    not ismsa_ilAreaCardLists(Template).
+
+ismsa_ilKind(Template, 2, "The lists go to their area cards. The button creates them on") :-
+    ismsa_ilMissingPart(_, Template, {{cardKey}}),
+    ismsa_ilAreaCardLists(Template).
+
+ismsa_ilKind(Template, 3, "The requirements go to") :-
+    ismsa_ilMissingPart(_, Template, Target),
+    field(Target, "base/fieldTypes/identifier", "ismsa_register_compliance").
+
+ismsa_ilKind(Template, 4, "The content goes to") :-
+    ismsa_ilMissingPart(_, Template, Target),
+    Target != {{cardKey}},
+    not field(Target, "base/fieldTypes/identifier", "ismsa_register_central-controls"),
+    not field(Target, "base/fieldTypes/identifier", "ismsa_register_compliance").
+
+resultField(("part", Library, Kind, Target), "kind", Kind, "integer") :-
+    ismsa_ilLine(Library, Kind, _, Target).
+
+resultField(("part", Library, Kind, Target), "kindText", Text, "shortText") :-
+    ismsa_ilLine(Library, Kind, Text, Target).
+
+% Libraries that the home does not need, and libraries that the answers do not decide yet
+
+childResult(librarySection, ("not", Library), "notNeeded") :-
+    ismsa_ilHome(Home),
+    ismsa_libraryNotNeeded(Home, Library, _).
+
+resultField(("not", Library), "title", Title, "shortText") :-
+    ismsa_ilHome(Home),
+    ismsa_libraryNotNeeded(Home, Library, _),
+    ismsa_choiceLibrary(Library, Title).
+
+resultField(("not", Library), "reason", Reason, "shortText") :-
+    ismsa_ilHome(Home),
+    ismsa_libraryNotNeeded(Home, Library, Reason).
+
+resultField(("not", Library), "rank", Rank, "integer") :-
+    ismsa_ilHome(Home),
+    ismsa_libraryNotNeeded(Home, Library, _),
+    ismsa_libraryRank(Library, Rank).
+
+resultField(("not", Library), "inHome", "yes", "shortText") :-
+    ismsa_ilHome(Home),
+    ismsa_libraryNotNeeded(Home, Library, _),
+    ismsa_libraryPartInstalled(Home, Template),
+    ismsa_libraryPart(Home, Library, Template, _).
+
+childResult(librarySection, ("undecided", Library), "undecided") :-
+    ismsa_ilHome(Home),
+    ismsa_libraryUndecided(Home, Library).
+
+resultField(("undecided", Library), "title", Title, "shortText") :-
+    ismsa_ilHome(Home),
+    ismsa_libraryUndecided(Home, Library),
+    ismsa_choiceLibrary(Library, Title).
+
+resultField(("undecided", Library), "rank", Rank, "integer") :-
+    ismsa_ilHome(Home),
+    ismsa_libraryUndecided(Home, Library),
+    ismsa_libraryRank(Library, Rank).
+
+% Libraries of other modules, which the questions do not cover. A library that the answers
+% require is not listed here (ismsa_libraryOfOtherModule/2 in ismsa/calculations/libraryChoice).
+
+childResult(librarySection, ("other", Library), "others") :-
+    ismsa_ilShownLibrary(("other", Library), Library).
+
+resultField(("other", Library), "title", Library, "shortText") :-
+    ismsa_ilShownLibrary(("other", Library), Library).
+
+resultField(("other", Library), "added", "yes", "shortText") :-
+    ismsa_ilShownLibrary(("other", Library), Library),
+    ismsa_ilHome(Home),
+    ismsa_libraryAdded(Home, Library).
+
+resultField(librarySection, "anyRequired", "yes", "shortText") :-
+    ismsa_ilHome(Home),
+    ismsa_libraryRequired(Home, _).
+
+resultField(librarySection, "anyNotNeeded", "yes", "shortText") :-
+    ismsa_ilHome(Home),
+    ismsa_libraryNotNeeded(Home, _, _).
+
+resultField(librarySection, "anyUndecided", "yes", "shortText") :-
+    ismsa_ilHome(Home),
+    ismsa_libraryUndecided(Home, _).
+
+resultField(librarySection, "anyOthers", "yes", "shortText") :-
+    ismsa_ilShownLibrary(("other", _), _).
+
+order(3, "required", 1, "rank", "ASC").
+order(3, "notNeeded", 1, "rank", "ASC").
+order(3, "undecided", 1, "rank", "ASC").
+order(3, "others", 1, "title", "ASC").
+order(4, "parts", 1, "kind", "ASC").
+order(4, "parts", 2, "targetTitle", "ASC").
+order(4, "also", 1, "title", "ASC").
+
+%
+% The table "What each library covers". The facts are in ismsa/calculations/homeLibraries.
+%
+
+childResult(result, ("coverage", Library), "coverage") :-
+    ismsa_choiceLibrary(Library, _),
+    ismsa_libraryCoverage(Library, _, _).
+
+resultField(("coverage", Library), "title", Title, "shortText") :-
+    ismsa_choiceLibrary(Library, Title),
+    ismsa_libraryCoverage(Library, _, _).
+
+resultField(("coverage", Library), "covers", Covers, "shortText") :-
+    ismsa_libraryCoverage(Library, Covers, _).
+
+% The text "Does not cover" depends on the libraries of the programme
+% (ismsa_homeLibraryNotCovered in ismsa/calculations/homeLibraries).
+
+resultField(("coverage", Library), "notCovered", NotCovered, "shortText") :-
+    ismsa_homeLibraryNotCovered({{cardKey}}, Library, NotCovered).
+
+resultField(("coverage", Library), "rank", Rank, "integer") :-
+    ismsa_libraryCoverage(Library, _, _),
+    ismsa_libraryRank(Library, Rank).
+
+order(2, "coverage", 1, "rank", "ASC").

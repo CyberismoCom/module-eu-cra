@@ -1,0 +1,31 @@
+% ismsa_linkButton(CardType, LinkType, Direction, ItemCardType, Label) declares a button on the
+% cards of CardType. The button links cards of ItemCardType in the same governance programme with
+% LinkType. Direction is "outbound" (from the card to the item) or "inbound". A module declares
+% the facts for its own link types, for example the ISMS pro module for the audit targets. The
+% card shows no button while no module declares one.
+%
+% ismsa_linkButtonHidden(Item) leaves a card out of the buttons, for example a retired audit
+% target. A module declares it for its own card types. The card can still be linked in the link
+% dialog of the card.
+
+ismsa_lbButton(LinkType, Direction, ItemCardType, Label) :-
+    base_projectCardType({{cardKey}}, CardType),
+    ismsa_closestHome({{cardKey}}, _),
+    ismsa_linkButton(CardType, LinkType, Direction, ItemCardType, Label).
+
+result(result).
+childResultCollection(result, "buttons").
+
+childResult(result, ("button", LinkType, Direction, ItemCardType), "buttons") :-
+    ismsa_lbButton(LinkType, Direction, ItemCardType, _).
+
+resultField(("button", LinkType, Direction, ItemCardType), "linkType", LinkType, "shortText") :-
+    ismsa_lbButton(LinkType, Direction, ItemCardType, _).
+resultField(("button", LinkType, Direction, ItemCardType), "direction", Direction, "shortText") :-
+    ismsa_lbButton(LinkType, Direction, ItemCardType, _).
+resultField(("button", LinkType, Direction, ItemCardType), "itemCardType", ItemCardType, "shortText") :-
+    ismsa_lbButton(LinkType, Direction, ItemCardType, _).
+resultField(("button", LinkType, Direction, ItemCardType), "label", Label, "shortText") :-
+    ismsa_lbButton(LinkType, Direction, ItemCardType, Label).
+
+order(2, "buttons", 1, "label", "ASC").

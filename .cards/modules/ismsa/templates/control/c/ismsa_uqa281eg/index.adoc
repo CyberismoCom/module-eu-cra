@@ -11,12 +11,12 @@
 
 === Responsible(s)
 
-#TODO: Add implementation responsible(s)#
-
-=== Target date
-
-#TODO: Add implementation target date#
+#TODO: Name the roles that implement the control. Use roles, not the names of people.#
 
 == Relevant evidence
 
 #TODO: Add relevant evidence#
+
+{{#report}}
+  "name": "ismsa/reports/cardLinkButtons"
+{{/report}}

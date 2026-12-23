@@ -14,7 +14,7 @@
 
 Click an assignee or a deputy to change it. Open a role to read its responsibilities, its authority, and the competence that it needs.
 {{else}}
-There are no role assignments yet.
+There are no security roles yet.
 {{/if}}
 
 {{#if this.needed}}
@@ -44,7 +44,7 @@ The libraries of the programme have activities that need these roles:
 
 | Top management
 | The management of the organisation
-| Approves the security policy and the role assignments, accepts the residual risks, and holds the management review.
+| Approves the security policy and the security roles, accepts the residual risks, and holds the annual security review.
 
 {{#each this.groups}}
 | {{this.name}}
@@ -66,6 +66,6 @@ The owners come from the lists of the programme, so this table stays up to date.
 * {{this.person}} {{this.text}}: xref:{{this.documentKey}}.adoc[{{this.documentTitle}}]
 {{/each}}
 
-Give the review or the approval to another person. If that is not possible, record a compensating measure in the review of the role assignments, for example a review by the management.
+Give the review to another person. If that is not possible, record a compensating measure in the review of the security roles, for example a review by the management.
 {{/if}}
 {{/each}}

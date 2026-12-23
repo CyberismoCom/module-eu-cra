@@ -5,7 +5,8 @@
     "inboundDisplayName": "is evidenced by",
     "sourceCardTypes": [
         "base/cardTypes/controlledDocument",
-        "base/cardTypes/review"
+        "base/cardTypes/review",
+        "ismsa/cardTypes/register"
     ],
     "destinationCardTypes": [
         "ismsa/cardTypes/internalControl",
@@ -18,5 +19,5 @@
     ],
     "enableLinkDescription": false,
     "category": "Cybersecurity management",
-    "description": "Links a controlled document or a review to a task, an activity, an assessed compliance requirement, or an assessed security requirement that it evidences"
+    "description": "Links a controlled document, a review, or a list to a task, an activity, an assessed compliance requirement, or an assessed security requirement that it evidences"
 }

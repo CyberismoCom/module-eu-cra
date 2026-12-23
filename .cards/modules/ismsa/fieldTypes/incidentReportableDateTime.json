@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/fieldTypes/incidentReportableDateTime",
+    "displayName": "Reportable at",
+    "dataType": "dateTime",
+    "description": "When the organisation became aware that the incident meets the criteria for a report to an authority, for example that it is a significant incident under NIS2. The reporting deadlines start from this time. A later decision to report does not change it. Empty when the incident is not reportable"
+}

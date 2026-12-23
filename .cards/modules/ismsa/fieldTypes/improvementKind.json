@@ -1,0 +1,23 @@
+{
+    "name": "ismsa/fieldTypes/improvementKind",
+    "displayName": "Kind",
+    "dataType": "enum",
+    "enumValues": [
+        {
+            "enumValue": "nonconformity",
+            "enumDisplayValue": "Nonconformity",
+            "enumDescription": "A requirement is not met. It needs a correction, a root cause analysis, a corrective action, and a review of the effectiveness."
+        },
+        {
+            "enumValue": "observation",
+            "enumDisplayValue": "Observation",
+            "enumDescription": "A weakness that is not yet a nonconformity, but can become one."
+        },
+        {
+            "enumValue": "improvementIdea",
+            "enumDisplayValue": "Improvement idea",
+            "enumDescription": "An idea that makes the security work better."
+        }
+    ],
+    "description": "The kind of the improvement: a nonconformity, an observation, or an improvement idea"
+}

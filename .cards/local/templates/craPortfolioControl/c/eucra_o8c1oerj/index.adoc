@@ -1,0 +1,3 @@
+{{#report}}
+  "name": "eucra/reports/controlAnalyseProductPortfolio"
+{{/report}}

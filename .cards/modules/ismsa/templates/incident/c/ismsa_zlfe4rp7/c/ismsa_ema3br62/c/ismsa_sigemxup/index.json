@@ -1,8 +1,9 @@
 {
-    "title": "CRA authorities",
-    "cardType": "base/cardTypes/task",
+    "title": "CRA: early warning (24 hours)",
+    "cardType": "base/cardTypes/checklistItem",
     "workflowState": "",
     "links": [],
     "rank": "0|a",
-    "lastUpdated": "2026-08-25T07:17:50.707Z"
+    "lastUpdated": "2026-12-23T06:40:00.000Z",
+    "base/fieldTypes/checklistResult": "open"
 }

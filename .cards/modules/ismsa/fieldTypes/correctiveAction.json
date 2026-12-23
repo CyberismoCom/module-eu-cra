@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/fieldTypes/correctiveAction",
+    "displayName": "Corrective action",
+    "dataType": "longText",
+    "description": "The action that removes the root cause, so that the nonconformity does not occur again"
+}

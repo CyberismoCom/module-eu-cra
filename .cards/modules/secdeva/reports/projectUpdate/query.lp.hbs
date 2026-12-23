@@ -22,6 +22,10 @@ resultField(Project, "registers", "true", "shortText") :-
   secdeva_puProject(Project),
   secdeva_phaseRegisterToMove(Project, _, _).
 
+resultField(Project, "order", "true", "shortText") :-
+  secdeva_puProject(Project),
+  secdeva_registerOutOfOrder(Project, _).
+
 resultField(Project, "titles", "true", "shortText") :-
   secdeva_puProject(Project),
   secdeva_titleToUpdate(Project, _, _).

@@ -1,0 +1,67 @@
+{
+    "name": "ismsa/workflows/improvement",
+    "displayName": "Improvement",
+    "description": "Open, In progress, Effectiveness review, and Closed lifecycle for nonconformities, observations, and improvement ideas",
+    "states": [
+        {
+            "name": "Open",
+            "category": "initial"
+        },
+        {
+            "name": "In progress",
+            "category": "active"
+        },
+        {
+            "name": "Effectiveness review",
+            "category": "active"
+        },
+        {
+            "name": "Closed",
+            "category": "closed"
+        }
+    ],
+    "transitions": [
+        {
+            "name": "Create",
+            "fromState": [],
+            "toState": "Open"
+        },
+        {
+            "name": "Start",
+            "fromState": [
+                "Open"
+            ],
+            "toState": "In progress"
+        },
+        {
+            "name": "Complete the actions",
+            "fromState": [
+                "In progress"
+            ],
+            "toState": "Effectiveness review"
+        },
+        {
+            "name": "Return to actions",
+            "fromState": [
+                "Effectiveness review"
+            ],
+            "toState": "In progress"
+        },
+        {
+            "name": "Close",
+            "fromState": [
+                "Open",
+                "In progress",
+                "Effectiveness review"
+            ],
+            "toState": "Closed"
+        },
+        {
+            "name": "Reopen",
+            "fromState": [
+                "Closed"
+            ],
+            "toState": "Open"
+        }
+    ]
+}

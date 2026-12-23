@@ -1,5 +1,17 @@
-{{#each results}}
-{{#if (eq ../register "aiTools")}}
+{{#if (eq register "aiToolRisks")}}
+Record the risks of the AI tools here. An AI tool needs a risk only when its "Risk evaluation needed" is "Yes". A high-risk use always needs one.
+
+{{#createCards}}
+  "template": "ismsa/templates/aiRisk",
+  "buttonLabel": "Add an AI risk"
+{{/createCards}}
+
+{{#report}}
+    "name": "ismsa/reports/risksByAssetType",
+    "assetType": "ismsa/cardTypes/aiAsset"
+{{/report}}
+{{/if}}
+{{#if (eq register "aiTools")}}
 This list holds the AI tools and services that the organisation uses, and the AI features in other services. The active AI assets in this list are the approved AI tools of the AI policy. A tool that is not here, or that is a draft, is not approved for work.
 
 Before a new AI tool is used for work, it is added here and assessed. A person who wants a new tool can add it as a draft. Set these fields of each AI asset, and justify them on the card:
@@ -21,16 +33,17 @@ Record the AI features of one service as one AI asset, for example one card for 
 
 NOTE: If an AI feature is part of a service that is already in an asset register, add the AI asset here too, and link it to the service.
 
-The activity "Manage the AI tools in use" is in the Activities list. The yearly review of the AI tools is in this list. The activity shows the review, or the button that creates it.
+The activity "Manage the AI tools in use" belongs to the area Asset management. The activity shows the yearly review of the AI tools, or the button that creates it.
 
 {{#report}}
   "name": "base/reports/childrenTable"
 {{/report}}
 {{/if}}
-{{#if (eq ../register "assets")}}
-An asset is anything that has value to the organisation and needs protection. This list holds the assets of the organisation in four subregisters:
+{{#if (eq register "assets")}}
+An asset is anything that has value to the organisation and needs protection. This list holds the assets of the organisation in these subregisters:
 
-* Primary assets: the business processes, functions, and services, and the information that they use.
+* Primary assets: the business processes, functions, and services.
+* Data assets: the information and data, for example customer data, personal data, and source code.
 * Supporting assets: the hardware, devices, software, roles, locations, and the organisational infrastructure, such as policies, procedures, and supporting ICT services. The AI tools are supporting assets too. The AI use basics library adds the AI tools list for them.
 * Suppliers: the external providers of products, processes, or services.
 * Security projects: the projects that develop custom software or hardware.
@@ -42,15 +55,24 @@ The subregisters can have more subregisters, if needed.
   "directOnly": true
 {{/report}}
 
+== Criticality of the assets
+
+Each asset needs its overall criticality. Choose here whether the other criticality fields are required too. For a light start, require only the overall criticality. Data assets then still need the criticality of confidentiality, integrity, and availability. You can require all the criticality fields later.
+
+{{#field}}
+  "field": "ismsa/fieldTypes/assetCriticalityRequirement",
+  "display": "row"
+{{/field}}
+
 == Activity and process
 
-The activity "Manage the assets of the organisation" is in the Activities list. The asset management process is in the Documents list. The activity shows the process, or the button that creates it.
+The activity "Manage the assets of the organisation" belongs to the area Asset management. The Documents list shows the asset management process. The activity shows the process, or the button that creates it.
 
 {{#report}}
   "name": "ismsa/reports/assetsByOwner"
 {{/report}}
 {{/if}}
-{{#if (eq ../register "dataAssetRisks")}}
+{{#if (eq register "dataAssetRisks")}}
 Record the risks of the data assets here.
 
 {{#createCards}}
@@ -63,22 +85,22 @@ Record the risks of the data assets here.
     "assetType": "ismsa/cardTypes/assetData"
 {{/report}}
 {{/if}}
-{{#if (eq ../register "dataAssets")}}
-Data assets are the sets of information that the organisation must protect, for example customer data, personal data, and source code.
+{{#if (eq register "dataAssets")}}
+Data assets are the sets of information that the organisation must protect, for example customer data, personal data, and source code. They have their own list, because the same data can be a primary asset in one organisation and a supporting asset in another.
 
 {{#createCards}}
   "template": "ismsa/templates/assetData",
   "buttonLabel": "Add a data asset"
 {{/createCards}}
 {{/if}}
-{{#if (eq ../register "developmentProjects")}}
+{{#if (eq register "developmentProjects")}}
 This list holds the projects that develop custom software or hardware.
 
 {{#report}}
   "name": "ismsa/reports/createDevelopmentProject"
 {{/report}}
 {{/if}}
-{{#if (eq ../register "deviceRisks")}}
+{{#if (eq register "deviceRisks")}}
 Record the risks of the devices here.
 
 {{#createCards}}
@@ -91,7 +113,7 @@ Record the risks of the devices here.
     "assetType": "ismsa/cardTypes/assetDevice"
 {{/report}}
 {{/if}}
-{{#if (eq ../register "devices")}}
+{{#if (eq register "devices")}}
 Devices are the computers, phones, network devices, and other equipment of the organisation.
 
 {{#createCards}}
@@ -99,7 +121,7 @@ Devices are the computers, phones, network devices, and other equipment of the o
   "buttonLabel": "Add a device"
 {{/createCards}}
 {{/if}}
-{{#if (eq ../register "informationSystemRisks")}}
+{{#if (eq register "informationSystemRisks")}}
 Record the risks of the information systems here.
 
 {{#createCards}}
@@ -112,7 +134,7 @@ Record the risks of the information systems here.
     "assetType": "ismsa/cardTypes/assetInformationSystem"
 {{/report}}
 {{/if}}
-{{#if (eq ../register "informationSystems")}}
+{{#if (eq register "informationSystems")}}
 Information systems support the primary assets. In addition to the fields that all assets have, such as the owner and the criticality, define these properties for each information system:
 
 * the access control, for example accounts, access from public networks, and multi-factor authentication
@@ -127,16 +149,30 @@ Information systems support the primary assets. In addition to the fields that a
 
 NOTE: If an information system is already in another asset register, add a link to it here, and make sure that the other register has the necessary information.
 {{/if}}
-{{#if (eq ../register "primaryAssetRisks")}}
-Record the risks of the primary assets here.
+{{#if (eq register "ownControls")}}
+This list holds the own controls of the organisation: the measures that lower its risks. The button "Add a control" of a risk creates the control here, and links it to the risk. So the controls are in one place, and one control can lower several risks.
+
+To use a control for another risk too, link the control to that risk with "mitigates". The tasks of a treatment plan stay under their risk.
+
+{{#createCards}}
+  "template": "ismsa/templates/control",
+  "buttonLabel": "Add a control"
+{{/createCards}}
+
+{{#report}}
+  "name": "ismsa/reports/ownControls"
+{{/report}}
+{{/if}}
+{{#if (eq register "primaryAssetRisks")}}
+Record the risks of the primary assets here. The risks of the data assets have their own list, "Risks related to data assets".
 
 {{#createCards}}
   "template": "ismsa/templates/risk",
   "buttonLabel": "Add a risk"
 {{/createCards}}
 {{/if}}
-{{#if (eq ../register "primaryAssets")}}
-Primary assets are the core business processes, functions, and services, and the information that the business processes and activities of the organisation use.
+{{#if (eq register "primaryAssets")}}
+Primary assets are the core business processes, functions, and services. Record the information that they use in the list Data assets.
 
 The main purpose of asset management is to give the primary assets enough protection.
 
@@ -145,7 +181,7 @@ The main purpose of asset management is to give the primary assets enough protec
   "buttonLabel": "Add a primary asset"
 {{/createCards}}
 {{/if}}
-{{#if (eq ../register "risks")}}
+{{#if (eq register "risks")}}
 This list holds the information security risks of the organisation. Risk management finds the most important risks, so that the organisation can treat them first. Set the acceptable risk level of the organisation in the *Acceptable risk level* field.
 
 {{#report}}
@@ -155,7 +191,7 @@ This list holds the information security risks of the organisation. Risk managem
 
 == Activity and process
 
-The activity "Manage information security risks" is in the Activities list. The risk management process is in the Documents list. The activity shows the process, or the button that creates it.
+The activity "Manage information security risks" belongs to the area Risk management. The Documents list shows the risk management process. The activity shows the process, or the button that creates it.
 
 {{#report}}
   "name": "ismsa/reports/riskOverview"
@@ -165,7 +201,7 @@ The activity "Manage information security risks" is in the Activities list. The 
   "name": "ismsa/reports/risksByOwner"
 {{/report}}
 {{/if}}
-{{#if (eq ../register "supplierRisks")}}
+{{#if (eq register "supplierRisks")}}
 Record the risks of the suppliers here.
 
 {{#createCards}}
@@ -178,7 +214,7 @@ Record the risks of the suppliers here.
     "assetType": "ismsa/cardTypes/assetSupplier"
 {{/report}}
 {{/if}}
-{{#if (eq ../register "suppliers")}}
+{{#if (eq register "suppliers")}}
 Suppliers support the organisation and its primary assets. In addition to the fields that all assets have, such as the owner and the criticality, define these properties for each supplier:
 
 * the services, systems, or products that the supplier provides
@@ -197,7 +233,7 @@ Write in the field above where the agreements with the suppliers are kept.
 
 NOTE: If a supplier is already in another asset register, add a link to it here, and make sure that the other register has the necessary information.
 {{/if}}
-{{#if (eq ../register "supportingAssetRisks")}}
+{{#if (eq register "supportingAssetRisks")}}
 Record the risks of the supporting assets in the subregisters.
 
 {{#report}}
@@ -211,7 +247,7 @@ Add a register, if needed.
   "buttonLabel": "Add a register"
 {{/createCards}}
 {{/if}}
-{{#if (eq ../register "supportingAssets")}}
+{{#if (eq register "supportingAssets")}}
 Supporting assets are the hardware, devices, and equipment, the software and applications, the roles, the locations and utilities, and the organisational infrastructure, for example policies, procedures, and supporting ICT services. They are grouped into subregisters.
 
 The protection of a supporting asset is proportionate to its importance for the primary assets.
@@ -221,4 +257,3 @@ The protection of a supporting asset is proportionate to its importance for the 
   "buttonLabel": "Add a register"
 {{/createCards}}
 {{/if}}
-{{/each}}

@@ -1,4 +1,8 @@
 {{#each results}}
+{{#report}}
+  "name": "ismsa/reports/activityStatus"
+{{/report}}
+
 The organisation knows which authorities it must contact, when, and how. It keeps the contact details up to date, so that it can report in time and answer the requests of authorities.
 
 == How to decide if this activity is needed
@@ -9,16 +13,9 @@ This activity is always needed. Every organisation must be able to contact autho
 
 . List the authorities that the organisation must or can contact. For example: the national CSIRT, the competent authority for NIS2, the data protection authority, the market surveillance authorities of the products, and the police.
 . For each authority, record when to contact it, the reporting channel or the contact details, and who in the organisation contacts it.
-. Record the reporting deadlines that apply. For example, the GDPR (Regulation (EU) 2016/679, Article 33) requires that a personal data breach is notified to the supervisory authority without undue delay and, where feasible, within 72 hours.
+. Check that the reporting deadlines that apply are in the table of step 3.2 of the incident management process. For example, the GDPR (Regulation (EU) 2016/679, Article 33) requires that a personal data breach is notified to the supervisory authority without undue delay and, where feasible, within 72 hours.
 . Make sure that the people in the incident management process can find the list during an incident, also when the normal systems are not available.
 . Check the contact details at least once a year.
-
-{{#report}}
-  "name": "ismsa/reports/createEvidence",
-  "identifier": "ismsa_document_authority-contacts",
-  "template": "ismsa/templates/authorityContacts",
-  "buttonLabel": "Create the authority contacts"
-{{/report}}
 
 Check that the list covers the regulations in the Compliance requirements list, that the contact details are up to date, and that the people who contact authorities know where the list is.
 
@@ -29,12 +26,6 @@ Under the CRA (Regulation (EU) 2024/2847), the manufacturer of a product with di
 
 Also add the market surveillance authorities of the Member States where the products are placed on the market. On a reasoned request, the manufacturer must give them the information and the documentation that show the conformity of the product (Article 13).
 {{/if}}
-
-== Assessment
-
-{{#report}}
-  "name": "ismsa/reports/internalControlAssessment"
-{{/report}}
 
 == References
 

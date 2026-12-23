@@ -1,0 +1,20 @@
+{
+    "name": "ismsa/fieldTypes/assetContinuityTesting",
+    "displayName": "Continuity testing",
+    "dataType": "enum",
+    "enumValues": [
+        {
+            "enumValue": "weTest",
+            "enumDisplayValue": "We test"
+        },
+        {
+            "enumValue": "supplierTests",
+            "enumDisplayValue": "The supplier tests"
+        },
+        {
+            "enumValue": "notTested",
+            "enumDisplayValue": "Not tested"
+        }
+    ],
+    "description": "Who tests the business continuity and the recovery of the asset. \"We test\" needs a passed business continuity or recovery test linked to the asset in the last 365 days. \"The supplier tests\" is checked in the supplier security review"
+}

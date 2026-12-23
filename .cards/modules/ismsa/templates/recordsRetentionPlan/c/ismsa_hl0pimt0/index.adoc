@@ -15,12 +15,47 @@ This plan lists the records that the organisation keeps, why it keeps them, for 
 |The Incidents list of the governance programme
 |#TODO#
 
-|Approved documents and reviews of the governance programme
-|#TODO#
-|#TODO#
+|Approved documents and reviews of the governance programme, including the annual security reviews, the management reviews, and the access rights reviews
+|Evidence of the management system for the management and for audits
+|#TODO: For example, three years after the document is replaced#
 |#TODO#
 |The governance programme
 |#TODO#
+
+|Confirmations of the policies and of the security roles
+|Evidence that the people know the policies and accept their roles
+|#TODO: For example, as long as the person works for the organisation, and one year after that#
+|#TODO#
+|#TODO: For example, the HR system, or the list Security roles of the governance programme#
+|#TODO#
+
+|Training records
+|Evidence of the competence and the awareness of the people, including AI literacy
+|#TODO#
+|#TODO#
+|#TODO: For example, the training and awareness plan, or the learning platform#
+|#TODO#
+
+|Assessments of the AI tools
+|Evidence of the approval of each AI tool, and of its risk category under the EU AI Act
+|#TODO: For example, three years after the tool is no longer used#
+|The AI responsible
+|The AI tools list of the governance programme
+|#TODO#
+
+|Logs
+|Detection and investigation of security events
+|As in the column "Log retention" of the security monitoring plan
+|#TODO#
+|The systems in the security monitoring plan
+|#TODO: For example, logs cannot be changed or deleted by the people whose actions they record#
+
+|Backups
+|Recovery of the data and the systems
+|#TODO: As in the business continuity and recovery plan#
+|#TODO#
+|#TODO#
+|#TODO: For example, encrypted, and at least one copy that ransomware cannot reach#
 
 |Technical documentation of the products
 |#TODO: Delete this row if the organisation does not make products#
@@ -29,7 +64,7 @@ This plan lists the records that the organisation keeps, why it keeps them, for 
 |#TODO#
 |#TODO#
 
-|#TODO: Add other types of records, for example contracts, personal data, and logs#
+|#TODO: Add other types of records, for example contracts and personal data#
 |
 |
 |

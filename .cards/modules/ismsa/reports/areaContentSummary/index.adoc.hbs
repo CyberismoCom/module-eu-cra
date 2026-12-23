@@ -1,0 +1,59 @@
+{{#each results}}
+{{#if (eq this.area "assets")}}
+{{#if this.total}}
+{{#report}}
+  "name": "base/reports/statusSummaryWidget",
+  "title": "{{this.doneCount}} of {{this.total}} {{#if (eq this.total 1)}}asset{{else}}assets{{/if}} evaluated",
+  "legend": "An asset is evaluated when it is classified, it has an owner, and it passes its policy checks.",
+  "segments": [
+    { "label": "Evaluated", "count": {{this.doneCount}}, "colour": "green" },
+    { "label": "Failed checks", "count": {{this.failingCount}}, "colour": "red" },
+    { "label": "Not evaluated", "count": {{subtract (subtract this.total this.doneCount) this.failingCount}}, "colour": "lightGrey" }
+  ]
+{{/report}}
+
+The assets in use, by kind:{{#each this.kinds}} {{this.label}} ({{this.count}}){{#unless @last}},{{/unless}}{{/each}}.{{#if this.otherCount}} {{this.otherCount}} inactive {{#if (eq this.otherCount 1)}}asset is{{else}}assets are{{/if}} not counted.{{/if}}{{#if this.list}} The list xref:{{this.list}}.adoc[Assets] holds the assets.{{/if}}
+{{else}}
+The governance programme has no assets in use yet.{{#if this.list}} Add the assets, the suppliers, and the AI tools in the list xref:{{this.list}}.adoc[Assets].{{/if}}
+{{/if}}
+{{/if}}
+{{#if (eq this.area "risks")}}
+{{#if this.total}}
+{{#report}}
+  "name": "base/reports/statusSummaryWidget",
+  "title": "{{this.doneCount}} of {{this.total}} open {{#if (eq this.total 1)}}risk has{{else}}risks have{{/if}} a treatment plan",
+  "legend": "A risk has a treatment plan when it is analysed, its treatment is planned or later, and it passes its policy checks.",
+  "segments": [
+    { "label": "Treatment planned", "count": {{this.doneCount}}, "colour": "green" },
+    { "label": "Failed checks", "count": {{this.failingCount}}, "colour": "red" },
+    { "label": "No treatment plan", "count": {{subtract (subtract this.total this.doneCount) this.failingCount}}, "colour": "lightGrey" }
+  ]
+{{/report}}
+
+{{#if this.otherCount}}{{this.otherCount}} closed {{#if (eq this.otherCount 1)}}risk is{{else}}risks are{{/if}} not counted. {{/if}}{{#if this.list}}The list xref:{{this.list}}.adoc[Risks] holds the risks and shows the risk matrix.{{/if}}
+{{else}}
+The governance programme has no open risks.{{#if this.list}} Add the risks to the assets in the list xref:{{this.list}}.adoc[Risks].{{/if}}
+{{/if}}
+{{#if this.overAcceptable}}
+
+[.danger]
+====
+*Over the acceptable level{{#if this.acceptable}} ({{this.acceptable}}){{/if}}*
+
+{{#each this.overAcceptable}}
+* [.badge.danger]*{{this.level}}* xref:{{this.card}}.adoc[{{{this.order}}}]
+{{/each}}
+====
+{{/if}}
+{{/if}}
+{{#if this.todo}}
+
+.What needs work ({{this.todo.length}})
+[%collapsible]
+====
+{{#each this.todo}}
+* xref:{{this.card}}.adoc[{{{this.order}}}] ({{this.state}}){{#if this.noOwner}} [.badge.neutral]*No owner*{{/if}}{{#if this.noClassification}} [.badge.neutral]*No classification*{{/if}}{{#if this.failures}} [.badge.danger]*{{this.failures}} failed {{#if (eq this.failures 1)}}check{{else}}checks{{/if}}*{{/if}}
+{{/each}}
+====
+{{/if}}
+{{/each}}

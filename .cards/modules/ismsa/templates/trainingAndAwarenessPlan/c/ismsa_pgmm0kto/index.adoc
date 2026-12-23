@@ -29,6 +29,53 @@ This plan defines the security training and the awareness activities of the year
 |#TODO#
 |===
 
+== Competence
+
+The security roles need competence: education, training, or experience. The rows are the roles of the list Security roles. Delete the roles that the organisation does not use. List the competence that each role needs, and how the person in the role shows it.
+
+[width="100%",cols="25%,40%,35%",options="header"]
+|===
+|Role |Competence that the role needs |Evidence
+
+|Security lead
+|#TODO: For example, knowledge of ISO/IEC 27001 and of risk management#
+|#TODO: For example, a certificate, a course, or experience in a similar role#
+
+|Compliance responsible
+|#TODO: For example, knowledge of the laws and the standards that apply to the organisation#
+|#TODO#
+
+|Incident response lead
+|#TODO: For example, incident handling, and knowledge of the IT and the products of the organisation#
+|#TODO#
+
+|Product security operations responsible
+|#TODO: For example, vulnerability handling, and knowledge of the products of the organisation#
+|#TODO#
+
+|External communications responsible
+|#TODO: For example, crisis communication, and the reporting duties of NIS2, the CRA, and the GDPR#
+|#TODO#
+
+|Security operations responsible
+|#TODO: For example, system administration and security operations#
+|#TODO#
+
+|Supplier security responsible
+|#TODO: For example, procurement, and the security of suppliers#
+|#TODO#
+
+|AI responsible
+|#TODO: For example, the AI tools in use, their terms of use, the EU AI Act, and the security rules of the organisation#
+|#TODO#
+
+|#TODO: Other roles, for example the administrators of the critical systems#
+|#TODO#
+|#TODO#
+|===
+
+When the competence of a person is not enough, plan the training in the table "Target groups and training", and record it.
+
 == Records
 
 #TODO: Describe where the participation records are kept.#

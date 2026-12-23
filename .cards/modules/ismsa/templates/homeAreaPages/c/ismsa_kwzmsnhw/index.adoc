@@ -1,0 +1,5 @@
+Operations keeps the organisation secure every day: how security issues are reported and notified, continuity and recovery, incident response exercises, security monitoring, access rights, basic security practices, and updates.
+
+{{#report}}
+  "name": "ismsa/reports/areaPage"
+{{/report}}

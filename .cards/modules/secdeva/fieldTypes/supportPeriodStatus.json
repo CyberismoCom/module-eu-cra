@@ -1,0 +1,23 @@
+{
+    "name": "secdeva/fieldTypes/supportPeriodStatus",
+    "displayName": "Support period",
+    "dataType": "enum",
+    "enumValues": [
+        {
+            "enumValue": "defined",
+            "enumDisplayValue": "Defined",
+            "enumDescription": "The support period of the product is decided."
+        },
+        {
+            "enumValue": "beingDefined",
+            "enumDisplayValue": "Being defined",
+            "enumDescription": "The work to decide the support period is in progress."
+        },
+        {
+            "enumValue": "notDefined",
+            "enumDisplayValue": "Not defined",
+            "enumDescription": "The support period of the product is not decided yet."
+        }
+    ],
+    "description": "Has the support period of the product been decided? The CRA requires the manufacturer to decide the support period and to tell users when it ends."
+}

@@ -27,6 +27,10 @@
         {
             "name": "ismsa/fieldTypes/supplierAgreements",
             "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/assetCriticalityRequirement",
+            "isCalculated": false
         }
     ],
     "alwaysVisibleFields": [

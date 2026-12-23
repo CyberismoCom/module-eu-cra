@@ -1,7 +1,3 @@
-{{#report}}
-  "name": "secdeva/reports/projectUpdate"
-{{/report}}
-
 The Design phase builds security into the product architecture. Its activities run throughout active development. Revisit them whenever the design changes or new components are added.
 
 .*Why it matters*
@@ -17,21 +13,9 @@ Fixing security weaknesses in design is far less costly than fixing them in prod
   "controls": "secdeva_register_design-controls"
 {{/report}}
 
-== Design documentation in the registers
-
-The registers of the project document much of the design:
-
-* The processes, interfaces, and data stores of the threat model, and other assets: {{#report}}"name":"secdeva/reports/xref","identifier":"secdeva_register_assets"{{/report}}
-* Cybersecurity risks: {{#report}}"name":"secdeva/reports/xref","identifier":"secdeva_register_risks"{{/report}}
-* Security requirements: {{#report}}"name":"secdeva/reports/xref","identifier":"secdeva_register_security-requirements"{{/report}}
-* Assessments of third-party technologies: {{#report}}"name":"secdeva/reports/xref","identifier":"secdeva_register_technology-assessments"{{/report}}
-* Decisions: {{#report}}"name":"secdeva/reports/xref","identifier":"secdeva_register_decisions"{{/report}}
-
 == Architecture and design specifications
 
 You can document architecture or design in a specification here.
-
-TIP: If you need to document architecture or design decisions, see {{#report}}"name":"secdeva/reports/xref","identifier":"secdeva_register_decisions"{{/report}}.
 
 {{#createCards}}
   "buttonLabel": "Create a specification",

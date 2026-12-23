@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/fieldTypes/rootCause",
+    "displayName": "Root cause",
+    "dataType": "longText",
+    "description": "The root cause of the nonconformity, and whether similar nonconformities exist or can occur"
+}

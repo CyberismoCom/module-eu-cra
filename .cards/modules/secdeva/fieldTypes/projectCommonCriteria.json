@@ -1,0 +1,18 @@
+{
+    "name": "secdeva/fieldTypes/projectCommonCriteria",
+    "displayName": "Evaluated under Common Criteria",
+    "dataType": "enum",
+    "enumValues": [
+        {
+            "enumValue": "yes",
+            "enumDisplayValue": "Yes",
+            "enumDescription": ""
+        },
+        {
+            "enumValue": "no",
+            "enumDisplayValue": "No",
+            "enumDescription": ""
+        }
+    ],
+    "description": "Will the product be evaluated under Common Criteria (ISO/IEC 15408)? A yes means that the project needs the Common Criteria library of the common-criteria module. secdeva asks no question about this field. The common-criteria module adds the question to the guided set-up."
+}

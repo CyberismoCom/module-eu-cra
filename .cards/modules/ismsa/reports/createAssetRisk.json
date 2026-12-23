@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/reports/createAssetRisk",
+    "displayName": "Create a risk of an asset",
+    "description": "A button on an asset that creates a risk in the matching list of the Risks list, and links it to the asset",
+    "category": "ISMS report"
+}

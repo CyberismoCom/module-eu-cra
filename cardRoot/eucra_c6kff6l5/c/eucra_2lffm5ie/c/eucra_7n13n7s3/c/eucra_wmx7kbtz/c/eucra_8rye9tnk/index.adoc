@@ -1,0 +1,4 @@
+{{#report}}
+  "name": "eucra/reports/craOrganisationRequirementContent",
+  "requirement": "art-13-17"
+{{/report}}
